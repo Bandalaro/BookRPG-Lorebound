@@ -1,0 +1,151 @@
+{
+ "cases": [
+  {
+   "name": "wuxia-0.10",
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.10 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n",
+    "CAMPAIGN.md": "# CAMPAIGN\n\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n",
+    "CHARACTER.md": "# CHARACTER\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Martial might | 3 |\n| Qi | 2 |\n| Cunning | 1 |\n\n## Skills\n| skill | rank |\n|---|---|\n| Sword | 2 |\n",
+    "SKILLFX.md": "# SKILLFX\r\n\r\n## Skills\r\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\r\n|---|---|---|---|---|---|---|---|---|\r\n| lin | sword | Sword | cut | | | 2 | 1 | T0040 |",
+    "LEARNING.md": "# LEARNING\n\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Iron Manual | 1 | manual | book | 1 | sword | | | 1 | | 0 | 3 | owned |\n",
+    "JOURNAL.md": "# JOURNAL\n| T0042 | the hero trained. |\n"
+   },
+   "want": {
+    "state": "hop",
+    "backup": true,
+    "files": {
+     "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+     "CAMPAIGN.md": "# CAMPAIGN\n\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Martial might | 3 |\n| Qi | 2 |\n| Cunning | 1 |\n\n## Skills\n| skill | rank |\n|---|---|\n| Sword | 2 |\n",
+     "FOES.md": "# FOES\n\n## Foes\n| foe | family | role | tier | name | seed | state | turn |\n|---|---|---|---|---|---|---|---|\n",
+     "INSTITUTIONS.md": "# INSTITUTIONS\n\n| id | name | kind | creed | examiners | rivals |\n|---|---|---|---|---|---|\n",
+     "JOURNAL.md": "# JOURNAL\n| T0042 | the hero trained. |\n",
+     "KARMA.md": "# KARMA\n\n## Deeds\n| deed | kind | weight | why | turn |\n|---|---|---|---|---|\n",
+     "LEARNING.md": "# LEARNING\n\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Iron Manual | 1 | manual | book | 1 | sword | | | 1 | | 0 | 3 | owned |\n\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n",
+     "LINKS.md": "# LINKS\n\n| text | id | turn |\n|---|---|---|\n",
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n\n## Species\n| from | to | turn |\n|---|---|---|\n",
+     "POWER.md": "# POWER — the power profile this campaign was stamped with at the 0.11 migration (code-kept; do not edit)\n\n| field | value |\n|---|---|\n| profile | wuxia |\n| tier | supernatural |\n| scale | x4 a district / a battlefield |\n| realm | 0 |\n| role_map | force=Martial might, finesse=Cunning, mind=Qi, spirit=Qi, vigor=Martial might, presence=Qi |\n| pool_roles | health=vital, qi=power, stamina=stamina |\n| from | 0.10 |\n| turn | T0042 |\n",
+     "REWARDS.md": "# REWARDS\n\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n",
+     "SKILLFX.md": "# SKILLFX\r\n\r\n## Skills\r\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\r\n|---|---|---|---|---|---|---|---|---|\r\n| lin | sword | Sword | cut | | | 2 | 1 | T0040 |\r\n\r\n## Kinds\r\n| actor | skill | atoms | kind | line | floor | turn |\r\n|---|---|---|---|---|---|---|\r\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.11 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n",
+     "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n"
+    }
+   }
+  },
+  {
+   "name": "plain-0.10-colon",
+   "files": {
+    "STATE.md": "save_revision: 3\nlast_turn: 0003\nengine_version: 0.10\n",
+    "CAMPAIGN.md": "| field | value |\n|---|---|\n| genre | a cozy village mystery |\n"
+   },
+   "want": {
+    "state": "hop",
+    "backup": true,
+    "files": {
+     "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+     "CAMPAIGN.md": "| field | value |\n|---|---|\n| genre | a cozy village mystery |\n",
+     "FOES.md": "# FOES\n\n## Foes\n| foe | family | role | tier | name | seed | state | turn |\n|---|---|---|---|---|---|---|---|\n",
+     "INSTITUTIONS.md": "# INSTITUTIONS\n\n| id | name | kind | creed | examiners | rivals |\n|---|---|---|---|---|---|\n",
+     "KARMA.md": "# KARMA\n\n## Deeds\n| deed | kind | weight | why | turn |\n|---|---|---|---|---|\n",
+     "LEARNING.md": "# LEARNING\n\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n",
+     "LINKS.md": "# LINKS\n\n| text | id | turn |\n|---|---|---|\n",
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n\n## Species\n| from | to | turn |\n|---|---|---|\n",
+     "POWER.md": "# POWER — the power profile this campaign was stamped with at the 0.11 migration (code-kept; do not edit)\n\n| field | value |\n|---|---|\n| profile | mystery |\n| tier | heightened |\n| scale | x2 a crowd / a building |\n| realm | 0 |\n| role_map | - |\n| pool_roles | health=vital, focus=power, stamina=stamina |\n| from | 0.10 |\n| turn | 0003 |\n",
+     "REWARDS.md": "# REWARDS\n\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n",
+     "SKILLFX.md": "# SKILLFX\n\n## Skills\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\n|---|---|---|---|---|---|---|---|---|\n\n## Resources\n| actor | skill | res | value | min | max | start | reset | at | turn |\n|---|---|---|---|---|---|---|---|---|---|\n\n## Precedents\n| actor | skill | situation | shape | rank | turn |\n|---|---|---|---|---|---|\n\n## Modifiers\n| id | actor | source | hook | op | value | when | conds | rank | flaws | uses | used | bound | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n",
+     "STATE.md": "save_revision: 3\nlast_turn: 0003\nengine_version: 0.11\n",
+     "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n"
+    }
+   }
+  },
+  {
+   "name": "current",
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.11 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n",
+    "CAMPAIGN.md": "# CAMPAIGN\n\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n",
+    "CHARACTER.md": "# CHARACTER\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Martial might | 3 |\n| Qi | 2 |\n| Cunning | 1 |\n\n## Skills\n| skill | rank |\n|---|---|\n| Sword | 2 |\n",
+    "SKILLFX.md": "# SKILLFX\r\n\r\n## Skills\r\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\r\n|---|---|---|---|---|---|---|---|---|\r\n| lin | sword | Sword | cut | | | 2 | 1 | T0040 |",
+    "LEARNING.md": "# LEARNING\n\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Iron Manual | 1 | manual | book | 1 | sword | | | 1 | | 0 | 3 | owned |\n",
+    "JOURNAL.md": "# JOURNAL\n| T0042 | the hero trained. |\n"
+   },
+   "want": {
+    "state": "current",
+    "backup": false,
+    "files": {
+     "CAMPAIGN.md": "# CAMPAIGN\n\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Martial might | 3 |\n| Qi | 2 |\n| Cunning | 1 |\n\n## Skills\n| skill | rank |\n|---|---|\n| Sword | 2 |\n",
+     "JOURNAL.md": "# JOURNAL\n| T0042 | the hero trained. |\n",
+     "LEARNING.md": "# LEARNING\n\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Iron Manual | 1 | manual | book | 1 | sword | | | 1 | | 0 | 3 | owned |\n",
+     "SKILLFX.md": "# SKILLFX\r\n\r\n## Skills\r\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\r\n|---|---|---|---|---|---|---|---|---|\r\n| lin | sword | Sword | cut | | | 2 | 1 | T0040 |",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.11 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n"
+    }
+   }
+  },
+  {
+   "name": "absent",
+   "files": {
+    "STATE.md": "| field | value |\n|---|---|\n| last_turn | T0001 |\n"
+   },
+   "want": {
+    "state": "absent",
+    "backup": false,
+    "files": {
+     "STATE.md": "| field | value |\n|---|---|\n| last_turn | T0001 |\n"
+    }
+   }
+  },
+  {
+   "name": "blank",
+   "files": {
+    "STATE.md": "| field | value |\n|---|---|\n| engine_version |  |\n"
+   },
+   "want": {
+    "state": "blank",
+    "backup": false,
+    "files": {
+     "STATE.md": "| field | value |\n|---|---|\n| engine_version |  |\n"
+    }
+   }
+  },
+  {
+   "name": "unlisted",
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.09 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n"
+   },
+   "want": {
+    "state": "unlisted",
+    "backup": false,
+    "files": {
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.09 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n"
+    }
+   }
+  },
+  {
+   "name": "newer",
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.12 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n"
+   },
+   "want": {
+    "state": "newer",
+    "backup": false,
+    "files": {
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | lin |\n| engine_version | 0.12 |\n| last_turn | T0042 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n"
+    }
+   }
+  }
+ ],
+ "notices": [
+  {
+   "error": "TypeError: bad table row",
+   "want": "Save could not be upgraded to 0.11; it loaded unchanged (your files are safe). Details: TypeError: bad table row"
+  },
+  {
+   "error": "OperationalError: no such table: x\nTraceback line 2",
+   "want": "Save could not be upgraded to 0.11; it loaded unchanged (your files are safe). Details: OperationalError: no such table: x"
+  },
+  {
+   "error": "  E: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "want": "Save could not be upgraded to 0.11; it loaded unchanged (your files are safe). Details: E: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…"
+  }
+ ]
+}

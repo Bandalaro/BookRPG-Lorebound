@@ -1,0 +1,431 @@
+{
+ "quant": {
+  "T0_8": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q4_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q3_K_M",
+   "granite-4.0-h-tiny": "Q4_K_M",
+   "olmo-3-7b": "Q4_K_M",
+   "ministral-3-8b": "Q3_K_M",
+   "qwen3.5-9b": null,
+   "granite-4.1-8b": "Q3_K_M",
+   "gemma-4-12b": null,
+   "mistral-nemo-12b": null,
+   "wayfarer-2-12b": null,
+   "muse-12b": null,
+   "ministral-3-14b": null,
+   "gpt-oss-20b": null,
+   "gemma-4-26b-a4b": null,
+   "mistral-small-3.2-24b": null,
+   "harbinger-24b": null,
+   "qwen3.6-27b": null,
+   "qwen3.6-35b-a3b": null,
+   "gemma-4-31b": null
+  },
+  "T1_16": {
+   "qwen3.5-0.8b": "Q8_0",
+   "qwen3.5-2b": "Q5_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q3_K_M",
+   "granite-4.0-h-tiny": "Q3_K_M",
+   "olmo-3-7b": "Q4_K_M",
+   "ministral-3-8b": "Q4_K_M",
+   "qwen3.5-9b": "Q4_K_M",
+   "granite-4.1-8b": "Q4_K_M",
+   "gemma-4-12b": "Q4_K_M",
+   "mistral-nemo-12b": "Q4_K_M",
+   "wayfarer-2-12b": "Q4_K_M",
+   "muse-12b": "Q4_K_M",
+   "ministral-3-14b": "Q4_K_M",
+   "gpt-oss-20b": null,
+   "gemma-4-26b-a4b": null,
+   "mistral-small-3.2-24b": null,
+   "harbinger-24b": null,
+   "qwen3.6-27b": null,
+   "qwen3.6-35b-a3b": null,
+   "gemma-4-31b": null
+  },
+  "T2_32": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q4_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q5_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q4_K_M",
+   "granite-4.0-h-tiny": "Q4_K_M",
+   "olmo-3-7b": "Q4_K_M",
+   "ministral-3-8b": "Q4_K_M",
+   "qwen3.5-9b": "Q4_K_M",
+   "granite-4.1-8b": "Q4_K_M",
+   "gemma-4-12b": "Q4_K_M",
+   "mistral-nemo-12b": "Q4_K_M",
+   "wayfarer-2-12b": "Q4_K_M",
+   "muse-12b": "Q4_K_M",
+   "ministral-3-14b": "Q4_K_M",
+   "gpt-oss-20b": "MXFP4",
+   "gemma-4-26b-a4b": "UD-Q4_K_M",
+   "mistral-small-3.2-24b": "Q4_K_M",
+   "harbinger-24b": "Q4_K_M",
+   "qwen3.6-27b": "Q4_K_M",
+   "qwen3.6-35b-a3b": "UD-IQ4_XS",
+   "gemma-4-31b": "Q4_K_M"
+  },
+  "G4_16": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q8_0",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q5_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q3_K_M",
+   "gemma-4-e4b": null,
+   "granite-4.0-h-tiny": null,
+   "olmo-3-7b": null,
+   "ministral-3-8b": null,
+   "qwen3.5-9b": null,
+   "granite-4.1-8b": null,
+   "gemma-4-12b": null,
+   "mistral-nemo-12b": null,
+   "wayfarer-2-12b": null,
+   "muse-12b": null,
+   "ministral-3-14b": null,
+   "gpt-oss-20b": null,
+   "gemma-4-26b-a4b": null,
+   "mistral-small-3.2-24b": null,
+   "harbinger-24b": null,
+   "qwen3.6-27b": null,
+   "qwen3.6-35b-a3b": null,
+   "gemma-4-31b": null
+  },
+  "G8_32": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q4_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q5_K_M",
+   "granite-4.0-h-tiny": "Q5_K_M",
+   "olmo-3-7b": "Q5_K_M",
+   "ministral-3-8b": "Q4_K_M",
+   "qwen3.5-9b": "Q4_K_M",
+   "granite-4.1-8b": "Q4_K_M",
+   "gemma-4-12b": "Q3_K_M",
+   "mistral-nemo-12b": "Q3_K_M",
+   "wayfarer-2-12b": "Q3_K_M",
+   "muse-12b": "Q3_K_M",
+   "ministral-3-14b": "Q3_K_M",
+   "gpt-oss-20b": null,
+   "gemma-4-26b-a4b": null,
+   "mistral-small-3.2-24b": null,
+   "harbinger-24b": null,
+   "qwen3.6-27b": null,
+   "qwen3.6-35b-a3b": null,
+   "gemma-4-31b": null
+  },
+  "G24_64": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q4_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q4_K_M",
+   "granite-4.0-h-tiny": "Q4_K_M",
+   "olmo-3-7b": "Q4_K_M",
+   "ministral-3-8b": "Q4_K_M",
+   "qwen3.5-9b": "Q4_K_M",
+   "granite-4.1-8b": "Q4_K_M",
+   "gemma-4-12b": "Q4_K_M",
+   "mistral-nemo-12b": "Q4_K_M",
+   "wayfarer-2-12b": "Q4_K_M",
+   "muse-12b": "Q4_K_M",
+   "ministral-3-14b": "Q4_K_M",
+   "gpt-oss-20b": "MXFP4",
+   "gemma-4-26b-a4b": "UD-Q4_K_M",
+   "mistral-small-3.2-24b": "Q5_K_M",
+   "harbinger-24b": "Q5_K_M",
+   "qwen3.6-27b": "Q4_K_M",
+   "qwen3.6-35b-a3b": "UD-Q3_K_M",
+   "gemma-4-31b": "Q4_K_M"
+  },
+  "G12_apple": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q4_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q8_0",
+   "granite-4.0-h-tiny": "Q4_K_M",
+   "olmo-3-7b": "Q4_K_M",
+   "ministral-3-8b": "Q8_0",
+   "qwen3.5-9b": "Q8_0",
+   "granite-4.1-8b": "Q8_0",
+   "gemma-4-12b": "Q4_K_M",
+   "mistral-nemo-12b": "Q4_K_M",
+   "wayfarer-2-12b": "Q4_K_M",
+   "muse-12b": "Q4_K_M",
+   "ministral-3-14b": "Q4_K_M",
+   "gpt-oss-20b": null,
+   "gemma-4-26b-a4b": null,
+   "mistral-small-3.2-24b": null,
+   "harbinger-24b": null,
+   "qwen3.6-27b": null,
+   "qwen3.6-35b-a3b": null,
+   "gemma-4-31b": null
+  },
+  "unknown": {
+   "qwen3.5-0.8b": "Q4_K_M",
+   "qwen3.5-2b": "Q4_K_M",
+   "granite-4.1-3b": "Q4_K_M",
+   "ministral-3-3b": "Q4_K_M",
+   "smollm3-3b": "Q4_K_M",
+   "qwen3-4b-2507": "Q4_K_M",
+   "qwen3.5-4b": "Q4_K_M",
+   "phi-4-mini": "Q4_K_M",
+   "gemma-4-e2b": "Q4_K_M",
+   "gemma-4-e4b": "Q4_K_M",
+   "granite-4.0-h-tiny": "Q4_K_M",
+   "olmo-3-7b": "Q4_K_M",
+   "ministral-3-8b": "Q4_K_M",
+   "qwen3.5-9b": "Q4_K_M",
+   "granite-4.1-8b": "Q4_K_M",
+   "gemma-4-12b": "Q4_K_M",
+   "mistral-nemo-12b": "Q4_K_M",
+   "wayfarer-2-12b": "Q4_K_M",
+   "muse-12b": "Q4_K_M",
+   "ministral-3-14b": "Q4_K_M",
+   "gpt-oss-20b": "MXFP4",
+   "gemma-4-26b-a4b": "Q8_0",
+   "mistral-small-3.2-24b": "Q4_K_M",
+   "harbinger-24b": "Q4_K_M",
+   "qwen3.6-27b": "Q4_K_M",
+   "qwen3.6-35b-a3b": "Q8_0",
+   "gemma-4-31b": "Q4_K_M"
+  }
+ },
+ "visible": {
+  "standard": [
+   "qwen3.5-0.8b",
+   "qwen3.5-2b"
+  ],
+  "mature-18": [
+   "qwen3.5-0.8b",
+   "qwen3.5-2b",
+   "unc"
+  ],
+  "": [
+   "qwen3.5-0.8b",
+   "qwen3.5-2b"
+  ],
+  "Mature-18 ": [
+   "qwen3.5-0.8b",
+   "qwen3.5-2b",
+   "unc"
+  ]
+ },
+ "visible_count": 27,
+ "rows_calibrated": [
+  {
+   "id": "smollm3-3b",
+   "name": "SmolLM3 3B",
+   "quant": "Q5_K_M",
+   "size_gb": 2.21,
+   "fit": "fits",
+   "est": [
+    4.3,
+    16
+   ],
+   "measured": false,
+   "spdx": "Apache-2.0",
+   "pros": [
+    "fully open incl. training data",
+    "tool calling"
+   ],
+   "cons": [
+    "thinking on by default",
+    "not tuned for fiction"
+   ],
+   "default": false
+  },
+  {
+   "id": "qwen3-4b-2507",
+   "name": "Qwen3 4B Instruct 2507",
+   "quant": "Q4_K_M",
+   "size_gb": 2.5,
+   "fit": "fits",
+   "est": [
+    4.2,
+    16.5
+   ],
+   "measured": true,
+   "spdx": "Apache-2.0",
+   "pros": [
+    "no thinking tokens at all",
+    "reliable JSON + instructions",
+    "262K context"
+   ],
+   "cons": [
+    "plain prose",
+    "no Ollama library tag"
+   ],
+   "default": true
+  },
+  {
+   "id": "qwen3.5-4b",
+   "name": "Qwen3.5 4B",
+   "quant": "Q4_K_M",
+   "size_gb": 2.74,
+   "fit": "fits",
+   "est": [
+    6.1,
+    23
+   ],
+   "measured": false,
+   "spdx": "Apache-2.0",
+   "pros": [
+    "stronger than Qwen3 4B",
+    "multilingual"
+   ],
+   "cons": [
+    "thinking on by default",
+    "hf.co pull of qwen35 GGUFs failed on older Ollama"
+   ],
+   "default": false
+  }
+ ],
+ "modelfile": {
+  "smollm3-3b": "FROM D:/m/x.gguf\nPARAMETER stop \"<|im_end|>\"\n",
+  "qwen3-4b-2507": "FROM D:/m/x.gguf\nPARAMETER stop \"<|im_end|>\"\n",
+  "qwen3.5-4b": "FROM D:/m/x.gguf\nPARAMETER stop \"<|im_end|>\"\n",
+  "phi-4-mini": "FROM D:/m/x.gguf\n",
+  "gemma-4-e2b": "FROM D:/m/x.gguf\n"
+ },
+ "hf_file": {
+  "Q2_K": {
+   "path": "x-Q2_K.gguf",
+   "size": 8,
+   "sha256": "bb"
+  },
+  "Q2_K_L": {
+   "path": "x-Q2_K_L.gguf",
+   "size": 9,
+   "sha256": "aa"
+  },
+  "Q4_K_M": null,
+  "q2_k": {
+   "path": "x-Q2_K.gguf",
+   "size": 8,
+   "sha256": "bb"
+  }
+ },
+ "plan": {
+  "smollm3-3b": [
+   [
+    "pull",
+    "hf.co/bartowski/HuggingFaceTB_SmolLM3-3B-GGUF:Q4_K_M"
+   ],
+   [
+    "direct",
+    "bartowski/HuggingFaceTB_SmolLM3-3B-GGUF"
+   ]
+  ],
+  "qwen3-4b-2507": [
+   [
+    "pull",
+    "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M"
+   ],
+   [
+    "direct",
+    "unsloth/Qwen3-4B-Instruct-2507-GGUF"
+   ]
+  ],
+  "qwen3.5-4b": [
+   [
+    "pull",
+    "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M"
+   ],
+   [
+    "direct",
+    "unsloth/Qwen3.5-4B-GGUF"
+   ],
+   [
+    "pull",
+    "qwen3.5:4b"
+   ]
+  ]
+ },
+ "transient": {
+  "API 500: llama runner process has terminated: exit status 0xc0000409": true,
+  "network error: connection reset": true,
+  "API 400: bad model": false,
+  "API 404: model not found": false,
+  "stream read error: eof": true,
+  "API 503: busy": true,
+  "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>": true
+ },
+ "two_fit": {
+  "G4/4/2.5/3.1": false,
+  "G8/8/2.5/3.1": true,
+  "G8/8/5/4": false,
+  "G12/12/6/5": true,
+  "T2/0/1/1": false
+ },
+ "env": {
+  "g4_low_c": {
+   "OLLAMA_KV_CACHE_TYPE": "q8_0",
+   "OLLAMA_NUM_PARALLEL": "1",
+   "OLLAMA_FLASH_ATTENTION": "1",
+   "OLLAMA_MAX_LOADED_MODELS": "1",
+   "OLLAMA_MODELS": "D:\\Ollama\\models"
+  },
+  "g8_own_models": {
+   "OLLAMA_KV_CACHE_TYPE": "q8_0",
+   "OLLAMA_NUM_PARALLEL": "1",
+   "OLLAMA_FLASH_ATTENTION": "1",
+   "OLLAMA_MAX_LOADED_MODELS": "2"
+  },
+  "marker_dir": {
+   "OLLAMA_KV_CACHE_TYPE": "q8_0",
+   "OLLAMA_NUM_PARALLEL": "1",
+   "OLLAMA_FLASH_ATTENTION": "1",
+   "OLLAMA_MAX_LOADED_MODELS": "1",
+   "OLLAMA_MODELS": "F:\\x"
+  },
+  "roomy_c": {
+   "OLLAMA_KV_CACHE_TYPE": "q8_0",
+   "OLLAMA_NUM_PARALLEL": "1",
+   "OLLAMA_FLASH_ATTENTION": "1",
+   "OLLAMA_MAX_LOADED_MODELS": "1"
+  }
+ }
+}

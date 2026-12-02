@@ -1,0 +1,1 @@
+[engine] This turn was not saved. Commit it NOW with ONE save call: STATE (last_turn, world_date, position, present, tracks, resources), the TURNS log entry, JOURNAL and any WORLD/NPC changes. Keep the campaign and hero names the player chose in the setup message. Write no prose.

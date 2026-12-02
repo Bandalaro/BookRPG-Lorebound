@@ -1,0 +1,1189 @@
+{
+ "_doc": "summaries.py <-> rust summaries.rs parity: pure cases [inputs..., expected] + a save scenario with a fixed graph (python -m rpgtui.summaries --regen).",
+ "cluster": [
+  [
+   [
+    [
+     "@protagonist",
+     "",
+     "Wren"
+    ],
+    [
+     "region:aster",
+     "",
+     "Aster"
+    ],
+    [
+     "region:north",
+     "",
+     "the North"
+    ],
+    [
+     "area:north-reach",
+     "",
+     "North Reach"
+    ],
+    [
+     "area:south-vale",
+     "",
+     "South Vale"
+    ],
+    [
+     "loc:pass",
+     "",
+     "the Pass"
+    ],
+    [
+     "loc:mill",
+     "",
+     "the Mill"
+    ],
+    [
+     "faction:iron-hand",
+     "",
+     "the Iron Hand"
+    ],
+    [
+     "npc:aric",
+     "",
+     "Aric"
+    ],
+    [
+     "npc:bea",
+     "",
+     "Bea"
+    ],
+    [
+     "npc:dorn",
+     "",
+     "Dorn"
+    ],
+    [
+     "npc:eve",
+     "",
+     "Eve"
+    ],
+    [
+     "npc:fay",
+     "",
+     "Fay"
+    ],
+    [
+     "thread:war",
+     "",
+     "the war"
+    ],
+    [
+     "turn:1",
+     "",
+     ""
+    ],
+    [
+     "turn:2",
+     "",
+     ""
+    ],
+    [
+     "turn:3",
+     "",
+     ""
+    ],
+    [
+     "fact:a",
+     "",
+     "Aric leads the Iron Hand"
+    ]
+   ],
+   [
+    [
+     "turn:1",
+     "npc:aric",
+     "mentions",
+     1
+    ],
+    [
+     "turn:1",
+     "loc:pass",
+     "mentions",
+     1
+    ],
+    [
+     "turn:1",
+     "npc:bea",
+     "mentions",
+     1
+    ],
+    [
+     "npc:bea",
+     "npc:aric",
+     "social",
+     1
+    ],
+    [
+     "turn:2",
+     "npc:dorn",
+     "mentions",
+     2
+    ],
+    [
+     "turn:2",
+     "thread:war",
+     "mentions",
+     2
+    ],
+    [
+     "turn:3",
+     "npc:eve",
+     "mentions",
+     3
+    ],
+    [
+     "turn:3",
+     "loc:mill",
+     "mentions",
+     3
+    ],
+    [
+     "npc:eve",
+     "npc:dorn",
+     "social",
+     3
+    ],
+    [
+     "turn:3",
+     "npc:fay",
+     "mentions",
+     3
+    ],
+    [
+     "turn:3",
+     "npc:dorn",
+     "mentions",
+     3
+    ]
+   ],
+   [
+    [
+     "region:aster",
+     "place",
+     "",
+     "",
+     "Aster"
+    ],
+    [
+     "region:north",
+     "place",
+     "",
+     "region:aster",
+     "the North"
+    ],
+    [
+     "area:north-reach",
+     "place",
+     "",
+     "region:north",
+     "North Reach"
+    ],
+    [
+     "area:south-vale",
+     "place",
+     "",
+     "region:north",
+     "South Vale"
+    ],
+    [
+     "loc:pass",
+     "place",
+     "",
+     "area:north-reach",
+     "the Pass"
+    ],
+    [
+     "loc:mill",
+     "place",
+     "",
+     "area:south-vale",
+     "the Mill"
+    ],
+    [
+     "npc:aric",
+     "npc",
+     "Iron Hand",
+     "",
+     "Aric"
+    ],
+    [
+     "faction:iron-hand",
+     "faction",
+     "",
+     "",
+     "the Iron Hand"
+    ]
+   ],
+   [
+    {
+     "id": "arc|thread:war",
+     "kind": "arc",
+     "seed": "thread:war",
+     "label": "the war",
+     "members": [
+      "npc:dorn",
+      "npc:eve",
+      "npc:fay",
+      "thread:war"
+     ],
+     "turns": [
+      2,
+      3
+     ],
+     "last_turn": 3,
+     "sig": "791cb520ff69773f"
+    },
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "seed": "faction:iron-hand",
+     "label": "the Iron Hand",
+     "members": [
+      "faction:iron-hand",
+      "npc:aric",
+      "npc:bea"
+     ],
+     "turns": [
+      1
+     ],
+     "last_turn": 1,
+     "sig": "b495f90298cbb50e"
+    },
+    {
+     "id": "place|area:north-reach",
+     "kind": "place",
+     "seed": "area:north-reach",
+     "label": "North Reach",
+     "members": [
+      "area:north-reach",
+      "loc:pass"
+     ],
+     "turns": [
+      1
+     ],
+     "last_turn": 1,
+     "sig": "6560a9976ef39227"
+    },
+    {
+     "id": "place|area:south-vale",
+     "kind": "place",
+     "seed": "area:south-vale",
+     "label": "South Vale",
+     "members": [
+      "area:south-vale",
+      "loc:mill"
+     ],
+     "turns": [
+      3
+     ],
+     "last_turn": 3,
+     "sig": "4ca280cdd9c9850b"
+    }
+   ]
+  ],
+  [
+   [
+    [
+     "@protagonist",
+     "",
+     "Wren"
+    ],
+    [
+     "region:aster",
+     "",
+     "Aster"
+    ],
+    [
+     "region:north",
+     "",
+     "the North"
+    ],
+    [
+     "area:north-reach",
+     "",
+     "North Reach"
+    ],
+    [
+     "area:south-vale",
+     "",
+     "South Vale"
+    ],
+    [
+     "loc:pass",
+     "",
+     "the Pass"
+    ],
+    [
+     "loc:mill",
+     "",
+     "the Mill"
+    ],
+    [
+     "faction:iron-hand",
+     "",
+     "the Iron Hand"
+    ],
+    [
+     "npc:aric",
+     "",
+     "Aric"
+    ],
+    [
+     "npc:bea",
+     "",
+     "Bea"
+    ],
+    [
+     "npc:dorn",
+     "",
+     "Dorn"
+    ],
+    [
+     "npc:eve",
+     "",
+     "Eve"
+    ],
+    [
+     "npc:fay",
+     "",
+     "Fay"
+    ],
+    [
+     "thread:war",
+     "",
+     "the war"
+    ],
+    [
+     "turn:1",
+     "",
+     ""
+    ],
+    [
+     "turn:2",
+     "",
+     ""
+    ],
+    [
+     "turn:3",
+     "",
+     ""
+    ],
+    [
+     "fact:a",
+     "",
+     "Aric leads the Iron Hand"
+    ]
+   ],
+   [],
+   [
+    [
+     "region:aster",
+     "place",
+     "",
+     "",
+     "Aster"
+    ],
+    [
+     "region:north",
+     "place",
+     "",
+     "region:aster",
+     "the North"
+    ],
+    [
+     "area:north-reach",
+     "place",
+     "",
+     "region:north",
+     "North Reach"
+    ],
+    [
+     "area:south-vale",
+     "place",
+     "",
+     "region:north",
+     "South Vale"
+    ],
+    [
+     "loc:pass",
+     "place",
+     "",
+     "area:north-reach",
+     "the Pass"
+    ],
+    [
+     "loc:mill",
+     "place",
+     "",
+     "area:south-vale",
+     "the Mill"
+    ],
+    [
+     "npc:aric",
+     "npc",
+     "Iron Hand",
+     "",
+     "Aric"
+    ],
+    [
+     "faction:iron-hand",
+     "faction",
+     "",
+     "",
+     "the Iron Hand"
+    ]
+   ],
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "seed": "faction:iron-hand",
+     "label": "the Iron Hand",
+     "members": [
+      "faction:iron-hand",
+      "npc:aric"
+     ],
+     "turns": [],
+     "last_turn": 0,
+     "sig": "cb8974480a8de7e8"
+    },
+    {
+     "id": "place|area:north-reach",
+     "kind": "place",
+     "seed": "area:north-reach",
+     "label": "North Reach",
+     "members": [
+      "area:north-reach",
+      "loc:pass"
+     ],
+     "turns": [],
+     "last_turn": 0,
+     "sig": "a4ab57bbddefb25c"
+    },
+    {
+     "id": "place|area:south-vale",
+     "kind": "place",
+     "seed": "area:south-vale",
+     "label": "South Vale",
+     "members": [
+      "area:south-vale",
+      "loc:mill"
+     ],
+     "turns": [],
+     "last_turn": 0,
+     "sig": "1fde845a8c22a5af"
+    }
+   ]
+  ],
+  [
+   [],
+   [],
+   [],
+   []
+  ]
+ ],
+ "big": [
+  [
+   "what happened in the war so far?",
+   true
+  ],
+  [
+   "who rules the North",
+   true
+  ],
+  [
+   "I open the door",
+   false
+  ],
+  [
+   "give me a recap",
+   true
+  ]
+ ],
+ "facts_for": [
+  [
+   {
+    "members": [
+     "faction:iron-hand",
+     "npc:aric",
+     "npc:bea"
+    ]
+   },
+   [
+    [
+     "@protagonist",
+     "Aric leads the Iron Hand",
+     "character-known"
+    ],
+    [
+     "npc:aric",
+     "the secret tunnel under the Pass",
+     "gm-secret"
+    ],
+    [
+     "npc:bea",
+     "Bea saw Aric at the Pass",
+     "player-visible"
+    ],
+    [
+     "npc:aric",
+     "Aric fears the Iron Hand council",
+     "character-known"
+    ],
+    [
+     "@protagonist",
+     "Dorn talks of the war",
+     "actor-known"
+    ]
+   ],
+   {
+    "@protagonist": "Wren",
+    "region:aster": "Aster",
+    "region:north": "the North",
+    "area:north-reach": "North Reach",
+    "area:south-vale": "South Vale",
+    "loc:pass": "the Pass",
+    "loc:mill": "the Mill",
+    "faction:iron-hand": "the Iron Hand",
+    "npc:aric": "Aric",
+    "npc:bea": "Bea",
+    "npc:dorn": "Dorn",
+    "npc:eve": "Eve",
+    "npc:fay": "Fay",
+    "thread:war": "the war",
+    "turn:1": "",
+    "turn:2": "",
+    "turn:3": "",
+    "fact:a": "Aric leads the Iron Hand"
+   },
+   [
+    "Aric leads the Iron Hand",
+    "Bea saw Aric at the Pass"
+   ]
+  ],
+  [
+   {
+    "members": [
+     "npc:dorn",
+     "thread:war"
+    ]
+   },
+   [
+    [
+     "@protagonist",
+     "Aric leads the Iron Hand",
+     "character-known"
+    ],
+    [
+     "npc:aric",
+     "the secret tunnel under the Pass",
+     "gm-secret"
+    ],
+    [
+     "npc:bea",
+     "Bea saw Aric at the Pass",
+     "player-visible"
+    ],
+    [
+     "npc:aric",
+     "Aric fears the Iron Hand council",
+     "character-known"
+    ],
+    [
+     "@protagonist",
+     "Dorn talks of the war",
+     "actor-known"
+    ]
+   ],
+   {
+    "@protagonist": "Wren",
+    "region:aster": "Aster",
+    "region:north": "the North",
+    "area:north-reach": "North Reach",
+    "area:south-vale": "South Vale",
+    "loc:pass": "the Pass",
+    "loc:mill": "the Mill",
+    "faction:iron-hand": "the Iron Hand",
+    "npc:aric": "Aric",
+    "npc:bea": "Bea",
+    "npc:dorn": "Dorn",
+    "npc:eve": "Eve",
+    "npc:fay": "Fay",
+    "thread:war": "the war",
+    "turn:1": "",
+    "turn:2": "",
+    "turn:3": "",
+    "fact:a": "Aric leads the Iron Hand"
+   },
+   []
+  ]
+ ],
+ "match": [
+  [
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "members": "[\"faction:iron-hand\", \"npc:aric\", \"npc:bea\"]",
+     "sig": "x",
+     "last_turn": 1,
+     "turns": 1,
+     "text": "The Iron Hand holds the pass.",
+     "state": "fresh",
+     "asked": "x"
+    },
+    {
+     "id": "arc|thread:war",
+     "kind": "arc",
+     "label": "the war",
+     "members": "[\"npc:dorn\", \"thread:war\"]",
+     "sig": "y",
+     "last_turn": 3,
+     "turns": 2,
+     "text": "War brews.",
+     "state": "fresh",
+     "asked": "y"
+    },
+    {
+     "id": "place|area:south-vale",
+     "kind": "place",
+     "label": "South Vale",
+     "members": "[\"loc:mill\", \"npc:eve\"]",
+     "sig": "z",
+     "last_turn": 3,
+     "turns": 1,
+     "text": "",
+     "state": "dirty",
+     "asked": ""
+    }
+   ],
+   "what is the iron hand up to",
+   [],
+   3,
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "text": "The Iron Hand holds the pass."
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "members": "[\"faction:iron-hand\", \"npc:aric\", \"npc:bea\"]",
+     "sig": "x",
+     "last_turn": 1,
+     "turns": 1,
+     "text": "The Iron Hand holds the pass.",
+     "state": "fresh",
+     "asked": "x"
+    },
+    {
+     "id": "arc|thread:war",
+     "kind": "arc",
+     "label": "the war",
+     "members": "[\"npc:dorn\", \"thread:war\"]",
+     "sig": "y",
+     "last_turn": 3,
+     "turns": 2,
+     "text": "War brews.",
+     "state": "fresh",
+     "asked": "y"
+    },
+    {
+     "id": "place|area:south-vale",
+     "kind": "place",
+     "label": "South Vale",
+     "members": "[\"loc:mill\", \"npc:eve\"]",
+     "sig": "z",
+     "last_turn": 3,
+     "turns": 1,
+     "text": "",
+     "state": "dirty",
+     "asked": ""
+    }
+   ],
+   "",
+   [
+    "npc:dorn"
+   ],
+   3,
+   [
+    {
+     "id": "arc|thread:war",
+     "kind": "arc",
+     "label": "the war",
+     "text": "War brews."
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "members": "[\"faction:iron-hand\", \"npc:aric\", \"npc:bea\"]",
+     "sig": "x",
+     "last_turn": 1,
+     "turns": 1,
+     "text": "The Iron Hand holds the pass.",
+     "state": "fresh",
+     "asked": "x"
+    },
+    {
+     "id": "arc|thread:war",
+     "kind": "arc",
+     "label": "the war",
+     "members": "[\"npc:dorn\", \"thread:war\"]",
+     "sig": "y",
+     "last_turn": 3,
+     "turns": 2,
+     "text": "War brews.",
+     "state": "fresh",
+     "asked": "y"
+    },
+    {
+     "id": "place|area:south-vale",
+     "kind": "place",
+     "label": "South Vale",
+     "members": "[\"loc:mill\", \"npc:eve\"]",
+     "sig": "z",
+     "last_turn": 3,
+     "turns": 1,
+     "text": "",
+     "state": "dirty",
+     "asked": ""
+    }
+   ],
+   "the mill",
+   [],
+   3,
+   []
+  ],
+  [
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "members": "[\"faction:iron-hand\", \"npc:aric\", \"npc:bea\"]",
+     "sig": "x",
+     "last_turn": 1,
+     "turns": 1,
+     "text": "The Iron Hand holds the pass.",
+     "state": "fresh",
+     "asked": "x"
+    },
+    {
+     "id": "arc|thread:war",
+     "kind": "arc",
+     "label": "the war",
+     "members": "[\"npc:dorn\", \"thread:war\"]",
+     "sig": "y",
+     "last_turn": 3,
+     "turns": 2,
+     "text": "War brews.",
+     "state": "fresh",
+     "asked": "y"
+    },
+    {
+     "id": "place|area:south-vale",
+     "kind": "place",
+     "label": "South Vale",
+     "members": "[\"loc:mill\", \"npc:eve\"]",
+     "sig": "z",
+     "last_turn": 3,
+     "turns": 1,
+     "text": "",
+     "state": "dirty",
+     "asked": ""
+    }
+   ],
+   "war and the iron hand",
+   [],
+   1,
+   [
+    {
+     "id": "faction|faction:iron-hand",
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "text": "The Iron Hand holds the pass."
+    }
+   ]
+  ]
+ ],
+ "scenario": {
+  "graph": {
+   "nodes": [
+    [
+     "@protagonist",
+     "",
+     "Wren"
+    ],
+    [
+     "region:aster",
+     "",
+     "Aster"
+    ],
+    [
+     "region:north",
+     "",
+     "the North"
+    ],
+    [
+     "area:north-reach",
+     "",
+     "North Reach"
+    ],
+    [
+     "area:south-vale",
+     "",
+     "South Vale"
+    ],
+    [
+     "loc:pass",
+     "",
+     "the Pass"
+    ],
+    [
+     "loc:mill",
+     "",
+     "the Mill"
+    ],
+    [
+     "faction:iron-hand",
+     "",
+     "the Iron Hand"
+    ],
+    [
+     "npc:aric",
+     "",
+     "Aric"
+    ],
+    [
+     "npc:bea",
+     "",
+     "Bea"
+    ],
+    [
+     "npc:dorn",
+     "",
+     "Dorn"
+    ],
+    [
+     "npc:eve",
+     "",
+     "Eve"
+    ],
+    [
+     "npc:fay",
+     "",
+     "Fay"
+    ],
+    [
+     "thread:war",
+     "",
+     "the war"
+    ],
+    [
+     "turn:1",
+     "",
+     ""
+    ],
+    [
+     "turn:2",
+     "",
+     ""
+    ],
+    [
+     "turn:3",
+     "",
+     ""
+    ],
+    [
+     "fact:a",
+     "",
+     "Aric leads the Iron Hand"
+    ]
+   ],
+   "edges": [
+    [
+     "turn:1",
+     "npc:aric",
+     "mentions",
+     1
+    ],
+    [
+     "turn:1",
+     "loc:pass",
+     "mentions",
+     1
+    ],
+    [
+     "turn:1",
+     "npc:bea",
+     "mentions",
+     1
+    ],
+    [
+     "npc:bea",
+     "npc:aric",
+     "social",
+     1
+    ],
+    [
+     "turn:2",
+     "npc:dorn",
+     "mentions",
+     2
+    ],
+    [
+     "turn:2",
+     "thread:war",
+     "mentions",
+     2
+    ],
+    [
+     "turn:3",
+     "npc:eve",
+     "mentions",
+     3
+    ],
+    [
+     "turn:3",
+     "loc:mill",
+     "mentions",
+     3
+    ],
+    [
+     "npc:eve",
+     "npc:dorn",
+     "social",
+     3
+    ],
+    [
+     "turn:3",
+     "npc:fay",
+     "mentions",
+     3
+    ],
+    [
+     "turn:3",
+     "npc:dorn",
+     "mentions",
+     3
+    ]
+   ],
+   "looks": [
+    [
+     "region:aster",
+     "place",
+     "",
+     "",
+     "Aster"
+    ],
+    [
+     "region:north",
+     "place",
+     "",
+     "region:aster",
+     "the North"
+    ],
+    [
+     "area:north-reach",
+     "place",
+     "",
+     "region:north",
+     "North Reach"
+    ],
+    [
+     "area:south-vale",
+     "place",
+     "",
+     "region:north",
+     "South Vale"
+    ],
+    [
+     "loc:pass",
+     "place",
+     "",
+     "area:north-reach",
+     "the Pass"
+    ],
+    [
+     "loc:mill",
+     "place",
+     "",
+     "area:south-vale",
+     "the Mill"
+    ],
+    [
+     "npc:aric",
+     "npc",
+     "Iron Hand",
+     "",
+     "Aric"
+    ],
+    [
+     "faction:iron-hand",
+     "faction",
+     "",
+     "",
+     "the Iron Hand"
+    ]
+   ],
+   "knows": [
+    [
+     "@protagonist",
+     "Aric leads the Iron Hand",
+     "character-known"
+    ],
+    [
+     "npc:aric",
+     "the secret tunnel under the Pass",
+     "gm-secret"
+    ],
+    [
+     "npc:bea",
+     "Bea saw Aric at the Pass",
+     "player-visible"
+    ],
+    [
+     "npc:aric",
+     "Aric fears the Iron Hand council",
+     "character-known"
+    ],
+    [
+     "@protagonist",
+     "Dorn talks of the war",
+     "actor-known"
+    ]
+   ],
+   "moves": {
+    "1": "I ask Aric about the Pass",
+    "3": "I mill grain with Eve"
+   }
+  }
+ },
+ "want": {
+  "refresh": {
+   "clusters": 4,
+   "dirty": [
+    "arc|thread:war",
+    "faction|faction:iron-hand",
+    "place|area:north-reach",
+    "place|area:south-vale"
+   ],
+   "gone": []
+  },
+  "jobs": [
+   {
+    "id": "arc|thread:war",
+    "sig": "791cb520ff69773f",
+    "prompt": "summaries/cluster",
+    "vars": {
+     "kind": "story arc",
+     "label": "the war",
+     "members": "Dorn, Eve, Fay, the war",
+     "facts": "(nothing the hero knows yet)",
+     "moves": "- I mill grain with Eve",
+     "old": "(no summary yet)",
+     "words": 80
+    }
+   },
+   {
+    "id": "place|area:south-vale",
+    "sig": "4ca280cdd9c9850b",
+    "prompt": "summaries/cluster",
+    "vars": {
+     "kind": "region",
+     "label": "South Vale",
+     "members": "South Vale, the Mill",
+     "facts": "(nothing the hero knows yet)",
+     "moves": "- I mill grain with Eve",
+     "old": "(no summary yet)",
+     "words": 80
+    }
+   }
+  ],
+  "jobs_again": [
+   {
+    "id": "faction|faction:iron-hand",
+    "sig": "b495f90298cbb50e",
+    "prompt": "summaries/cluster",
+    "vars": {
+     "kind": "faction",
+     "label": "the Iron Hand",
+     "members": "the Iron Hand, Aric, Bea",
+     "facts": "- Aric leads the Iron Hand\n- Bea saw Aric at the Pass",
+     "moves": "- I ask Aric about the Pass",
+     "old": "(no summary yet)",
+     "words": 80
+    }
+   },
+   {
+    "id": "place|area:north-reach",
+    "sig": "6560a9976ef39227",
+    "prompt": "summaries/cluster",
+    "vars": {
+     "kind": "region",
+     "label": "North Reach",
+     "members": "North Reach, the Pass",
+     "facts": "- Bea saw Aric at the Pass",
+     "moves": "- I ask Aric about the Pass",
+     "old": "(no summary yet)",
+     "words": 80
+    }
+   }
+  ],
+  "apply": {
+   "id": "arc|thread:war",
+   "stored": true,
+   "state": "fresh"
+  },
+  "apply_bad": {
+   "id": "place|area:south-vale",
+   "stored": false,
+   "state": "dirty"
+  },
+  "refresh2": {
+   "clusters": 4,
+   "dirty": [
+    "faction|faction:iron-hand",
+    "place|area:south-vale"
+   ],
+   "gone": []
+  },
+  "for_query": [
+   {
+    "id": "arc|thread:war",
+    "kind": "arc",
+    "label": "the war",
+    "text": "The Iron Hand holds / the pass."
+   }
+  ],
+  "for_seeds": [
+   {
+    "id": "arc|thread:war",
+    "kind": "arc",
+    "label": "the war",
+    "text": "The Iron Hand holds / the pass."
+   }
+  ],
+  "doc": "# SUMMARIES — one short summary per region / faction / arc, kept by the app (world-lineage.md; code-owned)\n\n| id | kind | label | members | sig | last_turn | turns | text | state | asked |\n|---|---|---|---|---|---|---|---|---|---|\n| arc\\u007cthread:war | arc | the war | [\\\"npc:dorn\\\",\\\"npc:eve\\\",\\\"npc:fay\\\",\\\"thread:war\\\"] | 791cb520ff69773f | 3 | 2 | The Iron Hand holds / the pass. | fresh | 791cb520ff69773f |\n| faction\\u007cfaction:iron-hand | faction | the Iron Hand | [\\\"faction:iron-hand\\\",\\\"npc:aric\\\",\\\"npc:bea\\\"] | b00da7d5723a3735 | 9 | 2 |  | dirty | b495f90298cbb50e |\n| place\\u007carea:north-reach | place | North Reach | [\\\"area:north-reach\\\",\\\"loc:pass\\\"] | 6560a9976ef39227 | 1 | 1 |  | asked | 6560a9976ef39227 |\n| place\\u007carea:south-vale | place | South Vale | [\\\"area:south-vale\\\",\\\"loc:mill\\\"] | 4ca280cdd9c9850b | 3 | 1 |  | dirty | 4ca280cdd9c9850b |\n",
+  "reimport": true
+ }
+}

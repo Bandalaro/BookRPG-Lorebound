@@ -1,0 +1,1 @@
+WORLD GENESIS FILE: write the JSON object asked for below as the file WORLDTREE.json in the campaign folder, in the same save as the campaign files (it is data, not prose: the app's code validates it, stores it as WORLDTREE.md and sends back anything it refused).

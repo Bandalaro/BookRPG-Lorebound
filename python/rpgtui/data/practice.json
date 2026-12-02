@@ -1,0 +1,28 @@
+{
+ "_doc": "Practice + skills (docs/features/practice-skills.md). Shared by python/rpgtui/practice.py and rust/src/practice.rs (include_str!). ranks[r] names sheet rating r (0-5). sessions_for_rank[r] = total practice sessions needed to hold rank r (cumulative; rank 1 = auto-registration, free). Rank 2+ also costs DP (resolution.md section 6 skill cost a + b*r, from CAMPAIGN advancement_costs). Training DP per session = min(cap, max(floor, minutes // minutes_per_dp)); a tagged use in play earns use_dp. aliases: canonical name -> other spellings.",
+ "ranks": ["Untrained", "Novice", "Apprentice", "Adept", "Expert", "Master"],
+ "sessions_for_rank": [0, 3, 8, 16, 30, 50],
+ "train_minutes_per_dp": 120,
+ "train_dp_floor": 1,
+ "train_dp_cap": 4,
+ "use_dp": 0,
+ "auto_buy": true,
+ "recent_turns": 10,
+ "ledger_file": "PRACTICE.md",
+ "attribute_words": ["body", "mind", "spirit", "strength", "str", "dexterity", "dex", "agility", "constitution", "con", "endurance", "intelligence", "int", "wisdom", "wis", "charisma", "cha", "perception", "willpower", "will", "presence", "luck"],
+ "aliases": {
+  "cooking": ["cook", "cookery", "culinary", "culinary arts", "chef", "kitchen work"],
+  "swordsmanship": ["sword", "swords", "swordplay", "fencing", "blade work", "bladework"],
+  "archery": ["bow", "bows", "bowmanship", "shooting a bow"],
+  "stealth": ["sneak", "sneaking", "hiding", "hide"],
+  "medicine": ["healing", "first aid", "physician", "surgery"],
+  "herbalism": ["herbs", "herb lore", "herbology"],
+  "smithing": ["smith", "blacksmithing", "forging", "metalwork"],
+  "riding": ["horse riding", "horsemanship", "ride"],
+  "swimming": ["swim"],
+  "persuasion": ["persuade", "diplomacy", "negotiation"],
+  "athletics": ["climbing", "climb", "running", "jumping"],
+  "lockpicking": ["lock picking", "picking locks"],
+  "unarmed combat": ["brawling", "fist fighting", "hand to hand", "hand-to-hand"]
+ }
+}

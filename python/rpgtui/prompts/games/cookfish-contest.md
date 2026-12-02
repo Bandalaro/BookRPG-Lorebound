@@ -1,0 +1,3 @@
+CONTEST (code-judged). Two asks share this file.
+1) SETUP: a cooking contest is starting at {place}. Invent 1-{max_rivals} rival cooks who fit the place and return ONE JSON object and nothing else: {"rivals": [{"id": "npc:<slug> or empty", "name": "...", "rank": 0-{max_rank} (how skilled)}], "prize": {"coins": <a fair purse for this contest>, "item": "<a trophy or keepsake, or empty>", "kind": "<item kind, e.g. trinket>"}}. Code caps the purse and judges every dish.
+2) VERDICT: the contest note gives the scores, the placings and the prize. Voice the judges tasting each dish and the rivals' pride, envy or grace. Keep every score, placing and prize exactly as the note says; never change who won.

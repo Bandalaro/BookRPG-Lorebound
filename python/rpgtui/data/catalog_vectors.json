@@ -1,0 +1,1215 @@
+{
+ "_doc": "Parity vectors for catalog.py / catalog.rs (python -m rpgtui.catalog --regen rewrites want).",
+ "cases": [
+  {
+   "name": "wuxia mystic",
+   "fn": "class_for",
+   "args": {
+    "lens": "wuxia",
+    "archetype": "mystic"
+   },
+   "want": {
+    "id": "mystic",
+    "name": "Cultivator",
+    "base": "Mystic",
+    "family": "caster",
+    "roles": [
+     "spirit",
+     "mind"
+    ],
+    "atoms": [
+     "verb:sense",
+     "element:spirit",
+     "form:aura",
+     "target:self"
+    ],
+    "affinity": [
+     "sense",
+     "spirit",
+     "aura",
+     "self"
+    ],
+    "skills": [
+     "Meditation",
+     "Inner Sight",
+     "Spirit Breath"
+    ],
+    "lens": "wuxia",
+    "group": "eastern",
+    "text": "Cultivator — Meditation, Inner Sight, Spirit Breath",
+    "proposal": {
+     "archetype": "Cultivator",
+     "skills": [
+      "Meditation",
+      "Inner Sight",
+      "Spirit Breath"
+     ]
+    }
+   }
+  },
+  {
+   "name": "cyberpunk mystic by base name",
+   "fn": "class_for",
+   "args": {
+    "lens": "cyberpunk",
+    "archetype": "Mystic"
+   },
+   "want": {
+    "id": "mystic",
+    "name": "Netrunner",
+    "base": "Mystic",
+    "family": "caster",
+    "roles": [
+     "spirit",
+     "mind"
+    ],
+    "atoms": [
+     "verb:sense",
+     "element:spirit",
+     "form:aura",
+     "target:self"
+    ],
+    "affinity": [
+     "sense",
+     "spirit",
+     "aura",
+     "self"
+    ],
+    "skills": [
+     "Meditation",
+     "Inner Sight",
+     "Spirit Breath"
+    ],
+    "lens": "cyberpunk",
+    "group": "scifi",
+    "text": "Netrunner — Meditation, Inner Sight, Spirit Breath",
+    "proposal": {
+     "archetype": "Netrunner",
+     "skills": [
+      "Meditation",
+      "Inner Sight",
+      "Spirit Breath"
+     ]
+    }
+   }
+  },
+  {
+   "name": "legal drama warrior (lens override)",
+   "fn": "class_for",
+   "args": {
+    "lens": "legal-drama",
+    "archetype": "warrior"
+   },
+   "want": {
+    "id": "warrior",
+    "name": "Trial Litigator",
+    "base": "Warrior",
+    "family": "warrior",
+    "roles": [
+     "force",
+     "vigor"
+    ],
+    "atoms": [
+     "verb:harm",
+     "form:blade",
+     "delivery:weapon"
+    ],
+    "affinity": [
+     "harm",
+     "blade",
+     "weapon",
+     "endure"
+    ],
+    "skills": [
+     "Weapon Drill",
+     "Shield Bash",
+     "Battle Cry"
+    ],
+    "lens": "legal-drama",
+    "group": "modern",
+    "text": "Trial Litigator — Weapon Drill, Shield Bash, Battle Cry",
+    "proposal": {
+     "archetype": "Trial Litigator",
+     "skills": [
+      "Weapon Drill",
+      "Shield Bash",
+      "Battle Cry"
+     ]
+    }
+   }
+  },
+  {
+   "name": "reskin name lookup",
+   "fn": "class_for",
+   "args": {
+    "lens": "gothic",
+    "archetype": "Netrunner"
+   },
+   "want": {
+    "id": "mystic",
+    "name": "Medium",
+    "base": "Mystic",
+    "family": "caster",
+    "roles": [
+     "spirit",
+     "mind"
+    ],
+    "atoms": [
+     "verb:sense",
+     "element:spirit",
+     "form:aura",
+     "target:self"
+    ],
+    "affinity": [
+     "sense",
+     "spirit",
+     "aura",
+     "self"
+    ],
+    "skills": [
+     "Meditation",
+     "Inner Sight",
+     "Spirit Breath"
+    ],
+    "lens": "gothic",
+    "group": "gothic",
+    "text": "Medium — Meditation, Inner Sight, Spirit Breath",
+    "proposal": {
+     "archetype": "Medium",
+     "skills": [
+      "Meditation",
+      "Inner Sight",
+      "Spirit Breath"
+     ]
+    }
+   }
+  },
+  {
+   "name": "unknown archetype",
+   "fn": "class_for",
+   "args": {
+    "lens": "fantasy",
+    "archetype": "space pope"
+   },
+   "want": null
+  },
+  {
+   "name": "names noir",
+   "fn": "names",
+   "args": {
+    "lens": "noir"
+   },
+   "want": [
+    "Enforcer",
+    "Beat Cop",
+    "Bruiser",
+    "Knife Artist",
+    "Sharpshooter",
+    "Lookout",
+    "Hitman",
+    "Safecracker",
+    "Con Artist",
+    "Forensic Analyst",
+    "Street Medic",
+    "Parish Priest",
+    "Fortune-Teller",
+    "Demolitions Expert",
+    "Loan Shark",
+    "Coroner",
+    "Fixer",
+    "K-9 Handler",
+    "Grow-House Gardener",
+    "Tarot Reader",
+    "Lounge Singer",
+    "Crime Boss",
+    "Consigliere",
+    "Fence",
+    "Forger",
+    "Chemist",
+    "Mechanic",
+    "Skip Tracer",
+    "Boxer",
+    "Vigilante",
+    "Profiler",
+    "Stage Magician",
+    "Charmer",
+    "Undercover Agent",
+    "Detective",
+    "Diner Cook",
+    "Getaway Driver",
+    "Biker",
+    "Bouncer",
+    "Gunman",
+    "Knife Fighter",
+    "Security Guard",
+    "Tattooist",
+    "Alibi Artist",
+    "Cleaner",
+    "Grid Saboteur",
+    "Back-Alley Surgeon",
+    "Bounty Hunter",
+    "Bookie",
+    "Old-Money Heir",
+    "Gangster",
+    "Street Kid",
+    "Hacker",
+    "Master of Disguise",
+    "Hypnotist",
+    "Cult Deprogrammer",
+    "Mastermind",
+    "Runner",
+    "Bagman",
+    "Drifter"
+   ]
+  },
+  {
+   "name": "names derived genre",
+   "fn": "names",
+   "args": {
+    "lens": "a quiet world of gardens and tea"
+   },
+   "want": [
+    "Warrior",
+    "Knight",
+    "Berserker",
+    "Duelist",
+    "Archer",
+    "Scout",
+    "Assassin",
+    "Thief",
+    "Trickster",
+    "Scholar",
+    "Healer",
+    "Priest",
+    "Mystic",
+    "Elementalist",
+    "Warlock",
+    "Necromancer",
+    "Summoner",
+    "Beast Tamer",
+    "Druid",
+    "Shaman",
+    "Bard",
+    "Leader",
+    "Diplomat",
+    "Merchant",
+    "Artisan",
+    "Alchemist",
+    "Engineer",
+    "Ranger",
+    "Monk",
+    "Paladin",
+    "Seer",
+    "Illusionist",
+    "Enchanter",
+    "Spy",
+    "Investigator",
+    "Cook",
+    "Pilot",
+    "Rider",
+    "Brawler",
+    "Gunner",
+    "Spellblade",
+    "Sentinel",
+    "Runesmith",
+    "Chronomancer",
+    "Shadowdancer",
+    "Stormcaller",
+    "Blood Mage",
+    "Monster Hunter",
+    "Gambler",
+    "Noble",
+    "Outlaw",
+    "Survivor",
+    "Hacker",
+    "Shapeshifter",
+    "Dreamwalker",
+    "Exorcist",
+    "Strategist",
+    "Athlete",
+    "Courier",
+    "Wanderer"
+   ]
+  },
+  {
+   "name": "names typed genre",
+   "fn": "names",
+   "args": {
+    "lens": "Wuxia"
+   },
+   "want": [
+    "Martial Artist",
+    "Sect Guardian",
+    "Frenzy Fist",
+    "Sword Cultivator",
+    "Hidden Arrow Master",
+    "Lightfoot Disciple",
+    "Shadow Sect Killer",
+    "Night Thief",
+    "Fox Trickster",
+    "Sutra Keeper",
+    "Medicine Sage",
+    "Temple Priest",
+    "Cultivator",
+    "Five-Element Adept",
+    "Demonic Cultivator",
+    "Corpse Refiner",
+    "Talisman Caller",
+    "Spirit Beast Tamer",
+    "Wood Spirit Adept",
+    "Shrine Maiden",
+    "Wandering Musician",
+    "Sect Elder",
+    "Envoy",
+    "Silk Trader",
+    "Artifact Refiner",
+    "Pill Refiner",
+    "Formation Master",
+    "Mountain Hunter",
+    "Iron Fist Monk",
+    "Righteous Sword",
+    "Diviner",
+    "Mirage Master",
+    "Heart Sect Disciple",
+    "Hidden Blade Spy",
+    "Magistrate Investigator",
+    "Spirit Chef",
+    "Flying Sword Rider",
+    "Mounted Swordsman",
+    "Iron Palm Fighter",
+    "Hidden Weapon Master",
+    "Sword-Qi Adept",
+    "Gate Guardian",
+    "Talisman Master",
+    "Time-Dao Seeker",
+    "Shadow Sect Disciple",
+    "Thunder Sect Adept",
+    "Blood Refiner",
+    "Demon Hunter",
+    "Gambling Sect Disciple",
+    "Clan Young Master",
+    "Mountain Bandit",
+    "Wild Cultivator",
+    "Formation Breaker",
+    "Beast Form Cultivator",
+    "Dream Dao Seeker",
+    "Talisman Exorcist",
+    "Military Advisor",
+    "Lightness-Skill Adept",
+    "Message Runner",
+    "River-and-Lake Wanderer"
+   ]
+  },
+  {
+   "name": "trial wuxia profile tests",
+   "fn": "trial",
+   "args": {
+    "lens": "wuxia"
+   },
+   "want": [
+    "warrior",
+    "knight",
+    "berserker",
+    "duelist",
+    "assassin",
+    "thief",
+    "trickster",
+    "scholar",
+    "healer",
+    "priest",
+    "mystic",
+    "elementalist",
+    "warlock",
+    "necromancer",
+    "summoner",
+    "druid",
+    "shaman",
+    "monk",
+    "paladin",
+    "seer",
+    "illusionist",
+    "spy",
+    "rider",
+    "brawler",
+    "spellblade",
+    "sentinel",
+    "chronomancer",
+    "shadow",
+    "stormcaller",
+    "bloodmage",
+    "outlaw",
+    "shapeshifter",
+    "dreamwalker",
+    "exorcist",
+    "athlete",
+    "courier",
+    "wanderer"
+   ]
+  },
+  {
+   "name": "trial guild",
+   "fn": "trial",
+   "args": {
+    "lens": "fantasy",
+    "test": "guild exam"
+   },
+   "want": [
+    "archer",
+    "scout",
+    "assassin",
+    "thief",
+    "trickster",
+    "scholar",
+    "healer",
+    "priest",
+    "mystic",
+    "elementalist",
+    "warlock",
+    "necromancer",
+    "summoner",
+    "beast-tamer",
+    "druid",
+    "shaman",
+    "bard",
+    "leader",
+    "diplomat",
+    "merchant",
+    "artisan",
+    "alchemist",
+    "engineer",
+    "ranger",
+    "seer",
+    "illusionist",
+    "enchanter",
+    "spy",
+    "investigator",
+    "cook",
+    "pilot",
+    "gunner",
+    "runesmith",
+    "chronomancer",
+    "shadow",
+    "stormcaller",
+    "bloodmage",
+    "hunter",
+    "gambler",
+    "noble",
+    "outlaw",
+    "survivor",
+    "hacker",
+    "exorcist",
+    "strategist",
+    "courier"
+   ]
+  },
+  {
+   "name": "undead boss fantasy",
+   "fn": "monster",
+   "args": {
+    "family": "undead",
+    "role": "brute",
+    "tier": "boss",
+    "lens": "fantasy",
+    "seed": 7
+   },
+   "want": {
+    "id": "mon:undead-brute-boss-2842e6de",
+    "family": "undead",
+    "role": "brute",
+    "tier": "boss",
+    "lens": "fantasy",
+    "group": "",
+    "name": "Undead Brute",
+    "family_name": "Undead",
+    "nature": [
+     "element:decay",
+     "element:bone",
+     "element:shadow"
+    ],
+    "traits": [
+     {
+      "name": "attack",
+      "atoms": [
+       "verb:harm",
+       "form:burst",
+       "delivery:touch",
+       "target:foe",
+       "element:decay",
+       "mod:heavy"
+      ],
+      "id": "4ffc57eece7c218c",
+      "line": "harm · decay · burst · foe · touch · +heavy [heightened]"
+     },
+     {
+      "name": "ward",
+      "atoms": [
+       "verb:ward",
+       "element:decay",
+       "element:bone",
+       "target:self",
+       "delivery:passive"
+      ],
+      "id": "77f7c9aef269a2e8",
+      "line": "ward · bone · decay · self · passive [heightened]"
+     },
+     {
+      "name": "signature",
+      "atoms": [
+       "verb:harm",
+       "form:burst",
+       "element:decay",
+       "element:bone",
+       "target:area",
+       "delivery:ranged"
+      ],
+      "id": "5d75f806cb89a540",
+      "line": "harm · bone · decay · burst · area · ranged [heightened]"
+     }
+    ],
+    "weak": [
+     "light",
+     "life"
+    ],
+    "cancels": [
+     "shadow",
+     "decay"
+    ],
+    "resist": [
+     "decay",
+     "bone",
+     "shadow"
+    ],
+    "health": 24,
+    "cap": 4,
+    "rank": 3,
+    "size": {
+     "power": "supernatural",
+     "unit": "a district / a battlefield",
+     "reach": 12
+    },
+    "power": "heightened",
+    "native": true,
+    "named": true,
+    "hunt": {
+     "tier": "epic",
+     "floor": {
+      "dp": 10,
+      "rarity": "epic",
+      "skill": 3,
+      "title": true
+     }
+    },
+    "notes": [
+     "named: give it an NPC card (the cast-diversity pass types it)"
+    ]
+   }
+  },
+  {
+   "name": "beast minion noir",
+   "fn": "monster",
+   "args": {
+    "family": "beast",
+    "role": "skirmisher",
+    "tier": "minion",
+    "lens": "noir",
+    "seed": 1
+   },
+   "want": {
+    "id": "mon:beast-skirmisher-minion-3c95d244",
+    "family": "beast",
+    "role": "skirmisher",
+    "tier": "minion",
+    "lens": "noir",
+    "group": "crime",
+    "name": "Attack Dog Stalker",
+    "family_name": "Attack Dog",
+    "nature": [
+     "element:earth",
+     "element:blood",
+     "verb:fear"
+    ],
+    "traits": [
+     {
+      "name": "attack",
+      "atoms": [
+       "verb:harm",
+       "form:step",
+       "delivery:touch",
+       "target:foe",
+       "element:earth"
+      ],
+      "id": "5ea65a26fa803330",
+      "line": "harm · earth · step · foe · touch"
+     }
+    ],
+    "weak": [
+     "storm",
+     "charm"
+    ],
+    "cancels": [
+     "earth",
+     "fear"
+    ],
+    "resist": [
+     "earth",
+     "blood"
+    ],
+    "health": 3,
+    "cap": 1,
+    "rank": 0,
+    "size": {
+     "power": "heightened",
+     "unit": "a crowd / a building",
+     "reach": 2
+    },
+    "power": "mundane",
+    "native": true,
+    "named": false,
+    "hunt": {
+     "tier": "minor",
+     "floor": {
+      "dp": 0,
+      "rarity": "",
+      "skill": 1,
+      "title": false
+     }
+    },
+    "notes": []
+   }
+  },
+  {
+   "name": "aberration legendary legal drama (not native)",
+   "fn": "monster",
+   "args": {
+    "family": "aberration",
+    "role": "caster",
+    "tier": "legendary",
+    "lens": "legal-drama",
+    "seed": 2
+   },
+   "want": {
+    "id": "mon:aberration-caster-legendary-a5e26c46",
+    "family": "aberration",
+    "role": "caster",
+    "tier": "legendary",
+    "lens": "legal-drama",
+    "group": "modern",
+    "name": "Bad Dream Caster",
+    "family_name": "Bad Dream",
+    "nature": [
+     "element:void",
+     "element:mind",
+     "element:dream"
+    ],
+    "traits": [
+     {
+      "name": "attack",
+      "atoms": [
+       "verb:harm",
+       "form:bolt",
+       "delivery:ranged",
+       "target:foe",
+       "element:void",
+       "mod:piercing"
+      ],
+      "id": "ddf1fcedd84b7135",
+      "line": "harm · void · bolt · foe · ranged · +piercing [mythic]"
+     },
+     {
+      "name": "ward",
+      "atoms": [
+       "verb:ward",
+       "element:void",
+       "element:mind",
+       "target:self",
+       "delivery:passive"
+      ],
+      "id": "45cf58487e56304a",
+      "line": "ward · mind · void · self · passive [mythic]"
+     },
+     {
+      "name": "signature",
+      "atoms": [
+       "verb:harm",
+       "form:bolt",
+       "element:void",
+       "element:mind",
+       "target:area",
+       "delivery:ranged",
+       "mod:piercing"
+      ],
+      "id": "bfdd24dfc80810c3",
+      "line": "harm · mind · void · bolt · area · ranged · +piercing [mythic]"
+     }
+    ],
+    "weak": [
+     "light",
+     "life",
+     "sound"
+    ],
+    "cancels": [
+     "void",
+     "void",
+     "void"
+    ],
+    "resist": [
+     "void",
+     "mind",
+     "dream"
+    ],
+    "health": 16,
+    "cap": 5,
+    "rank": 5,
+    "size": {
+     "power": "mundane",
+     "unit": "one person / one room",
+     "reach": 5
+    },
+    "power": "mythic",
+    "native": false,
+    "named": true,
+    "hunt": {
+     "tier": "legendary",
+     "floor": {
+      "dp": 25,
+      "rarity": "legendary",
+      "skill": 5,
+      "title": true
+     }
+    },
+    "notes": [
+     "named: give it an NPC card (the cast-diversity pass types it)",
+     "above this world's power ceiling (mythic > mundane): reskin or keep it rare"
+    ]
+   }
+  },
+  {
+   "name": "elemental seed 3 xuanhuan leader elite",
+   "fn": "monster",
+   "args": {
+    "family": "elemental",
+    "role": "leader",
+    "tier": "elite",
+    "lens": "xuanhuan",
+    "seed": 3
+   },
+   "want": {
+    "id": "mon:elemental-leader-elite-f0e9b471",
+    "family": "elemental",
+    "role": "leader",
+    "tier": "elite",
+    "lens": "xuanhuan",
+    "group": "eastern",
+    "name": "Element Spirit Alpha",
+    "family_name": "Element Spirit",
+    "nature": [
+     "element:storm",
+     "form:wave"
+    ],
+    "traits": [
+     {
+      "name": "attack",
+      "atoms": [
+       "verb:empower",
+       "form:aura",
+       "delivery:voice",
+       "target:ally",
+       "element:storm",
+       "mod:resonant"
+      ],
+      "id": "ec7bb9439355e45f",
+      "line": "empower · storm · aura · ally · voice · +resonant [supernatural]"
+     },
+     {
+      "name": "ward",
+      "atoms": [
+       "verb:ward",
+       "element:storm",
+       "form:wave",
+       "target:self",
+       "delivery:passive"
+      ],
+      "id": "2b44c84a1030ee5c",
+      "line": "ward · storm · wave · self · passive [heightened]"
+     }
+    ],
+    "weak": [
+     "earth",
+     "wall"
+    ],
+    "cancels": [
+     "storm",
+     "wave"
+    ],
+    "resist": [
+     "storm"
+    ],
+    "health": 12,
+    "cap": 3,
+    "rank": 2,
+    "size": {
+     "power": "mythic",
+     "unit": "a city / a mountain",
+     "reach": 20
+    },
+    "power": "supernatural",
+    "native": true,
+    "named": true,
+    "hunt": {
+     "tier": "major",
+     "floor": {
+      "dp": 4,
+      "rarity": "uncommon",
+      "skill": 2,
+      "title": false
+     }
+    },
+    "notes": [
+     "named: give it an NPC card (the cast-diversity pass types it)"
+    ]
+   }
+  },
+  {
+   "name": "machine controller cyberpunk",
+   "fn": "monster",
+   "args": {
+    "family": "machine",
+    "role": "controller",
+    "tier": "standard",
+    "lens": "cyberpunk",
+    "seed": 9
+   },
+   "want": {
+    "id": "mon:machine-controller-standard-c6d90d2d",
+    "family": "machine",
+    "role": "controller",
+    "tier": "standard",
+    "lens": "cyberpunk",
+    "group": "scifi",
+    "name": "Combat Android Binder",
+    "family_name": "Combat Android",
+    "nature": [
+     "element:metal",
+     "element:signal",
+     "form:wall"
+    ],
+    "traits": [
+     {
+      "name": "attack",
+      "atoms": [
+       "verb:bind",
+       "form:chain",
+       "delivery:ranged",
+       "target:area",
+       "element:metal"
+      ],
+      "id": "b55218d0d677f42a",
+      "line": "bind · metal · chain · area · ranged"
+     }
+    ],
+    "weak": [
+     "void",
+     "burst",
+     "wave"
+    ],
+    "cancels": [
+     "signal",
+     "wall",
+     "wall"
+    ],
+    "resist": [
+     "metal",
+     "signal"
+    ],
+    "health": 5,
+    "cap": 2,
+    "rank": 1,
+    "size": {
+     "power": "heightened",
+     "unit": "a crowd / a building",
+     "reach": 2
+    },
+    "power": "mundane",
+    "native": true,
+    "named": false,
+    "hunt": {
+     "tier": "minor",
+     "floor": {
+      "dp": 0,
+      "rarity": "",
+      "skill": 1,
+      "title": false
+     }
+    },
+    "notes": []
+   }
+  },
+  {
+   "name": "unknown family",
+   "fn": "monster",
+   "args": {
+    "family": "nope",
+    "role": "brute",
+    "tier": "boss",
+    "lens": "fantasy"
+   },
+   "want": null
+  },
+  {
+   "name": "families mafia",
+   "fn": "families",
+   "args": {
+    "lens": "mafia"
+   },
+   "want": [
+    {
+     "id": "beast",
+     "name": "Attack Dog",
+     "native": true
+    },
+    {
+     "id": "undead",
+     "name": "Junkie Shambler",
+     "native": true
+    },
+    {
+     "id": "construct",
+     "name": "Armoured Car",
+     "native": true
+    },
+    {
+     "id": "spirit",
+     "name": "Haunting",
+     "native": false
+    },
+    {
+     "id": "bandit",
+     "name": "Hood",
+     "native": true
+    },
+    {
+     "id": "aberration",
+     "name": "Nightmare",
+     "native": false
+    },
+    {
+     "id": "plant",
+     "name": "Poison Garden",
+     "native": true
+    },
+    {
+     "id": "elemental",
+     "name": "Firebug",
+     "native": true
+    },
+    {
+     "id": "swarm",
+     "name": "Rats",
+     "native": true
+    },
+    {
+     "id": "machine",
+     "name": "Security System",
+     "native": true
+    },
+    {
+     "id": "fae",
+     "name": "Femme Fatale",
+     "native": false
+    },
+    {
+     "id": "fiend",
+     "name": "Devil of the City",
+     "native": true
+    },
+    {
+     "id": "dragon",
+     "name": "Kingpin",
+     "native": false
+    },
+    {
+     "id": "cultist",
+     "name": "Cult Fanatic",
+     "native": true
+    },
+    {
+     "id": "giant",
+     "name": "Heavyweight",
+     "native": true
+    },
+    {
+     "id": "deep",
+     "name": "Shark",
+     "native": true
+    }
+   ]
+  },
+  {
+   "name": "codex fiend",
+   "fn": "codex",
+   "args": {
+    "family": "fiend",
+    "role": "caster",
+    "tier": "elite",
+    "lens": "fantasy",
+    "seed": 4
+   },
+   "want": {
+    "id": "codex:fiend-fantasy",
+    "kind": "beast",
+    "title": "Fiend",
+    "sections": [
+     {
+      "text": "Fiend: a fiend (fear · fire · shadow [heightened]).",
+      "keys": [
+       "fiend",
+       "demon",
+       "demons",
+       "devil",
+       "imp"
+      ]
+     },
+     {
+      "text": "Weak to frost: frost cancels its fire.",
+      "keys": [
+       "weak to frost",
+       "vulnerable to frost",
+       "frost hurts",
+       "fears frost",
+       "hates frost",
+       "bane is frost"
+      ]
+     },
+     {
+      "text": "Weak to light: light cancels its shadow.",
+      "keys": [
+       "weak to light",
+       "vulnerable to light",
+       "light hurts",
+       "fears light",
+       "hates light",
+       "bane is light"
+      ]
+     },
+     {
+      "text": "Weak to charm: charm cancels its fear.",
+      "keys": [
+       "weak to charm",
+       "vulnerable to charm",
+       "charm hurts",
+       "fears charm",
+       "hates charm",
+       "bane is charm"
+      ]
+     },
+     {
+      "text": "Resists fire.",
+      "keys": [
+       "resists fire",
+       "immune to fire",
+       "shrugs off fire"
+      ]
+     },
+     {
+      "text": "Resists shadow.",
+      "keys": [
+       "resists shadow",
+       "immune to shadow",
+       "shrugs off shadow"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "hint undead: known + rumour + other family",
+   "fn": "hint",
+   "args": {
+    "family": "undead",
+    "role": "brute",
+    "tier": "boss",
+    "lens": "fantasy",
+    "seed": 7,
+    "knowledge": "| owner | class | status | content | turn |\n|---|---|---|---|---|\n| @protagonist | character-known | known | the old corpse is weak to light | T0004 |\n| @protagonist | character-known | suspected | they say a revenant fears life | T0006 |\n| @protagonist | character-known | known | the wolf is weak to life | T0005 |\n| npc:mara | gm-secret | known | the skeleton is vulnerable to shadow | T0002 |\n"
+   },
+   "want": {
+    "hint": [
+     {
+      "atom": "light",
+      "status": "known",
+      "turn": 4,
+      "text": "Weak to light: light cancels its shadow."
+     },
+     {
+      "atom": "life",
+      "status": "rumour",
+      "turn": 6,
+      "text": "Weak to life: life cancels its decay."
+     }
+    ],
+    "fact": "Undead Brute = undead brute, boss (fights at 4, health 24; hunt: epic deed); hero knows: light, life (rumour)"
+   }
+  },
+  {
+   "name": "hint nothing known",
+   "fn": "hint",
+   "args": {
+    "family": "dragon",
+    "role": "brute",
+    "tier": "legendary",
+    "lens": "fantasy",
+    "seed": 1,
+    "knowledge": ""
+   },
+   "want": {
+    "hint": [],
+    "fact": "Dragon Brute = dragon brute, legendary (fights at 5, health 36; hunt: legendary deed); weaknesses unknown"
+   }
+  },
+  {
+   "name": "room foe: family + named role",
+   "fn": "room_foe",
+   "args": {
+    "text": "Ghoul caster"
+   },
+   "want": {
+    "family": "undead",
+    "role": "caster",
+    "tier": "standard"
+   }
+  },
+  {
+   "name": "room foe: the lair boss, default role",
+   "fn": "room_foe",
+   "args": {
+    "text": "the Barrow-King's skeleton",
+    "boss": true
+   },
+   "want": {
+    "family": "undead",
+    "role": "brute",
+    "tier": "boss"
+   }
+  },
+  {
+   "name": "room foe: a swarm family defaults to the swarm role",
+   "fn": "room_foe",
+   "args": {
+    "text": "a tide of rats"
+   },
+   "want": {
+    "family": "swarm",
+    "role": "swarm",
+    "tier": "standard"
+   }
+  },
+  {
+   "name": "room foe: no family word stays story text",
+   "fn": "room_foe",
+   "args": {
+    "text": "a strange glimmer"
+   },
+   "want": null
+  }
+ ]
+}

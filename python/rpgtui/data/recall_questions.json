@@ -1,0 +1,441 @@
+{
+ "_doc": "recall-upgrades.md: the offline recall test (bench_recall.py). `fixture` = a synthetic 44-turn campaign (files by path; LINKS.md = what the commit's `link` requests would have stored). Each question: group, q, expect (turns; a hit = any of them in the top 5, MRR = 1/rank of the first), director = the terms a Director's plan `recall` field would plausibly carry (simulated; crew / pipeline mode).",
+ "fixture": {
+  "TURNS/T0001.md": "# T0001\n\nRain hammered the Harbor as the fishing boat docked in Saltgate. Mara Quell, a smuggler captain with a scarred lip, hired Ilya to dive a wreck for her and paid half up front.\n",
+  "TURNS/T0002.md": "# T0002\n\nIn the Brass Tankard, Oskar Dunn haggled over the salvaged silver coins, biting each one and grumbling about clipped edges before he paid.\n",
+  "TURNS/T0003.md": "# T0003\n\nAt the fish market an old woman in a grey shawl pressed a brass key into Ilya's palm. \"The chapel remembers,\" she whispered, and was gone into the crowd.\n",
+  "TURNS/T0004.md": "# T0004\n\nIlya dove the wreck of the Cormorant. In the black cold hold she found a sealed chest chained to a beam. Her air ran short and a dread of drowning seized her before she kicked free.\n",
+  "TURNS/T0005.md": "# T0005\n\nEdrin Hale, the keeper of Blackrock Lighthouse, warned her about the spring tides and the storms. She climbed the spiral stairs with him to see the great lamp.\n",
+  "TURNS/T0006.md": "# T0006\n\nTobias Venn, the harbor master, demanded a salvage tax of twenty crowns and threatened to impound Mara's boat if it was not paid by dawn.\n",
+  "TURNS/T0007.md": "# T0007\n\nWalking home over the crossing at midnight, Ilya noticed a hooded stranger following twenty paces behind. When she turned, he melted into the fog.\n",
+  "TURNS/T0008.md": "# T0008\n\nSela Brin stitched the gash on Ilya's arm in her infirmary and talked quietly about her brother, a diver who never came back up.\n",
+  "TURNS/T0009.md": "# T0009\n\nMara and Ilya opened the sealed chest with the brass key. Inside, wrapped in oilcloth, lay a map of the Drowned Chapel marked with a second keyhole.\n",
+  "TURNS/T0010.md": "# T0010\n\nThat night Ilya sat alone at the end of the pier and mourned her mother, lost at sea when Ilya was small. The tears came slow and salty.\n",
+  "TURNS/T0011.md": "# T0011\n\nOskar Dunn offered fifty crowns for a copy of the map. Ilya refused, and he smiled a little too long.\n",
+  "TURNS/T0012.md": "# T0012\n\nThe old woman waited at the crossing at dusk. \"Venn knows about the key,\" she warned. \"Do not trust the man with the ledger.\"\n",
+  "TURNS/T0013.md": "# T0013\n\nEdrin taught Ilya to read storm signs in the clouds, and together they mended the cracked lens of the storm lantern.\n",
+  "TURNS/T0014.md": "# T0014\n\nBefore dawn Tobias Venn's men raided Mara's warehouse, smashed the crates and dragged Mara off in irons.\n",
+  "TURNS/T0015.md": "# T0015\n\nIlya bribed a guard with three silver coins to visit Mara in the cells beneath the customs house.\n",
+  "TURNS/T0016.md": "# T0016\n\nThrough the bars Mara confessed that Tobias Venn had been her partner once, and that he sold out her whole crew to the navy years ago.\n",
+  "TURNS/T0017.md": "# T0017\n\nAt low tide Ilya sailed out to the Drowned Chapel. Seawater filled the nave and a carved saint stared from the flooded altar.\n",
+  "TURNS/T0018.md": "# T0018\n\nBehind the altar a hidden vault opened to the brass key. Inside lay a ledger of bribes, every payment to Tobias Venn written in a careful hand.\n",
+  "TURNS/T0019.md": "# T0019\n\nOn the chapel steps the hooded stranger blocked her way. He warned her to hide the ledger, then vanished, dropping a silver pin with a heron crest.\n",
+  "TURNS/T0020.md": "# T0020\n\nA storm rolled in and trapped Ilya inside the chapel overnight. The water rose to her chest and she was terrified it would never stop.\n",
+  "TURNS/T0021.md": "# T0021\n\nEdrin rowed out through the storm and pulled Ilya into his boat. She clung to him, grateful beyond words, as the waves broke over them.\n",
+  "TURNS/T0022.md": "# T0022\n\nBack in Saltgate, Sela treated Ilya for a fever caught from the cold water, with willow bark and broth.\n",
+  "TURNS/T0023.md": "# T0023\n\nIlya showed Oskar the ledger. By evening he had sold her out to Tobias Venn for a purse of gold; Oskar betrayed her without a second thought.\n",
+  "TURNS/T0024.md": "# T0024\n\nVenn's guards ambushed Ilya on the crossing. Cornered, she leapt into the river and let the current carry her away.\n",
+  "TURNS/T0025.md": "# T0025\n\nSoaked and shaking, Ilya hid at the lighthouse. Edrin hid her in the lamp room and told the guards he had seen no one.\n",
+  "TURNS/T0026.md": "# T0026\n\nThe old woman came to the lighthouse and explained the heron crest: it belonged to the old Saltgate council, which still met in secret.\n",
+  "TURNS/T0027.md": "# T0027\n\nIlya confronted Oskar at the Brass Tankard. He begged forgiveness; she tore up his book of debts in front of the whole room.\n",
+  "TURNS/T0028.md": "# T0028\n\nWith a lockpick hidden in a loaf of bread, Ilya helped Mara escape the cells beneath the customs house.\n",
+  "TURNS/T0029.md": "# T0029\n\nThat night the Brass Tankard roared. Mara raised her mug, the fiddler played, and Ilya laughed until her ribs hurt.\n",
+  "TURNS/T0030.md": "# T0030\n\nThe hooded stranger finally lowered his hood: he was Aurel Kest, a magistrate of the secret council, and he wanted the ledger in the right hands.\n",
+  "TURNS/T0031.md": "# T0031\n\nAurel Kest and Ilya planned how to bring the ledger before the full council without Venn's spies knowing.\n",
+  "TURNS/T0032.md": "# T0032\n\nTobias Venn's men burned the lighthouse logbooks and beat Edrin. Sela Brin set his broken arm by lamplight.\n",
+  "TURNS/T0033.md": "# T0033\n\nWatching Edrin sleep, Ilya clenched her fists and vowed revenge on Tobias Venn.\n",
+  "TURNS/T0034.md": "# T0034\n\nAt the council hearing Ilya laid the ledger on the table. Tobias Venn denied every word, but the councillors read the pages.\n",
+  "TURNS/T0035.md": "# T0035\n\nVenn fled for the Harbor to take a ship. Ilya chased him across the crossing in the rain.\n",
+  "TURNS/T0036.md": "# T0036\n\nOn the Old Bridge they fought hand to hand until Tobias slipped on the wet stones and fell into the river below.\n",
+  "TURNS/T0037.md": "# T0037\n\nThe watch fished Tobias out of the river, and Aurel Kest arrested him in the name of the council.\n",
+  "TURNS/T0038.md": "# T0038\n\nMara offered Ilya a share of her ship and a place on her crew.\n",
+  "TURNS/T0039.md": "# T0039\n\nThe old woman died peacefully in her sleep. She left Ilya a sealed letter and her grey shawl.\n",
+  "TURNS/T0040.md": "# T0040\n\nIlya read the letter: the old woman had been Edrin's sister, and she had kept the key for forty years.\n",
+  "TURNS/T0041.md": "# T0041\n\nIlya dove the Cormorant once more and recovered a silver locket that had belonged to her mother.\n",
+  "TURNS/T0042.md": "# T0042\n\nThe council named Mara Quell the new harbor master, and Sela Brin opened a larger infirmary by the docks.\n",
+  "TURNS/T0043.md": "# T0043\n\nIlya and Edrin relit the great lamp of Blackrock Lighthouse, and its beam swept the water full of hope.\n",
+  "TURNS/T0044.md": "# T0044\n\nAt dawn Ilya set sail with Mara toward the islands of the Greywater coast.\n",
+  "CHARACTER.md": "# CHARACTER\n\n| field | value |\n|---|---|\n| name | Ilya Marr |\n| role | salvage diver |\n",
+  "NPCS.md": "# NPCS\n\n## npc:mara-quell [T0001]\n| field | value |\n|---|---|\n| identity | Mara Quell; smuggler captain |\n\n## npc:edrin-hale [T0001]\n| field | value |\n|---|---|\n| identity | Edrin Hale; keeper of Blackrock Lighthouse |\n\n## npc:tobias-venn [T0001]\n| field | value |\n|---|---|\n| identity | Tobias Venn; harbor master |\n\n## npc:sela-brin [T0001]\n| field | value |\n|---|---|\n| identity | Sela Brin; healer |\n\n## npc:oskar-dunn [T0001]\n| field | value |\n|---|---|\n| identity | Oskar Dunn; fence |\n\n## npc:aurel-kest [T0001]\n| field | value |\n|---|---|\n| identity | Aurel Kest; council magistrate |\n",
+  "GAZETTEER.md": "# GAZETTEER\n- region:greywater — the Greywater coast [T0000]\n  - city:saltgate — Saltgate, a rain-soaked port [T0000]\n    - loc:harbor — the Harbor, docks and customs house [T0000]\n    - loc:old-bridge — the Old Bridge over the river [T0000]\n    - loc:tankard — The Brass Tankard, a dockside tavern [T0000]\n  - loc:lighthouse — Blackrock Lighthouse on the point [T0000]\n  - loc:drowned-chapel — the Drowned Chapel, flooded at high tide [T0000]\n",
+  "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0044 |\n| position | location=loc:harbor |\n| present | Mara Quell |\n",
+  "KNOWLEDGE.md": "# KNOWLEDGE\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | Tobias Venn took bribes recorded in the chapel ledger. | character-known | T0018 |\n| npc:mara-quell | Tobias Venn sold out her old crew. | character-known | T0016 |\n| npc:aurel-kest | The council still meets in secret. | gm-secret | T0030 |\n",
+  "LINKS.md": "# LINKS\n\n| text | id | turn |\n|---|---|---|\n| the old woman | npc:key-crone | T0003 |\n| the old woman | npc:key-crone | T0012 |\n| the old woman who gave me the key | npc:key-crone | T0026 |\n| the old woman | npc:key-crone | T0039 |\n| the crossing | loc:old-bridge | T0007 |\n| the crossing | loc:old-bridge | T0012 |\n| the crossing | loc:old-bridge | T0024 |\n| the crossing | loc:old-bridge | T0035 |\n| Old Bridge | loc:old-bridge | T0036 |\n| the hooded stranger | npc:aurel-kest | T0007 |\n| the hooded stranger | npc:aurel-kest | T0019 |\n| the hooded stranger | npc:aurel-kest | T0030 |\n| the sealed chest | item:cormorant-chest | T0004 |\n| the sealed chest | item:cormorant-chest | T0009 |\n| a silver pin with a heron crest | item:heron-pin | T0019 |\n"
+ },
+ "questions": [
+  {
+   "group": "reworded",
+   "q": "who hired me to dive the wreck",
+   "expect": [
+    1
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "haggling over the silver coins I salvaged",
+   "expect": [
+    2
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "when did someone fix the cracked lantern lens",
+   "expect": [
+    13
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "the raid on the warehouse",
+   "expect": [
+    14
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "paying off the guard to see Mara in jail",
+   "expect": [
+    15
+   ],
+   "director": [
+    "bribed",
+    "cells"
+   ]
+  },
+  {
+   "group": "reworded",
+   "q": "who rowed through the storm to save me",
+   "expect": [
+    21
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "treating my fever",
+   "expect": [
+    22
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "the hearing before the council",
+   "expect": [
+    34
+   ],
+   "director": []
+  },
+  {
+   "group": "reworded",
+   "q": "Tobias fell off the bridge into the river",
+   "expect": [
+    36
+   ],
+   "director": [
+    "loc:old-bridge"
+   ]
+  },
+  {
+   "group": "reworded",
+   "q": "relighting the lamp at the lighthouse",
+   "expect": [
+    43
+   ],
+   "director": []
+  },
+  {
+   "group": "unnamed",
+   "q": "where did the old woman give me the key",
+   "expect": [
+    3
+   ],
+   "director": [
+    "npc:key-crone"
+   ]
+  },
+  {
+   "group": "unnamed",
+   "q": "what did Aurel Kest do the first time I saw him",
+   "expect": [
+    7
+   ],
+   "director": [
+    "npc:aurel-kest"
+   ]
+  },
+  {
+   "group": "unnamed",
+   "q": "the hooded stranger at the chapel",
+   "expect": [
+    19
+   ],
+   "director": []
+  },
+  {
+   "group": "unnamed",
+   "q": "what happened at the Old Bridge",
+   "expect": [
+    7,
+    12,
+    24,
+    35,
+    36
+   ],
+   "director": [
+    "loc:old-bridge"
+   ]
+  },
+  {
+   "group": "unnamed",
+   "q": "the old woman's warning about Tobias",
+   "expect": [
+    12
+   ],
+   "director": []
+  },
+  {
+   "group": "unnamed",
+   "q": "who explained the heron crest to me",
+   "expect": [
+    26
+   ],
+   "director": []
+  },
+  {
+   "group": "unnamed",
+   "q": "what was inside the sealed chest",
+   "expect": [
+    9
+   ],
+   "director": [
+    "item:cormorant-chest"
+   ]
+  },
+  {
+   "group": "unnamed",
+   "q": "the ambush on the crossing",
+   "expect": [
+    24
+   ],
+   "director": []
+  },
+  {
+   "group": "unnamed",
+   "q": "the death of the woman who gave me the key",
+   "expect": [
+    39
+   ],
+   "director": [
+    "npc:key-crone"
+   ]
+  },
+  {
+   "group": "unnamed",
+   "q": "when did Kest drop the silver pin",
+   "expect": [
+    19
+   ],
+   "director": [
+    "npc:aurel-kest",
+    "item:heron-pin"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "when did I feel betrayed",
+   "expect": [
+    23
+   ],
+   "director": []
+  },
+  {
+   "group": "thematic",
+   "q": "a moment of grief for my mother",
+   "expect": [
+    10
+   ],
+   "director": [
+    "mourned",
+    "tears"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "when was I afraid of drowning",
+   "expect": [
+    4,
+    20
+   ],
+   "director": [
+    "terrified",
+    "dread"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "a happy night with friends",
+   "expect": [
+    29
+   ],
+   "director": [
+    "laughed",
+    "celebration"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "when did I swear revenge",
+   "expect": [
+    33
+   ],
+   "director": [
+    "vowed"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "gratitude toward someone who saved me",
+   "expect": [
+    21
+   ],
+   "director": [
+    "grateful",
+    "rescue"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "a time of hope",
+   "expect": [
+    43
+   ],
+   "director": []
+  },
+  {
+   "group": "thematic",
+   "q": "feeling lonely",
+   "expect": [
+    10
+   ],
+   "director": [
+    "alone"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "anger at Tobias",
+   "expect": [
+    33
+   ],
+   "director": [
+    "revenge",
+    "npc:tobias-venn"
+   ]
+  },
+  {
+   "group": "thematic",
+   "q": "feeling trapped",
+   "expect": [
+    20
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Oskar Dunn",
+   "expect": [
+    2,
+    11,
+    23,
+    27
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Sela Brin",
+   "expect": [
+    8,
+    22,
+    32,
+    42
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Drowned Chapel",
+   "expect": [
+    17,
+    18
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Blackrock Lighthouse",
+   "expect": [
+    5,
+    43
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Brass Tankard",
+   "expect": [
+    2,
+    27,
+    29
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Tobias Venn salvage tax",
+   "expect": [
+    6
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Cormorant wreck",
+   "expect": [
+    4,
+    41
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Edrin Hale",
+   "expect": [
+    5,
+    13,
+    21,
+    25,
+    32,
+    43
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "Mara Quell",
+   "expect": [
+    1,
+    9,
+    14,
+    16,
+    28,
+    38,
+    42
+   ],
+   "director": []
+  },
+  {
+   "group": "exact",
+   "q": "ledger of bribes",
+   "expect": [
+    18
+   ],
+   "director": []
+  }
+ ]
+}

@@ -1,0 +1,3307 @@
+{
+ "_doc": "body-mutations.md vectors: pure fns (args) + scenarios (steps, ops applied by Records before the next step; the last entry = MUTATIONS.md + CHARACTER.md text). Seed 1; a mutate step's cursor defaults to 0. python -m rpgtui.mutations --regen rewrites want.",
+ "fixtures": {
+  "hero": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+  },
+  "deed": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "REWARDS.md": "# REWARDS\n\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| d1 | slew the river wyrm | epic | owed | 0 | | | | | T0008 |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Skills\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\n|---|---|---|---|---|---|---|---|---|\n| mira | ember-lance | Ember Lance | a hurled spear of fire | | 3/day | 2 | | T0004 |\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| mira | ember-lance | delivery:ranged+element:fire+form:lance+target:foe+verb:harm | x | x | | T0004 |\n"
+  },
+  "fail": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n| mira | 0 | 0 | setback | insight 11 vs 10 | tribulation 7 vs 11 | 9 | 9000 | T0009 |\n"
+  },
+  "crisis": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n| mira | 0 | 1 | success | x | y | 9 | | T0003 |\n| mira | 1 | 2 | success | x | y | 12 | | T0006 |\n",
+   "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 90 |\n| last_change_turn | 9 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+  },
+  "max": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 120 |\n| last_change_turn | 9 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+  },
+  "crisis_gift": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n| mira | 0 | 1 | success | x | y | 9 | | T0003 |\n| mira | 1 | 2 | success | x | y | 12 | | T0006 |\n",
+   "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | ; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 90 |\n| last_change_turn | 9 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+  },
+  "crisis_full": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 90 |\n| last_change_turn | 9 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+  },
+  "decay": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0035 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 40 |\n| last_change_turn | 5 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+  },
+  "mitigate": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | mut-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| absolute_day | 3 |\n| world_date | 08:00 |\n| tracks | health=10/10 |\n",
+   "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n",
+   "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n| veins-6 | veins | glowing veins | minor | deviation | endurance+1 | the veins glow | concealable | minor | - | - | active | T0006 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 20 |\n| last_change_turn | 9 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+  }
+ },
+ "cases": [
+  {
+   "name": "gain 0",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "minor",
+     "edge"
+    ]
+   },
+   "want": 10
+  },
+  {
+   "name": "gain 1",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "minor",
+     "exposure"
+    ]
+   },
+   "want": 15
+  },
+  {
+   "name": "gain 2",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "minor",
+     "pact"
+    ]
+   },
+   "want": 12
+  },
+  {
+   "name": "gain 3",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "major",
+     "edge"
+    ]
+   },
+   "want": 20
+  },
+  {
+   "name": "gain 4",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "major",
+     "exposure"
+    ]
+   },
+   "want": 30
+  },
+  {
+   "name": "gain 5",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "major",
+     "pact"
+    ]
+   },
+   "want": 25
+  },
+  {
+   "name": "gain 6",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "epic",
+     "edge"
+    ]
+   },
+   "want": 30
+  },
+  {
+   "name": "gain 7",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "epic",
+     "exposure"
+    ]
+   },
+   "want": 45
+  },
+  {
+   "name": "gain 8",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "epic",
+     "pact"
+    ]
+   },
+   "want": 37
+  },
+  {
+   "name": "gain 9",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "legendary",
+     "edge"
+    ]
+   },
+   "want": 45
+  },
+  {
+   "name": "gain 10",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "legendary",
+     "exposure"
+    ]
+   },
+   "want": 67
+  },
+  {
+   "name": "gain 11",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "legendary",
+     "pact"
+    ]
+   },
+   "want": 56
+  },
+  {
+   "name": "gain 12",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "x",
+     "edge"
+    ]
+   },
+   "want": 10
+  },
+  {
+   "name": "gain 13",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "x",
+     "exposure"
+    ]
+   },
+   "want": 15
+  },
+  {
+   "name": "gain 14",
+   "fn": "gain",
+   "args": {
+    "args": [
+     "x",
+     "pact"
+    ]
+   },
+   "want": 12
+  },
+  {
+   "name": "cure_tier 15",
+   "fn": "cure_tier",
+   "args": {
+    "args": [
+     "minor",
+     "exposure"
+    ]
+   },
+   "want": "minor"
+  },
+  {
+   "name": "cure_tier 16",
+   "fn": "cure_tier",
+   "args": {
+    "args": [
+     "major",
+     "deviation"
+    ]
+   },
+   "want": "minor"
+  },
+  {
+   "name": "cure_tier 17",
+   "fn": "cure_tier",
+   "args": {
+    "args": [
+     "epic",
+     "exposure"
+    ]
+   },
+   "want": "deep"
+  },
+  {
+   "name": "cure_tier 18",
+   "fn": "cure_tier",
+   "args": {
+    "args": [
+     "minor",
+     "edge"
+    ]
+   },
+   "want": "deep"
+  },
+  {
+   "name": "cure_tier 19",
+   "fn": "cure_tier",
+   "args": {
+    "args": [
+     "minor",
+     "pact"
+    ]
+   },
+   "want": "permanent"
+  },
+  {
+   "name": "cure_tier 20",
+   "fn": "cure_tier",
+   "args": {
+    "args": [
+     "legendary",
+     "evolution"
+    ]
+   },
+   "want": "permanent"
+  },
+  {
+   "name": "floor_for 21",
+   "fn": "floor_for",
+   "args": {
+    "args": [
+     "minor",
+     "edge"
+    ]
+   },
+   "want": 1
+  },
+  {
+   "name": "floor_for 22",
+   "fn": "floor_for",
+   "args": {
+    "args": [
+     "major",
+     "exposure"
+    ]
+   },
+   "want": 3
+  },
+  {
+   "name": "floor_for 23",
+   "fn": "floor_for",
+   "args": {
+    "args": [
+     "legendary",
+     "pact"
+    ]
+   },
+   "want": 5
+  },
+  {
+   "name": "floor_for 24",
+   "fn": "floor_for",
+   "args": {
+    "args": [
+     "epic",
+     "deviation"
+    ]
+   },
+   "want": 3
+  },
+  {
+   "name": "mods 25",
+   "fn": "mods",
+   "args": {
+    "args": [
+     "Stealth-1, persuasion +2; the eyes unsettle",
+     -1
+    ]
+   },
+   "want": [
+    [
+     [
+      "stealth",
+      -1
+     ],
+     [
+      "persuasion",
+      -2
+     ]
+    ],
+    "the eyes unsettle"
+   ]
+  },
+  {
+   "name": "mods 26",
+   "fn": "mods",
+   "args": {
+    "args": [
+     "intimidation+1, intimidation+3, lore+1, a+1, b+1",
+     1
+    ]
+   },
+   "want": [
+    [
+     [
+      "intimidation",
+      1
+     ],
+     [
+      "lore",
+      1
+     ],
+     [
+      "a",
+      1
+     ]
+    ],
+    ""
+   ]
+  },
+  {
+   "name": "mods 27",
+   "fn": "mods",
+   "args": {
+    "args": [
+     {
+      "stats": {
+       "Stealth": -2,
+       "lore": "x"
+      },
+      "text": "cold | skin"
+     },
+     -1
+    ]
+   },
+   "want": [
+    [
+     [
+      "stealth",
+      -2
+     ]
+    ],
+    "cold / skin"
+   ]
+  },
+  {
+   "name": "mods 28",
+   "fn": "mods",
+   "args": {
+    "args": [
+     5,
+     1
+    ]
+   },
+   "want": [
+    [],
+    ""
+   ]
+  },
+  {
+   "name": "mods 29",
+   "fn": "mods",
+   "args": {
+    "args": [
+     "; only words",
+     -1
+    ]
+   },
+   "want": [
+    [],
+    "only words"
+   ]
+  },
+  {
+   "name": "mods 30",
+   "fn": "mods",
+   "args": {
+    "args": [
+     "",
+     1
+    ]
+   },
+   "want": [
+    [],
+    ""
+   ]
+  },
+  {
+   "name": "weight 31",
+   "fn": "weight",
+   "args": {
+    "args": [
+     [
+      [
+       "stealth",
+       -1
+      ],
+      [
+       "persuasion",
+       -2
+      ]
+     ],
+     "x"
+    ]
+   },
+   "want": 4
+  },
+  {
+   "name": "weight 32",
+   "fn": "weight",
+   "args": {
+    "args": [
+     [],
+     ""
+    ]
+   },
+   "want": 0
+  },
+  {
+   "name": "weight 33",
+   "fn": "weight",
+   "args": {
+    "args": [
+     [],
+     "y"
+    ]
+   },
+   "want": 1
+  },
+  {
+   "name": "say 34",
+   "fn": "say",
+   "args": {
+    "args": [
+     "intimidation+1, stealth-1; loud"
+    ]
+   },
+   "want": "+1 intimidation, -1 stealth: loud"
+  },
+  {
+   "name": "say 35",
+   "fn": "say",
+   "args": {
+    "args": [
+     "; only words"
+    ]
+   },
+   "want": "only words"
+  },
+  {
+   "name": "say 36",
+   "fn": "say",
+   "args": {
+    "args": [
+     ""
+    ]
+   },
+   "want": "-"
+  },
+  {
+   "name": "say 37",
+   "fn": "say",
+   "args": {
+    "args": [
+     "lore+2"
+    ]
+   },
+   "want": "+2 lore"
+  },
+  {
+   "name": "current 38",
+   "fn": "current",
+   "args": {
+    "args": [
+     40,
+     10,
+     35
+    ]
+   },
+   "want": 38
+  },
+  {
+   "name": "current 39",
+   "fn": "current",
+   "args": {
+    "args": [
+     49,
+     0,
+     100
+    ]
+   },
+   "want": 39
+  },
+  {
+   "name": "current 40",
+   "fn": "current",
+   "args": {
+    "args": [
+     50,
+     0,
+     100
+    ]
+   },
+   "want": 50
+  },
+  {
+   "name": "current 41",
+   "fn": "current",
+   "args": {
+    "args": [
+     5,
+     9,
+     9
+    ]
+   },
+   "want": 5
+  },
+  {
+   "name": "current 42",
+   "fn": "current",
+   "args": {
+    "args": [
+     30,
+     20,
+     10
+    ]
+   },
+   "want": 30
+  },
+  {
+   "name": "band 43",
+   "fn": "band",
+   "args": {
+    "args": [
+     0
+    ]
+   },
+   "want": "stable"
+  },
+  {
+   "name": "band 44",
+   "fn": "band",
+   "args": {
+    "args": [
+     49
+    ]
+   },
+   "want": "stable"
+  },
+  {
+   "name": "band 45",
+   "fn": "band",
+   "args": {
+    "args": [
+     50
+    ]
+   },
+   "want": "visible signs"
+  },
+  {
+   "name": "band 46",
+   "fn": "band",
+   "args": {
+    "args": [
+     99
+    ]
+   },
+   "want": "visible signs"
+  },
+  {
+   "name": "band 47",
+   "fn": "band",
+   "args": {
+    "args": [
+     100
+    ]
+   },
+   "want": "on the edge"
+  },
+  {
+   "name": "band 48",
+   "fn": "band",
+   "args": {
+    "args": [
+     119
+    ]
+   },
+   "want": "on the edge"
+  },
+  {
+   "name": "band 49",
+   "fn": "band",
+   "args": {
+    "args": [
+     120
+    ]
+   },
+   "want": "breaking (-1 on every check)"
+  },
+  {
+   "name": "crisis_kind 50",
+   "fn": "crisis_kind",
+   "args": {
+    "args": [
+     2
+    ]
+   },
+   "want": "control"
+  },
+  {
+   "name": "crisis_kind 51",
+   "fn": "crisis_kind",
+   "args": {
+    "args": [
+     5
+    ]
+   },
+   "want": "control"
+  },
+  {
+   "name": "crisis_kind 52",
+   "fn": "crisis_kind",
+   "args": {
+    "args": [
+     6
+    ]
+   },
+   "want": "defect"
+  },
+  {
+   "name": "crisis_kind 53",
+   "fn": "crisis_kind",
+   "args": {
+    "args": [
+     8
+    ]
+   },
+   "want": "defect"
+  },
+  {
+   "name": "crisis_kind 54",
+   "fn": "crisis_kind",
+   "args": {
+    "args": [
+     9
+    ]
+   },
+   "want": "good"
+  },
+  {
+   "name": "crisis_kind 55",
+   "fn": "crisis_kind",
+   "args": {
+    "args": [
+     12
+    ]
+   },
+   "want": "good"
+  },
+  {
+   "name": "after 56",
+   "fn": "after",
+   "args": {
+    "args": [
+     115,
+     true
+    ]
+   },
+   "want": 85
+  },
+  {
+   "name": "after 57",
+   "fn": "after",
+   "args": {
+    "args": [
+     137,
+     true
+    ]
+   },
+   "want": 107
+  },
+  {
+   "name": "after 58",
+   "fn": "after",
+   "args": {
+    "args": [
+     200,
+     true
+    ]
+   },
+   "want": 120
+  },
+  {
+   "name": "after 59",
+   "fn": "after",
+   "args": {
+    "args": [
+     80,
+     false
+    ]
+   },
+   "want": 80
+  },
+  {
+   "name": "after 60",
+   "fn": "after",
+   "args": {
+    "args": [
+     130,
+     false
+    ]
+   },
+   "want": 120
+  },
+  {
+   "name": "ease 61",
+   "fn": "ease",
+   "args": {
+    "args": [
+     "stealth-2, persuasion-1; x"
+    ]
+   },
+   "want": "stealth-1, persuasion-1; x"
+  },
+  {
+   "name": "ease 62",
+   "fn": "ease",
+   "args": {
+    "args": [
+     "stealth-1, lore-1"
+    ]
+   },
+   "want": "lore-1"
+  },
+  {
+   "name": "ease 63",
+   "fn": "ease",
+   "args": {
+    "args": [
+     "a-1, b-3"
+    ]
+   },
+   "want": "a-1, b-2"
+  },
+  {
+   "name": "ease 64",
+   "fn": "ease",
+   "args": {
+    "args": [
+     "; words"
+    ]
+   },
+   "want": "; words"
+  },
+  {
+   "name": "refusals",
+   "fixture": "hero",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "tentacles",
+       "source": "exposure",
+       "tier": "minor",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "wings",
+       "source": "exposure",
+       "tier": "minor",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "eyes",
+       "source": "exposure",
+       "tier": "major",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "eyes",
+       "source": "exposure",
+       "tier": "minor",
+       "gift": "; pretty",
+       "drawback": "lore-3"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "eyes",
+       "source": "edge",
+       "tier": "major",
+       "gift": "perception+2",
+       "drawback": "persuasion-2"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "veins",
+       "source": "deviation",
+       "tier": "minor",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "evolution",
+       "tier": "major",
+       "species": "tiefling",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "species": "tiefling",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "eyes",
+       "source": "fate",
+       "tier": "minor",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "cure_mutation",
+      "args": {
+       "id": "eyes",
+       "by": "healer"
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "rest"
+      }
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     },
+     {
+      "fn": "look"
+     }
+    ]
+   },
+   "want": [
+    {
+     "error": "mutate: tentacles is not in the body catalogue (eyes, hands, veins, skin, lungs, frame, throat, heart, legs, nerves, hair, gut, wings, horns, tail, scales, gills, extra_eyes, claws, fangs, carapace, ichor)"
+    },
+    {
+     "error": "mutate: wings is supernatural: at least a major mutation"
+    },
+    {
+     "error": "mutate: major + exposure needs a drawback of weight 3 (got 2: each -n counts n, price words count 1)"
+    },
+    {
+     "error": "mutate: the gift needs a number ('stat+n') - every mutation pays something"
+    },
+    {
+     "error": "mutate: source edge needs a major deed or bigger this turn (now: none)"
+    },
+    {
+     "error": "mutate: a deviation mutation needs a failed breakthrough (a tribulation setback) this turn or the last"
+    },
+    {
+     "error": "mutate: source evolution needs a major deed or bigger this turn (now: none)"
+    },
+    {
+     "error": "mutate: a species shift needs source evolution"
+    },
+    {
+     "error": "mutate: needs {part (a catalogue id), source: edge|deviation|exposure|pact|evolution, tier: minor|major|epic|legendary, gift, drawback}"
+    },
+    {
+     "error": "cure_mutation: no active mutation eyes"
+    },
+    {
+     "error": "stabilise: instability is already 0"
+    },
+    "",
+    [],
+    {
+     "species": "",
+     "words": []
+    },
+    {
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "exposure flow",
+   "fixture": "hero",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "eyes",
+       "source": "exposure",
+       "tier": "minor",
+       "name": "Witch Eyes",
+       "gift": "perception+3, lore+1",
+       "drawback": "persuasion-1; the eyes unsettle people",
+       "visibility": "hidden",
+       "look": "slit pupils | gold",
+       "skill": "Night Sight"
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     },
+     {
+      "fn": "look"
+     },
+     {
+      "fn": "grants"
+     },
+     {
+      "fn": "visible",
+      "args": {
+       "texts": [
+        "Grey Hood outfit"
+       ]
+      }
+     },
+     {
+      "fn": "visible",
+      "args": {
+       "texts": [
+        "Leather Jerkin"
+       ]
+      }
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "perception",
+        "persuasion"
+       ]
+      }
+     },
+     {
+      "fn": "bonus",
+      "args": {
+       "terms": [
+        "perception"
+       ]
+      }
+     },
+     {
+      "fn": "bonus",
+      "args": {
+       "terms": [
+        "persuasion"
+       ]
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "skin",
+       "source": "exposure",
+       "tier": "minor",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "cure_mutation",
+      "args": {
+       "id": "Witch Eyes",
+       "by": "healer"
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "rest",
+       "amount": 3
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "rest"
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "rest"
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "pill",
+       "item": "calming pill"
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "pill",
+       "item": "moon pill"
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "eyes-10",
+        "part": "eyes",
+        "name": "Witch Eyes",
+        "tier": "minor",
+        "source": "exposure",
+        "gift": "perception+1, lore+1",
+        "drawback": "persuasion-1; the eyes unsettle people",
+        "visibility": "concealable",
+        "cure": "minor",
+        "look": "red eyes; slit pupils / gold",
+        "skill": "Night Sight",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "15"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: Witch Eyes (eyes, minor exposure): gift +1 perception, +1 lore; price -1 persuasion: the eyes unsettle people; concealable; cure minor; instability 0 -> 15 (stable) (gift +3 perception, +1 lore -> +1 perception, +1 lore: minor gifts are at most +1) Grants Night Sight at rank 1."
+    },
+    {
+     "n": 1,
+     "cap": 1,
+     "realm": 0,
+     "inst": 15,
+     "band": "stable",
+     "lost_until": 0
+    },
+    "- BODY (code): 1/1 mutations (Witch Eyes: +1 perception, +1 lore / -1 persuasion: the eyes unsettle people), instability 15 (stable)",
+    [
+     "BODY · 1/1 mutations · instability 15 (stable)",
+     "   Witch Eyes (eyes, minor exposure, concealable, cure minor): +1 perception, +1 lore / -1 persuasion: the eyes unsettle people"
+    ],
+    {
+     "species": "",
+     "words": [
+      "red eyes"
+     ]
+    },
+    [
+     {
+      "skill": "Night Sight",
+      "rank": 1,
+      "from": "Witch Eyes"
+     }
+    ],
+    [],
+    [
+     "Witch Eyes"
+    ],
+    {
+     "up": {
+      "Witch Eyes": 1
+     },
+     "down": {
+      "Witch Eyes": 1
+     }
+    },
+    {
+     "bonus": 2,
+     "parts": [
+      "skill (Perception) +1",
+      "Witch Eyes +1"
+     ],
+     "capped": false,
+     "penalty": 0,
+     "penalty_parts": []
+    },
+    {
+     "bonus": 0,
+     "parts": [],
+     "capped": false,
+     "penalty": 1,
+     "penalty_parts": [
+      "Witch Eyes -1"
+     ]
+    },
+    {
+     "error": "mutate: the body holds 1/1 mutations (1 + realm 0); offer a trade: cure or replace one first"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "status": "cured"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "id": "eyes-10"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "8"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "11"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: Witch Eyes cured by healer; instability 15 -> 8; its granted skill Night Sight goes with it (its effect stays on file, unusable until something grants it again)"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "5"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "12"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "3:3:0"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "stab_used"
+       }
+      }
+     ],
+     "note": "BODY: rest steadies the body: instability 8 -> 5 (stable)"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "3"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "13"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "3:5:0"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "stab_used"
+       }
+      }
+     ],
+     "note": "BODY: rest steadies the body: instability 5 -> 3 (stable)"
+    },
+    {
+     "error": "stabilise: rest has settled the body all it can today (5/day)"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Calming Pill",
+       "qty": -1,
+       "why": "mutation (code)"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "0"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "14"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: pill steadies the body: instability 3 -> 0 (stable)"
+    },
+    {
+     "error": "stabilise: instability is already 0"
+    },
+    {
+     "n": 0,
+     "cap": 1,
+     "realm": 0,
+     "inst": 0,
+     "band": "stable",
+     "lost_until": 0
+    },
+    "",
+    {
+     "MUTATIONS.md": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-10 | eyes | Witch Eyes | minor | exposure | perception+1, lore+1 | persuasion-1; the eyes unsettle people | concealable | minor | red eyes; slit pupils / gold | Night Sight | cured | T0011 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 14 |\n| lost_control_until | 0 |\n| stab_used | 3:5:0 |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 1 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "deed edge + evolution",
+   "fixture": "deed",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "edge",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-1, stealth-1",
+       "skill": "Horn Charge"
+      }
+     },
+     {
+      "fn": "grants"
+     },
+     {
+      "fn": "facts"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "edge",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-1, stealth-1",
+        "visibility": "obvious",
+        "cure": "deep",
+        "look": "horns",
+        "skill": "Horn Charge",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "20"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major edge): gift +2 intimidation; price -1 persuasion, -1 stealth; obvious; cure deep; instability 0 -> 20 (stable) Grants Horn Charge at rank 2."
+    },
+    [
+     {
+      "skill": "Horn Charge",
+      "rank": 2,
+      "from": "horns"
+     }
+    ],
+    "- BODY (code): 1/1 mutations (horns: +2 intimidation / -1 persuasion, -1 stealth), instability 20 (stable)",
+    {
+     "MUTATIONS.md": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| horns-10 | horns | horns | major | edge | intimidation+2 | persuasion-1, stealth-1 | obvious | deep | horns | Horn Charge | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 20 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "evolution species",
+   "fixture": "deed",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "tail",
+       "source": "evolution",
+       "tier": "epic",
+       "species": "lizardfolk",
+       "gift": "acrobatics+4",
+       "drawback": "persuasion-2, stealth-1",
+       "look": "a striped tail"
+      }
+     },
+     {
+      "fn": "look"
+     },
+     {
+      "fn": "view"
+     },
+     {
+      "fn": "cure_mutation",
+      "args": {
+       "id": "tail",
+       "by": "rite"
+      }
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "tail-10",
+        "part": "tail",
+        "name": "tail",
+        "tier": "epic",
+        "source": "evolution",
+        "gift": "acrobatics+3",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "concealable",
+        "cure": "permanent",
+        "look": "lizard tail; a striped tail",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "30"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "create": "\n## Species\n| from | to | turn |\n|---|---|---|\n",
+       "why": "mutation (code)",
+       "values": {
+        "from": "human",
+        "to": "lizardfolk"
+       }
+      },
+      {
+       "op": "field",
+       "file": "CHARACTER.md",
+       "key": "ancestry",
+       "value": "lizardfolk",
+       "why": "mutation (code)"
+      },
+      {
+       "op": "field",
+       "file": "CHARACTER.md",
+       "key": "look",
+       "value": "a lean lizardfolk woman, black braid, grey coat",
+       "why": "mutation (code)"
+      }
+     ],
+     "note": "BODY: tail (tail, epic evolution): gift +3 acrobatics; price -2 persuasion, -1 stealth; concealable; cure permanent; instability 0 -> 30 (stable) (gift +4 acrobatics -> +3 acrobatics: epic gifts are at most +3) The body becomes lizardfolk (was human)."
+    },
+    {
+     "species": "lizardfolk",
+     "words": [
+      "lizard tail"
+     ]
+    },
+    [
+     "BODY · 1/1 mutations · instability 30 (stable)",
+     "   tail (tail, epic evolution, concealable, cure permanent): +3 acrobatics / -2 persuasion, -1 stealth",
+     "   Species: lizardfolk (was human)"
+    ],
+    {
+     "error": "cure_mutation: tail is permanent (evolution): it cannot be cured, only lived with"
+    },
+    {
+     "MUTATIONS.md": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| tail-10 | tail | tail | epic | evolution | acrobatics+3 | persuasion-2, stealth-1 | concealable | permanent | lizard tail; a striped tail | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 30 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n\n## Species\n| from | to | turn |\n|---|---|---|\n| human | lizardfolk | T0010 |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | lizardfolk |\n\n## Appearance\nlook: a lean lizardfolk woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "deviation",
+   "fixture": "fail",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "veins",
+       "source": "deviation",
+       "tier": "epic",
+       "gift": "perception+1",
+       "drawback": "persuasion-1; the eyes unsettle people"
+      }
+     },
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "veins",
+       "source": "deviation",
+       "tier": "minor",
+       "gift": "endurance+1",
+       "drawback": "stealth-1; the veins glow"
+      }
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "cure_mutation",
+      "args": {
+       "id": "veins",
+       "by": "pill"
+      }
+     }
+    ]
+   },
+   "want": [
+    "- BODY (code): the failed breakthrough can mark the body: a qi deviation mutation is open (mutate source deviation, minor or major)",
+    {
+     "error": "mutate: source deviation goes up to major"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "veins-10",
+        "part": "veins",
+        "name": "glowing veins",
+        "tier": "minor",
+        "source": "deviation",
+        "gift": "endurance+1",
+        "drawback": "stealth-1; the veins glow",
+        "visibility": "concealable",
+        "cure": "minor",
+        "look": "-",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: glowing veins (veins, minor deviation): gift +1 endurance; price -1 stealth: the veins glow; concealable; cure minor; instability 0 -> 10 (stable)"
+    },
+    "- BODY (code): 1/1 mutations (glowing veins: +1 endurance / -1 stealth: the veins glow), instability 10 (stable)",
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "status": "cured"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "id": "veins-10"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "5"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "11"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: glowing veins cured by pill; instability 10 -> 5"
+    },
+    {
+     "MUTATIONS.md": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| veins-10 | veins | glowing veins | minor | deviation | endurance+1 | stealth-1; the veins glow | concealable | minor | - | - | cured | T0011 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 5 |\n| last_change_turn | 11 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis cursor 0",
+   "fixture": "crisis",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 0
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "9120"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "lost_control_until"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 5): loss of control for 3 days (until Year 1 · 1/7 · 08:00); instability -> 85.",
+     "rolls": [
+      [
+       0,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         4,
+         1
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 5,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": -4,
+        "degree": "failure"
+       },
+       2
+      ]
+     ],
+     "cursor": 2
+    },
+    {
+     "n": 2,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 9120
+    },
+    "- BODY (code): 2/3 mutations (witch eyes: +1 perception / -2 persuasion: the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth), instability 85 (visible signs); LOSS OF CONTROL until Year 1 · 1/7 · 08:00 (the body acts on its own in a crisis)",
+    [
+     "BODY · 2/3 mutations · instability 85 (visible signs)",
+     "   witch eyes (eyes, minor exposure, concealable, cure minor): +1 perception / -2 persuasion: the eyes unsettle people",
+     "   horns (horns, major pact, obvious, cure permanent): +2 intimidation / -2 persuasion, -1 stealth"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 9120 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis cursor 2",
+   "fixture": "crisis",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 2
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "drawback": "persuasion-1; the eyes unsettle people"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "id": "eyes-5"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 10): the body adapts: witch eyes price eased (-2 persuasion: the eyes unsettle people -> -1 persuasion: the eyes unsettle people); instability -> 85.",
+     "rolls": [
+      [
+       2,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         4,
+         6
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 10,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 1,
+        "degree": "full success"
+       },
+       4
+      ]
+     ],
+     "cursor": 4
+    },
+    {
+     "n": 2,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 2/3 mutations (witch eyes: +1 perception / -1 persuasion: the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth), instability 85 (visible signs)",
+    [
+     "BODY · 2/3 mutations · instability 85 (visible signs)",
+     "   witch eyes (eyes, minor exposure, concealable, cure minor): +1 perception / -1 persuasion: the eyes unsettle people",
+     "   horns (horns, major pact, obvious, cure permanent): +2 intimidation / -2 persuasion, -1 stealth"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-1; the eyes unsettle people | concealable | minor | red eyes | - | active | T0010 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis cursor 4",
+   "fixture": "crisis",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 4
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "ichor-10",
+        "part": "ichor",
+        "name": "ichor blood",
+        "tier": "minor",
+        "source": "pact",
+        "gift": "spirit+1",
+        "drawback": "medicine-1; mundane medicine fails",
+        "visibility": "hidden",
+        "cure": "minor",
+        "look": "-",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 8): a new minor mutation: ichor blood (+1 spirit / -1 medicine: mundane medicine fails); instability -> 85.",
+     "rolls": [
+      [
+       4,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         6,
+         2
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 8,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": -1,
+        "degree": "partial success"
+       },
+       6
+      ]
+     ],
+     "cursor": 6
+    },
+    {
+     "n": 3,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 3/3 mutations (witch eyes: +1 perception / -2 persuasion: the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth; ichor blood: +1 spirit / -1 medicine: mundane medicine fails), instability 85 (visible signs)",
+    [
+     "BODY · 3/3 mutations · instability 85 (visible signs)",
+     "   witch eyes (eyes, minor exposure, concealable, cure minor): +1 perception / -2 persuasion: the eyes unsettle people",
+     "   horns (horns, major pact, obvious, cure permanent): +2 intimidation / -2 persuasion, -1 stealth",
+     "   ichor blood (ichor, minor pact, hidden, cure minor): +1 spirit / -1 medicine: mundane medicine fails"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n| ichor-10 | ichor | ichor blood | minor | pact | spirit+1 | medicine-1; mundane medicine fails | hidden | minor | - | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis cursor 6",
+   "fixture": "crisis",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 6
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "drawback": "persuasion-1; the eyes unsettle people"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "id": "eyes-5"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 9): the body adapts: witch eyes price eased (-2 persuasion: the eyes unsettle people -> -1 persuasion: the eyes unsettle people); instability -> 85.",
+     "rolls": [
+      [
+       6,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         4,
+         5
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 9,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 0,
+        "degree": "full success"
+       },
+       8
+      ]
+     ],
+     "cursor": 8
+    },
+    {
+     "n": 2,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 2/3 mutations (witch eyes: +1 perception / -1 persuasion: the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth), instability 85 (visible signs)",
+    [
+     "BODY · 2/3 mutations · instability 85 (visible signs)",
+     "   witch eyes (eyes, minor exposure, concealable, cure minor): +1 perception / -1 persuasion: the eyes unsettle people",
+     "   horns (horns, major pact, obvious, cure permanent): +2 intimidation / -2 persuasion, -1 stealth"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-1; the eyes unsettle people | concealable | minor | red eyes | - | active | T0010 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis cursor 8",
+   "fixture": "crisis",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 8
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "drawback": "persuasion-1; the eyes unsettle people"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "id": "eyes-5"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 9): the body adapts: witch eyes price eased (-2 persuasion: the eyes unsettle people -> -1 persuasion: the eyes unsettle people); instability -> 85.",
+     "rolls": [
+      [
+       8,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         3,
+         6
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 9,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 0,
+        "degree": "full success"
+       },
+       10
+      ]
+     ],
+     "cursor": 10
+    },
+    {
+     "n": 2,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 2/3 mutations (witch eyes: +1 perception / -1 persuasion: the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth), instability 85 (visible signs)",
+    [
+     "BODY · 2/3 mutations · instability 85 (visible signs)",
+     "   witch eyes (eyes, minor exposure, concealable, cure minor): +1 perception / -1 persuasion: the eyes unsettle people",
+     "   horns (horns, major pact, obvious, cure permanent): +2 intimidation / -2 persuasion, -1 stealth"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-1; the eyes unsettle people | concealable | minor | red eyes | - | active | T0010 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis cursor 10",
+   "fixture": "crisis",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 10
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "ichor-10",
+        "part": "ichor",
+        "name": "ichor blood",
+        "tier": "minor",
+        "source": "pact",
+        "gift": "spirit+1",
+        "drawback": "medicine-1; mundane medicine fails",
+        "visibility": "hidden",
+        "cure": "minor",
+        "look": "-",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 6): a new minor mutation: ichor blood (+1 spirit / -1 medicine: mundane medicine fails); instability -> 85.",
+     "rolls": [
+      [
+       10,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         3,
+         3
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 6,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": -3,
+        "degree": "partial success"
+       },
+       12
+      ]
+     ],
+     "cursor": 12
+    },
+    {
+     "n": 3,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 3/3 mutations (witch eyes: +1 perception / -2 persuasion: the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth; ichor blood: +1 spirit / -1 medicine: mundane medicine fails), instability 85 (visible signs)",
+    [
+     "BODY · 3/3 mutations · instability 85 (visible signs)",
+     "   witch eyes (eyes, minor exposure, concealable, cure minor): +1 perception / -2 persuasion: the eyes unsettle people",
+     "   horns (horns, major pact, obvious, cure permanent): +2 intimidation / -2 persuasion, -1 stealth",
+     "   ichor blood (ichor, minor pact, hidden, cure minor): +1 spirit / -1 medicine: mundane medicine fails"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n| ichor-10 | ichor | ichor blood | minor | pact | spirit+1 | medicine-1; mundane medicine fails | hidden | minor | - | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis_gift cursor 2",
+   "fixture": "crisis_gift",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 2
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "willpower",
+        "intimidation"
+       ]
+      }
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "ichor-10",
+        "part": "ichor",
+        "name": "ichor blood (hidden gift)",
+        "tier": "minor",
+        "source": "pact",
+        "gift": "intimidation+1",
+        "drawback": "-",
+        "visibility": "hidden",
+        "cure": "minor",
+        "look": "-",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 10): a hidden gift: +1 intimidation (ichor); instability -> 85.",
+     "rolls": [
+      [
+       2,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         4,
+         6
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 10,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 1,
+        "degree": "full success"
+       },
+       4
+      ]
+     ],
+     "cursor": 4
+    },
+    {
+     "n": 3,
+     "cap": 3,
+     "realm": 2,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 3/3 mutations (witch eyes: +1 perception / the eyes unsettle people; horns: +2 intimidation / -2 persuasion, -1 stealth; ichor blood (hidden gift): +1 intimidation / -), instability 85 (visible signs)",
+    {
+     "up": {
+      "horns": 2,
+      "ichor blood (hidden gift)": 1
+     },
+     "down": {}
+    },
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | ; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n| ichor-10 | ichor | ichor blood (hidden gift) | minor | pact | intimidation+1 | - | hidden | minor | - | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis_full cursor 4",
+   "fixture": "crisis_full",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 4
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "willpower",
+        "intimidation"
+       ]
+      }
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "9120"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "lost_control_until"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 8): loss of control for 3 days (until Year 1 · 1/7 · 08:00); instability -> 85.",
+     "rolls": [
+      [
+       4,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         6,
+         2
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 8,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": -1,
+        "degree": "partial success"
+       },
+       6
+      ]
+     ],
+     "cursor": 6
+    },
+    {
+     "n": 1,
+     "cap": 1,
+     "realm": 0,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 9120
+    },
+    "- BODY (code): 1/1 mutations (horns: +2 intimidation / -2 persuasion, -1 stealth), instability 85 (visible signs); LOSS OF CONTROL until Year 1 · 1/7 · 08:00 (the body acts on its own in a crisis)",
+    {
+     "up": {
+      "horns": 2
+     },
+     "down": {}
+    },
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 9120 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "crisis_full cursor 2",
+   "fixture": "crisis_full",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mutate",
+      "args": {
+       "part": "horns",
+       "source": "pact",
+       "tier": "major",
+       "gift": "intimidation+2",
+       "drawback": "persuasion-2, stealth-1",
+       "cursor": 2
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "willpower",
+        "intimidation"
+       ]
+      }
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "id": "horns-10",
+        "part": "horns",
+        "name": "horns",
+        "tier": "major",
+        "source": "pact",
+        "gift": "intimidation+2",
+        "drawback": "persuasion-2, stealth-1",
+        "visibility": "obvious",
+        "cure": "permanent",
+        "look": "horns",
+        "skill": "-",
+        "status": "active"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "85"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      }
+     ],
+     "note": "BODY: horns (horns, major pact): gift +2 intimidation; price -2 persuasion, -1 stealth; obvious; cure permanent; instability 90 -> 85 (visible signs) CRISIS (2d6 10): the body settles; instability -> 85.",
+     "rolls": [
+      [
+       2,
+       {
+        "actor": "hero",
+        "action": "crisis",
+        "stakes": "mutation",
+        "dice": [
+         4,
+         6
+        ],
+        "capability": 0,
+        "situational": 0,
+        "target": 9,
+        "total": 10,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 1,
+        "degree": "full success"
+       },
+       4
+      ]
+     ],
+     "cursor": 4
+    },
+    {
+     "n": 1,
+     "cap": 1,
+     "realm": 0,
+     "inst": 85,
+     "band": "visible signs",
+     "lost_until": 0
+    },
+    "- BODY (code): 1/1 mutations (horns: +2 intimidation / -2 persuasion, -1 stealth), instability 85 (visible signs)",
+    {
+     "up": {
+      "horns": 2
+     },
+     "down": {}
+    },
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| horns-10 | horns | horns | major | pact | intimidation+2 | persuasion-2, stealth-1 | obvious | permanent | horns | - | active | T0010 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 85 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "max instability",
+   "fixture": "max",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "lore"
+       ]
+      }
+     },
+     {
+      "fn": "bonus",
+      "args": {
+       "terms": [
+        "lore"
+       ]
+      }
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "visible",
+      "args": {
+       "texts": [
+        "Grey Hood outfit"
+       ]
+      }
+     },
+     {
+      "fn": "stabilise",
+      "args": {
+       "by": "rite"
+      }
+     },
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "lore"
+       ]
+      }
+     }
+    ]
+   },
+   "want": [
+    {
+     "n": 1,
+     "cap": 1,
+     "realm": 0,
+     "inst": 120,
+     "band": "breaking (-1 on every check)",
+     "lost_until": 0
+    },
+    {
+     "up": {},
+     "down": {
+      "instability": 1
+     }
+    },
+    {
+     "bonus": 0,
+     "parts": [],
+     "capped": false,
+     "penalty": 1,
+     "penalty_parts": [
+      "instability -1"
+     ]
+    },
+    "- BODY (code): 1/1 mutations (witch eyes: +1 perception / -2 persuasion: the eyes unsettle people), instability 120 (breaking (-1 on every check)); every check -1 until stabilised",
+    [],
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "105"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "instability"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "10"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "last_change_turn"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "value": "3:0:15"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "field": "stab_used"
+       }
+      }
+     ],
+     "note": "BODY: rite steadies the body: instability 120 -> 105 (on the edge)"
+    },
+    {
+     "n": 1,
+     "cap": 1,
+     "realm": 0,
+     "inst": 105,
+     "band": "on the edge",
+     "lost_until": 0
+    },
+    {
+     "up": {},
+     "down": {}
+    },
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-2; the eyes unsettle people | concealable | minor | red eyes | - | active | T0005 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 105 |\n| last_change_turn | 10 |\n| lost_control_until | 0 |\n| stab_used | 3:0:15 |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "decay",
+   "fixture": "decay",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "state"
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "view"
+     }
+    ]
+   },
+   "want": [
+    {
+     "n": 0,
+     "cap": 1,
+     "realm": 0,
+     "inst": 37,
+     "band": "stable",
+     "lost_until": 0
+    },
+    "- BODY (code): 0/1 mutations, instability 37 (stable)",
+    [
+     "BODY · 0/1 mutations · instability 37 (stable)"
+    ],
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 40 |\n| last_change_turn | 5 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  },
+  {
+   "name": "mitigate: refusals, ease -1 once per realm, never below weight 1",
+   "fixture": "mitigate",
+   "fn": "steps",
+   "args": {
+    "steps": [
+     {
+      "fn": "mitigate",
+      "args": {
+       "id": "eyes"
+      }
+     },
+     {
+      "fn": "mitigate",
+      "args": {
+       "id": "wings",
+       "by": "a breathing technique"
+      }
+     },
+     {
+      "fn": "mitigate",
+      "args": {
+       "id": "veins",
+       "by": "a breathing technique"
+      }
+     },
+     {
+      "fn": "mitigate",
+      "args": {
+       "id": "witch eyes",
+       "by": "a breathing technique"
+      }
+     },
+     {
+      "fn": "mitigate",
+      "args": {
+       "id": "eyes",
+       "by": "tailored gloves"
+      }
+     },
+     {
+      "fn": "check",
+      "args": {
+       "sids": [
+        "persuasion",
+        "perception"
+       ]
+      }
+     },
+     {
+      "fn": "facts"
+     }
+    ]
+   },
+   "want": [
+    {
+     "error": "mitigate: needs {id (an active mutation), by (the technique / tool)}"
+    },
+    {
+     "error": "mitigate: no active mutation wings"
+    },
+    {
+     "error": "mitigate: the price of glowing veins is already at its least (a drawback never shrinks below weight 1)"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "drawback": "persuasion-1; the eyes unsettle people"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n",
+       "match": {
+        "id": "eyes-5"
+       }
+      },
+      {
+       "op": "row",
+       "file": "MUTATIONS.md",
+       "values": {
+        "field": "mitigated",
+        "value": "eyes-5@0"
+       },
+       "why": "mutation (code)",
+       "create": "\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n\n## Instability\n| field | value |\n|---|---|\n| instability | 0 |\n| last_change_turn | 0 |\n| lost_control_until | 0 |\n| stab_used | - |\n"
+      }
+     ],
+     "note": "BODY: witch eyes price eased by a breathing technique (-2 persuasion: the eyes unsettle people -> -1 persuasion: the eyes unsettle people); once per realm"
+    },
+    {
+     "error": "mitigate: witch eyes was already eased at realm 0 (once per realm per mutation)"
+    },
+    {
+     "up": {
+      "witch eyes": 1
+     },
+     "down": {
+      "witch eyes": 1
+     }
+    },
+    "- BODY (code): 2/1 mutations (witch eyes: +1 perception / -1 persuasion: the eyes unsettle people; glowing veins: +1 endurance / -), instability 20 (stable)",
+    {
+     "MUTATIONS.md": "# MUTATIONS\n\n## Mutations\n| id | part | name | tier | source | gift | drawback | visibility | cure | look | skill | status | turn |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| eyes-5 | eyes | witch eyes | minor | exposure | perception+1 | persuasion-1; the eyes unsettle people | concealable | minor | red eyes | - | active | T0010 |\n| veins-6 | veins | glowing veins | minor | deviation | endurance+1 | the veins glow | concealable | minor | - | - | active | T0006 |\n\n## Instability\n| field | value |\n|---|---|\n| instability | 20 |\n| last_change_turn | 9 |\n| lost_control_until | 0 |\n| stab_used | - |\n| mitigated | eyes-5@0 |\n",
+     "CHARACTER.md": "# CHARACTER\n\n## Identity\n| field | value |\n|---|---|\n| name | Mira |\n| ancestry | human |\n\n## Appearance\nlook: a lean human woman, black braid, grey coat\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Stealth | 3 | quiet feet |\n| Perception | 2 | sharp eyes |\n\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Grey Hood | outfit | body | 1 | worn |\n| Calming Pill | consumable | pack | 2 | jade-green |\n"
+    }
+   ]
+  }
+ ]
+}

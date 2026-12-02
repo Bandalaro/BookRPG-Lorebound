@@ -1,0 +1,3 @@
+# derived indexes are rebuildable from the .md canon — never commit them
+.cache/
+node_modules/

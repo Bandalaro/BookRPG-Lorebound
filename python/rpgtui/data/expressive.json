@@ -1,0 +1,42 @@
+{
+  "_doc": "Low-end mode, expressive pack for single-model machines (docs/features/low-end-phase-CDE.md). Shared by python/rpgtui/expressive.py and rust/src/expressive.rs (include_str!). Only under a local_profile. plan_fields = the extra REQUIRED plan fields (code adds them to the crew Director's plan schema and to lowend.json single_schema before `story`); defaults = what code fills when the model leaves one out (no re-ask); voice = the card keys a VOICE line is built from (first key found wins; agenda first, then the card; table rows '| key | value |' or 'key: value' lines) + the RELATIONSHIPS columns that are ids, not feelings + the hero's ids; style = tone -> example-passage prompt (prompts/lowend/style/<tone>.md; a file starting with `placeholder` counts as empty; tone found from CAMPAIGN.md tone then genre words, else default; an empty tone file falls back to default); cliches = stock phrases counted in metrics (never re-asked), the first cliche_hint of them named in the scene prompt.",
+  "plan_fields": {
+    "feelings": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["npc", "feeling", "subtext", "tell", "voice_line"],
+      "properties": {"npc": {"type": "string"}, "feeling": {"type": "string"}, "subtext": {"type": "string"}, "tell": {"type": "string"}, "voice_line": {"type": "string"}}}},
+    "hook": {"type": "string"},
+    "sensory": {"type": "array", "items": {"type": "string"}},
+    "choices": {"type": "array", "items": {"type": "string"}}
+  },
+  "plan_order": ["feelings", "hook", "sensory", "choices"],
+  "feeling_keys": ["feeling", "subtext", "tell", "voice_line"],
+  "defaults": {
+    "feeling": "wary",
+    "subtext": "wants more than they say",
+    "tell": "a small, guarded movement",
+    "voice_line": "",
+    "hook": "",
+    "sensory": ["a sound close by", "a smell on the air", "the feel of the ground underfoot"],
+    "choices": ["press on", "hold back and watch"]
+  },
+  "director": "@prompt:lowend/expressive-director",
+  "scene": "@prompt:lowend/expressive-scene",
+  "voices_head": "VOICES:",
+  "no_cast": "(nobody else is here)",
+  "voice": {
+    "cap": 260,
+    "part_cap": 90,
+    "parts": [["speaks", ["voice", "speech", "expression", "manner", "accent"]], ["tics", ["tics", "tic", "quirks", "quirk", "habits", "mannerisms", "catchphrase"]], ["talks about", ["speaks_about", "topics"]], ["mood", ["mood", "current_emotion", "feeling"]], ["nature", ["temperament", "personality"]]],
+    "id_cols": ["source", "target", "a", "b", "from", "to", "turn"],
+    "hero": ["@protagonist", "@hero", "hero", "pc", "player"]
+  },
+  "style": {
+    "cap": 1800,
+    "head": "@prompt:lowend/style-head",
+    "placeholder": "placeholder",
+    "default": "default",
+    "tones": [["grim", ["grim", "dark", "gritty", "bleak", "noir", "grimdark"]], ["horror", ["horror", "dread", "eerie", "gothic"]], ["romance", ["romance", "romantic", "tender"]], ["light", ["light", "cozy", "whimsical", "comedy", "playful", "lighthearted"]], ["heroic", ["heroic", "epic", "adventure", "hopeful", "pulp"]]],
+    "files": {"default": "@prompt:lowend/style/default", "grim": "@prompt:lowend/style/grim", "horror": "@prompt:lowend/style/horror", "romance": "@prompt:lowend/style/romance", "light": "@prompt:lowend/style/light", "heroic": "@prompt:lowend/style/heroic"}
+  },
+  "cliches": ["a testament to", "sent shivers down", "shiver down", "shivers down", "barely above a whisper", "a mix of", "in a voice that", "eyes sparkling with", "let out a breath", "breath she didn't know", "breath he didn't know", "the air was thick with", "a sense of", "it's not just", "little did", "unbeknownst", "tapestry of", "palpable tension", "the weight of", "couldn't help but", "time seemed to", "a dance of", "echoed through", "smirk played", "orbs", "ministrations", "padded over", "maybe, just maybe", "the calm before the storm", "eyes widened in"],
+  "cliche_hint": 12
+}

@@ -1,0 +1,1 @@
+FACTION REACTION. When the hero's deed matters to a faction, name how it reacts with one word from: {reactions}, as {"op": "reaction", "faction": "...", "reaction": "..."}. Code moves the standing (capped each day) and tells you the new tier in CODE FACTS; never state standing numbers yourself.

@@ -1,0 +1,127 @@
+# Golden parity fixture for index.db: ONE small save, read by BOTH the Python self-check
+# (python -m rpgtui.ftsindex) and the Rust test (ftsindex::tests::golden_parity, include_str!).
+# Each `=== path` starts a file (`crlf` after the path writes it with CRLF line ends). Both
+# build the index from it and compare sha256(dump_all) with the `golden` line below, so a
+# difference in ANY column of ANY table, in either language, fails. It carries the cases that
+# once differed: social tables with their own columns, non-ASCII, quotes, a backslash, a TAB,
+# articles glued to punctuation ("A-2149"), a CRLF file, towers, the WORLD.md registry.
+# Change the golden ONLY when Python and Rust both print the same new value.
+golden 1fdf867fd6d16d669ff7e4a1d03af341b3565131108cd73dbb14aa116e381fe1
+=== CAMPAIGN.md
+| field | value |
+|---|---|
+| genre | canal noir |
+| setting | A foggy port city |
+=== CHARACTER.md
+| field | value |
+|---|---|
+| name | Vess Oren |
+
+## Appearance
+look: black braid, scarred cheek, oilskin coat
+
+Tall and tired.
+=== GAZETTEER.md
+# GAZETTEER
+- country:valdmark — northern kingdom, rival of Ostmark [T0000]
+  - city:greyhold — capital, seat of house:varn | kind: city | look: grey granite walls, slate roofs [T0000]
+    - loc:tankard — The Gilded Tankard, a smoky alehouse | owner: house:renn [T0000]
+
+## Greyhold sites
+| id | place | description | provenance |
+|---|---|---|---|
+| loc:room-309 | Mira's room | Books piled by colour, lamp parts on a tray | [T0000] |
+=== TOWERS.md
+# TOWERS
+
+## Catalogue
+| id | name | clear objective | hazards | provenance |
+|---|---|---|---|---|
+| tower:007 | Hammerfall | Brace three collapsing presses | Impact timing matters more than force | [T0000] |
+| tower:012 | Café Spire | Serve the déjà-vu banquet | A Straße of mirrors | [T0000] |
+=== WORLD.md
+# WORLD
+
+## Entities
+| id | description | since |
+|---|---|---|
+| @protagonist | Vess Oren | T0000 |
+| npc:mira | courier | T0000 |
+| loc:drowned-chapel | flooded ruin east of the city | T0000 |
+| loc:tankard | the gazetteer row wins over this one | T0000 |
+| house:varn | a faction, not a place | T0000 |
+| item:lantern | not a place | T0000 |
+=== FACTIONS.md
+# FACTIONS
+- house:varn | rank: Duke (major) | seat: greyhold | head: npc:duke-aldric | look: grey long coats, silver crane emblem [T0000]
+- house:renn | rank: Baron (minor) | seat: fenwick | head: npc:baron-tove [T0000]
+=== NPCS.md
+# NPCS
+## npc:duke-aldric  [T0000]
+identity: Duke Aldric Varn, 54, lord of Greyhold, house:varn
+look: iron-grey beard, heavy fur mantle, signet ring
+faction: house:varn
+
+## npc:mira  [T0000]
+identity: Mira Holt, 30, former Renn courier, now Varn scout
+
+## Mira: notes [T0003]
+Appearance: red scarf, freckles.
+=== STATE.md
+| field | value |
+|---|---|
+| save_revision | 2 |
+| position | location=loc:tower-007, posture=standing just inside the entry chamber |
+=== KNOWLEDGE.md
+| owner | content | class | turn |
+|---|---|---|---|
+| npc:mira | The raven over tower:007 is an omen. | actor-known | T0001 |
+| @protagonist | The raven over tower:007 is an omen. | character-known | T0002 |
+| @protagonist | Read draft A-2149-0302: the fee is "zero"; an Übergang, a café	tab and C:\vault. | character-known | T0002 |
+| @protagonist | The vault key is hidden in tower:012. | gm-secret | T0002 |
+=== RELATIONSHIPS.md
+# RELATIONSHIPS
+
+## Directed social edges
+| source | target | trust | respect | affection | turn |
+|---|---|---|---|---|---|
+| @protagonist | npc:mira | 0.64 |  | 0 | T0001 |
+
+## Event ledger
+| from | to | event_id | interaction_or_change | class | turn |
+|---|---|---|---|---|---|
+| npc:mira | @protagonist | bond:first-meeting | She said "stay" — naïve café talk, C:\vault | actor-known | T0002 |
+
+## Ties
+| subject | object | type:strength |
+|---|---|---|
+| npc:mira | npc:duke-aldric | [material:med] |
+| npc:duke-aldric | npc:mira |  |
+=== THREADS.md
+| id | status | opened | owed / payoff | last_touched |
+|---|---|---|---|---|
+| thread:omen | open | T0001 | Learn why Mira fears Hammerfall. | T0002 |
+=== LINKS.md
+# LINKS
+
+| text | id | turn |
+|---|---|---|
+| the old crossing | loc:old-bridge | T0002 |
+| The Hooded Stranger | NPC:hooded-stranger | T0001 |
+| Mira | npc:somebody-else | T0001 |
+| a nameless thing | nope | T0001 |
+=== TURNS/T0003.md
+# T0003
+
+Mira crossed the old crossing behind the hooded stranger.
+=== TURNS/T0001.md
+# T0001
+
+## Envelope
+position: location=loc:tankard
+
+Mira met @protagonist under Hammerfall at 06:12. A raven watched.
+=== TURNS/T0002.md crlf
+# T0002
+
+The Duke read the draft in loc:tankard, then left for tower:012.

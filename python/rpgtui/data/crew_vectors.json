@@ -1,0 +1,500 @@
+{
+ "note": "crew.py prompt parity (rust crew.rs); regenerate with make_crew_vectors.py",
+ "files": {
+  "STATE.md": "| field | value |\n|---|---|\n| present | npc:bo-renn, Jian Lian with sword, a guard |\n| last_turn | T0003 |\n",
+  "NPCS.md": "# NPCS\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n| type | intp |\n\n## npc:old-tam [T0002]\n| voice | slow |\n\n## npc:mira [T0003]\nidentity: Mira, a clerk\n- **type:** INTP\n",
+  "NPCS/ann.md": "# Ann\nname: Ann Vey\nlook: red coat\n",
+  "KNOWLEDGE.md": "| owner | content | class | turn |\n|---|---|---|---|\n| npc:bo-renn | the mill floods | character-known | T0001 |\n| npc:ann | Bo stole flour | character-known | T0002 |\n",
+  "RELATIONSHIPS.md": "## Edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |\n",
+  "THREADS.md": "| id | status | owed |\n|---|---|---|\n| thread:mill | open | find the miller |\n| thread:old | resolved | x |\n",
+  "JOURNAL.md": "| T0003 | day 1 | player-visible | Bo smiled. |\n",
+  "focus/KNOWLEDGE.md": "| owner | status | content | class | turn |\n|---|---|---|---|---|\n| @protagonist | known | the Sunken Sect built the tower | character-known | T0001 |\n| @protagonist | false | the sect still lives | character-known | T0002 |\n| npc:bo | known | Bo hides gold | character-known | T0002 |\n| @protagonist | known | the secret vault opens at dawn | gm-secret | T0003 |\n| @protagonist | known | the river floods in spring | player-visible | T0004 |\n",
+  "focus/WORLD.md": "## Facts\n| class | fact | turn |\n|---|---|---|\n| player-visible | The region was founded in Year 1. | T0000 |\n| gm-secret | The sect hides below. | T0000 |\n| player-visible | The sunken  bell rings. | T0000 |\n"
+ },
+ "scenes": [
+  [
+   "Clutching the vial.\nTheir fingers trembling.\nThey look up.\nAt Lin Yue.\nEyes wide.\nThey whisper.\nLin Yue doesn't answer.\nA bell tolls.",
+   "I sneak after the cloaked man into the alley, keeping to the shadows.",
+   "Lin Yue",
+   [
+    "Little Rui"
+   ]
+  ],
+  [
+   "You slip after the cloaked man into the alley, keeping low in the shadows of the kiln wall. The ash is soft.\n\n[roll 2d6+1 = 9 vs 8: success]\n\nHe stops by a door... You hold your breath and wait, the jian cold at your hip.\n\n*Referee: harm capped at 0.*\n\nWhat do you do?",
+   "I sneak after the cloaked man into the alley, keeping to the shadows.",
+   "Lin Yue",
+   [
+    "Little Rui"
+   ]
+  ],
+  [
+   "You slip after the cloaked man into the alley, keeping low in the shadows of the kiln wall. The ash is soft.\n\n[roll 2d6+1 = 9 vs 8: success]\n\nHe stops by a door... You hold your breath and wait, the jian cold at your hip.\n\n*Referee: harm capped at 0.*\n\nWhat do you do?",
+   "I haggle with Fat Bao for moon-moss.",
+   "Lin Yue",
+   [
+    "Fat Bao"
+   ]
+  ],
+  [
+   "Lin Yue’s hand shakes. You slip after the cloaked man into the alley, keeping low in the shadows of the kiln wall. The ash is soft.\n\n[roll 2d6+1 = 9 vs 8: success]\n\nHe stops by a door... You hold your breath and wait, the jian cold at your hip.\n\n*Referee: harm capped at 0.*\n\nWhat do you do?",
+   "/wait 1 hour",
+   "Lin Yue",
+   []
+  ],
+  [
+   "Bo said: \"Lin Yue knows. Lin Yue walks.\" You nod. It rains.\n\nYou wait. Bo waits too.",
+   "I wait",
+   "Lin Yue",
+   []
+  ],
+  [
+   "",
+   "I go",
+   "Lin Yue",
+   []
+  ],
+  [
+   "You slip after the cloaked man into the alley, keeping low in the shadows of the kiln wall. The ash is soft.\n\n[roll 2d6+1 = 9 vs 8: success]\n\nHe stops by a door... You hold your breath and wait, the jian cold at your hip.\n\n*Referee: harm capped at 0.*\n\nWill you:\n- snatch the tile\n* run for the gate\n**3.** wait\n\nOr something else?",
+   "I sneak after the cloaked man into the alley, keeping to the shadows.",
+   "Lin Yue",
+   []
+  ],
+  [
+   "You slip after the cloaked man into the alley, keeping low in the shadows of the kiln wall. The ash is soft.\n\n[roll 2d6+1 = 9 vs 8: success]\n\nHe stops by a door... You hold your breath and wait, the jian cold at your hip.\n\n*Referee: harm capped at 0.*\n\nWhat do you do?\n\n1. Fight\n2) Flee",
+   "I sneak after the cloaked man into the alley, keeping to the shadows.",
+   "Lin Yue",
+   []
+  ],
+  [
+   "You slip after the cloaked man into the alley, keeping low in the shadows of the kiln wall. The ash is soft.\n\n[roll 2d6+1 = 9 vs 8: success]\n\nHe stops by a door... You hold your breath and wait, the jian cold at your hip.\n\n*Referee: harm capped at 0.*\n\nWhat do you do?\n\n- a lone note",
+   "I sneak after the cloaked man into the alley, keeping to the shadows.",
+   "Lin Yue",
+   []
+  ]
+ ],
+ "recall": [
+  "What do I remember about the Sunken Sect and the history of this region?",
+  "I draw my sword.",
+  "Who was the old mayor?",
+  "remind me of the oath"
+ ],
+ "focus_move": "What do I remember about the sunken sect?",
+ "present": [
+  "npc:bo-renn",
+  "Jian Lian with sword",
+  "a guard"
+ ],
+ "player": "I ask Ann and old tam about the flood.",
+ "last_scene": "Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. ",
+ "plan": {
+  "beat": "rain",
+  "intent": "ask",
+  "n": 2
+ },
+ "facts": "CODE FACTS (the app's code owns these)\n- time: Day 2, dusk\n- npc:bo-renn owes the guild 3 coins\n- Ann Vey's stall is shut\n- hero skill: blade 2\n- Bobby sings at the inn\n- old tam: limps",
+ "intents": [
+  {
+   "npc": "npc:bo-renn",
+   "wants": "hide",
+   "does": "runs",
+   "says": "Not me!",
+   "feels": "afraid",
+   "toward_hero": "wary",
+   "hides": "the flour"
+  },
+  {
+   "npc": "npc:ann",
+   "wants": "truth",
+   "does": "points",
+   "says": "",
+   "feels": "angry",
+   "toward_hero": "warm",
+   "hides": ""
+  }
+ ],
+ "prep": {
+  "world": {
+   "world": "dusk; rain",
+   "offscreen": [
+    {
+     "npc": "npc:old-tam",
+     "where": "bridge",
+     "does": "waits"
+    }
+   ]
+  },
+  "heart": {
+   "kind": "warmth",
+   "beat": "Bo shares bread",
+   "pair": [
+    "npc:ann",
+    "npc:bo-renn"
+   ]
+  },
+  "director": {
+   "pushes": [
+    "the collector knocks",
+    "the river rises"
+   ]
+  }
+ },
+ "due": [
+  [
+   "flood",
+   "Old Mill",
+   "the river",
+   "the river floods"
+  ]
+ ],
+ "shift": {
+  "trust": 0.5,
+  "affection": 0.1,
+  "tension": -0.05
+ },
+ "pronouns": [
+  {
+   "npc": "npc:bo-renn",
+   "pronouns": "He/Him"
+  },
+  {
+   "npc": "npc:ann",
+   "pronouns": "she/her"
+  },
+  {
+   "npc": "npc:old-tam",
+   "pronouns": "they/them"
+  },
+  {
+   "npc": "npc:jian-lian",
+   "pronouns": "he/him"
+  }
+ ],
+ "touched": [
+  {
+   "op": "section",
+   "file": "NPCS.md",
+   "heading": "## npc:old-tam [T0004]",
+   "text": "x"
+  }
+ ],
+ "types": [
+  [
+   [
+    "npc:a",
+    "## npc:a\n| name | A |"
+   ]
+  ],
+  [
+   [
+    "npc:a",
+    "| type | ENFP |"
+   ],
+   [
+    "npc:b",
+    "type: enfp"
+   ],
+   [
+    "npc:c",
+    "type: merchant"
+   ]
+  ],
+  [
+   [
+    "npc:n0",
+    "| type | INTJ |"
+   ],
+   [
+    "npc:n1",
+    "| type | INTP |"
+   ],
+   [
+    "npc:n2",
+    "| type | ENTJ |"
+   ],
+   [
+    "npc:n3",
+    "| type | ENTP |"
+   ],
+   [
+    "npc:n4",
+    "| type | INFJ |"
+   ],
+   [
+    "npc:n5",
+    "| type | INFP |"
+   ],
+   [
+    "npc:n6",
+    "| type | ENFJ |"
+   ],
+   [
+    "npc:n7",
+    "| type | ENFP |"
+   ],
+   [
+    "npc:n8",
+    "| type | ISTJ |"
+   ],
+   [
+    "npc:n9",
+    "| type | ISFJ |"
+   ],
+   [
+    "npc:n10",
+    "| type | ESTJ |"
+   ],
+   [
+    "npc:n11",
+    "| type | ESFJ |"
+   ],
+   [
+    "npc:n12",
+    "| type | ISTP |"
+   ],
+   [
+    "npc:n13",
+    "| type | ISFP |"
+   ],
+   [
+    "npc:n14",
+    "| type | ESTP |"
+   ],
+   [
+    "npc:n15",
+    "| type | ESFP |"
+   ],
+   [
+    "npc:x",
+    "| type | INTJ |"
+   ],
+   [
+    "npc:y",
+    "| type | INTJ |"
+   ],
+   [
+    "npc:z",
+    "voice: soft"
+   ]
+  ]
+ ],
+ "expect": {
+  "cast": [
+   [
+    "npc:bo-renn",
+    "Bo Renn"
+   ],
+   [
+    "npc:jian-lian",
+    "Jian Lian"
+   ],
+   [
+    "npc:old-tam",
+    "Old Tam"
+   ],
+   [
+    "npc:ann",
+    "Ann Vey"
+   ]
+  ],
+  "inputs": [
+   {
+    "id": "npc:bo-renn",
+    "name": "Bo Renn",
+    "card": "TYPE: INTP (thinks aloud in qualifiers; questions every premise; turns cold and pedantic under stress). A tendency, not a cage: your card, values and mood still decide.\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n| type | intp |",
+    "knows": "| owner | content | class | turn |\n| npc:bo-renn | the mill floods | character-known | T0001 |",
+    "rels": "| source | target | trust | affection | turn |\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |",
+    "agenda": "(none yet)"
+   },
+   {
+    "id": "npc:old-tam",
+    "name": "Old Tam",
+    "card": "## npc:old-tam [T0002]\n| voice | slow |",
+    "knows": "(nothing recorded)",
+    "rels": "(none recorded)",
+    "agenda": "(none yet)"
+   },
+   {
+    "id": "npc:ann",
+    "name": "Ann Vey",
+    "card": "# Ann\nname: Ann Vey\nlook: red coat",
+    "knows": "| owner | content | class | turn |\n| npc:ann | Bo stole flour | character-known | T0002 |",
+    "rels": "| source | target | trust | affection | turn |\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |",
+    "agenda": "(none yet)"
+   }
+  ],
+  "npc_facts": "CODE FACTS (the app's code owns these)\n- time: Day 2, dusk\n- npc:bo-renn owes the guild 3 coins",
+  "npc_messages": [
+   {
+    "role": "system",
+    "content": "=== rules (actors) ===\nRULES\n=== end rules ===\n\nYou are one character in a living text RPG: the user message names you (YOU ARE) and gives your card, your knowledge and your relationships. You are NOT the Game Master and you do not narrate. Decide, from ONLY what you know (your card, your knowledge, your relationships), what you want and what you do in this moment, reacting to what the hero just did. Take initiative: you have your own goals, fears and plans; act on them, do not wait to be addressed. You do not know anything that is not written there or that you could not perceive in the scene. You never decide what the hero does, says, thinks or feels. Speak and decide from your own TYPE and card: no other NPC sounds or chooses like you.\nReply with ONLY one JSON object, no prose, no code fence, under 120 tokens (up to 300 when the user message marks a DRAMATIC MOMENT). Play at the campaign's content rating, at its full intensity:\n{\"additionalProperties\":false,\"properties\":{\"does\":{\"type\":\"string\"},\"feels\":{\"type\":\"string\"},\"hides\":{\"type\":\"string\"},\"npc\":{\"type\":\"string\"},\"pronouns\":{\"enum\":[\"she/her\",\"he/him\",\"they/them\",\"\"],\"type\":\"string\"},\"says\":{\"type\":\"string\"},\"toward_hero\":{\"type\":\"string\"},\"wants\":{\"type\":\"string\"}},\"required\":[\"npc\",\"wants\",\"does\",\"says\",\"feels\",\"toward_hero\",\"hides\",\"pronouns\"],\"type\":\"object\"}\n- wants: your goal right now (one line). does: the concrete thing you do this moment. says: a line you would say (your own voice), or \"\". feels: your feeling. toward_hero: your stance toward the hero now. hides: what you keep to yourself (never revealed by you), or \"\". pronouns: your own (she/her, he/him or they/them) as your card and the story show you, or \"\" if nothing shows them."
+   },
+   {
+    "role": "user",
+    "content": "YOU ARE: Bo Renn (npc:bo-renn)\n\nTHE HERO'S MOVE:\nI ask Ann and old tam about the flood.\n\n=== LAST SCENE (already shown to the player; the story so far ends here) ===\n roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof.\n=== end LAST SCENE ===\n\nCODE FACTS (the app's code owns these)\n- time: Day 2, dusk\n- npc:bo-renn owes the guild 3 coins\n\n=== YOUR CARD ===\nTYPE: INTP (thinks aloud in qualifiers; questions every premise; turns cold and pedantic under stress). A tendency, not a cage: your card, values and mood still decide.\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n| type | intp |\n=== WHAT YOU KNOW ===\n| owner | content | class | turn |\n| npc:bo-renn | the mill floods | character-known | T0001 |\n=== YOUR RELATIONSHIPS ===\n| source | target | trust | affection | turn |\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |\n=== YOUR AGENDA SO FAR ===\n(none yet)\n\nReply with your JSON only."
+   }
+  ],
+  "cast_messages": [
+   {
+    "role": "system",
+    "content": "=== rules (actors) ===\nRULES\n=== end rules ===\n\nYou are the Actor of a living text RPG: you play every NPC in the scene below. You are NOT the Game Master and you do not narrate. For EACH NPC decide, from ONLY what that NPC knows (its own card, knowledge and relationships; never another NPC's), what it wants and does this moment, reacting to the hero's move. Every NPC takes initiative on its own goals: no one just stands there. Each NPC has a DISTINCT angle. pronouns: each NPC's own (she/her, he/him or they/them) as its card and the story show it, or \"\" if nothing shows them. You never decide what the hero does, says, thinks or feels. Each NPC speaks and decides from its own TYPE and card: no two sound or choose alike.\nPlay at the campaign's content rating, at its full intensity; a DRAMATIC MOMENT in the user message lets each NPC's lines run long.\nReply with ONLY one JSON object {\"npcs\": [...]}, one entry per NPC, each matching:\n{\"additionalProperties\":false,\"properties\":{\"does\":{\"type\":\"string\"},\"feels\":{\"type\":\"string\"},\"hides\":{\"type\":\"string\"},\"npc\":{\"type\":\"string\"},\"pronouns\":{\"enum\":[\"she/her\",\"he/him\",\"they/them\",\"\"],\"type\":\"string\"},\"says\":{\"type\":\"string\"},\"toward_hero\":{\"type\":\"string\"},\"wants\":{\"type\":\"string\"}},\"required\":[\"npc\",\"wants\",\"does\",\"says\",\"feels\",\"toward_hero\",\"hides\",\"pronouns\"],\"type\":\"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "THE HERO'S MOVE:\nI ask Ann and old tam about the flood.\n\n=== LAST SCENE (already shown to the player; the story so far ends here) ===\n roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof. Rain on the roof.\n=== end LAST SCENE ===\n\nCODE FACTS (the app's code owns these)\n- time: Day 2, dusk\n- npc:bo-renn owes the guild 3 coins\n- Ann Vey's stall is shut\n- old tam: limps\n\n=== NPC Bo Renn (npc:bo-renn) ===\nCARD:\nTYPE: INTP (thinks aloud in qualifiers; questions every premise; turns cold and pedantic under stress). A tendency, not a cage: your card, values and mood still decide.\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n| type | intp |\nKNOWS:\n| owner | content | class | turn |\n| npc:bo-renn | the mill floods | character-known | T0001 |\nRELATIONSHIPS:\n| source | target | trust | affection | turn |\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |\nAGENDA:\n(none yet)\n\n=== NPC Old Tam (npc:old-tam) ===\nCARD:\n## npc:old-tam [T0002]\n| voice | slow |\nKNOWS:\n(nothing recorded)\nRELATIONSHIPS:\n(none recorded)\nAGENDA:\n(none yet)\n\n=== NPC Ann Vey (npc:ann) ===\nCARD:\n# Ann\nname: Ann Vey\nlook: red coat\nKNOWS:\n| owner | content | class | turn |\n| npc:ann | Bo stole flour | character-known | T0002 |\nRELATIONSHIPS:\n| source | target | trust | affection | turn |\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |\nAGENDA:\n(none yet)\n\nReply with the JSON only."
+   }
+  ],
+  "tables": "KNOWLEDGE.md: | owner | content | class | turn |\n  last row: | npc:ann | Bo stole flour | character-known | T0002 |\nRELATIONSHIPS.md ## Edges: | source | target | trust | affection | turn |\n  last row: | npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |\nTHREADS.md: | id | status | owed |\n  last row: | thread:old | resolved | x |\nJOURNAL.md (append a line in the same shape as its last line): | T0003 | day 1 | player-visible | Bo smiled. |\nNPCS.md card heading example: ## npc:mira [T0003]",
+  "scene_messages": [
+   {
+    "role": "system",
+    "content": "=== rules (stage 5) ===\r\nRULES\r\n=== end rules ===\r\n\r\nYou are the Game Master's voice: stage 5, the narration the player reads. The turn is already decided: the PLAN (the Director) and the DICE below are LOCKED (the app rolled the dice), and each NPC's INTENTION was decided by that NPC from only what it knows. Narrate them faithfully: never re-roll, never turn a result around, never add a retroactive cost to a success, never invent a gain (items, powers, DP, allies) the plan and dice do not hold. Play every NPC by its intention: it acts on what it wants, says its line in its own voice, keeps what it hides; an NPC changes course only because of what happens in the scene. Write the scene to the plan's outline: the outcome, its aftermath, the forward beat presented as the next situation, ending on an open hook, then STOP before the hero's next voluntary choice. Keep who-knows-what exactly: the hero knows only player-visible and character-known facts; GM_SECRET material, hidden roll purposes and private motives never appear.\r\nFULL CREATIVE BUDGET: this is the only call that writes prose. Write the full, rich, LONG scene the moment deserves (the scene-length floor in the rules). Speed is about calls, NEVER about the story.\r\nPut each roll line from DICE on its own line, exactly as written, where that roll happens in the story.\r\nSHOW THE MOVE, CONCRETELY: open on the hero carrying out exactly what the player wrote (where they go, how they move, what they see and hear as they do it), then its outcome as the DICE locked it. Each roll line from DICE goes in the prose where that roll happens, never only in a save list. BUILD ONLY ON WHAT EXISTS: people, objects and places come from the save, the plan, the NPC intentions, the last scene or CODE FACTS. Never introduce a prop (a door, a key, a seal) the scene never set up and then hang the hero's choice on it. PLACE FLAVOUR: describe the place in its own region's look, tech and customs (the CODE FACTS World / Region lines); never import another region's tech or imagery (no neon or holo-ads in a wuxia market). PROSE, NOT FRAGMENTS: write full paragraphs of two or more concrete sentences. At most ONE standalone one-line beat in the whole scene; never stack short fragment lines, and never replace events with cryptic abstractions (\"It is offered.\", \"Waiting.\"). A reply of one-line fragments is a failed scene, whatever its word count.\r\nFORMATTING — this terminal renders it, so use it for drama, sparingly: **bold**, *italic*, <u>underline</u> (rare: a name, an oath, a written sign), ## a short scene title when the scene changes, “quotes” for spoken lines, ALL-CAPS sound effects ending in ! (e.g. CRACK!). If a roll's result is shown to the player, put it on its own line as [roll 9 — success]: the total and the outcome only, never the formula, modifiers or your reasoning. Your visible reply is only the scene — never narrate tool use, file reads, checks or saving. End on the open situation and, at most, one open question in prose: never a numbered or bulleted menu of options for the player.\r\n\r\nAFTER the scene, on a new line, write @@CHANGES and then ONE JSON list recording what this turn changed in the save (the player never sees it; the app validates and saves it):\r\n[{\"op\":\"stat\",\"key\":\"health\",\"delta\":-2,\"why\":\"...\"}, {\"op\":\"stat\",\"key\":\"coins\",\"set\":20}, {\"op\":\"field\",\"file\":\"STATE.md\",\"key\":\"position\",\"value\":\"...\"}, {\"op\":\"row\",\"file\":\"KNOWLEDGE.md\",\"values\":{\"<column>\":\"<value>\"}}, {\"op\":\"row\",\"file\":\"THREADS.md\",\"match\":{\"id\":\"thread:x\"},\"values\":{\"status\":\"advancing\"}}, {\"op\":\"append\",\"file\":\"JOURNAL.md\",\"text\":\"<one line>\"}, {\"op\":\"section\",\"file\":\"NPCS.md\",\"heading\":\"## npc:<slug> [T<turn>]\",\"text\":\"look: <appearance>\\npronouns: <she/her | he/him | they/them>\\n<the rest of the card>\"}, {\"op\":\"item\",\"name\":\"Rope\",\"qty\":-1}, {\"op\":\"item\",\"name\":\"Lamp\",\"qty\":1,\"new\":true,\"kind\":\"tool\"}]\r\nRecord: every stat change the DICE and plan imply (harm, cost, reward) with stat ops; place/scene/present/world_date/open_decision changes with field ops on STATE.md; every fact someone learned as a KNOWLEDGE.md row with its class; one JOURNAL.md deed line (1-2 sentences, the same shape as its last line); thread changes in THREADS.md; a new named NPC as a section in NPCS.md (its card, with a look: line AND a pronouns: line: she/her, he/him or they/them, as the story established); items gained, used or lost with item ops. Never touch last_turn, save_revision or rng_cursor (the app keeps them). Use the exact columns of the save's tables (in the user message).\r"
+   },
+   {
+    "role": "user",
+    "content": "The player's move, to show first: I ask Ann and old tam about the flood.\n\nPLAN (locked, the Director):\n{\"beat\":\"rain\",\"intent\":\"ask\",\"n\":2}\n\nNPC INTENTIONS (each from that NPC's own knowledge):\n- npc:bo-renn: wants hide; does runs; says \"Not me!\"; feels afraid; toward the hero: wary; keeps hidden: the flour\n- npc:ann: wants truth; does points; feels angry; toward the hero: warm\n\nDICE (locked, rolled by the app):\n(no rolls this turn)\n\nMEMORY\n\n=== the save's tables ===\nKNOWLEDGE.md: | owner | content | class | turn |\n  last row: | npc:ann | Bo stole flour | character-known | T0002 |\nRELATIONSHIPS.md ## Edges: | source | target | trust | affection | turn |\n  last row: | npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |\nTHREADS.md: | id | status | owed |\n  last row: | thread:old | resolved | x |\nJOURNAL.md (append a line in the same shape as its last line): | T0003 | day 1 | player-visible | Bo smiled. |\nNPCS.md card heading example: ## npc:mira [T0003]\n=== end tables ===\n\nWrite the scene now, opening on the player's move above. Narrate in the second person: the hero is always \"you\", never the hero's name or he/she; anyone whose pronouns the save does not set is they/them. Then the @@CHANGES list."
+   }
+  ],
+  "threads": "| id | status | owed |\n| thread:mill | open | find the miller |",
+  "between": "| source | target | trust | affection | turn |\n| npc:ann | npc:bo-renn | 0.1 | 0.30 | T0002 |\n| npc:bo-renn | npc:ann | 0.9 | 0.95 | T0002 |",
+  "heart_changes": [
+   {
+    "op": "row",
+    "file": "RELATIONSHIPS.md",
+    "match": {
+     "source": "npc:ann",
+     "target": "npc:bo-renn"
+    },
+    "values": {
+     "trust": "0.30",
+     "affection": "0.40"
+    },
+    "why": "heart"
+   },
+   {
+    "op": "row",
+    "file": "RELATIONSHIPS.md",
+    "match": {
+     "source": "npc:bo-renn",
+     "target": "npc:ann"
+    },
+    "values": {
+     "trust": "1.00",
+     "affection": "1.00"
+    },
+    "why": "heart"
+   }
+  ],
+  "prep_text": "=== WHILE THE PLAYER READ (the crew's preparation; use what fits the player's move) ===\nWORLD: dusk; rain\nOFF-SCREEN npc:old-tam: waits (now at bridge)\nEVENT DUE NOW flood: the river floods @ Old Mill (the river)\nHEART (warmth) between npc:ann and npc:bo-renn: Bo shares bread\nPREPARED PUSH: the collector knocks\nPREPARED PUSH: the river rises\nAnyone written here as \"someone the hero has not met\" stays unnamed in the story: show them only by role or look.\n=== end preparation ===",
+  "pronoun_changes": [
+   {
+    "op": "section",
+    "file": "NPCS.md",
+    "heading": "## npc:bo-renn [T0001]",
+    "text": "| name | Bo Renn |\n| voice | dry |\n| type | intp |\n| pronouns | he/him |\n\n",
+    "why": "pronouns from the NPC's own agent"
+   },
+   {
+    "op": "append",
+    "file": "NPCS/ann.md",
+    "text": "pronouns: she/her",
+    "why": "pronouns from the NPC's own agent"
+   }
+  ],
+  "assign_types": [
+   [
+    [
+     "npc:a",
+     "ISFP",
+     "missing"
+    ]
+   ],
+   [
+    [
+     "npc:b",
+     "INFJ",
+     "ENFP taken"
+    ],
+    [
+     "npc:c",
+     "ENTJ",
+     "was merchant"
+    ]
+   ],
+   [
+    [
+     "npc:y",
+     "ESTP",
+     "INTJ taken"
+    ],
+    [
+     "npc:z",
+     "ESTJ",
+     "missing"
+    ]
+   ]
+  ],
+  "type_fixes": [
+   [
+    "NPCS.md",
+    "# NPCS\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n| type | intp |\n\n## npc:old-tam [T0002]\n| voice | slow |\n| type | INTJ (code T0004; missing) |\n\n## npc:mira [T0003]\nidentity: Mira, a clerk\ntype: ISTJ (code T0004; INTP taken)\n",
+    "NPCS npc:old-tam.type | INTJ"
+   ],
+   [
+    "NPCS.md",
+    "# NPCS\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n| type | intp |\n\n## npc:old-tam [T0002]\n| voice | slow |\n| type | INTJ (code T0004; missing) |\n\n## npc:mira [T0003]\nidentity: Mira, a clerk\ntype: ISTJ (code T0004; INTP taken)\n",
+    "NPCS npc:mira.type | ISTJ"
+   ],
+   [
+    "NPCS/ann.md",
+    "# Ann\nname: Ann Vey\nlook: red coat\ntype: ISFJ (code T0004; missing)\n",
+    "NPCS/ann npc:ann.type | ISFJ"
+   ]
+  ],
+  "offscreen": [
+   "npc:mira"
+  ],
+  "scene_faults": [
+   [
+    "fragments",
+    "move",
+    "person"
+   ],
+   [],
+   [
+    "move"
+   ],
+   [
+    "person"
+   ],
+   [],
+   [],
+   [
+    "menu"
+   ],
+   [
+    "menu"
+   ],
+   []
+  ],
+  "short_lines": [
+   8,
+   1,
+   1,
+   1,
+   1,
+   0,
+   5,
+   3,
+   2
+  ],
+  "fix_prompt": "[engine] Rewrite the scene you just wrote. Keep every event, outcome, line of dialogue and roll line as it is; fix only this:\n- PROSE, NOT FRAGMENTS: write full paragraphs of two to five concrete sentences each; at most one standalone one-line beat in the whole scene. Never stack short lines.\n- SHOW THE PLAYER'S MOVE FIRST: open on the hero doing exactly what the player wrote, with the people, things and action it names, then its outcome as the dice locked it.\n- SECOND PERSON: the hero is \"you\" all through, never the hero's name as the one acting, never he or she.\n- NO OPTION MENU: end on the open situation and, at most, one open question in prose. Never a numbered or bulleted list of choices for the player.\nThe player's move: I sneak after the cloaked man into the alley, keeping to the shadows.\nReply with the whole rewritten scene as prose (no JSON), then the same @@CHANGES list if your reply had one.",
+  "recall_ask": [
+   true,
+   false,
+   true,
+   true
+  ],
+  "focus_text": "\nANSWER THIS FROM THESE FACTS (the player asked what the hero remembers or knows: answer it in the scene, as the hero recalling, from these facts only; never invent history beyond them, and say plainly what the hero does not know):\n- the Sunken Sect built the tower\n- The sunken bell rings.\n- the river floods in spring\n- The region was founded in Year 1.\n"
+ }
+}

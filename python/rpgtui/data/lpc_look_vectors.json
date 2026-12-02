@@ -1,0 +1,1103 @@
+{
+ "desc": {
+  "red_samurai": {
+   "lpc": true,
+   "body_type": "female",
+   "parts": [
+    {
+     "item": "body",
+     "color": "lpcr.tawny"
+    },
+    {
+     "item": "heads_human_female",
+     "color": "lpcr.tawny",
+     "colors": {
+      "eyes": "blue"
+     }
+    },
+    {
+     "item": "hair_xlong",
+     "color": "red"
+    },
+    {
+     "item": "feet_shoes_ghillies",
+     "color": "gray"
+    },
+    {
+     "item": "legs_skirts_plain",
+     "color": "slate"
+    },
+    {
+     "item": "torso_clothes_tunic_sara",
+     "variant": "charcoal"
+    },
+    {
+     "item": "torso_armour_plate",
+     "color": "all.lpcr.black"
+    },
+    {
+     "item": "cape_tattered",
+     "color": "red"
+    },
+    {
+     "item": "weapon_sword_katana",
+     "variant": "katana"
+    }
+   ],
+   "why": {
+    "body": "seed",
+    "head": "seed",
+    "hair": "npc",
+    "feet": "seed",
+    "legs": "seed",
+    "torso": "seed",
+    "outer": "npc",
+    "cape": "npc",
+    "weapon": "npc"
+   },
+   "g": "f",
+   "age": "adult",
+   "species": "human",
+   "seed": 845707460
+  },
+  "old_wizard": {
+   "lpc": true,
+   "body_type": "male",
+   "parts": [
+    {
+     "item": "body",
+     "color": "lpcr.tawny"
+    },
+    {
+     "item": "heads_human_male_elderly",
+     "color": "lpcr.tawny",
+     "colors": {
+      "eyes": "blue"
+     }
+    },
+    {
+     "item": "beards_winter",
+     "color": "white"
+    },
+    {
+     "item": "hair_page",
+     "color": "gray"
+    },
+    {
+     "item": "feet_shoes_ghillies",
+     "color": "brown"
+    },
+    {
+     "item": "legs_pants",
+     "color": "blue"
+    },
+    {
+     "item": "torso_clothes_longsleeve2",
+     "color": "blue"
+    },
+    {
+     "item": "hat_magic_wizard",
+     "variant": "blue"
+    },
+    {
+     "item": "weapon_magic_s",
+     "variant": "silver"
+    }
+   ],
+   "why": {
+    "body": "seed",
+    "head": "seed",
+    "beard": "npc",
+    "hair": "seed",
+    "feet": "seed",
+    "legs": "seed",
+    "torso": "npc",
+    "hat": "npc",
+    "weapon": "npc"
+   },
+   "g": "m",
+   "age": "elder",
+   "species": "human",
+   "seed": 845707460
+  },
+  "rogue": {
+   "lpc": true,
+   "body_type": "male",
+   "parts": [
+    {
+     "item": "body",
+     "color": "lpcr.tawny"
+    },
+    {
+     "item": "heads_human_male_gaunt",
+     "color": "lpcr.tawny",
+     "colors": {
+      "eyes": "blue"
+     }
+    },
+    {
+     "item": "hair_parted_side_bangs2",
+     "color": "black"
+    },
+    {
+     "item": "feet_boots_revised",
+     "color": "brown"
+    },
+    {
+     "item": "legs_pants",
+     "color": "black"
+    },
+    {
+     "item": "torso_clothes_shortsleeve",
+     "color": "black"
+    },
+    {
+     "item": "torso_armour_leather",
+     "color": "charcoal"
+    },
+    {
+     "item": "hat_hood_cloth",
+     "color": "charcoal"
+    },
+    {
+     "item": "weapon_sword_dagger",
+     "variant": "dagger"
+    }
+   ],
+   "why": {
+    "body": "seed",
+    "head": "seed",
+    "hair": "npc",
+    "feet": "npc",
+    "legs": "seed",
+    "torso": "seed",
+    "outer": "npc",
+    "hat": "npc",
+    "weapon": "npc"
+   },
+   "g": "m",
+   "age": "adult",
+   "species": "human",
+   "seed": 845707460
+  }
+ },
+ "items": [
+  {
+   "in": {
+    "name": "Arming Sword",
+    "kind": "weapon",
+    "grade": "common"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_arming",
+    "iron"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_arming",
+    "iron"
+   ]
+  },
+  {
+   "in": {
+    "name": "Arming Sword",
+    "kind": "weapon",
+    "grade": "fine"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_arming",
+    "steel"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_arming",
+    "steel"
+   ]
+  },
+  {
+   "in": {
+    "name": "Arming Sword",
+    "kind": "weapon",
+    "grade": "masterwork"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_arming",
+    "silver"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_arming",
+    "silver"
+   ]
+  },
+  {
+   "in": {
+    "name": "Arming Sword",
+    "kind": "weapon",
+    "rarity": "epic"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_arming",
+    "gold"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_arming",
+    "gold"
+   ]
+  },
+  {
+   "in": {
+    "name": "Arming Sword",
+    "kind": "weapon",
+    "rarity": "legendary"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_glowsword",
+    "blue"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_glowsword",
+    "blue"
+   ]
+  },
+  {
+   "in": {
+    "name": "Katana",
+    "kind": "weapon",
+    "rarity": "epic"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_katana",
+    "-"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_katana",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Rapier",
+    "kind": "weapon"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_rapier",
+    "-"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_rapier",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Steel Longsword",
+    "kind": "weapon",
+    "grade": "common"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_longsword",
+    "-"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_longsword",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Hunting Spear",
+    "kind": "weapon",
+    "grade": "fine"
+   },
+   "female": [
+    "weapon",
+    "weapon_polearm_spear",
+    "steel"
+   ],
+   "male": [
+    "weapon",
+    "weapon_polearm_spear",
+    "steel"
+   ]
+  },
+  {
+   "in": {
+    "name": "Recurve Bow",
+    "kind": "weapon",
+    "rarity": "rare"
+   },
+   "female": [
+    "weapon",
+    "weapon_ranged_bow_recurve",
+    "silver"
+   ],
+   "male": [
+    "weapon",
+    "weapon_ranged_bow_recurve",
+    "silver"
+   ]
+  },
+  {
+   "in": {
+    "name": "Oak Staff",
+    "kind": "weapon"
+   },
+   "female": [
+    "weapon",
+    "weapon_magic_simple",
+    "-"
+   ],
+   "male": [
+    "weapon",
+    "weapon_magic_simple",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "War Axe",
+    "kind": "weapon",
+    "upgrade": 2
+   },
+   "female": [
+    "weapon",
+    "weapon_blunt_waraxe",
+    "-"
+   ],
+   "male": [
+    "weapon",
+    "weapon_blunt_waraxe",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Kite Shield",
+    "kind": "shield"
+   },
+   "female": [
+    "shield",
+    "shield_kite",
+    "-"
+   ],
+   "male": [
+    "shield",
+    "shield_kite",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Moon Blade",
+    "kind": "weapon",
+    "rarity": "legendary"
+   },
+   "female": [
+    "weapon",
+    "weapon_sword_glowsword",
+    "blue"
+   ],
+   "male": [
+    "weapon",
+    "weapon_sword_glowsword",
+    "blue"
+   ]
+  },
+  {
+   "in": {
+    "name": "Leather Armour",
+    "kind": "armor",
+    "grade": "fine"
+   },
+   "female": [
+    "outer",
+    "torso_armour_leather",
+    "leather"
+   ],
+   "male": [
+    "outer",
+    "torso_armour_leather",
+    "leather"
+   ]
+  },
+  {
+   "in": {
+    "name": "Plate Armour",
+    "kind": "armor",
+    "rarity": "epic"
+   },
+   "female": [
+    "outer",
+    "torso_armour_plate",
+    "gold"
+   ],
+   "male": [
+    "outer",
+    "torso_armour_plate",
+    "gold"
+   ]
+  },
+  {
+   "in": {
+    "name": "Legion Armour",
+    "kind": "armor"
+   },
+   "female": [
+    "outer",
+    "torso_armour_legion",
+    "iron"
+   ],
+   "male": [
+    "outer",
+    "torso_armour_legion",
+    "iron"
+   ]
+  },
+  {
+   "in": {
+    "name": "Iron Helm",
+    "kind": "armor"
+   },
+   "female": [
+    "hat",
+    "hat_helmet_close",
+    "iron"
+   ],
+   "male": [
+    "hat",
+    "hat_helmet_close",
+    "iron"
+   ]
+  },
+  {
+   "in": {
+    "name": "Gold Necklace",
+    "kind": "trinket"
+   },
+   "female": [
+    "neck",
+    "neck_necklace",
+    "gold"
+   ],
+   "male": [
+    "neck",
+    "neck_necklace",
+    "gold"
+   ]
+  },
+  {
+   "in": {
+    "name": "Silver Ring",
+    "kind": "trinket"
+   },
+   "female": [
+    "ring",
+    "arms_hands_ring_stud",
+    "gray"
+   ],
+   "male": [
+    "ring",
+    "arms_hands_ring_stud",
+    "gray"
+   ]
+  },
+  {
+   "in": {
+    "name": "Leather Belt",
+    "kind": "outfit"
+   },
+   "female": [
+    "belt",
+    "belt_leather",
+    "leather"
+   ],
+   "male": [
+    "belt",
+    "belt_leather",
+    "leather"
+   ]
+  },
+  {
+   "in": {
+    "name": "Steel Bracers",
+    "kind": "armor"
+   },
+   "female": [
+    "arms",
+    "arms_bracers",
+    "steel"
+   ],
+   "male": [
+    "arms",
+    "arms_bracers",
+    "steel"
+   ]
+  },
+  {
+   "in": {
+    "name": "Crimson Cloak",
+    "kind": "outfit"
+   },
+   "female": [
+    "cape",
+    "cape_solid",
+    "red"
+   ],
+   "male": [
+    "cape",
+    "cape_solid",
+    "red"
+   ]
+  },
+  {
+   "in": {
+    "name": "Wizard Hat",
+    "kind": "outfit"
+   },
+   "female": [
+    "hat",
+    "hat_magic_wizard",
+    "-"
+   ],
+   "male": [
+    "hat",
+    "hat_magic_wizard",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Riding Boots",
+    "kind": "outfit"
+   },
+   "female": [
+    "feet",
+    "feet_boots_basic",
+    "-"
+   ],
+   "male": [
+    "feet",
+    "feet_boots_basic",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Wool Tunic",
+    "kind": "outfit"
+   },
+   "female": [
+    "torso",
+    "torso_clothes_tunic",
+    "-"
+   ],
+   "male": [
+    "torso",
+    "torso_clothes_longsleeve",
+    "-"
+   ]
+  },
+  {
+   "in": {
+    "name": "Healing Draught",
+    "kind": "consumable"
+   },
+   "female": [],
+   "male": []
+  }
+ ],
+ "steps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  3,
+  0,
+  0,
+  1,
+  2,
+  0,
+  1,
+  0,
+  4,
+  1,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "sections": [
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "weapons",
+  "armour",
+  "armour",
+  "armour",
+  "armour",
+  "accessories",
+  "armour",
+  "accessories",
+  "armour",
+  "clothes",
+  "clothes",
+  "clothes",
+  "clothes",
+  null
+ ],
+ "nearest": [
+  [
+   "torso_clothes_longsleeve",
+   [
+    200,
+    30,
+    40
+   ],
+   "red"
+  ],
+  [
+   "torso_armour_plate",
+   [
+    20,
+    20,
+    24
+   ],
+   "all.lpcr.black"
+  ],
+  [
+   "weapon_sword_arming",
+   [
+    230,
+    200,
+    80
+   ],
+   "gold"
+  ],
+  [
+   "hat_magic_wizard",
+   [
+    40,
+    60,
+    160
+   ],
+   "navy"
+  ],
+  [
+   "body",
+   [
+    120,
+    80,
+    50
+   ],
+   "fur_brown"
+  ],
+  [
+   "hair_long",
+   [
+    240,
+    240,
+    235
+   ],
+   "white"
+  ]
+ ],
+ "pictures": [
+  [
+   "figure_white.png",
+   "hero",
+   "",
+   "",
+   [
+    [
+     40,
+     70,
+     160
+    ],
+    [
+     52,
+     54,
+     93
+    ],
+    [
+     230,
+     180,
+     140
+    ],
+    [
+     128,
+     121,
+     151
+    ]
+   ],
+   {
+    "outer": {
+     "item": "-",
+     "color": "iron"
+    },
+    "legs": {
+     "item": "-",
+     "color": "charcoal"
+    },
+    "cape": {
+     "item": "-",
+     "color": "slate"
+    }
+   }
+  ],
+  [
+   "figure_white.png",
+   "outfit:torso",
+   "",
+   "plate armour",
+   [
+    [
+     40,
+     70,
+     160
+    ],
+    [
+     52,
+     54,
+     93
+    ],
+    [
+     230,
+     180,
+     140
+    ],
+    [
+     128,
+     121,
+     151
+    ]
+   ],
+   {
+    "outer": {
+     "item": "torso_armour_plate",
+     "color": "iron"
+    }
+   }
+  ],
+  [
+   "sword_alpha.png",
+   "weapon",
+   "Moon Blade",
+   "",
+   [
+    [
+     200,
+     205,
+     220
+    ],
+    [
+     140,
+     100,
+     40
+    ],
+    [
+     170,
+     153,
+     130
+    ]
+   ],
+   {
+    "item:moon-blade": {
+     "item": "weapon_sword_arming",
+     "color": "silver"
+    }
+   }
+  ],
+  [
+   "scene.png",
+   "outfit:cloak",
+   "",
+   "",
+   [
+    [
+     70,
+     90,
+     130
+    ],
+    [
+     40,
+     90,
+     40
+    ],
+    [
+     90,
+     90,
+     100
+    ],
+    [
+     90,
+     92,
+     100
+    ],
+    [
+     80,
+     90,
+     88
+    ]
+   ],
+   {
+    "cape": {
+     "item": "-",
+     "color": "charcoal"
+    }
+   }
+  ],
+  [
+   "palette_trns.png",
+   "item",
+   "Silver Ring",
+   "",
+   [
+    [
+     30,
+     160,
+     90
+    ],
+    [
+     255,
+     0,
+     255
+    ]
+   ],
+   {
+    "item:silver-ring": {
+     "item": "arms_hands_ring_stud",
+     "color": "green"
+    }
+   }
+  ]
+ ],
+ "merge": {
+  "spec": {
+   "lpc": true,
+   "body_type": "female",
+   "parts": [
+    {
+     "item": "body",
+     "color": "lpcr.tawny"
+    },
+    {
+     "item": "heads_human_female",
+     "color": "lpcr.tawny",
+     "colors": {
+      "eyes": "blue"
+     }
+    },
+    {
+     "item": "hair_xlong",
+     "color": "red"
+    },
+    {
+     "item": "feet_shoes_ghillies",
+     "color": "gray"
+    },
+    {
+     "item": "legs_skirts_plain",
+     "color": "slate"
+    },
+    {
+     "item": "torso_clothes_tunic_sara",
+     "variant": "charcoal"
+    },
+    {
+     "item": "torso_armour_plate",
+     "color": "all.lpcr.black"
+    },
+    {
+     "item": "cape_tattered",
+     "color": "red"
+    },
+    {
+     "item": "weapon_sword_katana",
+     "variant": "katana"
+    }
+   ],
+   "why": {
+    "body": "seed",
+    "head": "seed",
+    "hair": "npc",
+    "feet": "seed",
+    "legs": "seed",
+    "torso": "seed",
+    "outer": "npc",
+    "cape": "npc",
+    "weapon": "npc"
+   },
+   "g": "f",
+   "age": "adult",
+   "species": "human",
+   "seed": 845707460
+  },
+  "gear": [
+   {
+    "name": "Moon Blade",
+    "kind": "weapon",
+    "rarity": "legendary"
+   },
+   {
+    "name": "Iron Helm",
+    "kind": "armor"
+   }
+  ],
+  "rows": {
+   "hair": {
+    "item": "hair_braid",
+    "color": "-"
+   },
+   "outer": {
+    "item": "none",
+    "color": "-"
+   },
+   "torso": {
+    "item": "-",
+    "color": "maroon"
+   },
+   "item:moon-blade": {
+    "item": "weapon_sword_saber",
+    "color": "-"
+   }
+  },
+  "out": {
+   "lpc": true,
+   "body_type": "female",
+   "parts": [
+    {
+     "item": "body",
+     "color": "lpcr.tawny"
+    },
+    {
+     "item": "heads_human_female",
+     "color": "lpcr.tawny",
+     "colors": {
+      "eyes": "blue"
+     }
+    },
+    {
+     "item": "hair_braid",
+     "color": "red"
+    },
+    {
+     "item": "feet_shoes_ghillies",
+     "color": "gray"
+    },
+    {
+     "item": "legs_skirts_plain",
+     "color": "slate"
+    },
+    {
+     "item": "torso_clothes_tunic_sara",
+     "variant": "maroon"
+    },
+    {
+     "item": "cape_tattered",
+     "color": "red"
+    },
+    {
+     "item": "weapon_sword_saber",
+     "variant": "saber"
+    },
+    {
+     "item": "hat_helmet_close",
+     "color": "iron"
+    }
+   ],
+   "why": {
+    "body": "seed",
+    "head": "seed",
+    "hair": "npc",
+    "feet": "seed",
+    "legs": "seed",
+    "torso": "seed",
+    "outer": "npc",
+    "cape": "npc",
+    "weapon": "npc"
+   },
+   "g": "f",
+   "age": "adult",
+   "species": "human",
+   "seed": 845707460
+  }
+ },
+ "md": "# LOOK\n\nThe LPC look set in the app (/look, imported pictures); presentation only. Slots not listed follow the description and the gear.\n\n| who | slot | item | color |\n|---|---|---|---|\n| hero | hair | hair_braid | - |\n| hero | outer | none | - |\n| hero | torso | - | maroon |\n| hero | item:moon-blade | weapon_sword_saber | - |\n| npc:ann-vey | torso | - | red |\n",
+ "frames": {
+  "red_samurai": [
+   [
+    "front",
+    "a6f16add5b766170"
+   ],
+   [
+    "side",
+    "424b1f2b5efdd05e"
+   ],
+   [
+    "attack",
+    "02fe5bb7ecc997b0"
+   ]
+  ],
+  "old_wizard": [
+   [
+    "front",
+    "b2b13e52e2b3ebde"
+   ],
+   [
+    "side",
+    "407597efefef5931"
+   ],
+   [
+    "attack",
+    "175b4ab6130e7d2d"
+   ]
+  ],
+  "rogue": [
+   [
+    "front",
+    "effb8af90360fb65"
+   ],
+   [
+    "side",
+    "87511c0d8d29ff06"
+   ],
+   [
+    "attack",
+    "370985c95a2fb254"
+   ]
+  ]
+ }
+}

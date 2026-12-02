@@ -1,0 +1,68 @@
+# Round 1: basics. New Game from the test pack -> hero -> 3 turns -> views -> recall -> /pack -> quit + reload.
+wait 4
+shot title
+key {ENTER}
+# the New Game action plays out first (length varies by world): Rights sent early would switch the title's world
+wait 5
+# World step: the pack tile is the last one (13th): Right x12
+keyn 12 {RIGHT}
+shot world-pack
+# ^n = next in both apps (Python: Enter on the pack tile only focuses the pack list; Rust: Enter = next)
+key ^n
+# Hero step: Enter = the next text field in both apps (Tab differs: Python's Class pick sits after Role, Rust's is last)
+type Lin Yue
+key {ENTER}
+type wandering outer disciple with a borrowed sword
+key {ENTER}
+type 19
+key {ENTER}
+type lean, ink-black hair, a scar across the left palm
+key {ENTER}
+type quiet, stubborn, secretly kind
+shot hero
+key ^n
+shot begin
+key ^n
+settle
+shot turn1
+turn I look around the market and ask Fat Bao what he knows about the lotus mark.
+shot turn2
+turn I try to haggle with Fat Bao for a bundle of moon-moss.
+shot turn3
+turn I sneak after the cloaked man into the alley, keeping to the shadows.
+shot turn4
+turn What do I remember about the Sunken Sect and the history of this region?
+shot recall
+key {ESC}
+key i
+shot inventory
+key {ESC}
+key k
+shot skills
+key g
+shot grimoire
+key {ESC}
+key {ESC}
+key j
+shot journal
+key {ESC}
+key w
+shot why
+key {ESC}
+key m
+shot scene
+key {ESC}
+turn /pack
+shot pack
+key ^c
+wait 4
+shot back-to-title
+key {DOWN}
+key {ENTER}
+wait 3
+shot load-list
+# the load_game title anim runs ~3x slow headless: Enter during it is dropped (title polish row)
+wait 10
+key {ENTER}
+settle
+shot reloaded

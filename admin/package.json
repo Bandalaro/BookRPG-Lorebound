@@ -1,0 +1,10 @@
+{
+  "name": "lorebound-admin",
+  "version": "1.0.0",
+  "description": "OWNER-ONLY Lorebound support desk: inspect support files, issue unlock and trust codes. Never publish.",
+  "type": "module",
+  "bin": { "lorebound-admin": "cli.mjs" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

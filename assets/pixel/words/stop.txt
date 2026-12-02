@@ -1,0 +1,13 @@
+# Stopwords for the looks tokenizer (index.db `looks.words`). One word per line or space-separated.
+# Shared verbatim by python/rpgtui/looks.py and rust/src/looks.rs (include_str!). Tokens shorter
+# than 3 are already dropped, so only 3+ letter words belong here. Changing this file re-derives looks.
+the and for but nor yet not with without from into onto upon over under near off out
+are was were been being has have had does did done can could may might must shall should will would
+this that these those there here then than when where while which who whom whose what why how
+his her hers him she they them their theirs its our ours your yours you all any both each few more most
+other others some such only own same too very just also about above after again against before below
+between during through until once because although though whether either neither
+one two three four five six seven eight nine ten first second third
+usually often always never still already now new old own per via
+wear wears wearing worn has having like looks look see seen visible
+age aged years year alive

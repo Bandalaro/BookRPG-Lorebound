@@ -1,0 +1,33 @@
+LPC art (assets/lpc/) — NOT covered by Lorebound's MIT licence
+
+Lorebound uses art from the Liberated Pixel Cup (LPC) community.
+Characters (spritesheets/): the Universal LPC Spritesheet Character Generator collection
+  https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+  (commit 86a3719ee4a7e2e9fb27c7c152e29a741d3e930a (2026-11-20), imported 2026-11-23).
+Places (places/*.png): Lorebound compositions of the OpenGameArt packs "LPC Base Assets" and "[LPC] Dungeon
+  Elements"; their credits and licences are in places/CREDITS.txt.
+
+Each character file carries its own licence(s) — CC0, CC-BY 3.0/4.0, OGA-BY 3.0/4.0, CC-BY-SA 3.0/4.0, OGA-SA 3.0,
+GPL 2.0/3.0 — listed per file in CREDITS.csv (authors, licences, source URLs). Rows whose notes start with
+"Lorebound:" were added for sheet folders the generator's CSV does not list, from the part credits in index.json
+(folders no part uses take the closest related credits; each row's note says which).
+Lorebound uses the art under those licences:
+  - every author is credited (CREDITS.csv here, CREDITS-ART.txt, THIRD_PARTY_NOTICES.txt, the in-app Credits screen);
+  - the character sheets ship unencrypted and unmodified in this folder; any recolour or edit we distribute of a
+    CC-BY-SA or GPL file is released under that same licence;
+  - places/*.png are MODIFIED works (tile compositions): released under CC-BY-SA 3.0 / GPL 3.0 (share-alike), with
+    the dungeon props also under CC-BY 3.0/4.0, OGA-BY 3.0, GPL 2.0/3.0 as their pack allows;
+  - the generator's own code (GPL-3.0) is not part of Lorebound.
+
+Licence texts:
+  CC0 1.0        https://creativecommons.org/publicdomain/zero/1.0/
+  CC-BY 3.0      https://creativecommons.org/licenses/by/3.0/
+  CC-BY 4.0      https://creativecommons.org/licenses/by/4.0/
+  CC-BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+  CC-BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+  OGA-BY 3.0     https://static.opengameart.org/OGA-BY-3.0.txt
+  OGA-BY 4.0     https://opengameart.org/sites/default/files/archive/oga-by-40.txt
+  OGA-SA 3.0     tag used by LPC for 17 files; OpenGameArt publishes no OGA-SA text. Every such file is also
+                 CC-BY-SA 3.0 + GPL 2.0/3.0, and Lorebound follows those.
+  GPL 2.0        https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+  GPL 3.0        https://www.gnu.org/licenses/gpl-3.0.html

@@ -1,0 +1,167 @@
+{
+ "format": "pixelup/1",
+ "note": "Scale2x (EPX) / Scale4x (= Scale2x twice); . = transparent. recipe hashes = sha256 of the RGBA bytes of lpc.frame(RECIPE A) upscaled",
+ "cases": [
+  {
+   "note": "diagonal",
+   "in": [
+    "a.",
+    ".a"
+   ],
+   "x2": [
+    "aa..",
+    "a.a.",
+    ".a.a",
+    "..aa"
+   ],
+   "x4": [
+    "aaaa....",
+    "aaa.a...",
+    "aa..aa..",
+    "a...aaa.",
+    ".aaa...a",
+    "..aa..aa",
+    "...a.aaa",
+    "....aaaa"
+   ]
+  },
+  {
+   "note": "single pixel",
+   "in": [
+    "...",
+    ".a.",
+    "..."
+   ],
+   "x2": [
+    "......",
+    "......",
+    "..aa..",
+    "..aa..",
+    "......",
+    "......"
+   ],
+   "x4": [
+    "............",
+    "............",
+    "............",
+    "............",
+    ".....aa.....",
+    "....aaaa....",
+    "....aaaa....",
+    ".....aa.....",
+    "............",
+    "............",
+    "............",
+    "............"
+   ]
+  },
+  {
+   "note": "L corner",
+   "in": [
+    "aa.",
+    "a..",
+    "..."
+   ],
+   "x2": [
+    "aaaa..",
+    "aaa...",
+    "aaa...",
+    "a.....",
+    "......",
+    "......"
+   ],
+   "x4": [
+    "aaaaaaaa....",
+    "aaaaaaa.....",
+    "aaaaaaa.....",
+    "aaaaaa......",
+    "aaaaaa......",
+    "aaaaa.......",
+    "aaa.........",
+    "a...........",
+    "............",
+    "............",
+    "............",
+    "............"
+   ]
+  },
+  {
+   "note": "two colours",
+   "in": [
+    "ab",
+    "ba"
+   ],
+   "x2": [
+    "aabb",
+    "abab",
+    "baba",
+    "bbaa"
+   ],
+   "x4": [
+    "aaaabbbb",
+    "aaababbb",
+    "aabbaabb",
+    "abbbaaab",
+    "baaabbba",
+    "bbaabbaa",
+    "bbbabaaa",
+    "bbbbaaaa"
+   ]
+  },
+  {
+   "note": "ring",
+   "in": [
+    ".aa.",
+    "a..a",
+    "a..a",
+    ".aa."
+   ],
+   "x2": [
+    "..aaaa..",
+    ".a.aa.a.",
+    "a.a..a.a",
+    "aa....aa",
+    "aa....aa",
+    "a.a..a.a",
+    ".a.aa.a.",
+    "..aaaa.."
+   ],
+   "x4": [
+    "....aaaaaaaa....",
+    "...a.aaaaaa.a...",
+    "..aa..aaaa..aa..",
+    ".aaa...aa...aaa.",
+    "a...aaa..aaa...a",
+    "aa..aa....aa..aa",
+    "aaa.a......a.aaa",
+    "aaaa........aaaa",
+    "aaaa........aaaa",
+    "aaa.a......a.aaa",
+    "aa..aa....aa..aa",
+    "a...aaa..aaa...a",
+    ".aaa...aa...aaa.",
+    "..aa..aaaa..aa..",
+    "...a.aaaaaa.a...",
+    "....aaaaaaaa...."
+   ]
+  },
+  {
+   "note": "edge strip",
+   "in": [
+    "abc"
+   ],
+   "x2": [
+    "aabbcc",
+    "aabbcc"
+   ],
+   "x4": [
+    "aaaabbbbcccc",
+    "aaaabbbbcccc",
+    "aaaabbbbcccc",
+    "aaaabbbbcccc"
+   ]
+  }
+ ],
+ "recipe_A_x2_sha256": "63fad8364868b392568430811cc04113d270bc12e72740005438c1b11f6565d9",
+ "recipe_A_x4_sha256": "7469ef437bab1edbf4dfc4b8c2a63fd78ce7829f006051d32255654fe3089276"
+}

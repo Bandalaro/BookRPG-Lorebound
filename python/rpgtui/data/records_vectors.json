@@ -1,0 +1,780 @@
+{
+ "note": "records.apply parity (agent-crew.md 2.3): files + changes + ctx -> expect_files + expect_report",
+ "cases": [
+  {
+   "name": "full turn",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0002 |\n| save_revision | 7 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5 |\n| dp | 4 |\n| resources | coins=12 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n",
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
+    "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n",
+    "TURNS/0001.md": "# T0001\n",
+    "TURNS/0002.md": "# T0002\n"
+   },
+   "ctx": {
+    "player_input": "I fight the wolf",
+    "intent": "attack",
+    "rolls": [
+     {
+      "check": "melee",
+      "dice": "[4,2]",
+      "total": 8,
+      "target": 10,
+      "degree": "partial"
+     }
+    ],
+    "rng_cursor": 7,
+    "world_date_after": "3 Frost, 09:40"
+   },
+   "changes": [
+    {
+     "op": "stat",
+     "key": "health",
+     "delta": -3,
+     "why": "bitten"
+    },
+    {
+     "op": "stat",
+     "key": "mana",
+     "delta": 9
+    },
+    {
+     "op": "stat",
+     "key": "coins",
+     "set": 20
+    },
+    {
+     "op": "stat",
+     "key": "dp",
+     "delta": 1.5
+    },
+    {
+     "op": "field",
+     "key": "position",
+     "value": "location=loc:woods"
+    },
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "npc:bo",
+      "status": "known",
+      "content": "Ana fought | the wolf",
+      "source": "saw it",
+      "class": "character-known"
+     }
+    },
+    {
+     "op": "row",
+     "file": "THREADS.md",
+     "match": {
+      "id": "thread:mill"
+     },
+     "values": {
+      "status": "advancing"
+     }
+    },
+    {
+     "op": "row",
+     "file": "RELATIONSHIPS.md",
+     "table": "## Directed social edges",
+     "values": {
+      "source": "npc:bo",
+      "target": "@protagonist",
+      "trust": "0.6",
+      "affection": "0.3"
+     }
+    },
+    {
+     "op": "section",
+     "file": "NPCS.md",
+     "heading": "## npc:wolf [T0003]",
+     "text": "| voice | growl |"
+    },
+    {
+     "op": "append",
+     "file": "CHRONICLE.md",
+     "text": "Ana met the wolf."
+    },
+    {
+     "op": "item",
+     "name": "rope",
+     "qty": -1
+    },
+    {
+     "op": "item",
+     "name": "Sword",
+     "slot": "main-hand"
+    },
+    {
+     "op": "item",
+     "name": "Wolf pelt",
+     "qty": 1,
+     "new": true,
+     "kind": "trophy"
+    }
+   ],
+   "expect_files": {
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n| Sword | 1 | weapon | main-hand | old |\n| Wolf pelt | 1 | trophy | pack |  |\n",
+    "CHRONICLE.md": "Ana met the wolf.\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n| npc:bo | known | Ana fought / the wolf | saw it | character-known | T0003 |\n",
+    "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n| type | ISTP (code T0003; missing) |\n## npc:wolf [T0003]\n| voice | growl |\n| type | ESFP (code T0003; missing) |\n",
+    "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n| npc:bo | @protagonist | 0.6 | 0.3 | T0003 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0003 |\n| save_revision | 8 |\n| world_date | 3 Frost, 09:40 |\n| tracks | health=3/8, mana=5/5 |\n| dp | 5.5 |\n| resources | coins=20 |\n| position | location=loc:woods |\n| rng_cursor | 7 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | advancing | T0001 | find the miller | T0003 |\n",
+    "TURNS/0001.md": "# T0001\n",
+    "TURNS/0002.md": "# T0002\n",
+    "TURNS/0003.md": "# T0003\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"3 Frost, 09:30\" |\n| mode | PLAY |\n| player_input | \"I fight the wolf\" |\n| intent | attack |\n\n## Resolution\n| check | dice | total | target | degree |\n|---|---|---|---|---|\n| melee | [4,2] | 8 | 10 | partial |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| STATE.tracks.health | 6 -> 3 | bitten |\n| STATE.tracks.mana | 3 -> 5 | stat |\n| STATE.resources.coins | 12 -> 20 | stat |\n| STATE.dp | 4 -> 5.5 | stat |\n| STATE.position | -> location=loc:woods | field |\n| KNOWLEDGE += | owner=npc:bo; status=known; content=Ana fought / the wolf; source=saw it; class=character-known | row |\n| THREADS row id=thread:mill | updated | row |\n| RELATIONSHIPS += | source=npc:bo; target=@protagonist; trust=0.6; affection=0.3 | row |\n| NPCS ## npc:wolf [T0003] | written | section |\n| CHRONICLE += | Ana met the wolf. | append |\n| CHARACTER.items.rope | qty 2 -> 1 | item |\n| CHARACTER.items.Sword | slot pack -> main-hand | item |\n| CHARACTER.items | + Wolf pelt x1 | item |\n| NPCS npc:bo.type | ISTP | code: cast diversity |\n| NPCS npc:wolf.type | ESFP | code: cast diversity |\n\n## Close\n| field | value |\n|---|---|\n| world_date_after | \"3 Frost, 09:40\" |\n"
+   },
+   "expect_report": {
+    "turn": 3,
+    "path": "TURNS/0003.md",
+    "applied": [
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -3,
+      "why": "bitten"
+     },
+     {
+      "op": "stat",
+      "key": "mana",
+      "delta": 9
+     },
+     {
+      "op": "stat",
+      "key": "coins",
+      "set": 20
+     },
+     {
+      "op": "stat",
+      "key": "dp",
+      "delta": 1.5
+     },
+     {
+      "op": "field",
+      "key": "position",
+      "value": "location=loc:woods"
+     },
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "npc:bo",
+       "status": "known",
+       "content": "Ana fought | the wolf",
+       "source": "saw it",
+       "class": "character-known"
+      }
+     },
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "match": {
+       "id": "thread:mill"
+      },
+      "values": {
+       "status": "advancing"
+      }
+     },
+     {
+      "op": "row",
+      "file": "RELATIONSHIPS.md",
+      "table": "## Directed social edges",
+      "values": {
+       "source": "npc:bo",
+       "target": "@protagonist",
+       "trust": "0.6",
+       "affection": "0.3"
+      }
+     },
+     {
+      "op": "section",
+      "file": "NPCS.md",
+      "heading": "## npc:wolf [T0003]",
+      "text": "| voice | growl |"
+     },
+     {
+      "op": "append",
+      "file": "CHRONICLE.md",
+      "text": "Ana met the wolf."
+     },
+     {
+      "op": "item",
+      "name": "rope",
+      "qty": -1
+     },
+     {
+      "op": "item",
+      "name": "Sword",
+      "slot": "main-hand"
+     },
+     {
+      "op": "item",
+      "name": "Wolf pelt",
+      "qty": 1,
+      "new": true,
+      "kind": "trophy"
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "name": "rejections",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0002 |\n| save_revision | 7 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5 |\n| dp | 4 |\n| resources | coins=12 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n",
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
+    "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n",
+    "TURNS/0001.md": "# T0001\n",
+    "TURNS/0002.md": "# T0002\n"
+   },
+   "ctx": {
+    "player_input": "x"
+   },
+   "changes": [
+    {
+     "op": "stat",
+     "key": "luck",
+     "delta": 1
+    },
+    {
+     "op": "stat",
+     "key": "health"
+    },
+    {
+     "op": "field",
+     "key": "last_turn",
+     "value": "T9"
+    },
+    {
+     "op": "field",
+     "file": "NPCS.md",
+     "key": "a",
+     "value": "b"
+    },
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "x",
+      "content": "y",
+      "class": "secret"
+     }
+    },
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "nope": "1"
+     }
+    },
+    {
+     "op": "row",
+     "file": "THREADS.md",
+     "match": {
+      "id": "thread:none"
+     },
+     "values": {
+      "status": "x"
+     }
+    },
+    {
+     "op": "append",
+     "file": "../x.md",
+     "text": "no"
+    },
+    {
+     "op": "append",
+     "file": ".genesis/W.md",
+     "text": "no"
+    },
+    {
+     "op": "append",
+     "file": "a.txt",
+     "text": "no"
+    },
+    {
+     "op": "item",
+     "name": "Lamp",
+     "qty": 1
+    },
+    {
+     "op": "item",
+     "name": "Rope",
+     "qty": -5
+    },
+    {
+     "op": "teleport"
+    },
+    "junk",
+    {
+     "op": "stat",
+     "key": "focus",
+     "set": 2,
+     "new": true,
+     "max": 4
+    },
+    {
+     "op": "stat",
+     "key": "gems",
+     "delta": 3,
+     "new": true
+    }
+   ],
+   "expect_files": {
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n| type | ISTP (code T0003; missing) |\n",
+    "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0003 |\n| save_revision | 8 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5, focus=2/4 |\n| dp | 4 |\n| resources | coins=12, gems=3 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
+    "TURNS/0001.md": "# T0001\n",
+    "TURNS/0002.md": "# T0002\n",
+    "TURNS/0003.md": "# T0003\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"3 Frost, 09:30\" |\n| mode | PLAY |\n| player_input | \"x\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| STATE.tracks.focus | added focus=2/4 | stat |\n| STATE.resources.gems | added gems=3 | stat |\n| NPCS npc:bo.type | ISTP | code: cast diversity |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"delta\": 1, \"key\": \"luck\", \"op\": \"stat\"} | stat luck: not in STATE tracks/resources/dp (set \"new\": true to add it) |\n| {\"key\": \"health\", \"op\": \"stat\"} | stat health: needs delta or set |\n| {\"key\": \"last_turn\", \"op\": \"field\", \"value\": \"T9\"} | field: last_turn is the app's (Records keeps it) |\n| {\"file\": \"NPCS.md\", \"key\": \"a\", \"op\": \"field\", \"value\": \"b\"} | field: NPCS.md is not a field/value file (STATE.md, CAMPAIGN.md, CHARACTER.md) |\n| {\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"class\": \"secret\", \"content\": \"y\", \"owner\": \"x\"}} | row KNOWLEDGE.md: class must be one of player-visible, character-known, gm-secret |\n| {\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"nope\": \"1\"}} | row KNOWLEDGE.md: no table with columns nope |\n| {\"file\": \"THREADS.md\", \"match\": {\"id\": \"thread:none\"}, \"op\": \"row\", \"values\": {\"status\": \"x\"}} | row THREADS.md: no row matching {'id': 'thread:none'} |\n| {\"file\": \"../x.md\", \"op\": \"append\", \"text\": \"no\"} | bad path: '../x.md' |\n| {\"file\": \".genesis/W.md\", \"op\": \"append\", \"text\": \"no\"} | bad path: '.genesis/W.md' |\n| {\"file\": \"a.txt\", \"op\": \"append\", \"text\": \"no\"} | not a save file: 'a.txt' |\n| {\"name\": \"Lamp\", \"op\": \"item\", \"qty\": 1} | item Lamp: not carried (set \"new\": true to add it) |\n| {\"name\": \"Rope\", \"op\": \"item\", \"qty\": -5} | item Rope: only 2 carried, cannot use 5 |\n| {\"op\": \"teleport\"} | unknown op 'teleport' (ops: stat, field, row, section, append, item, party, link) |\n| \"junk\" | unknown op 'junk' (ops: stat, field, row, section, append, item, party, link) |\n"
+   },
+   "expect_report": {
+    "turn": 3,
+    "path": "TURNS/0003.md",
+    "applied": [
+     {
+      "op": "stat",
+      "key": "focus",
+      "set": 2,
+      "new": true,
+      "max": 4
+     },
+     {
+      "op": "stat",
+      "key": "gems",
+      "delta": 3,
+      "new": true
+     }
+    ],
+    "rejected": [
+     [
+      "{\"delta\": 1, \"key\": \"luck\", \"op\": \"stat\"}",
+      "stat luck: not in STATE tracks/resources/dp (set \"new\": true to add it)"
+     ],
+     [
+      "{\"key\": \"health\", \"op\": \"stat\"}",
+      "stat health: needs delta or set"
+     ],
+     [
+      "{\"key\": \"last_turn\", \"op\": \"field\", \"value\": \"T9\"}",
+      "field: last_turn is the app's (Records keeps it)"
+     ],
+     [
+      "{\"file\": \"NPCS.md\", \"key\": \"a\", \"op\": \"field\", \"value\": \"b\"}",
+      "field: NPCS.md is not a field/value file (STATE.md, CAMPAIGN.md, CHARACTER.md)"
+     ],
+     [
+      "{\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"class\": \"secret\", \"content\": \"y\", \"owner\": \"x\"}}",
+      "row KNOWLEDGE.md: class must be one of player-visible, character-known, gm-secret"
+     ],
+     [
+      "{\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"nope\": \"1\"}}",
+      "row KNOWLEDGE.md: no table with columns nope"
+     ],
+     [
+      "{\"file\": \"THREADS.md\", \"match\": {\"id\": \"thread:none\"}, \"op\": \"row\", \"values\": {\"status\": \"x\"}}",
+      "row THREADS.md: no row matching {'id': 'thread:none'}"
+     ],
+     [
+      "{\"file\": \"../x.md\", \"op\": \"append\", \"text\": \"no\"}",
+      "bad path: '../x.md'"
+     ],
+     [
+      "{\"file\": \".genesis/W.md\", \"op\": \"append\", \"text\": \"no\"}",
+      "bad path: '.genesis/W.md'"
+     ],
+     [
+      "{\"file\": \"a.txt\", \"op\": \"append\", \"text\": \"no\"}",
+      "not a save file: 'a.txt'"
+     ],
+     [
+      "{\"name\": \"Lamp\", \"op\": \"item\", \"qty\": 1}",
+      "item Lamp: not carried (set \"new\": true to add it)"
+     ],
+     [
+      "{\"name\": \"Rope\", \"op\": \"item\", \"qty\": -5}",
+      "item Rope: only 2 carried, cannot use 5"
+     ],
+     [
+      "{\"op\": \"teleport\"}",
+      "unknown op 'teleport' (ops: stat, field, row, section, append, item, party, link)"
+     ],
+     [
+      "\"junk\"",
+      "unknown op 'junk' (ops: stat, field, row, section, append, item, party, link)"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "T-prefixed turns, empty STATE",
+   "files": {
+    "STATE.md": "",
+    "TURNS/T0009.md": "# T0009\n"
+   },
+   "ctx": {},
+   "changes": [],
+   "expect_files": {
+    "STATE.md": "| field | value |\n|---|---|\n| last_turn | T0010 |\n| save_revision | 1 |\n",
+    "TURNS/T0009.md": "# T0009\n",
+    "TURNS/T0010.md": "# T0010\n\n## Envelope\n| field | value |\n|---|---|\n| mode | PLAY |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n"
+   },
+   "expect_report": {
+    "turn": 10,
+    "path": "TURNS/T0010.md",
+    "applied": [],
+    "rejected": []
+   }
+  },
+  {
+   "name": "new table file + dropped columns",
+   "files": {
+    "STATE.md": "| field | value |\n|---|---|\n| last_turn | T0004 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | last_touched |\n|---|---|---|---|\n| thread:ink | open | T0001 | T0001 |\n"
+   },
+   "ctx": {
+    "player_input": "I read the letter"
+   },
+   "changes": [
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "@protagonist",
+      "content": "the ink bleeds",
+      "class": "player-visible"
+     }
+    },
+    {
+     "op": "row",
+     "file": "THREADS.md",
+     "match": {
+      "id": "thread:ink"
+     },
+     "values": {
+      "status": "advancing",
+      "clock": "2/3",
+      "note": "x"
+     }
+    },
+    {
+     "op": "row",
+     "file": "THREADS.md",
+     "values": {
+      "id": "thread:new",
+      "status": "open",
+      "opened": "T0005",
+      "since": "now"
+     }
+    },
+    {
+     "op": "row",
+     "file": "THREADS.md",
+     "values": {
+      "clock": "1/3"
+     }
+    },
+    {
+     "op": "row",
+     "file": "MISSING.md",
+     "match": {
+      "id": "x"
+     },
+     "values": {
+      "a": "1"
+     }
+    }
+   ],
+   "expect_files": {
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the ink bleeds | player-visible | T0005 |\n",
+    "STATE.md": "| field | value |\n|---|---|\n| last_turn | T0005 |\n| save_revision | 1 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | last_touched |\n|---|---|---|---|\n| thread:ink | advancing | T0001 | T0005 |\n| thread:new | open | T0005 | T0005 |\n",
+    "TURNS/0005.md": "# T0005\n\n## Envelope\n| field | value |\n|---|---|\n| mode | PLAY |\n| player_input | \"I read the letter\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| KNOWLEDGE += | owner=@protagonist; content=the ink bleeds; class=player-visible | row |\n| THREADS row id=thread:ink | updated (dropped columns: clock, note) | row |\n| THREADS += | id=thread:new; status=open; opened=T0005 (dropped columns: since) | row |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"file\": \"THREADS.md\", \"op\": \"row\", \"values\": {\"clock\": \"1/3\"}} | row THREADS.md: no table with columns clock |\n| {\"file\": \"MISSING.md\", \"match\": {\"id\": \"x\"}, \"op\": \"row\", \"values\": {\"a\": \"1\"}} | row MISSING.md: no such file to update |\n"
+   },
+   "expect_report": {
+    "turn": 5,
+    "path": "TURNS/0005.md",
+    "applied": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "content": "the ink bleeds",
+       "class": "player-visible"
+      }
+     },
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "match": {
+       "id": "thread:ink"
+      },
+      "values": {
+       "status": "advancing",
+       "clock": "2/3",
+       "note": "x"
+      }
+     },
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "values": {
+       "id": "thread:new",
+       "status": "open",
+       "opened": "T0005",
+       "since": "now"
+      }
+     }
+    ],
+    "rejected": [
+     [
+      "{\"file\": \"THREADS.md\", \"op\": \"row\", \"values\": {\"clock\": \"1/3\"}}",
+      "row THREADS.md: no table with columns clock"
+     ],
+     [
+      "{\"file\": \"MISSING.md\", \"match\": {\"id\": \"x\"}, \"op\": \"row\", \"values\": {\"a\": \"1\"}}",
+      "row MISSING.md: no such file to update"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "link",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0004 |\n| save_revision | 3 |\n",
+    "TURNS/0004.md": "# T0004\n"
+   },
+   "ctx": {
+    "player_input": "I cross the bridge"
+   },
+   "changes": [
+    {
+     "op": "link",
+     "text": "the crossing",
+     "id": "loc:old-bridge"
+    },
+    {
+     "op": "link",
+     "text": "The old woman who gave me the key",
+     "id": "NPC:Key-Crone"
+    },
+    {
+     "op": "link",
+     "text": "the  crossing",
+     "id": "loc:old-bridge"
+    },
+    {
+     "op": "link",
+     "text": "the ferry",
+     "id": "ferry"
+    },
+    {
+     "op": "link",
+     "text": "an",
+     "id": "loc:x"
+    },
+    {
+     "op": "link",
+     "text": "a | pipe",
+     "id": "@protagonist"
+    }
+   ],
+   "expect_files": {
+    "LINKS.md": "# LINKS\n\n| text | id | turn |\n|---|---|---|\n| the crossing | loc:old-bridge | T0005 |\n| The old woman who gave me the key | npc:key-crone | T0005 |\n| a / pipe | @protagonist | T0005 |\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| save_revision | 4 |\n",
+    "TURNS/0004.md": "# T0004\n",
+    "TURNS/0005.md": "# T0005\n\n## Envelope\n| field | value |\n|---|---|\n| mode | PLAY |\n| player_input | \"I cross the bridge\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| LINKS += | the crossing = loc:old-bridge | link |\n| LINKS += | The old woman who gave me the key = npc:key-crone | link |\n| LINKS | the crossing = loc:old-bridge | already linked | link |\n| LINKS += | a / pipe = @protagonist | link |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"id\": \"ferry\", \"op\": \"link\", \"text\": \"the ferry\"} | link: id must be one entity id like loc:old-bridge or npc:the-ferryman (got 'ferry') |\n| {\"id\": \"loc:x\", \"op\": \"link\", \"text\": \"an\"} | link: text must be 3..80 chars |\n"
+   },
+   "expect_report": {
+    "turn": 5,
+    "path": "TURNS/0005.md",
+    "applied": [
+     {
+      "op": "link",
+      "text": "the crossing",
+      "id": "loc:old-bridge"
+     },
+     {
+      "op": "link",
+      "text": "The old woman who gave me the key",
+      "id": "NPC:Key-Crone"
+     },
+     {
+      "op": "link",
+      "text": "the  crossing",
+      "id": "loc:old-bridge"
+     },
+     {
+      "op": "link",
+      "text": "a | pipe",
+      "id": "@protagonist"
+     }
+    ],
+    "rejected": [
+     [
+      "{\"id\": \"ferry\", \"op\": \"link\", \"text\": \"the ferry\"}",
+      "link: id must be one entity id like loc:old-bridge or npc:the-ferryman (got 'ferry')"
+     ],
+     [
+      "{\"id\": \"loc:x\", \"op\": \"link\", \"text\": \"an\"}",
+      "link: text must be 3..80 chars"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "alias",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0004 |\n| save_revision | 3 |\n| conditions | none |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n| owner | status | content | class | turn |\n|---|---|---|---|---|\n",
+    "THREADS.md": "# THREADS\n| id | status | owed |\n|---|---|---|\n| thread:mill | open | find the miller |\n",
+    "NPCS.md": "# NPCS\n",
+    "TURNS/0004.md": "# T0004\n"
+   },
+   "ctx": {
+    "player_input": "What do I remember?"
+   },
+   "changes": [
+    {
+     "op": "recall",
+     "content": "The Sunken Sect drowned in Year 1207.",
+     "status": "known"
+    },
+    {
+     "op": "knowledge",
+     "values": {
+      "owner": "npc:bo",
+      "content": "Bo hides gold",
+      "class": "gm-secret",
+      "status": "known"
+     }
+    },
+    {
+     "op": "thread",
+     "file": "THREADS.md",
+     "match": {
+      "id": "thread:mill"
+     },
+     "values": {
+      "status": "advancing"
+     }
+    },
+    {
+     "op": "add",
+     "file": "THREADS.md",
+     "values": {
+      "id": "thread:debt",
+      "status": "open",
+      "owed": "repay Bo"
+     }
+    },
+    {
+     "op": "state",
+     "file": "STATE.md",
+     "key": "conditions",
+     "value": "damp"
+    },
+    {
+     "op": "npc",
+     "heading": "## npc:yao [T0005]",
+     "text": "look: tall\npronouns: he/him\n"
+    },
+    {
+     "op": "roll",
+     "file": "DICE.md",
+     "text": "[roll 9 — success]"
+    },
+    {
+     "op": "practice",
+     "skill": "lore"
+    }
+   ],
+   "expect_files": {
+    "KNOWLEDGE.md": "# KNOWLEDGE\n| owner | status | content | class | turn |\n|---|---|---|---|---|\n| @protagonist | known | The Sunken Sect drowned in Year 1207. | character-known | T0005 |\n| npc:bo | known | Bo hides gold | gm-secret | T0005 |\n",
+    "NPCS.md": "# NPCS\n## npc:yao [T0005]\nlook: tall\npronouns: he/him\ntype: ESTJ (code T0005; missing)\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| save_revision | 4 |\n| conditions | damp |\n",
+    "THREADS.md": "# THREADS\n| id | status | owed |\n|---|---|---|\n| thread:mill | advancing | find the miller |\n| thread:debt | open | repay Bo |\n",
+    "TURNS/0004.md": "# T0004\n",
+    "TURNS/0005.md": "# T0005\n\n## Envelope\n| field | value |\n|---|---|\n| mode | PLAY |\n| player_input | \"What do I remember?\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| KNOWLEDGE += | owner=@protagonist; class=character-known; content=The Sunken Sect drowned in Year 1207.; status=known | row |\n| KNOWLEDGE += | owner=npc:bo; class=gm-secret; content=Bo hides gold; status=known | row |\n| THREADS row id=thread:mill | updated | row |\n| THREADS += | id=thread:debt; status=open; owed=repay Bo | row |\n| STATE.conditions | -> damp | field |\n| NPCS ## npc:yao [T0005] | written | section |\n| NPCS npc:yao.type | ESTJ | code: cast diversity |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"file\": \"DICE.md\", \"op\": \"roll\", \"text\": \"[roll 9 - success]\"} | unknown op 'roll' (ops: stat, field, row, section, append, item, party, link) |\n| {\"op\": \"practice\", \"skill\": \"lore\"} | unknown op 'practice' (ops: stat, field, row, section, append, item, party, link) |\n"
+   },
+   "expect_report": {
+    "turn": 5,
+    "path": "TURNS/0005.md",
+    "applied": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "class": "character-known",
+       "content": "The Sunken Sect drowned in Year 1207.",
+       "status": "known"
+      }
+     },
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "npc:bo",
+       "class": "gm-secret",
+       "content": "Bo hides gold",
+       "status": "known"
+      }
+     },
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "match": {
+       "id": "thread:mill"
+      },
+      "values": {
+       "status": "advancing"
+      }
+     },
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "values": {
+       "id": "thread:debt",
+       "status": "open",
+       "owed": "repay Bo"
+      }
+     },
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "conditions",
+      "value": "damp"
+     },
+     {
+      "op": "section",
+      "heading": "## npc:yao [T0005]",
+      "text": "look: tall\npronouns: he/him\n",
+      "file": "NPCS.md"
+     }
+    ],
+    "rejected": [
+     [
+      "{\"file\": \"DICE.md\", \"op\": \"roll\", \"text\": \"[roll 9 - success]\"}",
+      "unknown op 'roll' (ops: stat, field, row, section, append, item, party, link)"
+     ],
+     [
+      "{\"op\": \"practice\", \"skill\": \"lore\"}",
+      "unknown op 'practice' (ops: stat, field, row, section, append, item, party, link)"
+     ]
+    ]
+   }
+  }
+ ]
+}

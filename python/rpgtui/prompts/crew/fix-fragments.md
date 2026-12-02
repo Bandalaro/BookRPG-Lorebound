@@ -1,0 +1,1 @@
+- PROSE, NOT FRAGMENTS: write full paragraphs of two to five concrete sentences each; at most one standalone one-line beat in the whole scene. Never stack short lines.

@@ -1,0 +1,72 @@
+# Stage parity fixture (game-ui-v2 §4.z). Both apps build the bands below and must get the same pixels.
+# Read by python/rpgtui/stage.py (parity(), run by `python -m rpgtui.stage`) and rust/src/stage.rs (test
+# stage_parity): each asserts the sha256 lines at the end.
+# `key = value`; fields of a value are split on " | "; "-" = none. Repeated `x_words.<id>` lines are
+# that id's list of strings, in order (the raw text lines the kits read).
+#
+# Band = Stage for (hero_world, the place) with the cast below (hero first, a kit figure like everyone),
+# `ticks` 16-fps ticks after it is built (f = ticks), then the pixel grid at k px per band px (k=1
+# half-blocks; the band is the scene framed head to feet (sceneview.compose_fit: z art px per band px, picked) and k > 1 = nearest copies), BEFORE holes. sha256.<case> = SHA-256 of the grid as (rows*2*k) x (W*k) RGB
+# bytes, row-major. Snow, embers and fog are in: they read the SIN64 table, not libm.
+
+world_key = stage-parity
+world_words = modern city, electric trams, canals, harbor fog, guild billboards, phones, corporate towers
+hero_world = detective
+hero = Hale
+hero_words = a long grey trench coat, a fedora, a tired face
+# CAMPAIGN.md genre_lens (every figure) + the hero's STATE.md `equipped` row (slot=item; ...)
+genre_lens = Detective fiction
+hero_equip = main-hand=service revolver; off-hand=; body=grey trench coat; armor=leather vest; head=fedora; accessory=brass badge
+
+# npc = name | id | faction id
+npc = Nella Saye | npc:nella-saye | guild:afterlight
+npc_words.npc:nella-saye = chestnut hair cut just below her chin, brown eyes, an olive coat over ordinary work clothes and scuffed boots
+npc = Rafael Dain | npc:rafael-dain | union:coil
+npc_words.npc:rafael-dain = Rafael Dain; Mana engineer; no hat
+npc = Old Dockhand | npc:old-dockhand | -
+npc_words.npc:old-dockhand = Old Dockhand
+npc = Mira Solis | npc:mira-solis | guild:afterlight
+npc_words.npc:mira-solis = a petite healer with a white braid and round glasses
+faction_words.guild:afterlight = Afterlight Guild
+faction_words.guild:afterlight = Rescue-led clears and paid training
+faction_words.union:coil = Coil Workers Union; major labor organization; Grid maintenance, training, injury support
+
+# place = id | kind | owning faction id
+place = loc:afterlight-hall | - | guild:afterlight
+place_words.loc:afterlight-hall = Afterlight Guild Hall
+place_words.loc:afterlight-hall = Training rooms, kitchens, rescue equipment, paid contracts
+place = city:larkspur | city | -
+place_words.city:larkspur = Larkspur
+place_words.city:larkspur = Home city. Electric trams beside canal warehouses; fog from the harbor, cheap breakfast stalls, bright guild billboards.
+place = tower:007 | tower | -
+place_words.tower:007 = Hammerfall
+place_words.tower:007 = Clear the forge floors; falling slag, heat; ore and a smith's mark
+
+# case = name | place id | W | rows | k | ticks | time of day | weather
+case = hall-13 | loc:afterlight-hall | 92 | 14 | 1 | 5 | night | rain
+case = hall-9 | loc:afterlight-hall | 60 | 10 | 1 | 0 | - | -
+case = city-hd | city:larkspur | 110 | 14 | 4 | 1 | dusk | storm
+case = tower-13 | tower:007 | 92 | 14 | 1 | 9 | dawn | -
+case = tower-snow | tower:007 | 92 | 14 | 1 | 37 | - | snow
+case = hall-fog-hd | loc:afterlight-hall | 80 | 10 | 4 | 21 | dusk | fog
+case = city-embers | city:larkspur | 92 | 14 | 1 | 50 | night | embers
+case = hall-28 | loc:afterlight-hall | 92 | 28 | 1 | 5 | night | rain
+
+# expected (written from the Python build, 2026-11-20, HD art 2: ART=4, 64x96 figures, lens + equip)
+sha256.hall-13 = 34922aa683167f3730bda2c462641c665ba7c3bcb30ebd63de96bcb94d94e388
+sha256.hall-9 = dca71f629eb361c19f879468e0a6496cb1c15aec30dce85ef00ddb20b1173dd8
+sha256.city-hd = 0bc7dd0ee3e78a29b26704b507d305356ed5cd868e637c4a5d8c02656ba8089e
+sha256.tower-13 = dabfee3b054d5b42d2cb885ba3be2ed5e3821218bf9f698cb80873194a1affe0
+sha256.tower-snow = acc29fa1c2a369844b10bdea96bbbcda19c04c4f8c4110debb148f06a8b72085
+sha256.hall-fog-hd = 6a672be2d2b464383a729210d1cd0f9096968d9d6f9c246dc673a5017fa2d850
+sha256.city-embers = 61334f2d25947077121133c9de02e7e1b10686871f0d68bd798a9b9193558b13
+sha256.hall-28 = 97bd6cf5d75d4775b1bb8426ea20c318be64754d34b64819aeb00d31fd11004f
+
+# layout = W | rows | kit figures (0 = the unresolved world-sprite cast) | figure slots; name tags; place — all in
+# cells from the band top-left, ends exclusive (stage.figure_slots / tag_row / place_slot in both apps)
+layout = 92 | 14 | 5 | Hale:18-34:1-14 Nella Saye:38-54:1-14 Rafael Dain:58-74:1-14; tag@23:HALE tag@40:NELLA SAYE tag@60:RAFAEL DAIN; place:3-89:0-14
+layout = 92 | 10 | 5 | Hale:27-37:1-10 Nella Saye:41-51:1-10 Rafael Dain:54-64:1-10; tag@29:HALE tag@40:NELLA SAYE tag@53:RAFAEL DAIN; place:3-89:0-10
+layout = 60 | 10 | 5 | Hale:11-21:1-10 Nella Saye:25-35:1-10 Rafael Dain:38-48:1-10; tag@13:HALE tag@24:NELLA SAYE tag@37:RAFAEL DAIN; place:3-57:0-10
+layout = 140 | 14 | 2 | Hale:52-68:1-14 Nella Saye:72-88:1-14; tag@57:HALE tag@74:NELLA SAYE; place:3-137:0-14
+layout = 72 | 14 | 0 | ; ; place:3-69:0-14
+layout = 92 | 28 | 5 | Hale:10-42:1-28 Nella Saye:50-82:1-28; tag@23:HALE tag@60:NELLA SAYE; place:3-89:0-28

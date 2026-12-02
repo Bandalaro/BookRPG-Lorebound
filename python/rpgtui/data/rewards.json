@@ -1,0 +1,37 @@
+{
+ "_doc": "Reward proportionality, A0 (docs/features/reward-proportionality.md). Read by python rewards.py and rust rewards.rs (include_str!). The mirror of the LOOT-01 cap: a deed's tier (minor / major / epic / legendary) is computed by code from facts it has, and each tier has a reward FLOOR. tier = the highest step any fact reaches: quest_rank[rank-1] (QUEST-05 rank 1-5), boss = a boss beaten (a cleared dungeon, or the AI's deed op), climax = an arc-climax front resolved (deed op), depth = [floors, step] thresholds (dungeon floors / a tower's floors: 100 = legendary), days = [days invested, step] thresholds. floors[tier]: dp = least DP (x dp_pct of the difficulty dial / 100: brutal pays danger money, like quests dial_pct; the dial never cuts), rarity = least rarity of the headline item, skill = least skillfx envelope index (0-7) of a headline skill reward (rank + flaw steps; 5 = Master = signature grade), title = a CLASS-03 title is owed. The headline = an item at rarity or a skill at skill (either; none needed when rarity is empty). Below the floor: the deed is OWED and the AI is asked once (a referee nudge); the next commit still short -> code lifts: DP up to the floor, the headline item's rarity up to the floor, a title from title_fallback, no liftable headline -> the floor's dp again. The AI's deed op: {op: deed, what, depth?, boss?, climax?, days?}.",
+ "tiers": ["minor", "major", "epic", "legendary"],
+ "quest_rank": [0, 0, 1, 2, 2],
+ "boss": 1,
+ "climax": 2,
+ "depth": [[2, 1], [10, 2], [50, 3]],
+ "days": [[7, 1], [30, 2], [180, 3]],
+ "dp_pct": {"gentle": 100, "fair": 100, "brutal": 125},
+ "floors": {
+  "minor":     {"dp": 0,  "rarity": "",          "skill": 1, "title": false},
+  "major":     {"dp": 4,  "rarity": "uncommon",  "skill": 2, "title": false},
+  "epic":      {"dp": 10, "rarity": "epic",      "skill": 3, "title": true},
+  "legendary": {"dp": 25, "rarity": "legendary", "skill": 5, "title": true}
+ },
+ "file": "REWARDS.md",
+ "head": "\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n",
+ "what_max": 80,
+ "depth_max": 100000,
+ "days_max": 100000,
+ "title_fallback": "Hero of the deed: {what}",
+ "text": {
+  "fact": "- Deeds: a big deed outside the quest log / dungeons (a tower climbed, a war won, a god slain) -> request {\"op\": \"deed\", \"what\", \"depth\"?, \"boss\"?, \"climax\"?, \"days\"?}; code sizes its reward floor (the reward's flavour stays yours).",
+  "owed_fact": "- Reward owed: {what} ({tier} deed) — pay at least {floor} (any flavour) this turn; code lifts it after.",
+  "deed_note": "deed: {what} = {tier} (reward floor: {floor})",
+  "nudge": "REWARD OWED: {what} was a {tier} deed and its reward is under the floor: at least {floor}. Pay it next turn in any flavour (loot / skill_effect / title / dp requests); code lifts the numbers itself after that.",
+  "lifted": "Reward floor: {what} ({tier}) was underpaid — code lifted {fixes}.",
+  "floor_dp": "{n} DP",
+  "floor_head": "a {rarity}+ item or a skill at envelope step {skill}+",
+  "floor_title": "a title",
+  "fix_dp": "+{n} DP",
+  "fix_rarity": "{item} -> {rarity}",
+  "fix_title": "title {title}",
+  "no_what": "deed: needs what (the deed in a few words)",
+  "bad_num": "deed: {k} must be a whole number >= 0"
+ }
+}

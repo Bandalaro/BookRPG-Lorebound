@@ -1,0 +1,52 @@
+{
+  "_doc": "Code clock (docs/features/code-clock-2a.md). Read by python clock.py and rust clock.rs (include_str!). actions: kind -> [min, max, default] minutes; the AI proposes minutes + a kind per turn, code clamps into the row (unknown kind = fallback_kind, missing minutes = default). day_parts: [start minute on a 24h day, name], scaled to the campaign's day length. units: alias -> base (minute, hour, day, week, month, year, night, fortnight); week/month/year follow the campaign calendar, night = night_minutes. numbers: word -> value; frac words (half, quarter) are fractions of the next unit (or of the last one when they dangle: 'an hour and a half'). skip: filler words parse_duration ignores; any other unknown word makes the duration unreadable (None).",
+  "calendar_default": {"week": 7, "month": 30, "year_length": 360, "hours": 24, "era": "Year", "start_year": 1},
+  "fallback_kind": "other",
+  "actions": {
+    "none":          [0, 0, 0],
+    "talk":          [1, 60, 10],
+    "look":          [1, 30, 5],
+    "search":        [5, 120, 20],
+    "fight_round":   [1, 10, 1],
+    "fight":         [1, 60, 5],
+    "short_rest":    [10, 60, 30],
+    "meal":          [10, 90, 30],
+    "sleep":         [240, 720, 480],
+    "travel_local":  [5, 240, 30],
+    "travel_far":    [60, 43200, 480],
+    "train_session": [30, 480, 120],
+    "craft":         [10, 1440, 60],
+    "shop":          [5, 120, 20],
+    "work":          [60, 720, 480],
+    "wait":          [1, 1440, 30],
+    "timeskip":      [1, 5256000, 1440],
+    "other":         [1, 240, 10]
+  },
+  "night_minutes": 480,
+  "day_parts": [[0, "night"], [300, "dawn"], [420, "morning"], [720, "afternoon"], [1020, "evening"], [1260, "night"]],
+  "units": {
+    "m": "minute", "min": "minute", "mins": "minute", "minute": "minute", "minutes": "minute",
+    "h": "hour", "hr": "hour", "hrs": "hour", "hour": "hour", "hours": "hour",
+    "d": "day", "day": "day", "days": "day",
+    "w": "week", "wk": "week", "wks": "week", "week": "week", "weeks": "week",
+    "mo": "month", "month": "month", "months": "month",
+    "y": "year", "yr": "year", "yrs": "year", "year": "year", "years": "year",
+    "night": "night", "nights": "night", "overnight": "night",
+    "fortnight": "fortnight", "fortnights": "fortnight"
+  },
+  "numbers": {
+    "a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40,
+    "fifty": 50, "sixty": 60, "ninety": 90, "hundred": 100,
+    "couple": 2, "few": 3, "several": 4, "half": 0.5, "quarter": 0.25
+  },
+  "skip": ["and", "of", "for", "about", "around", "another", "more", "or", "so", "the", "some", "just", "roughly"],
+  "gregorian_months": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                       "October", "November", "December"],
+  "facts_head": "CODE FACTS (kept by the app's code: never contradict them; narrate from them):",
+  "fact_time": "- Time: {date} ({part}), absolute_day {day}.",
+  "pass_note": "[clock] {spent} passed (kept by code{clamp_note}). Now: {date} ({part}).{stop_note}{due_note} Narrate what happened in that time; do not change the date or the time yourself.",
+  "clamp_note": "; the asked time was out of range for {kind} and was set to {spent}",
+  "stop_note": " Stopped early: an event needs the hero.",
+  "due_note": " Due now: {events}."
+}

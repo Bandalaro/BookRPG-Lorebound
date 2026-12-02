@@ -1,0 +1,417 @@
+{
+  "_doc": "Stage 4 three-role turn pipeline (docs/features/app-driven-turns.md). Shared by python/rpgtui/pipeline.py and rust/src/pipeline.rs (include_str!). roles.<role>.parts = the Sandbox.rules() parts that role's system prompt carries, in order (join with a blank line); why = one line per part from the skill text. Templates use {name} placeholders filled in ONE pass (text substituted in is never re-scanned, so rules containing braces are safe). The skill itself splits the loop the same way: SKILL 'canonical turn loop' + async-save 'Four roles' = Director owns 1-5 and ends in the shown scene, Bookkeeper projects 6-9 in the background. Parts in more than one role are rules both jobs must obey (who-knows-what, actor voices, resolution numbers).",
+  "roles": {
+    "plan": {
+      "parts": [
+        "begin",
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "why": {
+        "begin": "SKILL hard rules + authority ladder (player agency, knowledge classification, LOCK-BEFORE-PROSE) bind every role",
+        "s0": "Stage 0 Classify & firewall + integrity §1 input firewall, §2 knowledge classification, §5 mode gates: decides mode, scope and the redirect",
+        "s1": "Stage 1 Director + C0 forward motion + C5 arc objective: the forward beat and 3-7 beat micro-outline",
+        "s2": "Stage 2 Context (recall-rag): what the packet may hold (gm-secret never, actor-known only to its owner) — the FILES block is the packet",
+        "s3": "Stage 3 Actors + integrity §8 canon + C1/C2/C4: each present NPC's distinct angle from its own card",
+        "s4": "Stage 4 Resolution + resolution §1-§9 + integrity §6 fairness: when to roll, CAPABILITY/SITUATIONAL/T locked before the roll"
+      }
+    },
+    "narrate": {
+      "parts": [
+        "begin",
+        "s0",
+        "s3",
+        "s5"
+      ],
+      "why": {
+        "begin": "hard rules 4/6/7/11/13 + output discipline: the scene is the reply, agency, no leaks, content rating, long by default",
+        "s0": "integrity §2 knowledge classification + §7 content rating: the prose must keep who-knows-what (dramatic irony is one-way) — needed by PLAN and NARRATE both",
+        "s3": "Stage 3 Actors: the NPC voices are written in the prose (distinct values/drives per card, anti-groupthink) — PLAN picks the angles, NARRATE voices them",
+        "s5": "Stage 5 Narration + Verify + show, integrity §9 verifier pass, Part D prose texture incl. D0 scene-length floor"
+      }
+    },
+    "bookkeep": {
+      "parts": [
+        "begin",
+        "s0",
+        "s4",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "why": {
+        "begin": "hard rules 3/10/12/14 (append-only log, provenance, journal, state hygiene) bind the commit",
+        "s0": "integrity §2: KNOWLEDGE.md rows carry a class and a channel; a cutaway writes no hero-knowledge row",
+        "s4": "resolution §1 DICE ledger, §5 harm tracks, §6 DP: the Resolution table and deltas record the LOCKED numbers (never re-resolve)",
+        "s6": "Stage 6 World-sim + C3 time and age: matured fronts advance, <=3 offscreen actors, world_date/ages move",
+        "s7": "Stage 7 Story-fronts: front clocks, THREADS.md table rules",
+        "s8": "Stage 8 Memory + async-save roles/turn record + JOURNAL/CHRONICLE formats",
+        "s9": "Stage 9 Commit + integrity §3/§3b pre-commit checks + STATE/DICE/TURNS formats"
+      }
+    }
+  },
+  "plan_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "mode",
+      "firewall",
+      "firewall_note",
+      "intent",
+      "scope",
+      "actors",
+      "beat",
+      "dramatic",
+      "outline",
+      "checks",
+      "knowledge",
+      "npc_reactions",
+      "scene",
+      "minutes",
+      "action_kind",
+      "practice",
+      "skill_acts",
+      "rulings",
+      "recall"
+    ],
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "PLAY",
+          "DIALOGUE",
+          "CUTAWAY",
+          "COMMENTARY",
+          "META",
+          "COMMAND"
+        ]
+      },
+      "firewall": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "redirect"
+        ]
+      },
+      "firewall_note": {
+        "type": "string"
+      },
+      "intent": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "actors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "beat": {
+        "type": "string"
+      },
+      "dramatic": {
+        "type": "boolean"
+      },
+      "outline": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actor",
+            "action",
+            "capability",
+            "capability_from",
+            "situational",
+            "target",
+            "stakes",
+            "opposed_by",
+            "opp_capability",
+            "opp_situational",
+            "prep"
+          ],
+          "properties": {
+            "actor": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "capability": {
+              "type": "integer"
+            },
+            "capability_from": {
+              "type": "string"
+            },
+            "situational": {
+              "type": "integer"
+            },
+            "target": {
+              "type": "integer"
+            },
+            "stakes": {
+              "type": "string"
+            },
+            "opposed_by": {
+              "type": "string"
+            },
+            "opp_capability": {
+              "type": "integer"
+            },
+            "opp_situational": {
+              "type": "integer"
+            },
+            "prep": {
+              "type": "string",
+              "enum": [
+                "",
+                "prepared",
+                "rushed"
+              ]
+            }
+          }
+        }
+      },
+      "knowledge": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "who",
+            "learns",
+            "class",
+            "channel"
+          ],
+          "properties": {
+            "who": {
+              "type": "string"
+            },
+            "learns": {
+              "type": "string"
+            },
+            "class": {
+              "type": "string",
+              "enum": [
+                "player-visible",
+                "character-known",
+                "actor-known",
+                "audience-known",
+                "gm-secret"
+              ]
+            },
+            "channel": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "npc_reactions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "npc",
+            "angle",
+            "reaction"
+          ],
+          "properties": {
+            "npc": {
+              "type": "string"
+            },
+            "angle": {
+              "type": "string"
+            },
+            "reaction": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "scene": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "changed",
+          "position",
+          "backdrop",
+          "present"
+        ],
+        "properties": {
+          "changed": {
+            "type": "boolean"
+          },
+          "position": {
+            "type": "string"
+          },
+          "backdrop": {
+            "type": "string"
+          },
+          "present": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "minutes": {
+        "type": "integer"
+      },
+      "action_kind": {
+        "type": "string",
+        "enum": [
+          "none",
+          "talk",
+          "look",
+          "search",
+          "fight_round",
+          "fight",
+          "short_rest",
+          "meal",
+          "sleep",
+          "travel_local",
+          "travel_far",
+          "train_session",
+          "craft",
+          "shop",
+          "work",
+          "wait",
+          "other"
+        ]
+      },
+      "practice": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actor",
+            "skill",
+            "minutes",
+            "kind"
+          ],
+          "properties": {
+            "actor": {
+              "type": "string"
+            },
+            "skill": {
+              "type": "string"
+            },
+            "minutes": {
+              "type": "integer"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "use",
+                "train"
+              ]
+            }
+          }
+        }
+      },
+      "skill_acts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "skill",
+            "check",
+            "reason",
+            "changes",
+            "use"
+          ],
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "invoke",
+                "skill_use"
+              ]
+            },
+            "skill": {
+              "type": "string"
+            },
+            "check": {
+              "type": "integer"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "changes": {
+              "type": "string"
+            },
+            "use": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "rulings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "applies"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "applies": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "recall": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "formatting": "@prompt:pipeline/formatting",
+  "templates": {
+    "plan": {
+      "system": "@prompt:pipeline/plan-system",
+      "user": "@prompt:pipeline/plan-user"
+    },
+    "narrate": {
+      "system": "@prompt:pipeline/narrate-system",
+      "user": "@prompt:pipeline/narrate-user"
+    },
+    "bookkeep": {
+      "system": "@prompt:pipeline/bookkeep-system",
+      "user": "@prompt:pipeline/bookkeep-user"
+    }
+  },
+  "repair": "@prompt:pipeline/repair",
+  "schema_attached": "@prompt:pipeline/schema-attached",
+  "repair_bad_chars": 2000,
+  "no_rolls": "@prompt:pipeline/no-rolls",
+  "rng": "@prompt:pipeline/rng",
+  "last_scene": "@prompt:pipeline/last-scene",
+  "last_scene_cap": 6000,
+  "saved": "[saved: {paths}]",
+  "bookkeep_error": "⚠ The GM could not save this turn ({error}). The scene stands; the save may be one turn behind."
+}

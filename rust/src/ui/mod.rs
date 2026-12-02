@@ -1,0 +1,20 @@
+//! ui: see ARCHITECTURE.md (repo root) for the group map.
+pub mod charview;
+pub mod expressive;
+pub mod feedbackfx;
+pub mod fx;
+pub mod hallart;
+pub mod hud;
+pub mod loader;
+pub mod loader_book;
+pub mod loader_dice;
+pub mod loader_tree;
+pub mod pixfont;
+pub mod pointer;
+pub mod richtext;
+pub mod sceneview;
+pub mod screens;
+pub mod stage;
+pub mod theme;
+pub mod title;
+pub mod whyview;

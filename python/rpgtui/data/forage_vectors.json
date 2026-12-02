@@ -1,0 +1,596 @@
+{
+ "_doc": "forage.py / forage.rs parity: pure rules (focus_of, cap, odds, outcome) + a scenario (a world, a road, tries until picked clean, a set piece, the facts). python -m rpgtui.forage --regen rewrites want.",
+ "focus": [
+  [
+   "herbs",
+   ""
+  ],
+  [
+   "",
+   "forage for herbs by the river"
+  ],
+  [
+   "Salvage",
+   ""
+  ],
+  [
+   "",
+   "search the ruins"
+  ],
+  [
+   "",
+   "look for clues in the journal"
+  ],
+  [
+   "",
+   "just look around"
+  ],
+  [
+   "bogus",
+   "hunt deer"
+  ]
+ ],
+ "cap": [
+  [
+   0,
+   0,
+   "fair"
+  ],
+  [
+   1,
+   0,
+   "gentle"
+  ],
+  [
+   2,
+   0,
+   "fair"
+  ],
+  [
+   3,
+   0,
+   "fair"
+  ],
+  [
+   3,
+   0,
+   "brutal"
+  ],
+  [
+   2,
+   2,
+   "fair"
+  ],
+  [
+   2,
+   10,
+   "fair"
+  ],
+  [
+   3,
+   10,
+   "brutal"
+  ],
+  [
+   9,
+   0,
+   "fair"
+  ],
+  [
+   -1,
+   0,
+   "fair"
+  ]
+ ],
+ "odds": [
+  [
+   0,
+   9
+  ],
+  [
+   2,
+   9
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   2,
+   11
+  ],
+  [
+   8,
+   9
+  ]
+ ],
+ "outcome": [
+  [
+   "exceptional success",
+   [
+    6,
+    6
+   ],
+   4
+  ],
+  [
+   "exceptional success",
+   [
+    6,
+    5
+   ],
+   2
+  ],
+  [
+   "full success",
+   [
+    3,
+    3
+   ],
+   4
+  ],
+  [
+   "full success",
+   [
+    2,
+    5
+   ],
+   0
+  ],
+  [
+   "partial success",
+   [
+    4,
+    4
+   ],
+   4
+  ],
+  [
+   "failure",
+   [
+    1,
+    1
+   ],
+   4
+  ]
+ ],
+ "scenario": {
+  "world": {
+   "era": "medieval",
+   "home": "village:fenwick",
+   "places": [
+    {
+     "id": "continent:aster",
+     "level": "top",
+     "kind": "continent",
+     "name": "Aster"
+    },
+    {
+     "id": "country:valdmark",
+     "level": "realm",
+     "kind": "kingdom",
+     "parent": "continent:aster",
+     "name": "Valdmark",
+     "gov": "monarchy",
+     "relations": {
+      "country:ostmark": "rival"
+     }
+    },
+    {
+     "id": "country:ostmark",
+     "level": "realm",
+     "kind": "empire",
+     "parent": "continent:aster",
+     "name": "Ostmark",
+     "gov": "feudal",
+     "relations": {
+      "country:valdmark": "rival"
+     },
+     "stub": true
+    },
+    {
+     "id": "county:renn",
+     "level": "domain",
+     "kind": "county",
+     "parent": "country:valdmark",
+     "name": "Renn",
+     "house": "house:renn"
+    },
+    {
+     "id": "village:fenwick",
+     "level": "settlement",
+     "kind": "village",
+     "parent": "county:renn",
+     "name": "Fenwick",
+     "size": "village",
+     "services": [
+      "lodging",
+      "meal"
+     ]
+    },
+    {
+     "id": "city:greyhold",
+     "level": "settlement",
+     "kind": "city",
+     "parent": "county:renn",
+     "name": "Greyhold",
+     "size": "city"
+    },
+    {
+     "id": "loc:tankard",
+     "level": "place",
+     "kind": "tavern",
+     "parent": "village:fenwick",
+     "name": "The Tankard"
+    },
+    {
+     "id": "city:ostburg",
+     "level": "settlement",
+     "kind": "city",
+     "parent": "country:ostmark",
+     "name": "Ostburg",
+     "stub": true
+    },
+    {
+     "id": "loc:mill",
+     "level": "place",
+     "kind": "workshop",
+     "parent": "village:fenwick",
+     "name": "Fenwick Mill"
+    },
+    {
+     "id": "loc:pond",
+     "level": "place",
+     "kind": "other",
+     "parent": "village:fenwick",
+     "name": "Duck Pond"
+    }
+   ],
+   "offices": [
+    {
+     "place": "country:valdmark",
+     "title": "King",
+     "npc": "npc:aldric"
+    },
+    {
+     "place": "country:ostmark",
+     "title": "Empress",
+     "npc": "npc:irsa"
+    },
+    {
+     "place": "county:renn",
+     "title": "Count",
+     "npc": "npc:tove"
+    },
+    {
+     "place": "village:fenwick",
+     "title": "Reeve",
+     "npc": "npc:bo"
+    },
+    {
+     "place": "city:greyhold",
+     "title": "Lord Mayor",
+     "npc": "npc:hale"
+    },
+    {
+     "place": "loc:tankard",
+     "title": "Innkeeper",
+     "npc": "npc:nella"
+    }
+   ]
+  },
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| genre_lens | adventure |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| character_id | Mara |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | location=loc:mill |\n| tracks | health=8/10, hunger=70/100 |\n| resources | coins=40, arrows=6 |\n| rng_cursor | 0 |\n",
+   "CHARACTER.md": "# Character\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Strength | 2 |\n| Agility | 3 |\n| Wits | 2 |\n| Endurance | 1 |\n\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n",
+   "FORAGE.md": "# FORAGE\n\n## Sets\n| set | name | have | of | turn |\n|---|---|---|---|---|\n| set-1 | the Miller's Map | 2 | 3 | T0004 |\n"
+  },
+  "now": 1000,
+  "level": "fair",
+  "route": {
+   "to": "city:greyhold",
+   "time": 240,
+   "danger": 2
+  },
+  "runs": [
+   [
+    5,
+    0,
+    {
+     "focus": "herbs",
+     "approach": "comb the mill-race banks for herbs"
+    }
+   ],
+   [
+    7,
+    2,
+    {
+     "approach": "search the mill loft",
+     "set_name": "the Miller's Map",
+     "role": "presence"
+    }
+   ],
+   [
+    11,
+    4,
+    {
+     "focus": "salvage",
+     "approach": "wrench the gears loose with brute force",
+     "role": "force"
+    }
+   ],
+   [
+    7,
+    6,
+    {
+     "focus": "clues"
+    }
+   ]
+  ]
+ },
+ "want": {
+  "focus": [
+   "herbs",
+   "herbs",
+   "salvage",
+   "loot",
+   "clues",
+   "loot",
+   "game"
+  ],
+  "cap": [
+   1,
+   1,
+   2,
+   3,
+   4,
+   3,
+   4,
+   4,
+   3,
+   1
+  ],
+  "odds": [
+   [
+    72,
+    27
+   ],
+   [
+    91,
+    58
+   ],
+   [
+    97,
+    72
+   ],
+   [
+    100,
+    91
+   ],
+   [
+    72,
+    27
+   ],
+   [
+    100,
+    100
+   ]
+  ],
+  "outcome": [
+   {
+    "rarity": "legendary",
+    "count": 2,
+    "piece": true
+   },
+   {
+    "rarity": "rare",
+    "count": 2,
+    "piece": false
+   },
+   {
+    "rarity": "uncommon",
+    "count": 2,
+    "piece": true
+   },
+   {
+    "rarity": "common",
+    "count": 2,
+    "piece": false
+   },
+   {
+    "rarity": "common",
+    "count": 1,
+    "piece": false
+   },
+   {
+    "rarity": "",
+    "count": 0,
+    "piece": false
+   }
+  ],
+  "route": [],
+  "facts0": "- Forage here (Fenwick Mill; /forage or {\"op\": \"forage\", \"focus\": herbs|game|salvage|clues|loot, \"approach\"}): 3/3 tries left today, finds up to rare, best odds salvage 100% any / 83% good; finds: supplies, relics, maps.\n- Half-finds: the Miller's Map 2/3 (the rest pays a bigger reward).",
+  "runs": [
+   {
+    "place": "loc:mill",
+    "roll": {
+     "actor": "hero",
+     "action": "forage herbs",
+     "stakes": "a find",
+     "dice": [
+      5,
+      5
+     ],
+     "capability": 2,
+     "situational": 0,
+     "target": 9,
+     "total": 12,
+     "opposed_by": "",
+     "opp_dice": [],
+     "opp_total": 0,
+     "margin": 3,
+     "degree": "full success"
+    },
+    "drawn": 2,
+    "cursor": 2,
+    "find": {
+     "focus": "herbs",
+     "category": "herbs / remedies (a consumable or a material)",
+     "rarity": "uncommon",
+     "count": 2
+    },
+    "piece": {
+     "set": "set-1",
+     "name": "the Miller's Map",
+     "have": 3,
+     "of": 3
+    },
+    "deed": {
+     "deed": "deed:completed-the-miller-s-map",
+     "what": "completed the Miller's Map",
+     "tier": "epic"
+    },
+    "ops": [
+     {
+      "op": "row",
+      "file": "FORAGE.md",
+      "values": {
+       "place": "loc:mill",
+       "day": "0",
+       "tries": "1",
+       "clean_until": "0"
+      },
+      "why": "forage (code)",
+      "create": "\n## Places\n| place | day | tries | clean_until |\n|---|---|---|---|\n"
+     },
+     {
+      "op": "row",
+      "file": "FORAGE.md",
+      "values": {
+       "set": "set-1",
+       "name": "the Miller's Map",
+       "have": "3",
+       "of": "3"
+      },
+      "why": "forage (code)",
+      "create": "\n## Sets\n| set | name | have | of | turn |\n|---|---|---|---|---|\n",
+      "match": {
+       "set": "set-1"
+      }
+     }
+    ],
+    "note": "forage (herbs, vigor+mind) at Fenwick Mill: roll 12 vs 9 — full success: 2 x uncommon herbs / remedies (a consumable or a material) — you invent WHAT (items via loot at most uncommon; a clue via codex / knowledge) (this world's finds: supplies, relics, maps). One find is PIECE 3 of 3 of the Miller's Map — name it as a part (a map half, one of three seals); collecting the rest pays a bigger reward. It COMPLETES the Miller's Map (3 pieces): deed tier epic (reward floor: 10 DP, a epic+ item or a skill at envelope step 3+, a title). 2/3 tries left here today.",
+    "minutes": 60
+   },
+   {
+    "place": "loc:mill",
+    "roll": {
+     "actor": "hero",
+     "action": "forage loot",
+     "stakes": "a find",
+     "dice": [
+      6,
+      5
+     ],
+     "capability": 4,
+     "situational": 0,
+     "target": 9,
+     "total": 15,
+     "opposed_by": "",
+     "opp_dice": [],
+     "opp_total": 0,
+     "margin": 6,
+     "degree": "exceptional success"
+    },
+    "drawn": 2,
+    "cursor": 4,
+    "find": {
+     "focus": "loot",
+     "category": "loot / supplies / coin (an item; rarely a learning item)",
+     "rarity": "rare",
+     "count": 2
+    },
+    "piece": null,
+    "deed": null,
+    "ops": [
+     {
+      "op": "row",
+      "file": "FORAGE.md",
+      "values": {
+       "place": "loc:mill",
+       "day": "0",
+       "tries": "2",
+       "clean_until": "0"
+      },
+      "why": "forage (code)",
+      "create": "\n## Places\n| place | day | tries | clean_until |\n|---|---|---|---|\n",
+      "match": {
+       "place": "loc:mill"
+      }
+     }
+    ],
+    "note": "forage (loot, finesse+mind, 'presence' not shown in the approach) at Fenwick Mill: roll 15 vs 9 — exceptional success: 2 x rare loot / supplies / coin (an item; rarely a learning item) — you invent WHAT (items via loot at most rare; a clue via codex / knowledge) (this world's finds: supplies, relics, maps). 1/3 tries left here today.",
+    "minutes": 60
+   },
+   {
+    "place": "loc:mill",
+    "roll": {
+     "actor": "hero",
+     "action": "forage salvage",
+     "stakes": "a find",
+     "dice": [
+      6,
+      4
+     ],
+     "capability": 4,
+     "situational": 0,
+     "target": 9,
+     "total": 14,
+     "opposed_by": "",
+     "opp_dice": [],
+     "opp_total": 0,
+     "margin": 5,
+     "degree": "exceptional success"
+    },
+    "drawn": 2,
+    "cursor": 6,
+    "find": {
+     "focus": "salvage",
+     "category": "salvage / parts / materials",
+     "rarity": "rare",
+     "count": 2
+    },
+    "piece": null,
+    "deed": null,
+    "ops": [
+     {
+      "op": "row",
+      "file": "FORAGE.md",
+      "values": {
+       "place": "loc:mill",
+       "day": "0",
+       "tries": "3",
+       "clean_until": "4320"
+      },
+      "why": "forage (code)",
+      "create": "\n## Places\n| place | day | tries | clean_until |\n|---|---|---|---|\n",
+      "match": {
+       "place": "loc:mill"
+      }
+     }
+    ],
+    "note": "forage (salvage, force+finesse, approach -> force) at Fenwick Mill: roll 14 vs 9 — exceptional success: 2 x rare salvage / parts / materials — you invent WHAT (items via loot at most rare; a clue via codex / knowledge) (this world's finds: supplies, relics, maps). Fenwick Mill is now picked clean (restocks Year 312 · 1/4 · 00:00).",
+    "minutes": 60
+   },
+   {
+    "error": "forage: Fenwick Mill is picked clean until Year 312 · 1/4 · 00:00"
+   }
+  ],
+  "facts1": "- Forage here: Fenwick Mill is picked clean until Year 312 · 1/4 · 00:00.",
+  "facts2": "- Forage here (Fenwick Mill; /forage or {\"op\": \"forage\", \"focus\": herbs|game|salvage|clues|loot, \"approach\"}): 3/3 tries left today, finds up to rare, best odds salvage 100% any / 83% good; finds: supplies, relics, maps."
+ }
+}

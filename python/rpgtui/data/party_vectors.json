@@ -1,0 +1,515 @@
+{
+ "_doc": "Party parity vectors: party.py check() and party.rs tests replay the steps on a fresh save and compare each result with want. Regenerate: python -m rpgtui.party --regen.",
+ "band": [
+  [
+   0,
+   "breaking"
+  ],
+  [
+   19,
+   "breaking"
+  ],
+  [
+   20,
+   "wavering"
+  ],
+  [
+   50,
+   "steady"
+  ],
+  [
+   79,
+   "loyal"
+  ],
+  [
+   100,
+   "devoted"
+  ]
+ ],
+ "files": {
+  "NPCS.md": "# NPCs\n\n## npc:ann-vey\nname: Ann Vey\nlook: a tall archer\n\n## npc:bo-renn\n| field | value |\n|---|---|\n| name | Bo Renn |\n\n## npc:cara\nname: Cara\n\n## npc:dov\nname: Dov the Smith\n"
+ },
+ "steps": [
+  {
+   "call": "watch"
+  },
+  {
+   "call": "facts",
+   "turn": 1
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "tag": "join_hero",
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "@protagonist"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "tag": "join_unknown",
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:ghost"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:ann-vey",
+    "quest": "quest:lost-brother"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:ann-vey"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:bo-renn"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:cara"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "tag": "join_fourth",
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:dov"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 1,
+   "op": {
+    "op": "party",
+    "act": "dance",
+    "npc": "npc:ann-vey"
+   }
+  },
+  {
+   "call": "present"
+  },
+  {
+   "call": "watch"
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:ann-vey",
+    "delta": 8,
+    "why": "saved her brother's letter"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "tag": "loyalty_capped",
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:ann-vey",
+    "delta": "+8"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:ann-vey",
+    "delta": "lots"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "skills",
+    "npc": "npc:ann-vey",
+    "add": [
+     "Archery",
+     "tracking",
+     "archery"
+    ]
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "gear",
+    "npc": "npc:ann-vey",
+    "remove": "Rope"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "gear",
+    "npc": "npc:ann-vey",
+    "add": "Longbow"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "away",
+    "npc": "npc:bo-renn"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "away",
+    "npc": "npc:bo-renn"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 2,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:cara",
+    "delta": -10
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 3,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:cara",
+    "delta": -10
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 4,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:cara",
+    "delta": -15
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 5,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:cara",
+    "delta": -10
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 5,
+   "tag": "leave_too_early",
+   "op": {
+    "op": "party",
+    "act": "leave",
+    "npc": "npc:cara",
+    "by": "self"
+   }
+  },
+  {
+   "call": "facts",
+   "turn": 5,
+   "tag": "facts_warn"
+  },
+  {
+   "call": "apply",
+   "turn": 5,
+   "op": {
+    "op": "party",
+    "act": "leave",
+    "npc": "npc:cara",
+    "by": "self"
+   }
+  },
+  {
+   "call": "facts",
+   "turn": 6
+  },
+  {
+   "call": "apply",
+   "turn": 6,
+   "tag": "leave_after_warning",
+   "op": {
+    "op": "party",
+    "act": "leave",
+    "npc": "npc:cara",
+    "by": "self"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 6,
+   "op": {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:dov"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 6,
+   "op": {
+    "op": "party",
+    "act": "back",
+    "npc": "npc:bo-renn"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 6,
+   "op": {
+    "op": "party",
+    "act": "quest",
+    "npc": "npc:bo-renn",
+    "quest": "quest:debt-of-iron"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 7,
+   "op": {
+    "op": "party",
+    "act": "leave",
+    "npc": "npc:dov",
+    "by": "hero"
+   }
+  },
+  {
+   "call": "apply",
+   "turn": 7,
+   "op": {
+    "op": "party",
+    "act": "loyalty",
+    "npc": "npc:ghost",
+    "delta": 1
+   }
+  },
+  {
+   "call": "members"
+  },
+  {
+   "call": "present"
+  },
+  {
+   "call": "watch"
+  },
+  {
+   "call": "facts",
+   "turn": 7
+  }
+ ],
+ "want": [
+  false,
+  [],
+  {
+   "error": "@protagonist is not a known NPC (no card)"
+  },
+  {
+   "error": "npc:ghost is not a known NPC (no card)"
+  },
+  {
+   "ok": "Ann Vey joins the party (loyalty 50)"
+  },
+  {
+   "error": "npc:ann-vey is already in the party"
+  },
+  {
+   "ok": "Bo Renn joins the party (loyalty 50)"
+  },
+  {
+   "ok": "Cara joins the party (loyalty 50)"
+  },
+  {
+   "error": "the party is full (3 companions)"
+  },
+  {
+   "error": "unknown party act 'dance' (acts: join, leave, away, back, loyalty, skills, gear, quest)"
+  },
+  [
+   [
+    "npc:ann-vey",
+    "Ann Vey"
+   ],
+   [
+    "npc:bo-renn",
+    "Bo Renn"
+   ],
+   [
+    "npc:cara",
+    "Cara"
+   ]
+  ],
+  true,
+  {
+   "ok": "Ann Vey loyalty 50 -> 58 (steady)"
+  },
+  {
+   "ok": "Ann Vey loyalty 58 -> 60 (loyal) (asked +8, clamped)"
+  },
+  {
+   "error": "loyalty needs a whole-number delta"
+  },
+  {
+   "ok": "Ann Vey skills: Archery, tracking"
+  },
+  {
+   "error": "Ann Vey has no gear entry 'Rope'"
+  },
+  {
+   "ok": "Ann Vey gear: Longbow"
+  },
+  {
+   "ok": "Bo Renn goes away"
+  },
+  {
+   "error": "Bo Renn is already away"
+  },
+  {
+   "ok": "Cara loyalty 50 -> 40 (steady)"
+  },
+  {
+   "ok": "Cara loyalty 40 -> 30 (wavering)"
+  },
+  {
+   "ok": "Cara loyalty 30 -> 20 (wavering) (asked -15, clamped)"
+  },
+  {
+   "ok": "Cara loyalty 20 -> 10 (breaking)"
+  },
+  {
+   "error": "Cara cannot leave on their own (loyalty 10, needs < 20 and a warning on an earlier turn)"
+  },
+  [
+   "PARTY 3/3 companions (each acts as its own NPC agent; propose party ops, code applies them).",
+   "PARTY Ann Vey (npc:ann-vey): with the hero, loyalty 60/100 (loyal); skills: Archery, tracking; gear: Longbow; personal quest: quest:lost-brother; can keep watch at rest.",
+   "PARTY Bo Renn (npc:bo-renn): away from the hero, loyalty 50/100 (steady); skills: none; gear: none; personal quest: none; cannot keep watch.",
+   "PARTY Cara (npc:cara): with the hero, loyalty 10/100 (breaking); skills: none; gear: none; personal quest: none; cannot keep watch.",
+   "WARNING Cara's loyalty is breaking (10/100): unless the hero mends it, Cara may leave from the next turn."
+  ],
+  {
+   "error": "Cara cannot leave on their own (loyalty 10, needs < 20 and a warning on an earlier turn)"
+  },
+  [
+   "PARTY 3/3 companions (each acts as its own NPC agent; propose party ops, code applies them).",
+   "PARTY Ann Vey (npc:ann-vey): with the hero, loyalty 60/100 (loyal); skills: Archery, tracking; gear: Longbow; personal quest: quest:lost-brother; can keep watch at rest.",
+   "PARTY Bo Renn (npc:bo-renn): away from the hero, loyalty 50/100 (steady); skills: none; gear: none; personal quest: none; cannot keep watch.",
+   "PARTY Cara (npc:cara): with the hero, loyalty 10/100 (breaking); skills: none; gear: none; personal quest: none; cannot keep watch.",
+   "Cara MAY LEAVE now (loyalty 10/100): the story decides whether they go."
+  ],
+  {
+   "ok": "Cara leaves the party"
+  },
+  {
+   "ok": "Dov the Smith joins the party (loyalty 50)"
+  },
+  {
+   "ok": "Bo Renn is back with the hero"
+  },
+  {
+   "ok": "Bo Renn personal quest: quest:debt-of-iron"
+  },
+  {
+   "ok": "Dov the Smith leaves the party"
+  },
+  {
+   "error": "npc:ghost is not in the party"
+  },
+  [
+   {
+    "npc": "npc:ann-vey",
+    "name": "Ann Vey",
+    "status": "joined",
+    "loyalty": 60,
+    "skills": [
+     "Archery",
+     "tracking"
+    ],
+    "gear": [
+     "Longbow"
+    ],
+    "quest": "quest:lost-brother",
+    "joined_turn": 1,
+    "warned_turn": 0,
+    "moved_turn": 2,
+    "moved": 10
+   },
+   {
+    "npc": "npc:bo-renn",
+    "name": "Bo Renn",
+    "status": "joined",
+    "loyalty": 50,
+    "skills": [],
+    "gear": [],
+    "quest": "quest:debt-of-iron",
+    "joined_turn": 1,
+    "warned_turn": 0,
+    "moved_turn": 0,
+    "moved": 0
+   }
+  ],
+  [
+   [
+    "npc:ann-vey",
+    "Ann Vey"
+   ],
+   [
+    "npc:bo-renn",
+    "Bo Renn"
+   ]
+  ],
+  true,
+  [
+   "PARTY 2/3 companions (each acts as its own NPC agent; propose party ops, code applies them).",
+   "PARTY Ann Vey (npc:ann-vey): with the hero, loyalty 60/100 (loyal); skills: Archery, tracking; gear: Longbow; personal quest: quest:lost-brother; can keep watch at rest.",
+   "PARTY Bo Renn (npc:bo-renn): with the hero, loyalty 50/100 (steady); skills: none; gear: none; personal quest: quest:debt-of-iron; can keep watch at rest."
+  ]
+ ]
+}

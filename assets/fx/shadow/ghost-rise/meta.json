@@ -1,0 +1,211 @@
+{
+ "frames": [
+  {
+   "filename": "Ghost Rise 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 1",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 2",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 3",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 4",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 5",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 6",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 7",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 8",
+   "frame": {
+    "x": 0,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 9",
+   "frame": {
+    "x": 48,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 10",
+   "frame": {
+    "x": 96,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 11",
+   "frame": {
+    "x": 144,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 12",
+   "frame": {
+    "x": 192,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 13",
+   "frame": {
+    "x": 240,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 14",
+   "frame": {
+    "x": 288,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 15",
+   "frame": {
+    "x": 336,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 16",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Ghost Rise 17",
+   "frame": {
+    "x": 48,
+    "y": 96,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "rpgtui/tools/pixelkit.py",
+  "version": "1",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 144
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "shadow/ghost-rise",
+   "name": "Ghost Rise",
+   "fps": 14,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    44
+   ],
+   "columns": 8
+  }
+ }
+}

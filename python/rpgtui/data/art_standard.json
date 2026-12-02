@@ -1,0 +1,331 @@
+{
+ "_doc": "docs/ART-STANDARD.md (LOCKED). Read by python -m rpgtui.art.conformance and rust art::conformance tests. Change only with the owner's OK.",
+ "terminals": [
+  [
+   80,
+   24
+  ],
+  [
+   100,
+   30
+  ],
+  [
+   120,
+   40
+  ],
+  [
+   160,
+   50
+  ],
+  [
+   240,
+   64
+  ]
+ ],
+ "band_rows": [
+  [
+   30,
+   0
+  ],
+  [
+   33,
+   0
+  ],
+  [
+   34,
+   10
+  ],
+  [
+   35,
+   10
+  ],
+  [
+   36,
+   14
+  ],
+  [
+   57,
+   14
+  ],
+  [
+   58,
+   28
+  ],
+  [
+   64,
+   28
+  ]
+ ],
+ "band_zoom": [
+  [
+   28,
+   1
+  ],
+  [
+   14,
+   2
+  ],
+  [
+   10,
+   3
+  ]
+ ],
+ "fig_h": 55,
+ "band_margin": 1,
+ "scene_margin": 3,
+ "pitch": 40,
+ "portrait_w": 32,
+ "portrait_lpc": [
+  [
+   50,
+   16
+  ],
+  [
+   40,
+   16
+  ],
+  [
+   39,
+   12
+  ],
+  [
+   32,
+   12
+  ],
+  [
+   31,
+   8
+  ]
+ ],
+ "portrait_kit": [
+  [
+   50,
+   24
+  ],
+  [
+   44,
+   24
+  ],
+  [
+   43,
+   16
+  ],
+  [
+   36,
+   16
+  ],
+  [
+   35,
+   12
+  ],
+  [
+   32,
+   12
+  ],
+  [
+   31,
+   8
+  ]
+ ],
+ "band_hyst": 3,
+ "band_layout": [
+  [
+   100,
+   null,
+   false
+  ],
+  [
+   99,
+   null,
+   true
+  ],
+  [
+   101,
+   true,
+   true
+  ],
+  [
+   103,
+   true,
+   false
+  ],
+  [
+   98,
+   false,
+   false
+  ],
+  [
+   96,
+   false,
+   true
+  ]
+ ],
+ "world_tile": [
+  10,
+  6
+ ],
+ "bag": [
+  96,
+  64
+ ],
+ "loader_sb": [
+  24,
+  12
+ ],
+ "loader_hd": [
+  96,
+  48
+ ],
+ "shop_keeper": {
+  "cols": 32,
+  "max_rows": 27,
+  "small_rows": 15,
+  "full_from_w": 120
+ },
+ "ware_icon": [
+  [
+   120,
+   16
+  ],
+  [
+   100,
+   10
+  ]
+ ],
+ "cast_view": {
+  "full_from_rows": 24,
+  "feet_up": 2,
+  "w160x48": [
+   42,
+   52
+  ]
+ },
+ "ware_icon_bag": 16,
+ "digests": {
+  "band 96x28": [
+   "8684b531518f605f",
+   [
+    28,
+    68
+   ],
+   1
+  ],
+  "band 96x14": [
+   "612585cc6070d6ea",
+   [
+    28,
+    48,
+    68
+   ],
+   2
+  ],
+  "band 96x10": [
+   "ca98c9621299083e",
+   [
+    34,
+    48,
+    61
+   ],
+   3
+  ],
+  "scene 80x24": [
+   "023293e29690ec35",
+   [
+    20,
+    40,
+    60
+   ],
+   2
+  ],
+  "scene 100x30": [
+   "ad2be72076065d73",
+   [
+    30,
+    50,
+    70
+   ],
+   2
+  ],
+  "scene 120x40": [
+   "8b2e0f56bf2e8b0b",
+   [
+    20,
+    60,
+    100
+   ],
+   1
+  ],
+  "scene 160x50": [
+   "c70f99da50751ae2",
+   [
+    40,
+    80,
+    120
+   ],
+   1
+  ],
+  "scene 240x64": [
+   "ea73f3ded486d870",
+   [
+    80,
+    120,
+    160
+   ],
+   1
+  ],
+  "fit 30x10": "4160d926e23bf5fc",
+  "fit_crisp 30x10": "4160d926e23bf5fc",
+  "fit 60x20": "91e5e892a3464354",
+  "fit_crisp 60x20": "91e5e892a3464354",
+  "fit 130x45": "3fdde3ef85740188",
+  "fit_crisp 130x45": "3fdde3ef85740188",
+  "fit 17x9": "b6b19190e358bce6",
+  "fit_crisp 17x9": "9cc83f1f3a4a16b2",
+  "shop_keeper_160": "a2554b906fdee051",
+  "shop_keeper_100": "85a4989b9f24915f",
+  "ware_icon lamellar cuirass 16": [
+   "c79c538d18502b7c",
+   "lpc"
+  ],
+  "ware_icon masterwork glaive 16": [
+   "0a6ab3437d1bcdb0",
+   "lpc"
+  ],
+  "ware_icon iron helm 16": [
+   "7c71cb74068a8791",
+   "lpc"
+  ],
+  "ware_icon whetstone 16": [
+   "735748e318f2342d",
+   "bag"
+  ],
+  "ware_icon lamellar cuirass 10": [
+   "c2e3acce06f98df4",
+   "lpc"
+  ],
+  "ware_icon masterwork glaive 10": [
+   "661927849ed6cf4a",
+   "lpc"
+  ],
+  "ware_icon iron helm 10": [
+   "386928e6ce7315db",
+   "lpc"
+  ],
+  "ware_icon whetstone 10": [
+   "3112bf836e272c96",
+   "bag"
+  ]
+ },
+ "cast_digests": {
+  "cast_slash_160": "2eccd9aab9e5cdd1",
+  "cast_spellcast_160": "cdb97eef64ce6add",
+  "cast_thrust_160": "cfeb54fce7fa203e",
+  "cast_slash_100": "88d13e95fda2db9f"
+ },
+ "cast_digests_rust": {
+  "cast_slash_160": "2eccd9aab9e5cdd1",
+  "cast_spellcast_160": "cdb97eef64ce6add",
+  "cast_thrust_160": "cfeb54fce7fa203e",
+  "cast_slash_100": "88d13e95fda2db9f"
+ }
+}

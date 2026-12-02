@@ -1,0 +1,1 @@
+[engine] End this reply with the @@SAVE block holding every file change of this reply (a played turn: the changed STATE.md rows via @@ROW, the TURNS entry, JOURNAL and any other change), closed by @@END. The app saves only what is in the block.

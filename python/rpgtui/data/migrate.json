@@ -1,0 +1,23 @@
+{
+ "_doc": "engine_version 0.10 -> 0.11 save migration (docs/features/migration-0-11.md). Read by migrate.py and rust/src/migrate.rs. files: code-owned tables created empty when absent; heads are literal text or '@<data json>:<key.path>' (the module's own create header, so they never drift). A missing file = base (default '# <STEM>\\n') + its heads; a present file gets only the heads whose '## ' heading (or, with no heading, header row) it lacks. power: the stamp doc. sql (game.db saves only): institution, smith_name, fame (fame baselines old REWARDS/TRIALS deeds at sign 0: old saves start with no fame).",
+ "from": "0.10",
+ "to": "0.11",
+ "backup_tag": "pre-0.11",
+ "files": [
+  {"file": "SKILLFX.md", "base": "@skillfx.json:skeleton", "heads": ["@skillfx.json:kinds_head"]},
+  {"file": "REWARDS.md", "heads": ["@rewards.json:head"]},
+  {"file": "ASCEND.md", "heads": ["@ascend.json:head"]},
+  {"file": "TRIALS.md", "heads": ["@trials.json:head"]},
+  {"file": "FOES.md", "heads": ["@trials.json:foes.head"]},
+  {"file": "LINKS.md", "heads": ["\n| text | id | turn |\n|---|---|---|\n"]},
+  {"file": "KARMA.md", "heads": ["@karma.json:head"]},
+  {"file": "LEARNING.md", "heads": ["@learning.json:head", "@learning.json:ihead"]},
+  {"file": "INSTITUTIONS.md", "heads": ["\n| id | name | kind | creed | examiners | rivals |\n|---|---|---|---|---|---|\n"]},
+  {"file": "MUTATIONS.md", "heads": ["@mutations.json:head", "@mutations.json:species_head"]}
+ ],
+ "power": {
+  "file": "POWER.md",
+  "head": "# POWER — the power profile this campaign was stamped with at the 0.11 migration (code-kept; do not edit)\n\n| field | value |\n|---|---|\n",
+  "none": "-"
+ }
+}

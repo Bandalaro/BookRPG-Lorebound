@@ -1,0 +1,3598 @@
+{
+ "format": "pixel-rooms-vectors/2",
+ "note": "sha256 of frame 0 as 384*192*3 RGB bytes, row-major",
+ "tokenizer": [
+  {
+   "text": "Caf\u00e9 Zo\u00eb \u2014 brick walls, bookshelves",
+   "tags": [
+    "brick",
+    "bookshelf"
+   ],
+   "no": [],
+   "as_world": [
+    "brick",
+    "bookshelf"
+   ]
+  },
+  {
+   "text": "Torches & BARRELS; the kegs",
+   "tags": [
+    "torch",
+    "barrels",
+    "kegs"
+   ],
+   "no": [],
+   "as_world": [
+    "torch",
+    "barrels",
+    "kegs"
+   ]
+  },
+  {
+   "text": "crates boxes glasses",
+   "tags": [
+    "crates",
+    "glass"
+   ],
+   "no": [],
+   "as_world": [
+    "crates",
+    "glass"
+   ]
+  },
+  {
+   "text": "Coffin flat near the train station, fire stairs",
+   "tags": [
+    "station",
+    "train",
+    "stairs"
+   ],
+   "no": [],
+   "as_world": [
+    "station",
+    "train",
+    "stairs"
+   ]
+  },
+  {
+   "text": "kegs, no fireplace; without any windows",
+   "tags": [
+    "kegs"
+   ],
+   "no": [
+    "fireplace",
+    "window"
+   ],
+   "as_world": [
+    "kegs"
+   ]
+  },
+  {
+   "text": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+   "tags": [
+    "modern",
+    "fantasy",
+    "train",
+    "noble",
+    "guild"
+   ],
+   "no": [],
+   "as_world": [
+    "modern",
+    "train",
+    "noble",
+    "guild"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "The Gilded Stag",
+    "kind": "tavern",
+    "place_words": "",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [],
+   "no": [],
+   "view": false,
+   "world_tags": [],
+   "kind": "tavern",
+   "recipe": "tavern",
+   "seed": 3210387197,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#b03a8a",
+    "secondary": "#d84a2a",
+    "accent": "#c8ccd8"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.stone.wains",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.stage",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.kegs",
+     1,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.door.wood",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.striped",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.ring",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.candelabra",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.lantern",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.motes.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.moss",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.60",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "af9ddc03293deee82dac4777816f06db6cb5af814a10c75c8d12fc7720afa861"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p1",
+    "kind": null,
+    "place_words": "Caf\u00e9 Zo\u00eb \u2014 brick walls, bookshelves",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "brick",
+    "bookshelf"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [],
+   "kind": "restaurant",
+   "recipe": "diner",
+   "seed": 3527280609,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#b03a8a",
+    "secondary": "#2a8a7a",
+    "accent": "#e8c040"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.brick.loft",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.bookshelf.ladder",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.bookshelf",
+     1,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.clock",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.check.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.kiosk",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.plant",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.panels",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "0ef584e72750825e514f2fc58fc162872090557316166bef15a8e6b2dbb571c4"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p2",
+    "kind": "watchtower",
+    "place_words": "",
+    "world_words": "",
+    "faction_id": "Iron Wolves",
+    "faction_words": "iron wolves, claw"
+   },
+   "tags": [],
+   "no": [],
+   "view": false,
+   "world_tags": [],
+   "kind": "watchtower",
+   "recipe": "watchtower",
+   "seed": 3476947752,
+   "faction_seed": 1868121924,
+   "colours": {
+    "primary": "#7a7a86",
+    "secondary": "#c8a030",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.rose",
+     0,
+     0,
+     0
+    ],
+    [
+     "clouds",
+     "cloud.eve.b",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.sea.teal",
+     0,
+     0,
+     0
+    ],
+    [
+     "mid",
+     "mid.parapet.grey.crenel",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "frame",
+     "frame.arch",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.shield",
+     0,
+     0,
+     0
+    ],
+    [
+     "flag",
+     "flag.vertical",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.snowwind",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.35",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "0ea0a5b93bfb398bc12dd0b22c2affbb11a1500b42e27a547aa900fb413bf091"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p3",
+    "kind": null,
+    "place_words": "",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [],
+   "no": [],
+   "view": false,
+   "world_tags": [],
+   "kind": "default",
+   "recipe": "apartment",
+   "seed": 3493725371,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#d8862a",
+    "secondary": "#e8e4d8",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.plaster.blue",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.tv",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.door.office",
+     1,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.clock",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.oak",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.oval.blue",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.globe",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.plant.palm",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.bulb",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.rose",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "029abdf0bf4513dddc2e4f63b741c823d4f07fc5f6504b65a2bab37fdcd15eb5"
+  },
+  {
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "place_id": "loc:marigold",
+    "kind": null,
+    "place_words": "Marigold clinic . Ordinary injuries and specialist mana treatment; triage, appointment queues, tired staff",
+    "world_words": "modern city, electric trams, canals, harbor fog, guild billboards, phones, corporate towers",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "medical",
+    "magic"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "modern",
+    "city",
+    "train",
+    "canal",
+    "sea",
+    "fog",
+    "guild",
+    "neonsign",
+    "skyline",
+    "corp"
+   ],
+   "kind": "clinic",
+   "recipe": "hospital",
+   "seed": 3412569220,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#6a4a30",
+    "secondary": "#3a2f7a",
+    "accent": "#c8ccd8"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.tiles.green",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.pic.pair",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.bed.hospital",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.counter.bare",
+     1,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.check.green",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.plant",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.panels.flicker",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.20",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "fa59c08594225701c67e531bc39a545ebcbdb7b6e407d313f0d8269ceb0406fc"
+  },
+  {
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "place_id": "loc:afterlight-hall",
+    "kind": null,
+    "place_words": "Afterlight Guild Hall . Training rooms, kitchens, rescue equipment, paid contracts",
+    "world_words": "modern city, electric trams, canals, harbor fog, guild billboards, phones, corporate towers",
+    "faction_id": "guild:afterlight",
+    "faction_words": "Afterlight Rescue-led clears and paid training"
+   },
+   "tags": [
+    "guild",
+    "training",
+    "kitchen"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "modern",
+    "city",
+    "train",
+    "canal",
+    "sea",
+    "fog",
+    "neonsign",
+    "skyline",
+    "corp"
+   ],
+   "kind": "hall",
+   "recipe": "guild_hall",
+   "seed": 1254607765,
+   "faction_seed": 532716872,
+   "colours": {
+    "primary": "#7a3aa8",
+    "secondary": "#6a7a2a",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.brick.loft",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.questboard",
+     0,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.clock",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.point",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.bolt",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.pale",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.rect.navy",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.bench",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.plant",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.bulb",
+     0,
+     0,
+     0
+    ],
+    [
+     "beam",
+     "beam.two",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.40",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "0cf0dbb111920dfe5bfb01b26fc03596af646c9b0f14406a6fc710e79d3d2bc5"
+  },
+  {
+   "in": {
+    "world_key": "jade",
+    "place_id": "azure-cloud-hall",
+    "kind": "hall",
+    "place_words": "Azure Cloud Sect main hall, jade pillars, master seats, incense",
+    "world_words": "Jade sect world: misty karst peaks, lacquered halls, paper lanterns, bamboo, cultivators",
+    "faction_id": "Azure Cloud Sect",
+    "faction_words": "azure cloud sect, white crane"
+   },
+   "tags": [
+    "sect",
+    "jade",
+    "colonnade",
+    "seat",
+    "incense"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "mist",
+    "karst",
+    "peaks",
+    "lacquer",
+    "lantern",
+    "bamboo",
+    "wuxia"
+   ],
+   "kind": "hall",
+   "recipe": "sect_hall",
+   "seed": 418969044,
+   "faction_seed": 4226674404,
+   "colours": {
+    "primary": "#4a9ad8",
+    "secondary": "#e8e4d8",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.lacquer.jade",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.colonnade.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.seat",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.swallow",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.cross",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.red",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tatami.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.rect.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.paperlantern.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.incense",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.paper.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.45",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "50eb913a547b03155dc048e0d8597bafd6f1d63842ba3885f4e8f6efc1ee10bd"
+  },
+  {
+   "in": {
+    "world_key": "jade",
+    "place_id": "outer-court",
+    "kind": "courtyard",
+    "place_words": "Outer disciples training courtyard with stone lions and weapon racks",
+    "world_words": "Jade sect world: misty karst peaks, lacquered halls, paper lanterns, bamboo, cultivators",
+    "faction_id": "Azure Cloud Sect",
+    "faction_words": "azure cloud sect, white crane"
+   },
+   "tags": [
+    "training",
+    "stone",
+    "lion",
+    "racks"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "jade",
+    "sect",
+    "mist",
+    "karst",
+    "peaks",
+    "lacquer",
+    "lantern",
+    "bamboo",
+    "wuxia"
+   ],
+   "kind": "courtyard",
+   "recipe": "sect_courtyard",
+   "seed": 223795058,
+   "faction_seed": 4226674404,
+   "colours": {
+    "primary": "#4a9ad8",
+    "secondary": "#e8e4d8",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.ember",
+     0,
+     0,
+     0
+    ],
+    [
+     "clouds",
+     "cloud.eve.c",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.peaks.grey",
+     0,
+     0,
+     0
+    ],
+    [
+     "mid",
+     "mid.secthall.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.cobble.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.mark.circle",
+     0,
+     0,
+     0
+    ],
+    [
+     "frame",
+     "frame.trees.bamboo",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.statue.lion",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.rack.east",
+     1,
+     4,
+     0
+    ],
+    [
+     "flag",
+     "flag.pole",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.mist.high",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "02f2e744d8d27dcb7f7108d6aac943f67f9503943e2cd2a9ff4f2a5c67aee51f"
+  },
+  {
+   "in": {
+    "world_key": "jade",
+    "place_id": "thousand-step-gate",
+    "kind": "gate",
+    "place_words": "Mountain gate at the foot of the thousand steps, red paifang",
+    "world_words": "Jade sect world: misty karst peaks, lacquered halls, paper lanterns, bamboo, cultivators",
+    "faction_id": "Azure Cloud Sect",
+    "faction_words": "azure cloud sect"
+   },
+   "tags": [
+    "mountain",
+    "gate",
+    "stairs",
+    "red",
+    "paifang"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "jade",
+    "sect",
+    "mist",
+    "karst",
+    "peaks",
+    "lacquer",
+    "lantern",
+    "bamboo",
+    "wuxia"
+   ],
+   "kind": "gate",
+   "recipe": "mountain_gate",
+   "seed": 2653909476,
+   "faction_seed": 4226674404,
+   "colours": {
+    "primary": "#4a9ad8",
+    "secondary": "#a8242e",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.fog",
+     0,
+     0,
+     0
+    ],
+    [
+     "clouds",
+     "cloud.grey.a",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.karst.gold",
+     0,
+     0,
+     0
+    ],
+    [
+     "mid",
+     "mid.torii.stone",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.leaves",
+     0,
+     0,
+     0
+    ],
+    [
+     "frame",
+     "frame.gate.paifang",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.paperlantern.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "flag",
+     "flag.pole",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.leaves.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.moss",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "6f379cbd3820487124f14cb796d0ee075861a5349f0f98d558f9b9046d82339d"
+  },
+  {
+   "in": {
+    "world_key": "jade",
+    "place_id": "scripture-pavilion",
+    "kind": "library",
+    "place_words": "Scripture pavilion, scroll shelves and a jade reading table",
+    "world_words": "Jade sect world: misty karst peaks, lacquered halls, paper lanterns, bamboo, cultivators",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "scroll",
+    "shelf",
+    "jade",
+    "table"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "sect",
+    "mist",
+    "karst",
+    "peaks",
+    "lacquer",
+    "lantern",
+    "bamboo",
+    "wuxia"
+   ],
+   "kind": "library",
+   "recipe": "scripture_pavilion",
+   "seed": 775032315,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#2f7a3a",
+    "secondary": "#7a3aa8",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.lacquer.jade",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.pic.scroll",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.shelf.cloth",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.shelf.jars",
+     1,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.cushions",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.fringe",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.chevron",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.red",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.paperlantern",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.paper.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "beam",
+     "beam.window",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.motes.pale",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.rose",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.45",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "523f8795f121de11d04a86141c0522b146b9bd8dfe3408d48136999fd69c2fc4"
+  },
+  {
+   "in": {
+    "world_key": "neon",
+    "place_id": "helix-lobby",
+    "kind": "hall",
+    "place_words": "Helix Dynamics tower lobby, glass, reception desk, security scanners",
+    "world_words": "Neon megacity: rain, holograms, chrome megacorp towers, smog, night",
+    "faction_id": "Helix Dynamics",
+    "faction_words": "helix dynamics megacorp, cyan and white"
+   },
+   "tags": [
+    "glass",
+    "reception",
+    "desk",
+    "military"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "neon",
+    "cyber",
+    "rain",
+    "holo",
+    "smog",
+    "night"
+   ],
+   "kind": "hall",
+   "recipe": "corp_lobby",
+   "seed": 1237701348,
+   "faction_seed": 695489777,
+   "colours": {
+    "primary": "#4a9ad8",
+    "secondary": "#e8e4d8",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.glass.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.vending.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.desk.study",
+     1,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.reception.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.fringe",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.cross",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.gloss.white",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.robot",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.terminal",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.panels.cyan",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "63a68eac5a03f622ed57e552de86ff003200e818051c3d4232b71d76ac3e58a1"
+  },
+  {
+   "in": {
+    "world_key": "neon",
+    "place_id": "rainline-44",
+    "kind": "alley",
+    "place_words": "Rainline 44, a back alley of dumpsters, cables and noodle steam",
+    "world_words": "Neon megacity: rain, holograms, chrome megacorp towers, smog, night",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "alley",
+    "dumpster",
+    "cables",
+    "steam"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "neon",
+    "cyber",
+    "rain",
+    "holo",
+    "smog",
+    "night"
+   ],
+   "kind": "alley",
+   "recipe": "cyber_alley",
+   "seed": 640447650,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#3a2f7a",
+    "secondary": "#7a7a86",
+    "accent": "#e8c040"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.smog",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.skyline.neon4",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.asphalt.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.puddle.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "frame",
+     "frame.neonwalls.toxic",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.dumpster",
+     0,
+     0,
+     0
+    ],
+    [
+     "flag",
+     "flag.vertical",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.steam.vent",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.moss",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.60",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "43309e487c5d45604b82d4ca91d8989f2bd2f8afdcc44662832e627ec01effe2"
+  },
+  {
+   "in": {
+    "world_key": "neon",
+    "place_id": "sector-9",
+    "kind": "street",
+    "place_words": "Sector 9 main strip, billboards, hover traffic, vending machines",
+    "world_words": "Neon megacity: rain, holograms, chrome megacorp towers, smog, night",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "neonsign",
+    "hover",
+    "vending",
+    "generator"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "neon",
+    "cyber",
+    "rain",
+    "holo",
+    "smog",
+    "night"
+   ],
+   "kind": "street",
+   "recipe": "cyber_street",
+   "seed": 3365008227,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#b03a8a",
+    "secondary": "#a8242e",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.smog",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.skyline.neon3",
+     0,
+     0,
+     0
+    ],
+    [
+     "bay0",
+     "bay0.neon2",
+     0,
+     0,
+     0
+    ],
+    [
+     "bay1",
+     "bay1.neon2",
+     0,
+     0,
+     0
+    ],
+    [
+     "bay2",
+     "bay2.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "bay3",
+     "bay3.neon3",
+     0,
+     0,
+     0
+    ],
+    [
+     "vehicle",
+     "mid.road.hover",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.asphalt.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.lamp.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "flag",
+     "flag.pennants",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.sparks",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.moss",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.50",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "7fb66362ef0d752bd456c3161954b18f78213ed49b253be31922aa4673562519"
+  },
+  {
+   "in": {
+    "world_key": "neon",
+    "place_id": "chrome-lotus",
+    "kind": "tavern",
+    "place_words": "The Chrome Lotus bar, neon counter, booths, jukebox haze",
+    "world_words": "Neon megacity: rain, holograms, chrome megacorp towers, smog, night",
+    "faction_id": "Chrome Lotus Gang",
+    "faction_words": "chrome lotus gang, pink and black, lotus"
+   },
+   "tags": [
+    "cyber",
+    "lotus",
+    "bar",
+    "neon",
+    "counter",
+    "booth",
+    "jukebox",
+    "haze"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "rain",
+    "holo",
+    "smog",
+    "night"
+   ],
+   "kind": "tavern",
+   "recipe": "cyber_bar",
+   "seed": 647037759,
+   "faction_seed": 1734224509,
+   "colours": {
+    "primary": "#d87a9a",
+    "secondary": "#1e1e28",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.glass.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.win.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.bar.neon",
+     0,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.console",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.scroll",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.lotus",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.neon",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.hex",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.holosign",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.terminal",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.neon.cyan",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.haze.club",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.60",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "5d650699bb9ecee748378d4830278e64df0ca4cd38c404b376d5da8c00c0ac45"
+  },
+  {
+   "in": {
+    "world_key": "frost",
+    "place_id": "jarls-hall",
+    "kind": "hall",
+    "place_words": "The Jarl's mead hall, long table, hearth fire, antlers and shields on timber walls",
+    "world_words": "Frost fjords: snow, longships, timber halls, runestones, pine forests, northern sea",
+    "faction_id": "Wolf Clan",
+    "faction_words": "wolf clan, grey and red, claw"
+   },
+   "tags": [
+    "table",
+    "hearth",
+    "flame",
+    "antlers",
+    "shield",
+    "timber"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "snow",
+    "nautical",
+    "ship",
+    "fantasy",
+    "pines",
+    "forest",
+    "sea"
+   ],
+   "kind": "hall",
+   "recipe": "castle_hall",
+   "seed": 2427890991,
+   "faction_seed": 200692537,
+   "colours": {
+    "primary": "#7a7a86",
+    "secondary": "#a8242e",
+    "accent": "#c8ccd8"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.timber",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.trophy.shield",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.longtable",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.weaponwall",
+     1,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.table",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.swallow",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.claw",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.torch",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.grey",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.carpet.thin",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.shield",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.chandelier",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.motes.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.45",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "e86c397159823caf581d5f9b45a24ff2dc36f451a5810bc9b973ca5a22fba5aa"
+  },
+  {
+   "in": {
+    "world_key": "frost",
+    "place_id": "high-seat",
+    "kind": "throne",
+    "place_words": "The high seat of the Wolf Clan, a wooden throne, torches, weapon wall",
+    "world_words": "Frost fjords: snow, longships, timber halls, runestones, pine forests, northern sea",
+    "faction_id": "Wolf Clan",
+    "faction_words": "wolf clan, grey and red, claw"
+   },
+   "tags": [
+    "seat",
+    "noble",
+    "planks",
+    "throne",
+    "torch"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "snow",
+    "nautical",
+    "ship",
+    "timber",
+    "fantasy",
+    "pines",
+    "forest",
+    "sea"
+   ],
+   "kind": "throne",
+   "recipe": "throne_room",
+   "seed": 3511647195,
+   "faction_seed": 200692537,
+   "colours": {
+    "primary": "#7a7a86",
+    "secondary": "#a8242e",
+    "accent": "#c8ccd8"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.planks.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.colonnade.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.colonnade.jade",
+     1,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.seat.black",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.swallow",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.claw",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.torch",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.dark",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.carpet.faction",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.armor",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.shield",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.glow.cold",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.motes.gold",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.dim",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.55",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "a947a64ab50d9dcccd956daaf71f0bed47709ca86cef9f0272e29479a338adb4"
+  },
+  {
+   "in": {
+    "world_key": "frost",
+    "place_id": "skerry-harbor",
+    "kind": "dock",
+    "place_words": "Skerry harbor, longships at the pier, fish racks, gulls, cold sea",
+    "world_words": "Frost fjords: snow, longships, timber halls, runestones, pine forests, northern sea",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "sea",
+    "ship",
+    "pier",
+    "fish",
+    "racks",
+    "gulls",
+    "cold"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "snow",
+    "nautical",
+    "timber",
+    "fantasy",
+    "pines",
+    "forest"
+   ],
+   "kind": "dock",
+   "recipe": "docks",
+   "seed": 2073352068,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#7a7a86",
+    "secondary": "#4a9ad8",
+    "accent": "#c8ccd8"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.cold",
+     0,
+     0,
+     0
+    ],
+    [
+     "clouds",
+     "cloud.grey.c",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.sea.night",
+     0,
+     0,
+     0
+    ],
+    [
+     "seadeco",
+     "seadeco.ship",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.pier",
+     0,
+     0,
+     0
+    ],
+    [
+     "boat",
+     "mid.boat.buoys",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.barrels",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.crates",
+     1,
+     4,
+     0
+    ],
+    [
+     "flag",
+     "flag.pennants",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.gulls.three",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.35",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "5f58f722f313eaa81de3e53214255bf3e382a56f2f245aa8b18bee7a9a02ca7f"
+  },
+  {
+   "in": {
+    "world_key": "frost",
+    "place_id": "ravens-rest",
+    "kind": "tavern",
+    "place_words": "Raven's Rest alehouse, kegs, benches, a stove, smoke",
+    "world_words": "Frost fjords: snow, longships, timber halls, runestones, pine forests, northern sea",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "kegs",
+    "bench",
+    "stove",
+    "haze"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "snow",
+    "nautical",
+    "ship",
+    "timber",
+    "fantasy",
+    "pines",
+    "forest",
+    "sea"
+   ],
+   "kind": "tavern",
+   "recipe": "tavern",
+   "seed": 4102375113,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#6a7a2a",
+    "secondary": "#7a7a86",
+    "accent": "#e8c040"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.timber",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.trophy.fish",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.kegs",
+     0,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.bench",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.fringe",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.ring",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.torch",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.oak",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.oval.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.bench",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.crates",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.lantern",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.haze.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.60",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "9d5f439e89e1eea2f98c2fdf911d44d92172710def58835b3ece32446d2bed86"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-phrase",
+    "kind": null,
+    "place_words": "Coffin flat 2204 near the train station: bunk bed, fire stairs",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "station",
+    "train",
+    "bunk",
+    "bed",
+    "stairs"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [],
+   "kind": "apartment",
+   "recipe": "apartment",
+   "seed": 3368647912,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#3a2f7a",
+    "secondary": "#2a8a7a",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.station",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.bed.bunk",
+     0,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.stairs.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.carpet",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.oval.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.chair.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.plant",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.panels",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.rose",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "a416d30dcd10a60c994d712f5b39c92a7f62d9497405929bea9c863fa427c458"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-teahouse",
+    "kind": null,
+    "place_words": "The old tea house by the ice canals",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "tea",
+    "canal",
+    "ice"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [],
+   "kind": "teahouse",
+   "recipe": "teahouse",
+   "seed": 2479685311,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#7a3aa8",
+    "secondary": "#e8e4d8",
+    "accent": "#3ad0e0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.ice.deep",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.pic.scroll",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.screen.crane",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigR",
+     "big.teatable",
+     1,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.tea",
+     0,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.red",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.ice",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.rect.east",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.urn.blue",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.paperlantern",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.paper.three",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.haze.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.45",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "cb0069cd4859d329532541bee6280bbf9ab0d41b0964a92beeb3877ab9ea0cf4"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-neg",
+    "kind": "tavern",
+    "place_words": "A tavern with kegs and a long table, no fireplace, without windows",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "tavern",
+    "kegs",
+    "table"
+   ],
+   "no": [
+    "fireplace",
+    "window"
+   ],
+   "view": false,
+   "world_tags": [],
+   "kind": "tavern",
+   "recipe": "tavern",
+   "seed": 3120339553,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#2f7a3a",
+    "secondary": "#4a9ad8",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.timber",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.pic.board",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.kegs",
+     0,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.table",
+     0,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.candle",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.check.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.oval.green",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.crates",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.barrels",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.chandelier",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.motes.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.moss",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.60",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "6527632ce02d020734a6771f57a4da968f16b77a26340efd393d05070b226144"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-neg2",
+    "kind": "cave",
+    "place_words": "A dry cave: no bones, not a web in sight, crystals",
+    "world_words": "",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "dry",
+    "cave",
+    "crystals"
+   ],
+   "no": [
+    "bones",
+    "web"
+   ],
+   "view": false,
+   "world_tags": [],
+   "kind": "cave",
+   "recipe": "cave",
+   "seed": 463925417,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#d87a9a",
+    "secondary": "#2a4a9a",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.rock.grey",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.minecart",
+     0,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.rubble",
+     0,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.crystal",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.rock",
+     0,
+     0,
+     0
+    ],
+    [
+     "rug",
+     "rug.puddle.cave",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.crystals.red",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.crystals",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.orb.blue",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.bats",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.60",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "a57177dc19410f57ae2f0269ee213315000e609bb98e1dfc188f751dc84c440e"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-amb",
+    "kind": "hall",
+    "place_words": "Guild hall, training rooms",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "guild",
+    "training"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "modern",
+    "train",
+    "noble"
+   ],
+   "kind": "hall",
+   "recipe": "guild_hall",
+   "seed": 2894764867,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#3a2f7a",
+    "secondary": "#2a8a7a",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.brick.loft",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.questboard",
+     0,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.clock",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.point",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.bolt",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.pale",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.bench",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.panels",
+     0,
+     0,
+     0
+    ],
+    [
+     "beam",
+     "beam.two",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.40",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "0366bb816b0d2f82efb2c6b4ab2f6cdd642261aa69f8dd9590e21948d8396668"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-amb2",
+    "kind": "hall",
+    "place_words": "Guild hall, training rooms",
+    "world_words": "tower progression fantasy",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "guild",
+    "training"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "fantasy"
+   ],
+   "kind": "hall",
+   "recipe": "guild_hall",
+   "seed": 254980835,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#1e1e28",
+    "secondary": "#2f7a3a",
+    "accent": "#3ad0e0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.timber",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.questboard",
+     0,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.door.wood",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.scroll",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.cross",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.wood.oak",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.dummy",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.lantern",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.motes.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.cool",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.40",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "873e73d6decd5fe4c25bfe888c5b9d9196afb1e37e327e2d4c711b110b2c102b"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-amb3",
+    "kind": "tavern",
+    "place_words": "",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "modern",
+    "train",
+    "noble",
+    "guild"
+   ],
+   "kind": "tavern",
+   "recipe": "diner",
+   "seed": 238203216,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#3a2f7a",
+    "secondary": "#d87a9a",
+    "accent": "#e8c040"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.tiles.green",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.vending",
+     0,
+     0,
+     0
+    ],
+    [
+     "tall",
+     "tall.door.lift",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.check.bw",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.kiosk",
+     0,
+     0,
+     0
+    ],
+    [
+     "hang",
+     "light.bulb",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "4cd5424c207952a4fbf6ce3a9931266e5af141f453c791d3c1698efc2f74fff5"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "country:brann",
+    "kind": null,
+    "place_words": "Brann Federation; northern industrial cities . Winter railways, public baths, machine shops, amateur fight leagues.",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "snow"
+   ],
+   "no": [],
+   "view": true,
+   "world_tags": [
+    "modern",
+    "train",
+    "noble",
+    "guild"
+   ],
+   "kind": "country",
+   "recipe": "snowfield",
+   "seed": 2829298397,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#7a7a86",
+    "secondary": "#6a7a2a",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.grey",
+     0,
+     0,
+     0
+    ],
+    [
+     "clouds",
+     "cloud.grey.b",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.snow",
+     0,
+     0,
+     0
+    ],
+    [
+     "mid",
+     "mid.huts.ice",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.snow",
+     0,
+     0,
+     0
+    ],
+    [
+     "flag",
+     "flag.vertical",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.snowfall",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.dim",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.30",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "342d1b1186d48ede393bffd1da842aa8e400217a60d31aa1c2e87eddbfa1465f"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "city:vesper",
+    "kind": null,
+    "place_words": "Alpine industrial capital; foundries, ice canals, old tower expeditions.",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": null,
+    "faction_words": ""
+   },
+   "tags": [
+    "industrial",
+    "peaks",
+    "canal"
+   ],
+   "no": [],
+   "view": true,
+   "world_tags": [
+    "modern",
+    "train",
+    "noble",
+    "guild"
+   ],
+   "kind": "city",
+   "recipe": "factory_yard",
+   "seed": 4196024928,
+   "faction_seed": null,
+   "colours": {
+    "primary": "#c8a030",
+    "secondary": "#2a8a7a",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.eve",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.peaks.blue",
+     0,
+     0,
+     0
+    ],
+    [
+     "mid",
+     "mid.rail.chain",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.gravel",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.moss",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.50",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "0daf8ca6d36a3655e789f9c7612b7eee6c2bed87fada4a5f84fe71b6fe9751e7"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "city:larkspur",
+    "kind": null,
+    "place_words": "Home city. Electric trams beside canal warehouses; fog from the harbor, cheap breakfast stalls, bright guild billboards.",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": "civic:larkspur",
+    "faction_words": "Larkspur City Council; local government"
+   },
+   "tags": [
+    "city",
+    "modern",
+    "canal"
+   ],
+   "no": [],
+   "view": true,
+   "world_tags": [
+    "train",
+    "noble",
+    "guild"
+   ],
+   "kind": "city",
+   "recipe": "city_street",
+   "seed": 2374977997,
+   "faction_seed": 868195486,
+   "colours": {
+    "primary": "#b03a8a",
+    "secondary": "#d8862a",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "sky",
+     "sky.gold",
+     0,
+     0,
+     0
+    ],
+    [
+     "clouds",
+     "cloud.day.b",
+     0,
+     0,
+     0
+    ],
+    [
+     "far",
+     "far.skyline.dusk",
+     0,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.walk",
+     0,
+     0,
+     0
+    ],
+    [
+     "flag",
+     "flag.pennants",
+     0,
+     0,
+     0
+    ],
+    [
+     "fx",
+     "fx.steam.vent",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.35",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "c165511303f9d4439fa900f79bc575002d29a036fbfe49aef2c2f01fe0499b48"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-council",
+    "kind": "office",
+    "place_words": "Council chamber",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": "civic:larkspur",
+    "faction_words": "Larkspur City Council; local government"
+   },
+   "tags": [],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "modern",
+    "train",
+    "noble",
+    "guild"
+   ],
+   "kind": "office",
+   "recipe": "office",
+   "seed": 1518573580,
+   "faction_seed": 868195486,
+   "colours": {
+    "primary": "#b03a8a",
+    "secondary": "#d8862a",
+    "accent": "#16141c"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.twotone.grey",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.lift",
+     0,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.planter",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.point",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.wave",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.carpet",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.plant",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.cooler",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.panels",
+     0,
+     0,
+     0
+    ],
+    [
+     "beam",
+     "beam.wide",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.25",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "991c8e17d4610c11dc7676e0c1e5c984d58e0b427047ab8c440b4698a3b62c22"
+  },
+  {
+   "in": {
+    "world_key": "w",
+    "place_id": "p-claw",
+    "kind": "office",
+    "place_words": "Guild office",
+    "world_words": "Modern-world reincarnation; tower progression fantasy. Trams, clans, guilds, businesses",
+    "faction_id": "guild:claw",
+    "faction_words": "Iron Claw mercenaries"
+   },
+   "tags": [
+    "guild",
+    "office"
+   ],
+   "no": [],
+   "view": false,
+   "world_tags": [
+    "modern",
+    "train",
+    "noble"
+   ],
+   "kind": "office",
+   "recipe": "office",
+   "seed": 3604792322,
+   "faction_seed": 1911505822,
+   "colours": {
+    "primary": "#7a7a86",
+    "secondary": "#4a9ad8",
+    "accent": "#f0ece0"
+   },
+   "parts": [
+    [
+     "wall",
+     "wall.twotone.grey",
+     0,
+     0,
+     0
+    ],
+    [
+     "high",
+     "high.pic.clock",
+     0,
+     0,
+     0
+    ],
+    [
+     "bigL",
+     "big.lift",
+     0,
+     0,
+     0
+    ],
+    [
+     "low",
+     "low.planter",
+     0,
+     0,
+     0
+    ],
+    [
+     "banner",
+     "banner.striped",
+     2,
+     0,
+     0
+    ],
+    [
+     "emblem",
+     "emblem.claw",
+     2,
+     0,
+     0
+    ],
+    [
+     "wlight",
+     "light.wall.lamp",
+     2,
+     0,
+     0
+    ],
+    [
+     "floor",
+     "floor.tile.carpet",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideL",
+     "side.cooler",
+     0,
+     0,
+     0
+    ],
+    [
+     "sideR",
+     "side.coatrack",
+     1,
+     4,
+     0
+    ],
+    [
+     "hang",
+     "light.panels",
+     0,
+     0,
+     0
+    ],
+    [
+     "beam",
+     "beam.wide",
+     0,
+     0,
+     0
+    ],
+    [
+     "grade",
+     "grade.warm",
+     0,
+     0,
+     0
+    ],
+    [
+     "vig",
+     "vig.25",
+     0,
+     0,
+     0
+    ]
+   ],
+   "sha256": "43fd8a75488fe1fddff424522e06c47162013b4c38dcd7fcc11fc7173e7c50cd"
+  }
+ ]
+}

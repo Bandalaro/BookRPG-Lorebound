@@ -1,0 +1,43 @@
+{
+  "_doc": "Low-end mode phase B (docs/features/low-end-phase-AB.md). Shared by python/rpgtui/lowend.py and rust/src/lowend.rs (include_str!). Config `local_profile` (env RPGTUI_LOCAL_PROFILE) picks a preset; blank or unknown = today's behaviour (no prefix layout, no budgets, no single call, Ollama options as before). A profile: (1) every model call is [system = the SHARED PREFIX: rules sections (prefix_parts order, whole sections greedily while they fit budget.rules) + CAMPAIGN.md lines (budget.campaign) + the consequence dial; user = the role's own instructions + its per-turn data], so Ollama's one KV-cache slot keeps the prefix across roles and turns; (2) per-turn budgets in chars (files / scene_files = the FILES section cap, recall = MEMORY facts, facts = CODE FACTS lines, menu = the Phase 3 request menu parts, last_scene, card = one NPC card, cast = NPCs per turn); facts and menu keep the chunks that share the most words (4+ letters) with the player's move + present cast + place; (3) single_call: crew / pipeline play turns run as ONE structured call (single_schema; the `story` string streams to the player as it arrives; broken JSON is closed by code, missing fields get defaults); (4) Ollama options: num_ctx (an explicit Settings value still wins), num_thread ('physical' = logical cores / 2 when 4+), keep_alive, num_predict caps for JSON calls (json_predict) and the single call (single_predict), sampling per call kind (sampling.json / single / prose). Numbers are estimates until the live phase-A runs measure them.",
+  "profiles": {
+    "cpu8": {"_why": "8 GB laptop, CPU only (tier T1): one call per turn, compact prompt", "num_ctx": 10240, "num_thread": "physical", "keep_alive": "60m", "single_call": true, "budget": "compact", "json_predict": 400, "single_predict": 1200},
+    "cpu16": {"_why": "16 GB desktop CPU / iGPU (tier T2)", "num_ctx": 12288, "num_thread": "physical", "keep_alive": "60m", "single_call": true, "budget": "compact", "json_predict": 400, "single_predict": 1600},
+    "g4": {"_why": "4 GB VRAM GPU (tier G4): crew small and up, compact prompt", "num_ctx": 12288, "keep_alive": "30m", "single_call": false, "budget": "compact", "json_predict": 400, "single_predict": 1600},
+    "g8": {"_why": "8 GB VRAM GPU (tier G8)", "num_ctx": 16384, "keep_alive": "30m", "single_call": false, "budget": "medium", "json_predict": 500, "single_predict": 2000}
+  },
+  "budgets": {
+    "compact": {"rules": 16000, "campaign": 1200, "files": 3000, "scene_files": 2500, "facts": 700, "menu": 1000, "recall": 4, "last_scene": 900, "card": 600, "cast": 3},
+    "medium": {"rules": 30000, "campaign": 2500, "files": 9000, "scene_files": 7000, "facts": 2000, "menu": 3500, "recall": 8, "last_scene": 2000, "card": 1500, "cast": 6}
+  },
+  "sampling": {"_why": "Ollama options per call kind under a profile (a profile may carry its own 'sampling'): json = the Director / NPC / idle structured replies, single = the single call (JSON + prose), prose = scenes and other free text (expressive pack: temperature 0.85, min_p 0.05, repeat_penalty 1.08 on top of the model's own Modelfile top_p / top_k)", "json": {"temperature": 0.4}, "single": {"temperature": 0.7}, "prose": {"temperature": 0.85, "min_p": 0.05, "repeat_penalty": 1.08}},
+  "api_menu": 4500,
+  "_api_menu": "token-cuts.md cut 4: the Phase 3 request menu budget (chars) when no local profile is set: the ops part always, then the other parts most relevant to the move, cast, place and plan while they fit.",
+  "prefix_parts": ["begin", "s0", "s4", "s5", "s3", "s1", "s2", "s6", "s7"],
+  "prefix": "@prompt:lowend/prefix",
+  "no_campaign": "(not set up yet)",
+  "single": {"system": "@prompt:lowend/single-system", "user": "@prompt:lowend/single-user"},
+  "dice_pairs": 4,
+  "no_cast": "(nobody else is here)",
+  "single_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["mode", "intent", "beat", "checks", "npcs", "minutes", "action_kind", "story", "changes"],
+    "properties": {
+      "mode": {"type": "string", "enum": ["PLAY", "DIALOGUE", "CUTAWAY", "COMMENTARY", "META", "COMMAND"]},
+      "intent": {"type": "string"},
+      "beat": {"type": "string"},
+      "checks": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+        "required": ["actor", "action", "capability", "situational", "target", "opposed_by", "opp_capability", "opp_situational"],
+        "properties": {"actor": {"type": "string"}, "action": {"type": "string"}, "capability": {"type": "integer"},
+          "situational": {"type": "integer"}, "target": {"type": "integer"}, "opposed_by": {"type": "string"},
+          "opp_capability": {"type": "integer"}, "opp_situational": {"type": "integer"}}}},
+      "npcs": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["npc", "wants", "does", "says", "feels"],
+        "properties": {"npc": {"type": "string"}, "wants": {"type": "string"}, "does": {"type": "string"}, "says": {"type": "string"}, "feels": {"type": "string"}}}},
+      "minutes": {"type": "integer"},
+      "action_kind": {"type": "string", "enum": ["none", "talk", "look", "search", "fight_round", "fight", "short_rest", "meal", "sleep", "travel_local", "travel_far", "train_session", "craft", "shop", "work", "wait", "other"]},
+      "story": {"type": "string"},
+      "changes": {"type": "array", "items": {"type": "object"}}
+    }
+  }
+}

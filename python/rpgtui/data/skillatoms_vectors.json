@@ -1,0 +1,982 @@
+{
+ "_doc": "skillatoms vectors: python -m rpgtui.skillatoms --regen writes `want`; rust skillatoms.rs asserts the same (include_str!).",
+ "cases": [
+  {
+   "name": "free words map to atoms, phrase split, axis limit, wild kept",
+   "fn": "validate",
+   "args": {
+    "atoms": [
+     "Frost",
+     "spear",
+     "enemies",
+     "thrown",
+     "damage",
+     "chain lightning",
+     "glorbing",
+     "wild:Moon Hum",
+     "form:orb",
+     7
+    ]
+   },
+   "want": {
+    "atoms": [
+     "element:frost",
+     "form:lance",
+     "target:foe",
+     "delivery:ranged",
+     "verb:harm",
+     "element:storm",
+     "wild:glorbing",
+     "wild:moon-hum"
+    ],
+    "notes": [
+     "tag form:chain dropped: form keeps 1",
+     "tag 'glorbing' kept as wild:glorbing",
+     "tag form:orb dropped: form keeps 1"
+    ]
+   }
+  },
+  {
+   "name": "comma string + duplicates + stems",
+   "fn": "validate",
+   "args": {
+    "atoms": "burning, flames, Slips, never slips, wet ground"
+   },
+   "want": {
+    "atoms": [
+     "element:fire",
+     "wild:slips",
+     "mod:sure",
+     "element:water",
+     "target:place"
+    ],
+    "notes": [
+     "tag 'Slips' kept as wild:slips"
+    ]
+   }
+  },
+  {
+   "name": "sure-footed passive (small utility)",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "endure",
+     "legs",
+     "passive",
+     "self",
+     "never slips"
+    ],
+    "rank": 1
+   },
+   "want": {
+    "atoms": [
+     "verb:endure",
+     "body:legs",
+     "delivery:passive",
+     "target:self",
+     "mod:sure"
+    ],
+    "kind_key": "body:legs+delivery:passive+mod:sure+target:self+verb:endure",
+    "id": "cf25c9b5f05e85e5",
+    "line": "endure · self · passive · legs · +sure",
+    "budget": 7,
+    "spend": 5,
+    "steps": 1,
+    "fatigue": 2,
+    "roles": [
+     "vigor",
+     "finesse"
+    ],
+    "power": "mundane",
+    "notes": []
+   }
+  },
+  {
+   "name": "over budget drops the costliest mod, never refuses",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "harm",
+     "frost",
+     "lance",
+     "foe",
+     "ranged",
+     "chained",
+     "piercing"
+    ],
+    "rank": 1
+   },
+   "want": {
+    "atoms": [
+     "verb:harm",
+     "element:frost",
+     "form:lance",
+     "target:foe",
+     "delivery:ranged"
+    ],
+    "kind_key": "delivery:ranged+element:frost+form:lance+target:foe+verb:harm",
+    "id": "61ea311909d617a1",
+    "line": "harm · frost · lance · foe · ranged",
+    "budget": 7,
+    "spend": 7,
+    "steps": 0,
+    "fatigue": 0,
+    "roles": [
+     "force",
+     "mind"
+    ],
+    "power": "mundane",
+    "notes": [
+     "mod:chained dropped: over budget 12/7",
+     "mod:piercing dropped: over budget 9/7"
+    ]
+   }
+  },
+  {
+   "name": "same kind at Master + 2 flaws: steps",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "harm",
+     "frost",
+     "lance",
+     "foe",
+     "ranged",
+     "chained",
+     "piercing"
+    ],
+    "rank": 5,
+    "flaws": 3
+   },
+   "want": {
+    "atoms": [
+     "verb:harm",
+     "element:frost",
+     "form:lance",
+     "target:foe",
+     "delivery:ranged",
+     "mod:chained",
+     "mod:piercing"
+    ],
+    "kind_key": "delivery:ranged+element:frost+form:lance+mod:chained+mod:piercing+target:foe+verb:harm",
+    "id": "e569914a962a13bc",
+    "line": "harm · frost · lance · foe · ranged · +chained · +piercing [heightened]",
+    "budget": 20,
+    "spend": 12,
+    "steps": 4,
+    "fatigue": 4,
+    "roles": [
+     "force",
+     "mind"
+    ],
+    "power": "heightened",
+    "notes": []
+   }
+  },
+  {
+   "name": "class affinity -1, floor 1",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "harm",
+     "fire",
+     "burst",
+     "area",
+     "sight"
+    ],
+    "rank": 2,
+    "affinity": [
+     "fire",
+     "element:fire",
+     "verb:harm",
+     "burst"
+    ]
+   },
+   "want": {
+    "atoms": [
+     "verb:harm",
+     "element:fire",
+     "form:burst",
+     "target:area",
+     "delivery:sight"
+    ],
+    "kind_key": "delivery:sight+element:fire+form:burst+target:area+verb:harm",
+    "id": "f61f1c81cf668f79",
+    "line": "harm · fire · burst · area · sight",
+    "budget": 9,
+    "spend": 8,
+    "steps": 0,
+    "fatigue": 0,
+    "roles": [
+     "force"
+    ],
+    "power": "mundane",
+    "notes": []
+   }
+  },
+  {
+   "name": "core too big, no mod to drop",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "summon",
+     "void",
+     "swarm",
+     "area",
+     "sight"
+    ],
+    "rank": 1
+   },
+   "want": {
+    "atoms": [
+     "verb:summon",
+     "element:void",
+     "form:swarm",
+     "target:area",
+     "delivery:sight"
+    ],
+    "kind_key": "delivery:sight+element:void+form:swarm+target:area+verb:summon",
+    "id": "574bfb6c32875c4a",
+    "line": "summon · void · swarm · area · sight [mythic]",
+    "budget": 7,
+    "spend": 12,
+    "steps": 0,
+    "fatigue": 0,
+    "roles": [
+     "spirit",
+     "finesse"
+    ],
+    "power": "mythic",
+    "notes": [
+     "kind over budget 12/7: no extra steps"
+    ]
+   }
+  },
+  {
+   "name": "no atoms: spend 1, empty kind",
+   "fn": "compose",
+   "args": {
+    "atoms": [],
+    "rank": 3
+   },
+   "want": {
+    "atoms": [],
+    "kind_key": "",
+    "id": "",
+    "line": "",
+    "budget": 11,
+    "spend": 1,
+    "steps": 3,
+    "fatigue": 0,
+    "roles": [],
+    "power": "mundane",
+    "notes": []
+   }
+  },
+  {
+   "name": "mundane cold read (noir signature technique)",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "read a person",
+     "voice",
+     "foe",
+     "precise"
+    ],
+    "rank": 5
+   },
+   "want": {
+    "atoms": [
+     "verb:insight",
+     "delivery:voice",
+     "target:foe",
+     "mod:precise"
+    ],
+    "kind_key": "delivery:voice+mod:precise+target:foe+verb:insight",
+    "id": "cb400c8993df21dd",
+    "line": "insight · foe · voice · +precise",
+    "budget": 16,
+    "spend": 4,
+    "steps": 5,
+    "fatigue": 2,
+    "roles": [
+     "presence"
+    ],
+    "power": "mundane",
+    "notes": []
+   }
+  },
+  {
+   "name": "cards cheat",
+   "fn": "compose",
+   "args": {
+    "atoms": [
+     "bluff",
+     "cards",
+     "hands",
+     "item"
+    ],
+    "rank": 3
+   },
+   "want": {
+    "atoms": [
+     "verb:deceive",
+     "element:chance",
+     "body:hands",
+     "delivery:item"
+    ],
+    "kind_key": "body:hands+delivery:item+element:chance+verb:deceive",
+    "id": "3b7da94989174d65",
+    "line": "deceive · chance · item · hands",
+    "budget": 11,
+    "spend": 4,
+    "steps": 3,
+    "fatigue": 0,
+    "roles": [
+     "presence",
+     "finesse"
+    ],
+    "power": "mundane",
+    "notes": []
+   }
+  },
+  {
+   "name": "power + ceiling: supernatural kind in a legal drama",
+   "fn": "power",
+   "args": {
+    "atoms": [
+     "drain",
+     "spirit",
+     "touch"
+    ],
+    "genre": "Legal Drama"
+   },
+   "want": {
+    "power": "supernatural",
+    "ceiling": "mundane"
+   }
+  },
+  {
+   "name": "power + ceiling: unknown genre",
+   "fn": "power",
+   "args": {
+    "atoms": [
+     "warp",
+     "bolt"
+    ],
+    "genre": "Your own world"
+   },
+   "want": {
+    "power": "mythic",
+    "ceiling": "supernatural"
+   }
+  },
+  {
+   "name": "suggest wuxia",
+   "fn": "suggest",
+   "args": {
+    "genre": "wuxia",
+    "seed": 42,
+    "n": 4
+   },
+   "want": [
+    {
+     "atoms": [
+      "verb:endure",
+      "element:plant",
+      "form:blade",
+      "target:area",
+      "delivery:ranged"
+     ],
+     "kind_key": "delivery:ranged+element:plant+form:blade+target:area+verb:endure",
+     "id": "7ac14ab79cada793",
+     "line": "endure · plant · blade · area · ranged"
+    },
+    {
+     "atoms": [
+      "verb:sense",
+      "element:spirit",
+      "form:blade",
+      "target:foe",
+      "delivery:weapon"
+     ],
+     "kind_key": "delivery:weapon+element:spirit+form:blade+target:foe+verb:sense",
+     "id": "b44b7fca55bfb3fc",
+     "line": "sense · spirit · blade · foe · weapon [supernatural]"
+    },
+    {
+     "atoms": [
+      "verb:endure",
+      "element:signal",
+      "form:burst",
+      "target:self",
+      "delivery:weapon"
+     ],
+     "kind_key": "delivery:weapon+element:signal+form:burst+target:self+verb:endure",
+     "id": "02ef57666a5148f0",
+     "line": "endure · signal · burst · self · weapon"
+    },
+    {
+     "atoms": [
+      "verb:cleanse",
+      "element:spirit",
+      "form:step",
+      "target:place",
+      "delivery:weapon"
+     ],
+     "kind_key": "delivery:weapon+element:spirit+form:step+target:place+verb:cleanse",
+     "id": "92bbbf2e70262a78",
+     "line": "cleanse · spirit · step · place · weapon [supernatural]"
+    }
+   ]
+  },
+  {
+   "name": "suggest noir stays heightened",
+   "fn": "suggest",
+   "args": {
+    "genre": "noir detective",
+    "seed": 9,
+    "n": 4
+   },
+   "want": [
+    {
+     "atoms": [
+      "verb:insight",
+      "element:lore",
+      "form:mist",
+      "target:foe",
+      "delivery:voice",
+      "mod:sustained"
+     ],
+     "kind_key": "delivery:voice+element:lore+form:mist+mod:sustained+target:foe+verb:insight",
+     "id": "525a4da7340d26d3",
+     "line": "insight · lore · mist · foe · voice · +sustained"
+    },
+    {
+     "atoms": [
+      "verb:fear",
+      "element:fire",
+      "form:rune",
+      "target:object",
+      "delivery:sight"
+     ],
+     "kind_key": "delivery:sight+element:fire+form:rune+target:object+verb:fear",
+     "id": "02d25485f1efe9d5",
+     "line": "fear · fire · rune · object · sight [heightened]"
+    },
+    {
+     "atoms": [
+      "verb:hide",
+      "element:chance",
+      "form:blade",
+      "target:ally",
+      "delivery:voice"
+     ],
+     "kind_key": "delivery:voice+element:chance+form:blade+target:ally+verb:hide",
+     "id": "14ecff4fb1581917",
+     "line": "hide · chance · blade · ally · voice"
+    },
+    {
+     "atoms": [
+      "verb:charm",
+      "element:wind",
+      "form:wave",
+      "target:place",
+      "delivery:ranged",
+      "mod:chained"
+     ],
+     "kind_key": "delivery:ranged+element:wind+form:wave+mod:chained+target:place+verb:charm",
+     "id": "8d0ad4b0c5c6bac6",
+     "line": "charm · wind · wave · place · ranged · +chained [heightened]"
+    }
+   ]
+  },
+  {
+   "name": "suggest xuanhuan",
+   "fn": "suggest",
+   "args": {
+    "genre": "xuanhuan",
+    "seed": 1,
+    "n": 3
+   },
+   "want": [
+    {
+     "atoms": [
+      "verb:fear",
+      "element:coin",
+      "form:mist",
+      "target:self",
+      "delivery:item"
+     ],
+     "kind_key": "delivery:item+element:coin+form:mist+target:self+verb:fear",
+     "id": "0c0c66645a84a486",
+     "line": "fear · coin · mist · self · item"
+    },
+    {
+     "atoms": [
+      "verb:fear",
+      "element:shadow",
+      "form:cloak",
+      "target:place",
+      "delivery:voice"
+     ],
+     "kind_key": "delivery:voice+element:shadow+form:cloak+target:place+verb:fear",
+     "id": "927f521c8a90259a",
+     "line": "fear · shadow · cloak · place · voice [heightened]"
+    },
+    {
+     "atoms": [
+      "verb:mark",
+      "element:bone",
+      "form:beam",
+      "target:area",
+      "delivery:passive"
+     ],
+     "kind_key": "delivery:passive+element:bone+form:beam+target:area+verb:mark",
+     "id": "35b7b7414b08c4c1",
+     "line": "mark · bone · beam · area · passive [heightened]"
+    }
+   ]
+  },
+  {
+   "name": "success: presence primary + half mind",
+   "fn": "success",
+   "args": {
+    "atoms": [
+     "verb:charm",
+     "element:mind"
+    ],
+    "attrs": {
+     "presence": 3,
+     "mind": 4
+    }
+   },
+   "want": 5
+  },
+  {
+   "name": "success capped best + 1",
+   "fn": "success",
+   "args": {
+    "atoms": [
+     "verb:harm",
+     "element:frost"
+    ],
+    "attrs": {
+     "force": 1,
+     "mind": 9
+    }
+   },
+   "want": 5
+  },
+  {
+   "name": "capability negative secondary",
+   "fn": "capability",
+   "args": {
+    "primary": 2,
+    "secondary": -3
+   },
+   "want": 2
+  },
+  {
+   "name": "scale: old save / no genre word = x1",
+   "fn": "scale",
+   "args": {
+    "genre": "Your own world",
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 100,
+     "items": 4,
+     "subjects": 4,
+     "reach": 3,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   },
+   "want": {
+    "scale": {
+     "tier": "",
+     "factor": 1,
+     "unit": "",
+     "keys": [
+      "subjects",
+      "reach",
+      "value",
+      "items"
+     ]
+    },
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 100,
+     "items": 4,
+     "subjects": 4,
+     "reach": 3,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   }
+  },
+  {
+   "name": "scale: noir heightened x2",
+   "fn": "scale",
+   "args": {
+    "genre": "noir",
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 100,
+     "items": 4,
+     "subjects": 4,
+     "reach": 3,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   },
+   "want": {
+    "scale": {
+     "tier": "heightened",
+     "factor": 2,
+     "unit": "a crowd / a building",
+     "keys": [
+      "subjects",
+      "reach",
+      "value",
+      "items"
+     ]
+    },
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 200,
+     "items": 8,
+     "subjects": 8,
+     "reach": 6,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   }
+  },
+  {
+   "name": "scale: xianxia mythic, ladder step 2",
+   "fn": "scale",
+   "args": {
+    "genre": "xianxia cultivation",
+    "step": 2,
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 100,
+     "items": 4,
+     "subjects": 4,
+     "reach": 3,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   },
+   "want": {
+    "scale": {
+     "tier": "mythic",
+     "factor": 40,
+     "unit": "a city / a mountain",
+     "keys": [
+      "subjects",
+      "reach",
+      "value",
+      "items"
+     ]
+    },
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 4000,
+     "items": 160,
+     "subjects": 160,
+     "reach": 120,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   }
+  },
+  {
+   "name": "scale: legal drama mundane",
+   "fn": "scale",
+   "args": {
+    "genre": "Legal drama",
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 100,
+     "items": 4,
+     "subjects": 4,
+     "reach": 3,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   },
+   "want": {
+    "scale": {
+     "tier": "mundane",
+     "factor": 1,
+     "unit": "one person / one room",
+     "keys": [
+      "subjects",
+      "reach",
+      "value",
+      "items"
+     ]
+    },
+    "env": {
+     "roll_bonus": 2,
+     "harm": 4,
+     "heal": 4,
+     "value": 100,
+     "items": 4,
+     "subjects": 4,
+     "reach": 3,
+     "minutes": 720,
+     "magnitude": 4,
+     "pct": 30,
+     "uses": 3,
+     "idx": 4,
+     "reroll": true,
+     "cost": 5
+    }
+   }
+  },
+  {
+   "name": "role map body/mind/spirit",
+   "fn": "role_map",
+   "args": {
+    "words": [
+     "Body",
+     "Mind",
+     "Spirit"
+    ]
+   },
+   "want": {
+    "force": "Body",
+    "finesse": "Body",
+    "mind": "Mind",
+    "spirit": "Spirit",
+    "vigor": "Body",
+    "presence": "Spirit"
+   }
+  },
+  {
+   "name": "role map d20",
+   "fn": "role_map",
+   "args": {
+    "words": [
+     "STR",
+     "DEX",
+     "CON",
+     "INT",
+     "WIS",
+     "CHA"
+    ]
+   },
+   "want": {
+    "force": "STR",
+    "finesse": "DEX",
+    "mind": "INT",
+    "spirit": "WIS",
+    "vigor": "CON",
+    "presence": "CHA"
+   }
+  },
+  {
+   "name": "role map stage presence + grit",
+   "fn": "role_map",
+   "args": {
+    "words": [
+     "Grit",
+     "Stage presence",
+     "Wits"
+    ]
+   },
+   "want": {
+    "force": "Grit",
+    "finesse": "Grit",
+    "mind": "Wits",
+    "spirit": "Wits",
+    "vigor": "Grit",
+    "presence": "Stage presence"
+   }
+  },
+  {
+   "name": "react: opposites cancel",
+   "fn": "react",
+   "args": {
+    "a": [
+     "harm",
+     "fire",
+     "bolt",
+     "foe"
+    ],
+    "b": [
+     "ward",
+     "frost",
+     "wall",
+     "self"
+    ]
+   },
+   "want": {
+    "result": "cancel",
+    "step": -1,
+    "pair": "fire+frost",
+    "into": ""
+   }
+  },
+  {
+   "name": "react: merge names what the two make (order free)",
+   "fn": "react",
+   "args": {
+    "a": [
+     "element:water",
+     "form:wave"
+    ],
+    "b": [
+     "element:fire",
+     "verb:harm"
+    ]
+   },
+   "want": {
+    "result": "merge",
+    "step": 0,
+    "pair": "fire+water",
+    "into": "steam"
+   }
+  },
+  {
+   "name": "react: a feeder amplifies",
+   "fn": "react",
+   "args": {
+    "a": "verb:harm+element:fire+form:lance",
+    "b": "verb:move+element:wind+form:step"
+   },
+   "want": {
+    "result": "amplify",
+    "step": 1,
+    "pair": "fire+wind",
+    "into": ""
+   }
+  },
+  {
+   "name": "react: mundane verbs react (a cold read + a bluff)",
+   "fn": "react",
+   "args": {
+    "a": [
+     "insight",
+     "voice"
+    ],
+    "b": [
+     "deceive",
+     "voice"
+    ]
+   },
+   "want": {
+    "result": "amplify",
+    "step": 1,
+    "pair": "insight+deceive",
+    "into": ""
+   }
+  },
+  {
+   "name": "react: first table row wins when several pairs hit",
+   "fn": "react",
+   "args": {
+    "a": [
+     "fire",
+     "storm"
+    ],
+    "b": [
+     "frost",
+     "metal"
+    ]
+   },
+   "want": {
+    "result": "cancel",
+    "step": -1,
+    "pair": "fire+frost",
+    "into": ""
+   }
+  },
+  {
+   "name": "react: no pair, wild words never react",
+   "fn": "react",
+   "args": {
+    "a": [
+     "wild:glorb",
+     "harm"
+    ],
+    "b": [
+     "glorbing",
+     "ward"
+    ]
+   },
+   "want": {
+    "result": "none",
+    "step": 0,
+    "pair": "",
+    "into": ""
+   }
+  },
+  {
+   "name": "react: empty",
+   "fn": "react",
+   "args": {
+    "a": [],
+    "b": null
+   },
+   "want": {
+    "result": "none",
+    "step": 0,
+    "pair": "",
+    "into": ""
+   }
+  }
+ ]
+}

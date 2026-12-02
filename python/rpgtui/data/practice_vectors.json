@@ -1,0 +1,1632 @@
+{
+ "_doc": "practice.py <-> practice.rs parity. normalize: name + known -> [id, display]. cases: fixture files; steps = one committed turn each (log -> guard must pass -> records.apply); then guard requests, facts_lines, the files, rank_of. Regenerate: python -m rpgtui.practice --regen",
+ "fixtures": {
+  "basic": {
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0000 |\n| dp | 2 |\n",
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| title | Demo |\n",
+   "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n"
+  },
+  "noskills": {
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0000 |\n",
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| title | Demo |\n",
+   "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n\n## Progression\n| field | value |\n|---|---|\n| dp | 5 |\n"
+  },
+  "tree": {
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0000 |\n| dp | 2 |\n",
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| title | Demo |\n",
+   "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:swordsmanship | Swordsmanship | Skills | skill | 2 | - | 6 | owned | | T0000 |\n"
+  }
+ },
+ "normalize": [
+  {
+   "name": "cook",
+   "known": [],
+   "want": [
+    "cooking",
+    "Cooking"
+   ]
+  },
+  {
+   "name": "Cooking (culinary)",
+   "known": [],
+   "want": [
+    "cooking",
+    "Cooking"
+   ]
+  },
+  {
+   "name": "Cookery",
+   "known": [
+    "Cooking"
+   ],
+   "want": [
+    "cooking",
+    "Cooking"
+   ]
+  },
+  {
+   "name": "cooking 2",
+   "known": [
+    "Cooking"
+   ],
+   "want": [
+    "cooking",
+    "Cooking"
+   ]
+  },
+  {
+   "name": "sword",
+   "known": [
+    "Swordsmanship"
+   ],
+   "want": [
+    "swordsmanship",
+    "Swordsmanship"
+   ]
+  },
+  {
+   "name": "swimming",
+   "known": [
+    "Swim"
+   ],
+   "want": [
+    "swimming",
+    "Swim"
+   ]
+  },
+  {
+   "name": "Swim",
+   "known": [],
+   "want": [
+    "swimming",
+    "Swimming"
+   ]
+  },
+  {
+   "name": "Mixed martial arts",
+   "known": [],
+   "want": [
+    "mixed-martial-arts",
+    "Mixed Martial Arts"
+   ]
+  },
+  {
+   "name": "baking",
+   "known": [
+    "Cooking"
+   ],
+   "want": [
+    "baking",
+    "Baking"
+   ]
+  },
+  {
+   "name": "art",
+   "known": [
+    "Artillery"
+   ],
+   "want": [
+    "art",
+    "Art"
+   ]
+  },
+  {
+   "name": "sneak",
+   "known": [
+    "Stealth (urban)"
+   ],
+   "want": [
+    "stealth",
+    "Stealth (urban)"
+   ]
+  },
+  {
+   "name": "",
+   "known": [],
+   "want": [
+    "",
+    ""
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "register by use",
+   "fixture": "basic",
+   "steps": [
+    [
+     {
+      "actor": "",
+      "skill": "cook",
+      "minutes": 30,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "",
+      "skill": "cook",
+      "minutes": 30,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "",
+      "skill": "cook",
+      "minutes": 30,
+      "kind": "use"
+     }
+    ]
+   ],
+   "rank": [
+    [
+     "mira",
+     "cooking"
+    ],
+    [
+     "mira",
+     "cook"
+    ]
+   ],
+   "want": {
+    "events": [
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 1 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 2 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "registered",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking is on the sheet: Novice"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 3 (Novice; Apprentice at 8 sessions)"
+      }
+     ]
+    ],
+    "ops": [
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "values": {
+        "actor": "mira",
+        "skill": "cooking",
+        "name": "Cooking",
+        "sessions": "1",
+        "minutes": "30"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "2",
+        "minutes": "60"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "3",
+        "minutes": "90"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills",
+       "values": {
+        "skill": "Cooking",
+        "rating": "1",
+        "desc": "learned by practice"
+       },
+       "why": "practice"
+      }
+     ]
+    ],
+    "facts": [
+     "Skills (code-kept: the hero HAS every skill listed; never call one unregistered, never lower a rank):",
+     "- Swordsmanship: Apprentice (2/5)",
+     "- Cooking: Novice (1/5), practised 3 sessions / 1h 30m; Apprentice at 8; last T0003"
+    ],
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n| Cooking | 1 | learned by practice |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n",
+     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0003 |\n| dp | 2 |\n| save_revision | 3 |\n",
+     "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | cooking | Cooking | 3 | 90 | T0003 |\n"
+    },
+    "rank": [
+     [
+      1,
+      "Novice"
+     ],
+     [
+      1,
+      "Novice"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "train + rank up + guard",
+   "fixture": "basic",
+   "steps": [
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking (culinary)",
+      "minutes": 120,
+      "kind": "train"
+     }
+    ]
+   ],
+   "guard": [
+    {
+     "op": "section",
+     "file": "CHARACTER.md",
+     "heading": "## Skills",
+     "text": "| skill | rating |\n|---|---|\n| Swordsmanship | 2 |\n"
+    },
+    {
+     "op": "row",
+     "file": "CHARACTER.md",
+     "match": {
+      "skill": "Cooking"
+     },
+     "values": {
+      "rating": "1"
+     }
+    },
+    {
+     "op": "row",
+     "file": "CHARACTER.md",
+     "match": {
+      "skill": "Swordsmanship"
+     },
+     "values": {
+      "rating": "1"
+     }
+    },
+    {
+     "op": "field",
+     "file": "CHARACTER.md",
+     "key": "Cooking",
+     "value": "0"
+    },
+    {
+     "op": "row",
+     "file": "PRACTICE.md",
+     "values": {
+      "actor": "mira",
+      "skill": "cooking",
+      "sessions": "0"
+     }
+    },
+    {
+     "op": "row",
+     "file": "CHARACTER.md",
+     "match": {
+      "skill": "Cooking"
+     },
+     "values": {
+      "rating": "3"
+     }
+    },
+    {
+     "op": "stat",
+     "key": "dp",
+     "delta": 1
+    }
+   ],
+   "rank": [
+    [
+     "mira",
+     "cook"
+    ]
+   ],
+   "want": {
+    "events": [
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 1 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 2 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "registered",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking is on the sheet: Novice"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 3 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 4 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 5 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 6 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 7 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "+1 DP for 2h training in Cooking"
+      },
+      {
+       "event": "ranked",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking ranked up: Apprentice (-6 DP)"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 8 (Apprentice; Adept at 16 sessions)"
+      }
+     ]
+    ],
+    "ops": [
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "values": {
+        "actor": "mira",
+        "skill": "cooking",
+        "name": "Cooking",
+        "sessions": "1",
+        "minutes": "120"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "2",
+        "minutes": "240"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "3",
+        "minutes": "360"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills",
+       "values": {
+        "skill": "Cooking",
+        "rating": "1",
+        "desc": "learned by practice"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "4",
+        "minutes": "480"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "5",
+        "minutes": "600"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "6",
+        "minutes": "720"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "7",
+        "minutes": "840"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "8",
+        "minutes": "960"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Cooking"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills",
+       "match": {
+        "skill": "Cooking"
+       },
+       "values": {
+        "rating": "2"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": -6,
+       "why": "rank up Cooking"
+      }
+     ]
+    ],
+    "guard": [
+     [
+      "{\"file\": \"CHARACTER.md\", \"heading\": \"## Skills\", \"op\": \"section\", \"text\": \"| skill | rating |\\n|---|---|\\n| Swordsmanship | 2 |\\n\"}",
+      "would remove or lower practised skill(s): cooking"
+     ],
+     [
+      "{\"file\": \"CHARACTER.md\", \"match\": {\"skill\": \"Cooking\"}, \"op\": \"row\", \"values\": {\"rating\": \"1\"}}",
+      "Cooking is a practised skill at Apprentice: the AI cannot lower it"
+     ],
+     [
+      "{\"file\": \"CHARACTER.md\", \"key\": \"Cooking\", \"op\": \"field\", \"value\": \"0\"}",
+      "would remove or lower practised skill(s): cooking"
+     ],
+     [
+      "{\"file\": \"PRACTICE.md\", \"op\": \"row\", \"values\": {\"actor\": \"mira\", \"sessions\": \"0\", \"skill\": \"cooking\"}}",
+      "PRACTICE.md is the app's practice ledger (code keeps it)"
+     ]
+    ],
+    "facts": [
+     "Skills (code-kept: the hero HAS every skill listed; never call one unregistered, never lower a rank):",
+     "- Swordsmanship: Apprentice (2/5)",
+     "- Cooking: Apprentice (2/5), practised 8 sessions / 16h; Adept at 16; last T0008"
+    ],
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n| Cooking | 2 | learned by practice |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n",
+     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0008 |\n| dp | 4 |\n| save_revision | 8 |\n",
+     "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | cooking | Cooking | 8 | 960 | T0008 |\n"
+    },
+    "rank": [
+     [
+      2,
+      "Apprentice"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "no skills table, dp in progression",
+   "fixture": "noskills",
+   "steps": [
+    [
+     {
+      "actor": "mira",
+      "skill": "swim",
+      "minutes": 0,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "swim",
+      "minutes": 0,
+      "kind": "train"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "swim",
+      "minutes": 0,
+      "kind": "train"
+     }
+    ]
+   ],
+   "want": {
+    "events": [
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "+1 DP for 0m training in Swimming"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "Swimming: practice session 1 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "+1 DP for 0m training in Swimming"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "Swimming: practice session 2 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "dp",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "+1 DP for 0m training in Swimming"
+      },
+      {
+       "event": "registered",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "Swimming is on the sheet: Novice"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "swimming",
+       "text": "Swimming: practice session 3 (Novice; Apprentice at 8 sessions)"
+      }
+     ]
+    ],
+    "ops": [
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "values": {
+        "actor": "mira",
+        "skill": "swimming",
+        "name": "Swimming",
+        "sessions": "1",
+        "minutes": "0"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "set": 6,
+       "new": true,
+       "why": "training Swimming"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "swimming"
+       },
+       "values": {
+        "sessions": "2",
+        "minutes": "0"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Swimming"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "swimming"
+       },
+       "values": {
+        "sessions": "3",
+        "minutes": "0"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "stat",
+       "key": "dp",
+       "delta": 1,
+       "why": "training Swimming"
+      },
+      {
+       "op": "section",
+       "file": "CHARACTER.md",
+       "heading": "## Skills",
+       "text": "| skill | rating |\n|---|---|\n| Swimming | 1 |\n",
+       "why": "practice"
+      }
+     ]
+    ],
+    "facts": [
+     "Skills (code-kept: the hero HAS every skill listed; never call one unregistered, never lower a rank):",
+     "- Swimming: Novice (1/5), practised 3 sessions / 0m; Apprentice at 8; last T0003"
+    ],
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n\n## Progression\n| field | value |\n|---|---|\n| dp | 5 |\n## Skills\n| skill | rating |\n|---|---|\n| Swimming | 1 |\n",
+     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0003 |\n| dp | 8 |\n| save_revision | 3 |\n",
+     "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | swimming | Swimming | 3 | 0 | T0003 |\n"
+    },
+    "rank": []
+   }
+  },
+  {
+   "name": "explicit tree",
+   "fixture": "tree",
+   "steps": [
+    [
+     {
+      "actor": "",
+      "skill": "cooking",
+      "minutes": 30,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "",
+      "skill": "cooking",
+      "minutes": 30,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "",
+      "skill": "cooking",
+      "minutes": 30,
+      "kind": "use"
+     }
+    ]
+   ],
+   "want": {
+    "events": [
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 1 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 2 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "registered",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking is on the sheet: Novice"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 3 (Novice; Apprentice at 8 sessions)"
+      }
+     ]
+    ],
+    "ops": [
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "values": {
+        "actor": "mira",
+        "skill": "cooking",
+        "name": "Cooking",
+        "sessions": "1",
+        "minutes": "30"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "2",
+        "minutes": "60"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "3",
+        "minutes": "90"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills",
+       "values": {
+        "skill": "Cooking",
+        "rating": "1",
+        "desc": "learned by practice"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skill tree",
+       "values": {
+        "node": "sk:cooking",
+        "name": "Cooking",
+        "branch": "Skills",
+        "kind": "skill",
+        "tier": "1",
+        "requires": "-",
+        "cost_dp": "0",
+        "status": "owned",
+        "desc": "learned by practice"
+       },
+       "why": "practice"
+      }
+     ]
+    ],
+    "facts": [
+     "Skills (code-kept: the hero HAS every skill listed; never call one unregistered, never lower a rank):",
+     "- Swordsmanship: Apprentice (2/5)",
+     "- Cooking: Novice (1/5), practised 3 sessions / 1h 30m; Apprentice at 8; last T0003"
+    ],
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n| Cooking | 1 | learned by practice |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:swordsmanship | Swordsmanship | Skills | skill | 2 | - | 6 | owned | | T0000 |\n| sk:cooking | Cooking | Skills | skill | 1 | - | 0 | owned | learned by practice | T0003 |\n",
+     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0003 |\n| dp | 2 |\n| save_revision | 3 |\n",
+     "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | cooking | Cooking | 3 | 90 | T0003 |\n"
+    },
+    "rank": []
+   }
+  },
+  {
+   "name": "plan tags + npc",
+   "fixture": "basic",
+   "minutes": 20,
+   "plan": {
+    "checks": [
+     {
+      "actor": "Oren",
+      "capability_from": "cooking 2 + mind 1"
+     },
+     {
+      "actor": "hero",
+      "capability_from": "body 2 + stealth 1"
+     },
+     {
+      "actor": "mira",
+      "capability_from": "mind 3"
+     }
+    ],
+    "practice": [
+     {
+      "actor": "",
+      "skill": "herbs",
+      "minutes": 90,
+      "kind": "train"
+     },
+     {
+      "skill": ""
+     }
+    ]
+   },
+   "steps": [
+    [
+     {
+      "actor": "Oren",
+      "skill": "cooking",
+      "minutes": 20,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "Oren",
+      "skill": "cooking",
+      "minutes": 20,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "Oren",
+      "skill": "cooking",
+      "minutes": 20,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "Oren",
+      "skill": "cooking",
+      "minutes": 20,
+      "kind": "use"
+     }
+    ]
+   ],
+   "rank": [
+    [
+     "Oren",
+     "cooking"
+    ]
+   ],
+   "want": {
+    "tags": [
+     {
+      "actor": "Oren",
+      "skill": "cooking 2",
+      "minutes": 20,
+      "kind": "use"
+     },
+     {
+      "actor": "mira",
+      "skill": "stealth 1",
+      "minutes": 20,
+      "kind": "use"
+     },
+     {
+      "actor": "mira",
+      "skill": "herbs",
+      "minutes": 90,
+      "kind": "train"
+     }
+    ],
+    "events": [
+     [
+      {
+       "event": "practice",
+       "actor": "Oren",
+       "skill": "cooking",
+       "text": "Oren practised Cooking: session 1 (Untrained)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "Oren",
+       "skill": "cooking",
+       "text": "Oren practised Cooking: session 2 (Untrained)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "Oren",
+       "skill": "cooking",
+       "text": "Oren practised Cooking: session 3 (Novice)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "Oren",
+       "skill": "cooking",
+       "text": "Oren practised Cooking: session 4 (Novice)"
+      }
+     ]
+    ],
+    "ops": [
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "values": {
+        "actor": "Oren",
+        "skill": "cooking",
+        "name": "Cooking",
+        "sessions": "1",
+        "minutes": "20"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "Oren",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "2",
+        "minutes": "40"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "Oren",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "3",
+        "minutes": "60"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "Oren",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "4",
+        "minutes": "80"
+       },
+       "why": "practice"
+      }
+     ]
+    ],
+    "facts": [
+     "Skills (code-kept: the hero HAS every skill listed; never call one unregistered, never lower a rank):",
+     "- Swordsmanship: Apprentice (2/5)",
+     "- Oren practises Cooking: Novice, 4 sessions"
+    ],
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n",
+     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0004 |\n| dp | 2 |\n| save_revision | 4 |\n",
+     "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| Oren | cooking | Cooking | 4 | 80 | T0004 |\n"
+    },
+    "rank": [
+     [
+      1,
+      "Novice"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ready without dp",
+   "fixture": "basic",
+   "steps": [
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ],
+    [
+     {
+      "actor": "mira",
+      "skill": "Cooking",
+      "minutes": 10,
+      "kind": "use"
+     }
+    ]
+   ],
+   "rank": [
+    [
+     "mira",
+     "cooking"
+    ]
+   ],
+   "want": {
+    "events": [
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 1 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 2 (Untrained; Novice at 3 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "registered",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking is on the sheet: Novice"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 3 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 4 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 5 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 6 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 7 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "ready",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking is ready for Apprentice: needs 6 DP (have 2)"
+      },
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 8 (Novice; Apprentice at 8 sessions)"
+      }
+     ],
+     [
+      {
+       "event": "practice",
+       "actor": "mira",
+       "skill": "cooking",
+       "text": "Cooking: practice session 9 (Novice; Apprentice at 8 sessions)"
+      }
+     ]
+    ],
+    "ops": [
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "values": {
+        "actor": "mira",
+        "skill": "cooking",
+        "name": "Cooking",
+        "sessions": "1",
+        "minutes": "10"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "2",
+        "minutes": "20"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "3",
+        "minutes": "30"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills",
+       "values": {
+        "skill": "Cooking",
+        "rating": "1",
+        "desc": "learned by practice"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "4",
+        "minutes": "40"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "5",
+        "minutes": "50"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "6",
+        "minutes": "60"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "7",
+        "minutes": "70"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "8",
+        "minutes": "80"
+       },
+       "why": "practice"
+      }
+     ],
+     [
+      {
+       "op": "row",
+       "file": "PRACTICE.md",
+       "match": {
+        "actor": "mira",
+        "skill": "cooking"
+       },
+       "values": {
+        "sessions": "9",
+        "minutes": "90"
+       },
+       "why": "practice"
+      }
+     ]
+    ],
+    "facts": [
+     "Skills (code-kept: the hero HAS every skill listed; never call one unregistered, never lower a rank):",
+     "- Swordsmanship: Apprentice (2/5)",
+     "- Cooking: Novice (1/5), practised 9 sessions / 1h 30m; Apprentice at 8; last T0009"
+    ],
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Mira\n\n## Attributes\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Swordsmanship | 2/5 | taught by her father |\n| Cooking | 1 | learned by practice |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Knife | tool | pack | 1 | |\n",
+     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n| dp | 2 |\n| save_revision | 9 |\n",
+     "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | cooking | Cooking | 9 | 90 | T0009 |\n"
+    },
+    "rank": [
+     [
+      1,
+      "Novice"
+     ]
+    ]
+   }
+  }
+ ]
+}

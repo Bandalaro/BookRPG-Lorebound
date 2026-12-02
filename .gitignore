@@ -1,0 +1,53 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+.install_salt
+guard.json
+**/.taste-skill/
+
+# --- private notes and site source (not in the public repo) ---
+docs/*
+!docs/legal/
+branding/
+
+# --- test runs and records ---
+tests/live/runs/
+tests/live/shots/
+tests/live/videos/
+*.mkv
+*.mp4
+*.webm
+
+# --- toolchains, deps, build outputs ---
+winlibs/
+node_modules/
+.venv/
+python/.buildenv/
+python/build/
+rust/target*/
+rust/dist/
+npm/dist/
+installer/output/
+__pycache__/
+*.pyc
+*.exe
+python/rpgtui/assets.blob
+
+# --- scratch, logs, backups ---
+scratch/
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*.zip
+*.7z
+
+# --- LPC sprite sheets: shipped in the installer + lpc-art.zip on the Release, not in the repo ---
+assets/lpc/spritesheets/

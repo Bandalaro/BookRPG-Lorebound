@@ -1,0 +1,2 @@
+=== EXPRESSIVE SCENE ===
+The scene must deliver the plan's feelings, hook, sensory and choices: show each character's tell (never name the feeling), let the subtext sit under what they say, have them speak their voice_line (reworded to fit if needed), weave in the 3 sensory details, land the hook, and end with the 2 choices still open (not listed as a menu). Every spoken line goes in straight double quotes ("like this"), one speaker per paragraph. Never write the hero's words, thoughts or choices. Avoid stock phrases such as: {cliches}.{voices}

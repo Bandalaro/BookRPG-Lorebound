@@ -1,0 +1,44 @@
+{
+  "name": "ashes-5",
+  "comment": "Golden transcript: 5 recorded turns (the model's committed decisions). Replayed offline by engine/test/replay.mjs with ZERO model calls — the live engine must project them to the pinned STATE hash. Regenerate the hash with PIN=1 after any intentional projection change.",
+  "stages": ["director", "context", "actor", "resolution", "narration", "world-sim", "story-fronts", "memory", "commit"],
+  "initialState": ["last_turn: 0", "save_revision: 0", "world_date: Year 1, Day 0", "position: nowhere"],
+  "turns": [
+    {
+      "id": "T0001",
+      "player_input": "approach the gate",
+      "narration": "The gate stands open before you, hinges rimed with old frost.",
+      "facts": ["gate"],
+      "lines": ["# T0001", "", "## Envelope", "world_time_after: Year 1, Day 1", "position: the gate", "", "## Committed deltas", "| op | target | value |", "|---|---|---|", "| add | world | subject=gate; fact=the gate stands open; class=player-visible [T0001] |", "", "## Close", "save_revision: 1"]
+    },
+    {
+      "id": "T0002",
+      "player_input": "cross into the courtyard",
+      "narration": "Snow has drifted against the courtyard wall in long blue ridges.",
+      "facts": ["courtyard"],
+      "lines": ["# T0002", "", "## Envelope", "world_time_after: Year 1, Day 2", "position: the courtyard", "", "## Committed deltas", "| op | target | value |", "|---|---|---|", "| add | world | subject=courtyard; fact=the courtyard is snowed in; class=player-visible [T0002] |", "", "## Close", "save_revision: 2"]
+    },
+    {
+      "id": "T0003",
+      "player_input": "enter the hall",
+      "narration": "The hall swallows your footsteps; a single lantern gutters far off.",
+      "facts": ["hall", "lantern"],
+      "lines": ["# T0003", "", "## Envelope", "world_time_after: Year 1, Day 3", "position: the hall", "", "## Committed deltas", "| op | target | value |", "|---|---|---|", "| add | world | subject=hall; fact=a lantern burns in the hall; class=player-visible [T0003] |", "", "## Close", "save_revision: 3"]
+    },
+    {
+      "id": "T0004",
+      "player_input": "climb the stair",
+      "narration": "The stair winds up past arrow-slits that let in blades of grey light.",
+      "facts": ["stair"],
+      "lines": ["# T0004", "", "## Envelope", "world_time_after: Year 1, Day 4", "position: the stair", "", "## Committed deltas", "| op | target | value |", "|---|---|---|", "| add | world | subject=stair; fact=the stair climbs to the tower; class=player-visible [T0004] |", "", "## Close", "save_revision: 4"]
+    },
+    {
+      "id": "T0005",
+      "player_input": "reach the tower room",
+      "narration": "The tower room is bare but for a table and the cold wind at the sill.",
+      "facts": ["tower"],
+      "lines": ["# T0005", "", "## Envelope", "world_time_after: Year 1, Day 5", "position: the tower room", "", "## Committed deltas", "| op | target | value |", "|---|---|---|", "| add | world | subject=tower; fact=the tower room stands empty; class=player-visible [T0005] |", "", "## Close", "save_revision: 5"]
+    }
+  ],
+  "expectedStateHash": "f79b16f974deebdf46f4eda566ad3d36eac81dbaf51e166cfeca28f500f7f903"
+}

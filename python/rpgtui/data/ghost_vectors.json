@@ -1,0 +1,2921 @@
+{
+ "_doc": "ghost.py <-> rust ghost.rs parity: pure broken/validate/drift/table cases + a save scenario (python -m rpgtui.ghost --regen rewrites the expected values; pack_hex = a sealed world pack of pack_files).",
+ "broken": [
+  [
+   {
+    "kind": "alive",
+    "npc": "npc:bo",
+    "alive": true
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   "npc:bo is dead"
+  ],
+  [
+   {
+    "kind": "alive",
+    "npc": "npc:hale",
+    "alive": true
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "alive",
+    "npc": "npc:hale",
+    "alive": false
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   ""
+  ],
+  [
+   {
+    "kind": "alive",
+    "npc": "npc:hale",
+    "alive": false
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "npc:hale is still alive"
+  ],
+  [
+   {
+    "kind": "at",
+    "npc": "npc:hale",
+    "at": "city:greyhold"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "at",
+    "npc": "npc:hale",
+    "at": "village:fenwick"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "npc:hale is no longer at village:fenwick"
+  ],
+  [
+   {
+    "kind": "at",
+    "npc": "npc:tove",
+    "at": "village:fenwick"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "at",
+    "npc": "npc:bo",
+    "at": "village:fenwick"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   "npc:bo is dead"
+  ],
+  [
+   {
+    "kind": "item",
+    "item": "Rope",
+    "owner": "world"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   "the hero holds Rope now"
+  ],
+  [
+   {
+    "kind": "item",
+    "item": "Rope",
+    "owner": "@protagonist"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "item",
+    "item": "Lamp",
+    "owner": "@protagonist"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "the hero does not hold Lamp"
+  ],
+  [
+   {
+    "kind": "item",
+    "item": "Lamp",
+    "owner": "@protagonist"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   ""
+  ],
+  [
+   {
+    "kind": "faction",
+    "faction": "greyhold watch",
+    "min": -9,
+    "max": 100
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "standing with greyhold watch is -20 (needs -9..100)"
+  ],
+  [
+   {
+    "kind": "faction",
+    "faction": "greyhold watch",
+    "min": -9,
+    "max": 100
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   ""
+  ],
+  [
+   {
+    "kind": "faction",
+    "faction": "nobody",
+    "min": -9,
+    "max": 9
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "place",
+    "place": "country:ostmark",
+    "ruler": "npc:irsa",
+    "state": ""
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "place",
+    "place": "country:ostmark",
+    "ruler": "npc:x",
+    "state": ""
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "country:ostmark is ruled by npc:irsa, not npc:x"
+  ],
+  [
+   {
+    "kind": "place",
+    "place": "country:ostmark",
+    "ruler": "",
+    "state": "filled"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "country:ostmark is stub, not filled"
+  ],
+  [
+   {
+    "kind": "place",
+    "place": "city:nowhere",
+    "ruler": "npc:x",
+    "state": ""
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "city:nowhere is ruled by no one, not npc:x"
+  ],
+  [
+   {
+    "kind": "quest",
+    "quest": "quest:x",
+    "state": [
+     "accepted",
+     "done"
+    ]
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   ""
+  ],
+  [
+   {
+    "kind": "quest",
+    "quest": "quest:x",
+    "state": [
+     "done"
+    ]
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "quest quest:x is accepted"
+  ],
+  [
+   {
+    "kind": "quest",
+    "quest": "quest:y",
+    "state": [
+     "done"
+    ]
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "quest quest:y is gone"
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "legend-mira-a"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   ""
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "legend-mira-b"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   "wait"
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "legend-mira-c"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   true,
+   "beat legend-mira-c was dropped"
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "legend-mira-z"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "country:ostmark": {
+      "ruler": "npc:irsa",
+      "state": "stub"
+     }
+    },
+    "standing": {
+     "greyhold watch": -20
+    },
+    "quests": {
+     "quest:x": "accepted"
+    },
+    "beats": {
+     "legend-mira-a": "done",
+     "legend-mira-b": "rewritten",
+     "legend-mira-b-r1": "pending",
+     "legend-mira-c": "dropped"
+    },
+    "succ": {
+     "legend-mira-b": "legend-mira-b-r1"
+    },
+    "here": []
+   },
+   false,
+   "beat legend-mira-z was dropped"
+  ]
+ ],
+ "validate": [
+  [
+   {
+    "places": [
+     [
+      "village:fenwick",
+      "Fenwick"
+     ],
+     [
+      "city:greyhold",
+      "Greyhold"
+     ]
+    ],
+    "npcs": [
+     "npc:bo",
+     "npc:hale"
+    ],
+    "quests": [
+     "quest:x"
+    ],
+    "factions": [],
+    "ghost": "npc:legend-mira"
+   },
+   {
+    "id": "Sell The Map",
+    "day": 2,
+    "hour": 9,
+    "where": "greyhold",
+    "who": [
+     "npc:hale",
+     "NPC:BO"
+    ],
+    "what": "sells | the map",
+    "public": true,
+    "needs": [
+     {
+      "npc": "npc:hale",
+      "at": "Fenwick"
+     },
+     {
+      "npc": "npc:bo",
+      "alive": false
+     },
+     {
+      "item": "Old Map",
+      "owner": "@protagonist"
+     },
+     {
+      "item": "Crown",
+      "owner": "npc:hale"
+     },
+     {
+      "faction": "Greyhold Watch",
+      "tier": "friendly"
+     },
+     {
+      "beat": "a"
+     }
+    ],
+    "effects": [
+     {
+      "op": "npc",
+      "npc": "npc:hale",
+      "set": {
+       "Mood": "pleased",
+       "status": "rich"
+      }
+     },
+     {
+      "op": "append",
+      "file": "CHRONICLE.md",
+      "text": "a | b\nc"
+     }
+    ]
+   },
+   1000,
+   1440,
+   [
+    "legend-mira-a"
+   ],
+   [
+    {
+     "id": "legend-mira-sell-the-map",
+     "ord": 0,
+     "ghost": "npc:legend-mira",
+     "at": 4420,
+     "place": "city:greyhold",
+     "who": [
+      "npc:hale",
+      "npc:bo"
+     ],
+     "what": "sells / the map",
+     "public": true,
+     "needs": [
+      {
+       "kind": "at",
+       "npc": "npc:hale",
+       "at": "village:fenwick"
+      },
+      {
+       "kind": "alive",
+       "npc": "npc:bo",
+       "alive": false
+      },
+      {
+       "kind": "item",
+       "item": "Old Map",
+       "owner": "@protagonist"
+      },
+      {
+       "kind": "item",
+       "item": "Crown",
+       "owner": "npc:hale"
+      },
+      {
+       "kind": "faction",
+       "faction": "greyhold watch",
+       "min": 10,
+       "max": 29
+      },
+      {
+       "kind": "beat",
+       "beat": "legend-mira-a"
+      }
+     ],
+     "effects": [
+      {
+       "op": "npc",
+       "npc": "npc:hale",
+       "set": {
+        "mood": "pleased",
+        "status": "rich"
+       }
+      },
+      {
+       "op": "append",
+       "file": "CHRONICLE.md",
+       "text": "a / b c"
+      }
+     ],
+     "state": "pending",
+     "reason": "",
+     "cause": "",
+     "src": "",
+     "fired": null,
+     "seen": false
+    },
+    []
+   ]
+  ],
+  [
+   {
+    "places": [
+     [
+      "village:fenwick",
+      "Fenwick"
+     ],
+     [
+      "city:greyhold",
+      "Greyhold"
+     ]
+    ],
+    "npcs": [
+     "npc:bo",
+     "npc:hale"
+    ],
+    "quests": [
+     "quest:x"
+    ],
+    "factions": [],
+    "ghost": "npc:legend-mira"
+   },
+   {
+    "id": "x",
+    "day": 0,
+    "where": "Fenwick",
+    "what": "waits",
+    "needs": [
+     {
+      "faction": "w",
+      "tier": "revered"
+     },
+     {
+      "faction": "w",
+      "min": 5,
+      "max": 1
+     },
+     {
+      "quest": "quest:x",
+      "state": "done"
+     },
+     {
+      "quest": "quest:q",
+      "state": "done"
+     },
+     {
+      "place": "Fenwick"
+     },
+     {
+      "place": "Fenwick",
+      "state": "Burned"
+     }
+    ]
+   },
+   0,
+   1440,
+   [],
+   [
+    null,
+    [
+     "needs[2]: faction: min <= max, whole numbers (or a tier)",
+     "needs[4]: quest 'quest:q' is not in the quest log",
+     "needs[5]: place: needs a ruler or a state"
+    ]
+   ]
+  ],
+  [
+   {
+    "places": [
+     [
+      "village:fenwick",
+      "Fenwick"
+     ],
+     [
+      "city:greyhold",
+      "Greyhold"
+     ]
+    ],
+    "npcs": [
+     "npc:bo",
+     "npc:hale"
+    ],
+    "quests": [
+     "quest:x"
+    ],
+    "factions": [],
+    "ghost": "npc:legend-mira"
+   },
+   "nope",
+   0,
+   1440,
+   [],
+   [
+    null,
+    [
+     "beat: needs a JSON object"
+    ]
+   ]
+  ],
+  [
+   {
+    "places": [
+     [
+      "village:fenwick",
+      "Fenwick"
+     ],
+     [
+      "city:greyhold",
+      "Greyhold"
+     ]
+    ],
+    "npcs": [
+     "npc:bo",
+     "npc:hale"
+    ],
+    "quests": [
+     "quest:x"
+    ],
+    "factions": [],
+    "ghost": "npc:legend-mira"
+   },
+   {
+    "day": -1,
+    "hour": 25,
+    "where": "Atlantis",
+    "who": [
+     "npc:zed"
+    ],
+    "what": "",
+    "needs": [
+     {
+      "npc": "npc:nobody"
+     },
+     {
+      "beat": "later"
+     },
+     {
+      "x": 1
+     },
+     7
+    ],
+    "effects": [
+     {
+      "op": "stat",
+      "key": "hp"
+     },
+     {
+      "op": "append",
+      "file": "STATE.md",
+      "text": "x"
+     },
+     {
+      "op": "section",
+      "file": "GHOSTS/a.md"
+     },
+     {
+      "op": "npc",
+      "npc": "npc:bo",
+      "set": {}
+     }
+    ]
+   },
+   0,
+   1440,
+   [],
+   [
+    null,
+    [
+     "id: required",
+     "day: whole days after the start (0 = the first day)",
+     "hour: 0-23",
+     "where: 'Atlantis' is not a place of this world",
+     "who: 'npc:zed' is not an NPC of this world",
+     "what: required",
+     "needs[1]: npc 'npc:nobody' is not an NPC of this world",
+     "needs[2]: beat 'legend-mira-later' is not an earlier beat",
+     "needs[3]: one of npc / item / faction / place / quest / beat / relation / secret",
+     "needs[4]: an object",
+     "effects[1]: op must be one of append, row, section, npc",
+     "effects[2]: STATE.md is not the ghost's to write",
+     "effects[3]: GHOSTS/a.md is not the ghost's to write",
+     "effects[4]: set: {field: text}"
+    ]
+   ]
+  ],
+  [
+   {
+    "places": [
+     [
+      "village:fenwick",
+      "Fenwick"
+     ],
+     [
+      "city:greyhold",
+      "Greyhold"
+     ]
+    ],
+    "npcs": [
+     "npc:bo",
+     "npc:hale"
+    ],
+    "quests": [
+     "quest:x"
+    ],
+    "factions": [],
+    "ghost": "npc:legend-mira"
+   },
+   {
+    "id": "y",
+    "day": 1,
+    "where": "Fenwick",
+    "what": "x",
+    "needs": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ],
+    "effects": "no"
+   },
+   0,
+   1440,
+   [],
+   [
+    null,
+    [
+     "needs: a list of at most 6",
+     "effects: a list of at most 6"
+    ]
+   ]
+  ]
+ ],
+ "drift": [
+  [
+   [
+    {
+     "state": "done",
+     "src": ""
+    },
+    {
+     "state": "rewritten",
+     "src": ""
+    },
+    {
+     "state": "dropped",
+     "src": ""
+    },
+    {
+     "state": "pending",
+     "src": "x"
+    },
+    {
+     "state": "diverged",
+     "src": "x"
+    }
+   ],
+   100
+  ],
+  [
+   [],
+   0
+  ],
+  [
+   [
+    {
+     "state": "dropped",
+     "src": ""
+    }
+   ],
+   100
+  ]
+ ],
+ "table": [
+  [
+   "# x\n| field | value |\n|---|---|\n| hero | Mira |\n| goal | - |\n| hero | Again |\n|---|---|\n",
+   {
+    "hero": "Mira",
+    "goal": ""
+   }
+  ]
+ ],
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy"
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   }
+  ]
+ },
+ "pack_files": {
+  "FORMER_HERO.md": "# CHARACTER — Mira Vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| class | sellsword |\n",
+  "GHOST_STORY.md": "# Ghost story — Mira Vell (built by code from a finished or exported run; ghost-hero.md)\n\n| field | value |\n|---|---|\n| hero | Mira Vell |\n| goal | find the Sunken Crown |\n| legend | The sellsword who sold the map and bought it back in blood. |\n| days | 40 |\n\n## Chronicle\nMira came to Fenwick in the rain, bought Bo's map, sold it in Greyhold, and rode east.\n"
+ },
+ "pack_hex": "525053329ec851597bf93f1939436e2428574ac0e0d9c24147c247f7c6424228b98ac02a11544fb4f9b580b2af834ddf15f6a2b9ea5e96a93a9924de4e88f504b9f003704eccd44d17096c94cd2af81da71be45b76e5f1c6bb12caeca284ad3a4e760afa136d495410178e70e58a800c1c50e2a8147d10d530e913a5f8a95eccdf4099b0a9bd3ca77c8f422482ccfa956856f39517520ed8363adc1593a28f04a9a17e850ab77617ce9a9f77a05e342fbac15056132913439ff63df3629b3376cd07cf00e0b6c354d08c12625b10f754b2fc87ccab8afe3b04f8667120361f07251316559b3223029f0f6f164de2f6f1acd43e8b0d57a118c5e1a8c078f433ff8f0a79b387bd93b964dd5d48c8db6fc0104a2b6aae200d931153e6aa2e5ec318c5d7a2b48a34e972420efcf7bb023e45486f5c7ff95aa8a391e6d136f1e24242d15cebe1ac0dcc6a41e01dfdd10607f1c8891249ad39fa2b027ffcc887c26418db7568214e8131b1b7626a7bf12fdd1a3f78f571ffdca76d90f79e7c3ced959689e740074136b8d766dd0ff72be43f569bf6920a7fc2371e003f72517790e04c5be874d576c6b342d7b0b5ff68370433200ce69e491bbac7c90ec58cb66f7858756bbeabeb8ad4f49c7275b35251d68a4aa7bf07d7b5ab2047f1a390f53bf2e98161d8049044557c1ca6905c64df49b03c25678e8c73faf44994e11bf97ea20495b5b9dfbaf55b7e06a822e617588036408704e9ecf03f0752d9fe5b2b7be01729651fbffe86eea905d86d033e9c76cdafbf73b467db8cd694315a0410f480c6fa48167c3b5433e8139edb2547aa0cf807b3e15b8d7e34f2ec4b8abd9dbf33620101944c7dce881021b656683e694537677bbf0b6af599f38269b21901bcdbd7126bfdfd9b88216e50fc25de505e35f9d496",
+ "scenario": {
+  "t0": 3360,
+  "step": 1440,
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0000 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=15 |\n",
+   "CHARACTER.md": "# CHARACTER — Wren\n\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n",
+   "NPCS.md": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | alive |\n| location | village:fenwick |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| location | Greyhold |\n",
+   "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the mill floods | character-known | T0000 |\n"
+  },
+  "beats": {
+   "beats": [
+    {
+     "id": "arrive",
+     "day": 0,
+     "hour": 20,
+     "where": "The Tankard",
+     "who": [
+      "npc:bo"
+     ],
+     "what": "drinks alone and asks Bo about the Sunken Crown",
+     "needs": [
+      {
+       "npc": "npc:bo",
+       "alive": true
+      }
+     ],
+     "effects": [
+      {
+       "op": "append",
+       "file": "CHRONICLE.md",
+       "text": "A stranger in old armour asked after the Sunken Crown."
+      }
+     ]
+    },
+    {
+     "id": "map",
+     "day": 2,
+     "hour": 10,
+     "where": "Fenwick",
+     "what": "buys the old map from Bo",
+     "public": true,
+     "needs": [
+      {
+       "npc": "npc:bo",
+       "alive": true
+      },
+      {
+       "beat": "arrive"
+      },
+      {
+       "item": "Old Map",
+       "owner": "world"
+      }
+     ],
+     "effects": [
+      {
+       "op": "npc",
+       "npc": "npc:bo",
+       "set": {
+        "mood": "rich and nervous"
+       }
+      }
+     ]
+    },
+    {
+     "id": "greyhold",
+     "day": 3,
+     "hour": 9,
+     "where": "city:greyhold",
+     "who": [
+      "npc:hale"
+     ],
+     "what": "sells the map to Lord Hale",
+     "public": true,
+     "needs": [
+      {
+       "beat": "map"
+      },
+      {
+       "npc": "npc:hale",
+       "at": "Greyhold"
+      }
+     ],
+     "effects": [
+      {
+       "op": "row",
+       "file": "THREADS.md",
+       "values": {
+        "id": "thread:crown",
+        "status": "open",
+        "owed": "Hale holds the map"
+       }
+      }
+     ]
+    },
+    {
+     "id": "crown",
+     "day": 5,
+     "where": "country:ostmark",
+     "what": "rides east for the crown",
+     "needs": [
+      {
+       "place": "country:ostmark",
+       "state": "stub"
+      },
+      {
+       "faction": "Greyhold Watch",
+       "min": -9
+      }
+     ]
+    },
+    {
+     "id": "sword",
+     "day": 1,
+     "where": "loc:tankard",
+     "what": "reclaims her old blade from the Tankard's wall",
+     "needs": [
+      {
+       "item": "Mira's Blade",
+       "owner": "world"
+      }
+     ]
+    },
+    {
+     "id": "bad",
+     "day": -1,
+     "where": "Atlantis",
+     "what": "",
+     "needs": [
+      {
+       "npc": "npc:nobody"
+      }
+     ],
+     "effects": [
+      {
+       "op": "stat",
+       "key": "hp"
+      }
+     ]
+    },
+    {
+     "id": "bad2",
+     "day": 1,
+     "where": "Fenwick",
+     "what": "x",
+     "needs": [
+      {
+       "beat": "later"
+      }
+     ],
+     "effects": [
+      {
+       "op": "append",
+       "file": "STATE.md",
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "id": "arrive",
+     "day": 1,
+     "where": "Fenwick",
+     "what": "twice"
+    }
+   ]
+  },
+  "hero_changes": [
+   {
+    "op": "section",
+    "file": "NPCS.md",
+    "heading": "## npc:bo [T0000]",
+    "text": "| name | Bo Renn |\n| status | dead (slain by the hero) |\n| location | village:fenwick |\n",
+    "why": "Bo fell"
+   },
+   {
+    "op": "item",
+    "name": "Mira's Blade",
+    "qty": 1,
+    "new": true,
+    "kind": "weapon"
+   }
+  ],
+  "rewrites": {
+   "rewrites": [
+    {
+     "id": "map",
+     "beat": {
+      "id": "map",
+      "day": 2,
+      "hour": 14,
+      "where": "Fenwick",
+      "what": "finds Bo's grave and takes the map from his widow",
+      "public": true,
+      "needs": [
+       {
+        "beat": "arrive"
+       }
+      ],
+      "effects": [
+       {
+        "op": "append",
+        "file": "CHRONICLE.md",
+        "text": "Someone dug at Bo Renn's grave."
+       },
+       {
+        "op": "npc",
+        "npc": "npc:bo",
+        "set": {
+         "grave": "dug up"
+        }
+       },
+       {
+        "op": "npc",
+        "npc": "npc:tove",
+        "set": {
+         "mood": "wary"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "sword",
+     "drop": true
+    },
+    {
+     "id": "crown",
+     "keep": true
+    },
+    {
+     "id": "nope",
+     "drop": true
+    },
+    {
+     "id": "greyhold",
+     "beat": {
+      "id": "g",
+      "day": 3,
+      "where": "Atlantis",
+      "what": "x"
+     }
+    }
+   ]
+  },
+  "legend": {
+   "id": "old-kell",
+   "hero": "Old Kell",
+   "unfinished": "see the sea",
+   "legend": "Kell held the bridge.",
+   "remembered": "a song at the ford",
+   "days": 12,
+   "deeds": [
+    "completed \"the bridge\""
+   ],
+   "notable": [
+    "the troll"
+   ],
+   "fate": "dead",
+   "ended": "Year 300 · 1/1 · 08:00",
+   "cause": "old age",
+   "epitaph": "He held."
+  },
+  "guard": [
+   {
+    "op": "append",
+    "file": "GHOST.md",
+    "text": "x"
+   },
+   {
+    "op": "section",
+    "file": "ghosts/legend-mira-vell.md",
+    "heading": "## x",
+    "text": "y"
+   },
+   {
+    "op": "append",
+    "file": "CHRONICLE.md",
+    "text": "ok"
+   }
+  ]
+ },
+ "want": {
+  "import": {
+   "ghost": "npc:legend-mira-vell",
+   "t0": 3360
+  },
+  "import_bad": {
+   "error": "not a valid world pack: nope.lbworld"
+  },
+  "refs": {
+   "places": [
+    [
+     "continent:aster",
+     "Aster"
+    ],
+    [
+     "country:valdmark",
+     "Valdmark"
+    ],
+    [
+     "country:ostmark",
+     "Ostmark"
+    ],
+    [
+     "county:renn",
+     "Renn"
+    ],
+    [
+     "village:fenwick",
+     "Fenwick"
+    ],
+    [
+     "city:greyhold",
+     "Greyhold"
+    ],
+    [
+     "loc:tankard",
+     "The Tankard"
+    ]
+   ],
+   "npcs": [
+    "npc:aldric",
+    "npc:bo",
+    "npc:hale",
+    "npc:irsa",
+    "npc:legend-mira-vell",
+    "npc:tove"
+   ],
+   "quests": [],
+   "factions": [],
+   "ghost": "npc:legend-mira-vell"
+  },
+  "extract_vars": {
+   "places": "- continent:aster = Aster\n- country:valdmark = Valdmark\n- country:ostmark = Ostmark\n- county:renn = Renn\n- village:fenwick = Fenwick\n- city:greyhold = Greyhold\n- loc:tankard = The Tankard",
+   "npcs": "npc:aldric, npc:bo, npc:hale, npc:irsa, npc:legend-mira-vell, npc:tove",
+   "quests": "-",
+   "factions": "-",
+   "tiers": "hated, hostile, unfriendly, neutral, friendly, honored, revered",
+   "max_beats": 24,
+   "needs_max": 6,
+   "effects_max": 6,
+   "id": "npc:legend-mira-vell",
+   "hero": "Mira Vell",
+   "goal": "find the Sunken Crown",
+   "start": "Year 312 · 1/3 · 08:00",
+   "story": "# Ghost story — Mira Vell (built by code from a finished or exported run; ghost-hero.md)\n\n| field | value |\n|---|---|\n| hero | Mira Vell |\n| goal | find the Sunken Crown |\n| legend | The sellsword who sold the map and bought it back in blood. |\n| days | 40 |\n\n## Chronicle\nMira came to Fenwick in the rain, bought Bo's map, sold it in Greyhold, and rode east."
+  },
+  "load": {
+   "stored": [
+    "legend-mira-vell-arrive",
+    "legend-mira-vell-map",
+    "legend-mira-vell-greyhold",
+    "legend-mira-vell-crown",
+    "legend-mira-vell-sword"
+   ],
+   "errors": [
+    [
+     "bad",
+     "day: whole days after the start (0 = the first day); where: 'Atlantis' is not a place of this world; what: required; needs[1]: npc 'npc:nobody' is not an NPC of this world; effects[1]: op must be one of append, row, section, npc"
+    ],
+    [
+     "bad2",
+     "needs[1]: beat 'legend-mira-vell-later' is not an earlier beat; effects[1]: STATE.md is not the ghost's to write"
+    ],
+    [
+     "arrive",
+     "id: 'legend-mira-vell-arrive' is taken"
+    ]
+   ]
+  },
+  "tick0": {
+   "fired": [],
+   "diverged": [],
+   "cast": [],
+   "rejected": []
+  },
+  "tick1": {
+   "fired": [
+    {
+     "id": "legend-mira-vell-arrive",
+     "ghost": "npc:legend-mira-vell",
+     "seen": true,
+     "what": "drinks alone and asks Bo about the Sunken Crown",
+     "place": "loc:tankard"
+    }
+   ],
+   "diverged": [],
+   "cast": [
+    "npc:legend-mira-vell"
+   ],
+   "rejected": []
+  },
+  "present": [
+   [
+    "npc:legend-mira-vell",
+    "Mira Vell"
+   ]
+  ],
+  "agent": {
+   "id": "npc:legend-mira-vell",
+   "name": "Mira Vell",
+   "card": "## npc:legend-mira-vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| kind | ghost hero: the hero of a friend's run, walking this world (GHOST_STORY.md) |\n| unfinished | find the Sunken Crown |\n\n# CHARACTER — Mira Vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| class | sellsword |",
+   "knows": "| owner | content | class | turn |\n| npc:legend-mira-vell | drinks alone and asks Bo about the Sunken Crown | character-known | T0000 |",
+   "rels": "(none recorded)",
+   "agenda": "goal: find the Sunken Crown\nplan (your old path; the world may have changed): Year 312 · 1/4 · 20:00 at The Tankard: reclaims her old blade from the Tankard's wall\nlived: drinks alone and asks Bo about the Sunken Crown\n(you are a hero of an earlier tale; you remember your own story, not this hero's secrets)"
+  },
+  "hero_turn": {
+   "turn": 1,
+   "path": "TURNS/0001.md",
+   "applied": [
+    {
+     "op": "section",
+     "file": "NPCS.md",
+     "heading": "## npc:bo [T0000]",
+     "text": "| name | Bo Renn |\n| status | dead (slain by the hero) |\n| location | village:fenwick |\n",
+     "why": "Bo fell"
+    },
+    {
+     "op": "item",
+     "name": "Mira's Blade",
+     "qty": 1,
+     "new": true,
+     "kind": "weapon"
+    }
+   ],
+   "rejected": []
+  },
+  "tick2": {
+   "fired": [],
+   "diverged": [
+    {
+     "id": "legend-mira-vell-sword",
+     "ghost": "npc:legend-mira-vell",
+     "reason": "the hero holds Mira's Blade now",
+     "cause": "T0001: CHARACTER.items (+ Mira's Blade x1)"
+    },
+    {
+     "id": "legend-mira-vell-map",
+     "ghost": "npc:legend-mira-vell",
+     "reason": "npc:bo is dead",
+     "cause": "T0001: NPCS ## npc:bo [T0000] (written)"
+    }
+   ],
+   "cast": [],
+   "rejected": []
+  },
+  "facts": "- GHOST HERO (code): Mira Vell (npc:legend-mira-vell), a hero of an earlier tale, walks this world following their old path; their own agent plays them. Goal: find the Sunken Crown. Drift from their old story: 40%.\n- Mira Vell is HERE (ghost hero, own agent; the cast includes them): drinks alone and asks Bo about the Sunken Crown\n- Mira Vell was last seen at The Tankard (Year 312 · 1/4 · 08:00).\n- Rumour: Mira Vell is expected at Greyhold around Year 312 · 1/6 · 17:00: sells the map to Lord Hale\n- The hero's deed (T0001: NPCS ## npc:bo [T0000] (written)) turned Mira Vell from an old path: buys the old map from Bo.\n- The hero's deed (T0001: CHARACTER.items (+ Mira's Blade x1)) turned Mira Vell from an old path.",
+  "rewrite_vars": {
+   "places": "- continent:aster = Aster\n- country:valdmark = Valdmark\n- country:ostmark = Ostmark\n- county:renn = Renn\n- village:fenwick = Fenwick\n- city:greyhold = Greyhold\n- loc:tankard = The Tankard",
+   "npcs": "npc:aldric, npc:bo, npc:hale, npc:irsa, npc:legend-mira-vell, npc:tove",
+   "quests": "-",
+   "factions": "-",
+   "tiers": "hated, hostile, unfriendly, neutral, friendly, honored, revered",
+   "max_beats": 24,
+   "needs_max": 6,
+   "effects_max": 6,
+   "id": "npc:legend-mira-vell",
+   "hero": "Mira Vell",
+   "goal": "find the Sunken Crown",
+   "now": "Year 312 · 1/4 · 08:00",
+   "now_day": 1,
+   "card": "## npc:legend-mira-vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| kind | ghost hero: the hero of a friend's run, walking this world (GHOST_STORY.md) |\n| unfinished | find the Sunken Crown |\n\n# CHARACTER — Mira Vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| class | sellsword |",
+   "lived": "- Year 312 · 1/4 · 08:00: drinks alone and asks Bo about the Sunken Crown",
+   "diverged": "- {\"day\":1,\"effects\":[],\"hour\":12,\"id\":\"legend-mira-vell-sword\",\"needs\":[{\"item\":\"Mira's Blade\",\"kind\":\"item\",\"owner\":\"world\"}],\"public\":false,\"what\":\"reclaims her old blade from the Tankard's wall\",\"where\":\"loc:tankard\",\"who\":[]}\n  no longer fits: the hero holds Mira's Blade now\n- {\"day\":2,\"effects\":[{\"npc\":\"npc:bo\",\"op\":\"npc\",\"set\":{\"mood\":\"rich and nervous\"}}],\"hour\":10,\"id\":\"legend-mira-vell-map\",\"needs\":[{\"alive\":true,\"kind\":\"alive\",\"npc\":\"npc:bo\"},{\"beat\":\"legend-mira-vell-arrive\",\"kind\":\"beat\"},{\"item\":\"Old Map\",\"kind\":\"item\",\"owner\":\"world\"}],\"public\":true,\"what\":\"buys the old map from Bo\",\"where\":\"village:fenwick\",\"who\":[]}\n  no longer fits: npc:bo is dead",
+   "ahead": "- {\"day\":3,\"effects\":[{\"file\":\"THREADS.md\",\"op\":\"row\",\"values\":{\"id\":\"thread:crown\",\"owed\":\"Hale holds the map\",\"status\":\"open\"}}],\"hour\":9,\"id\":\"legend-mira-vell-greyhold\",\"needs\":[{\"beat\":\"legend-mira-vell-map\",\"kind\":\"beat\"},{\"at\":\"city:greyhold\",\"kind\":\"at\",\"npc\":\"npc:hale\"}],\"public\":true,\"what\":\"sells the map to Lord Hale\",\"where\":\"city:greyhold\",\"who\":[\"npc:hale\"]}\n- {\"day\":5,\"effects\":[],\"hour\":12,\"id\":\"legend-mira-vell-crown\",\"needs\":[{\"kind\":\"place\",\"place\":\"country:ostmark\",\"ruler\":\"\",\"state\":\"stub\"},{\"faction\":\"greyhold watch\",\"kind\":\"faction\",\"max\":100,\"min\":-9}],\"public\":false,\"what\":\"rides east for the crown\",\"where\":\"country:ostmark\",\"who\":[]}",
+   "met": "- T0001: CHARACTER.items (+ Mira's Blade x1): the hero holds Mira's Blade now\n- T0001: NPCS ## npc:bo [T0000] (written): npc:bo is dead"
+  },
+  "rewrites": {
+   "rewritten": [
+    "legend-mira-vell-map-r1"
+   ],
+   "dropped": [
+    "legend-mira-vell-sword"
+   ],
+   "kept": [],
+   "flagged": [
+    "legend-mira-vell-greyhold"
+   ],
+   "errors": [
+    [
+     "legend-mira-vell-crown",
+     "not a diverged beat of this ghost"
+    ],
+    [
+     "legend-mira-vell-nope",
+     "not a diverged beat of this ghost"
+    ],
+    [
+     "legend-mira-vell-greyhold",
+     "not a diverged beat of this ghost"
+    ]
+   ]
+  },
+  "tick3": {
+   "fired": [
+    {
+     "id": "legend-mira-vell-map-r1",
+     "ghost": "npc:legend-mira-vell",
+     "seen": true,
+     "what": "finds Bo's grave and takes the map from his widow",
+     "place": "village:fenwick"
+    }
+   ],
+   "diverged": [],
+   "cast": [
+    "npc:legend-mira-vell"
+   ],
+   "rejected": [
+    [
+     "{\"npc\": \"npc:tove\", \"op\": \"npc\", \"set\": {\"mood\": \"wary\"}}",
+     "npc:tove: no card section in NPCS.md"
+    ]
+   ]
+  },
+  "beats": [
+   {
+    "id": "legend-mira-vell-arrive",
+    "ord": 0,
+    "ghost": "npc:legend-mira-vell",
+    "at": 4560,
+    "place": "loc:tankard",
+    "who": [
+     "npc:bo"
+    ],
+    "what": "drinks alone and asks Bo about the Sunken Crown",
+    "public": false,
+    "needs": [
+     {
+      "alive": true,
+      "kind": "alive",
+      "npc": "npc:bo"
+     }
+    ],
+    "effects": [
+     {
+      "file": "CHRONICLE.md",
+      "op": "append",
+      "text": "A stranger in old armour asked after the Sunken Crown."
+     }
+    ],
+    "state": "done",
+    "reason": "",
+    "cause": "",
+    "src": "",
+    "fired": 4800,
+    "seen": true
+   },
+   {
+    "id": "legend-mira-vell-sword",
+    "ord": 4,
+    "ghost": "npc:legend-mira-vell",
+    "at": 5520,
+    "place": "loc:tankard",
+    "who": [],
+    "what": "reclaims her old blade from the Tankard's wall",
+    "public": false,
+    "needs": [
+     {
+      "item": "Mira's Blade",
+      "kind": "item",
+      "owner": "world"
+     }
+    ],
+    "effects": [],
+    "state": "dropped",
+    "reason": "the hero holds Mira's Blade now",
+    "cause": "T0001: CHARACTER.items (+ Mira's Blade x1)",
+    "src": "",
+    "fired": null,
+    "seen": false
+   },
+   {
+    "id": "legend-mira-vell-map",
+    "ord": 1,
+    "ghost": "npc:legend-mira-vell",
+    "at": 6840,
+    "place": "village:fenwick",
+    "who": [],
+    "what": "buys the old map from Bo",
+    "public": true,
+    "needs": [
+     {
+      "alive": true,
+      "kind": "alive",
+      "npc": "npc:bo"
+     },
+     {
+      "beat": "legend-mira-vell-arrive",
+      "kind": "beat"
+     },
+     {
+      "item": "Old Map",
+      "kind": "item",
+      "owner": "world"
+     }
+    ],
+    "effects": [
+     {
+      "npc": "npc:bo",
+      "op": "npc",
+      "set": {
+       "mood": "rich and nervous"
+      }
+     }
+    ],
+    "state": "rewritten",
+    "reason": "npc:bo is dead",
+    "cause": "T0001: NPCS ## npc:bo [T0000] (written)",
+    "src": "",
+    "fired": null,
+    "seen": false
+   },
+   {
+    "id": "legend-mira-vell-map-r1",
+    "ord": 5,
+    "ghost": "npc:legend-mira-vell",
+    "at": 7080,
+    "place": "village:fenwick",
+    "who": [],
+    "what": "finds Bo's grave and takes the map from his widow",
+    "public": true,
+    "needs": [
+     {
+      "beat": "legend-mira-vell-arrive",
+      "kind": "beat"
+     }
+    ],
+    "effects": [
+     {
+      "file": "CHRONICLE.md",
+      "op": "append",
+      "text": "Someone dug at Bo Renn's grave."
+     },
+     {
+      "npc": "npc:bo",
+      "op": "npc",
+      "set": {
+       "grave": "dug up"
+      }
+     },
+     {
+      "npc": "npc:tove",
+      "op": "npc",
+      "set": {
+       "mood": "wary"
+      }
+     }
+    ],
+    "state": "done",
+    "reason": "",
+    "cause": "",
+    "src": "legend-mira-vell-map",
+    "fired": 7680,
+    "seen": true
+   },
+   {
+    "id": "legend-mira-vell-greyhold",
+    "ord": 2,
+    "ghost": "npc:legend-mira-vell",
+    "at": 8220,
+    "place": "city:greyhold",
+    "who": [
+     "npc:hale"
+    ],
+    "what": "sells the map to Lord Hale",
+    "public": true,
+    "needs": [
+     {
+      "beat": "legend-mira-vell-map",
+      "kind": "beat"
+     },
+     {
+      "at": "city:greyhold",
+      "kind": "at",
+      "npc": "npc:hale"
+     }
+    ],
+    "effects": [
+     {
+      "file": "THREADS.md",
+      "op": "row",
+      "values": {
+       "id": "thread:crown",
+       "owed": "Hale holds the map",
+       "status": "open"
+      }
+     }
+    ],
+    "state": "diverged",
+    "reason": "depends on beat legend-mira-vell-map, which was rewritten",
+    "cause": "",
+    "src": "",
+    "fired": null,
+    "seen": false
+   },
+   {
+    "id": "legend-mira-vell-crown",
+    "ord": 3,
+    "ghost": "npc:legend-mira-vell",
+    "at": 11280,
+    "place": "country:ostmark",
+    "who": [],
+    "what": "rides east for the crown",
+    "public": false,
+    "needs": [
+     {
+      "kind": "place",
+      "place": "country:ostmark",
+      "ruler": "",
+      "state": "stub"
+     },
+     {
+      "faction": "greyhold watch",
+      "kind": "faction",
+      "max": 100,
+      "min": -9
+     }
+    ],
+    "effects": [],
+    "state": "pending",
+    "reason": "",
+    "cause": "",
+    "src": "",
+    "fired": null,
+    "seen": false
+   }
+  ],
+  "drift": 80,
+  "facts2": "- GHOST HERO (code): Mira Vell (npc:legend-mira-vell), a hero of an earlier tale, walks this world following their old path; their own agent plays them. Goal: find the Sunken Crown. Drift from their old story: 80%.\n- Mira Vell is HERE (ghost hero, own agent; the cast includes them): finds Bo's grave and takes the map from his widow\n- Mira Vell was last seen at Fenwick (Year 312 · 1/6 · 08:00).\n- The hero's deed (T0001: NPCS ## npc:bo [T0000] (written)) turned Mira Vell from an old path: buys the old map from Bo.\n- The hero's deed (T0001: CHARACTER.items (+ Mira's Blade x1)) turned Mira Vell from an old path.",
+  "view": "Ghost heroes\nMira Vell (npc:legend-mira-vell) — goal: find the Sunken Crown · drift 80% · 2 beats lived, 1 ahead\n  last seen: Fenwick\n  · Year 312 · 1/4 · 08:00: drinks alone and asks Bo about the Sunken Crown (The Tankard)\n  · Year 312 · 1/6 · 08:00: finds Bo's grave and takes the map from his widow (Fenwick)\n  you changed their path: T0001: NPCS ## npc:bo [T0000] (written): buys the old map from Bo\n  you changed their path: T0001: CHARACTER.items (+ Mira's Blade x1): a hidden path\n  was: buys the old map from Bo -> now: finds Bo's grave and takes the map from his widow (your act T0001: NPCS ## npc:bo [T0000] (written))\n  was: sells the map to Lord Hale -> now: unsure: the world changed under it\n  was: a hidden path -> now: gone from their story (your act T0001: CHARACTER.items (+ Mira's Blade x1))",
+  "changes": [
+   {
+    "ghost": "npc:legend-mira-vell",
+    "beat": "legend-mira-vell-map",
+    "cause": "T0001: NPCS ## npc:bo [T0000] (written)",
+    "what": "buys the old map from Bo"
+   },
+   {
+    "ghost": "npc:legend-mira-vell",
+    "beat": "legend-mira-vell-sword",
+    "cause": "T0001: CHARACTER.items (+ Mira's Blade x1)",
+    "what": ""
+   }
+  ],
+  "story": "# Ghost story — Wren (built by code from a finished or exported run; ghost-hero.md)\n\n| field | value |\n|---|---|\n| hero | Wren |\n| goal | - |\n| legend | - |\n| days | ? |\n\n## Chronicle\nA stranger in old armour asked after the Sunken Crown.\nSomeone dug at Bo Renn's grave.\n\n## Quests\n\n## Moves\n- T0001: I settle it.\n",
+  "remembered": {
+   "codex": [
+    {
+     "id": "codex:legend-mira-vell",
+     "kind": "lore",
+     "title": "Mira Vell",
+     "sections": [
+      {
+       "text": "The sellsword who sold the map and bought it back in blood.",
+       "keys": [
+        "Mira Vell"
+       ]
+      },
+      {
+       "text": "Folk say Mira Vell drinks alone and asks Bo about the Sunken Crown at The Tankard (Year 312 · 1/4 · 08:00).",
+       "keys": [
+        "Mira Vell"
+       ]
+      },
+      {
+       "text": "Folk say Mira Vell finds Bo's grave and takes the map from his widow at Fenwick (Year 312 · 1/6 · 08:00).",
+       "keys": [
+        "Mira Vell"
+       ]
+      }
+     ]
+    }
+   ],
+   "rumours": [
+    "Folk say Mira Vell drinks alone and asks Bo about the Sunken Crown at The Tankard (Year 312 · 1/4 · 08:00).",
+    "Folk say Mira Vell finds Bo's grave and takes the map from his widow at Fenwick (Year 312 · 1/6 · 08:00)."
+   ],
+   "legend_facts": [
+    "- Year 312 · 1/4 · 08:00 · Mira Vell: drinks alone and asks Bo about the Sunken Crown (The Tankard)",
+    "- Year 312 · 1/6 · 08:00 · Mira Vell: finds Bo's grave and takes the map from his widow (Fenwick)"
+   ]
+  },
+  "legend": {
+   "ghost": "npc:legend-old-kell",
+   "t0": 7680
+  },
+  "legend_again": {
+   "error": "npc:legend-old-kell already walks this world"
+  },
+  "ghosts": [
+   {
+    "id": "npc:legend-mira-vell",
+    "name": "Mira Vell",
+    "goal": "find the Sunken Crown",
+    "legend": "The sellsword who sold the map and bought it back in blood.",
+    "t0": 3360,
+    "source": "pack"
+   },
+   {
+    "id": "npc:legend-old-kell",
+    "name": "Old Kell",
+    "goal": "see the sea",
+    "legend": "Kell held the bridge.",
+    "t0": 7680,
+    "source": "legend"
+   }
+  ],
+  "guard": [
+   [
+    "{\"file\": \"GHOST.md\", \"op\": \"append\", \"text\": \"x\"}",
+    "GHOST.md is kept by code (ghost)"
+   ],
+   [
+    "{\"file\": \"ghosts/legend-mira-vell.md\", \"heading\": \"## x\", \"op\": \"section\", \"text\": \"y\"}",
+    "ghosts/legend-mira-vell.md is kept by code (ghost)"
+   ]
+  ],
+  "doc": "# Ghost heroes — kept by the app (ghost-hero.md; code-owned, do not edit)\n\n## Ghosts\n| id | name | goal | legend | t0 | source |\n|---|---|---|---|---|---|\n| npc:legend-mira-vell | Mira Vell | find the Sunken Crown | The sellsword who sold the map and bought it back in blood. | 3360 | pack |\n| npc:legend-old-kell | Old Kell | see the sea | Kell held the bridge. | 7680 | legend |\n\n## Beats\n| id | ord | ghost | at | place | who | what | public | needs | effects | state | reason | cause | src | fired | seen |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| legend-mira-vell-arrive | 0 | npc:legend-mira-vell | 4560 | loc:tankard | [\"npc:bo\"] | drinks alone and asks Bo about the Sunken Crown | 0 | [{\"alive\":true,\"kind\":\"alive\",\"npc\":\"npc:bo\"}] | [{\"file\":\"CHRONICLE.md\",\"op\":\"append\",\"text\":\"A stranger in old armour asked after the Sunken Crown.\"}] | done |  |  |  | 4800 | 1 |\n| legend-mira-vell-map | 1 | npc:legend-mira-vell | 6840 | village:fenwick | [] | buys the old map from Bo | 1 | [{\"alive\":true,\"kind\":\"alive\",\"npc\":\"npc:bo\"},{\"beat\":\"legend-mira-vell-arrive\",\"kind\":\"beat\"},{\"item\":\"Old Map\",\"kind\":\"item\",\"owner\":\"world\"}] | [{\"npc\":\"npc:bo\",\"op\":\"npc\",\"set\":{\"mood\":\"rich and nervous\"}}] | rewritten | npc:bo is dead | T0001: NPCS ## npc:bo [T0000] (written) |  |  | 0 |\n| legend-mira-vell-greyhold | 2 | npc:legend-mira-vell | 8220 | city:greyhold | [\"npc:hale\"] | sells the map to Lord Hale | 1 | [{\"beat\":\"legend-mira-vell-map\",\"kind\":\"beat\"},{\"at\":\"city:greyhold\",\"kind\":\"at\",\"npc\":\"npc:hale\"}] | [{\"file\":\"THREADS.md\",\"op\":\"row\",\"values\":{\"id\":\"thread:crown\",\"owed\":\"Hale holds the map\",\"status\":\"open\"}}] | diverged | depends on beat legend-mira-vell-map, which was rewritten |  |  |  | 0 |\n| legend-mira-vell-crown | 3 | npc:legend-mira-vell | 11280 | country:ostmark | [] | rides east for the crown | 0 | [{\"kind\":\"place\",\"place\":\"country:ostmark\",\"ruler\":\"\",\"state\":\"stub\"},{\"faction\":\"greyhold watch\",\"kind\":\"faction\",\"max\":100,\"min\":-9}] | [] | pending |  |  |  |  | 0 |\n| legend-mira-vell-sword | 4 | npc:legend-mira-vell | 5520 | loc:tankard | [] | reclaims her old blade from the Tankard's wall | 0 | [{\"item\":\"Mira's Blade\",\"kind\":\"item\",\"owner\":\"world\"}] | [] | dropped | the hero holds Mira's Blade now | T0001: CHARACTER.items (+ Mira's Blade x1) |  |  | 0 |\n| legend-mira-vell-map-r1 | 5 | npc:legend-mira-vell | 7080 | village:fenwick | [] | finds Bo's grave and takes the map from his widow | 1 | [{\"beat\":\"legend-mira-vell-arrive\",\"kind\":\"beat\"}] | [{\"file\":\"CHRONICLE.md\",\"op\":\"append\",\"text\":\"Someone dug at Bo Renn's grave.\"},{\"npc\":\"npc:bo\",\"op\":\"npc\",\"set\":{\"grave\":\"dug up\"}},{\"npc\":\"npc:tove\",\"op\":\"npc\",\"set\":{\"mood\":\"wary\"}}] | done |  |  | legend-mira-vell-map | 7680 | 1 |\n",
+  "legends": "# LEGENDS — heroes of earlier runs in this world (New Game+, code-written; the GM plays them as NPCs, do not edit)\n\n## npc:legend-mira-vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| kind | ghost hero: the hero of a friend's run, walking this world (GHOST_STORY.md) |\n| unfinished | find the Sunken Crown |\n\n# CHARACTER — Mira Vell\n\n| field | value |\n|---|---|\n| name | Mira Vell |\n| class | sellsword |\n\n## npc:legend-old-kell\n\n| field | value |\n|---|---|\n| name | Old Kell |\n| kind | legend: the hero of an earlier run (FORMER_HERO.md shows them at that run's start) |\n| fate | dead after 12 days (Year 300 · 1/1 · 08:00) |\n| cause | old age |\n| epitaph | He held. |\n| deeds | completed \"the bridge\" |\n| notable | the troll |\n| remembered | a song at the ford |\n| unfinished | see the sea |\n\nKell held the bridge.\n",
+  "knowledge": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the mill floods | character-known | T0000 |\n| npc:legend-mira-vell | drinks alone and asks Bo about the Sunken Crown | character-known | T0000 |\n| @protagonist | drinks alone and asks Bo about the Sunken Crown | character-known | T0000 |\n| npc:legend-mira-vell | The stranger (@protagonist) changed my path (T0001: CHARACTER.items (+ Mira's Blade x1)): the hero holds Mira's Blade now | character-known | T0001 |\n| npc:legend-mira-vell | The stranger (@protagonist) changed my path (T0001: NPCS ## npc:bo [T0000] (written)): npc:bo is dead | character-known | T0001 |\n| npc:legend-mira-vell | finds Bo's grave and takes the map from his widow | character-known | T0001 |\n| @protagonist | finds Bo's grave and takes the map from his widow | character-known | T0001 |\n",
+  "npcs": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | dead (slain by the hero) |\n| location | village:fenwick |\n| type | ISTP (code T0001; missing) |\n| grave | dug up |\n## npc:hale [T0000]\n| name | Lord Hale |\n| location | Greyhold |\n| type | ISFJ (code T0000; missing) |\n",
+  "reimport": true
+ },
+ "vision": {
+  "_doc": "core vision: the hero bends a ghost's life (save the mentor, steal the sword, befriend, learn the secret)",
+  "t0": 3360,
+  "step": 1440,
+  "ghost": "npc:legend-ash",
+  "files": {
+   "NPCS.md": "# NPCS\n## npc:tove [T0000]\n| name | Tove |\n| status | alive |\n| location | village:fenwick |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| status | alive |\n| location | Greyhold |\n",
+   "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n| source | target | trust |\n|---|---|---|\n| npc:legend-ash | @protagonist | 20 |\n"
+  },
+  "beats": {
+   "beats": [
+    {
+     "id": "ambush",
+     "day": 1,
+     "hour": 6,
+     "where": "Fenwick",
+     "who": [
+      "npc:hale",
+      "npc:tove"
+     ],
+     "what": "Hale's men cut down Tove, Ash's old teacher",
+     "public": true,
+     "needs": [
+      {
+       "npc": "npc:hale",
+       "alive": true
+      }
+     ],
+     "effects": [
+      {
+       "op": "npc",
+       "npc": "npc:tove",
+       "set": {
+        "status": "dead"
+       }
+      }
+     ]
+    },
+    {
+     "id": "grief",
+     "day": 2,
+     "where": "Fenwick",
+     "what": "buries Tove and swears to kill Hale",
+     "public": true,
+     "needs": [
+      {
+       "npc": "npc:tove",
+       "alive": false
+      },
+      {
+       "beat": "ambush"
+      }
+     ]
+    },
+    {
+     "id": "duel",
+     "day": 2,
+     "hour": 18,
+     "where": "The Tankard",
+     "what": "picks a fight with the nosy stranger",
+     "needs": [
+      {
+       "relation": [
+        "npc:legend-ash",
+        "@protagonist"
+       ],
+       "max": 40
+      }
+     ]
+    },
+    {
+     "id": "blackmail",
+     "day": 3,
+     "where": "Fenwick",
+     "what": "leans on the reeve with what the ledger hides",
+     "needs": [
+      {
+       "secret": "the reeve's ledger"
+      }
+     ]
+    },
+    {
+     "id": "fate-death",
+     "day": 4,
+     "where": "Greyhold",
+     "what": "dies on Hale's stair, avenging Tove",
+     "public": true,
+     "needs": [
+      {
+       "beat": "grief"
+      }
+     ]
+    },
+    {
+     "id": "fate-triumph",
+     "day": 5,
+     "where": "Greyhold",
+     "what": "raises the Dawn Sword over Greyhold",
+     "public": true,
+     "needs": [
+      {
+       "item": "Dawn Sword",
+       "owner": "npc:legend-ash"
+      }
+     ]
+    }
+   ]
+  },
+  "acts": [
+   [
+    {
+     "op": "section",
+     "file": "NPCS.md",
+     "heading": "## npc:hale [T0000]",
+     "text": "| name | Lord Hale |\n| status | dead (the hero stopped the ambush) |\n| location | Greyhold |\n",
+     "why": "save the mentor"
+    }
+   ],
+   [
+    {
+     "op": "item",
+     "name": "Dawn Sword",
+     "qty": 1,
+     "new": true,
+     "kind": "weapon"
+    }
+   ],
+   [
+    {
+     "op": "row",
+     "file": "RELATIONSHIPS.md",
+     "values": {
+      "source": "npc:legend-ash",
+      "target": "@protagonist",
+      "trust": "80"
+     },
+     "why": "shared a fire and a story with Ash"
+    }
+   ],
+   [
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "@protagonist",
+      "content": "the reeve's ledger hides the mill debt",
+      "class": "character-known"
+     },
+     "why": "read the ledger"
+    }
+   ]
+  ],
+  "rewrites": {
+   "rewrites": [
+    {
+     "id": "grief",
+     "drop": true
+    },
+    {
+     "id": "duel",
+     "beat": {
+      "id": "lesson",
+      "day": 3,
+      "hour": 18,
+      "where": "The Tankard",
+      "what": "teaches the stranger Tove's sword forms, out of gratitude",
+      "public": true
+     }
+    }
+   ],
+   "toward_hero": {
+    "feeling": "gratitude",
+    "trust": 85
+   }
+  }
+ },
+ "vision_want": {
+  "attach": {
+   "ghost": "npc:legend-ash",
+   "t0": 3360
+  },
+  "load": {
+   "stored": [
+    "legend-ash-ambush",
+    "legend-ash-grief",
+    "legend-ash-duel",
+    "legend-ash-blackmail",
+    "legend-ash-fate-death",
+    "legend-ash-fate-triumph"
+   ],
+   "errors": []
+  },
+  "tick_act0": {
+   "fired": [],
+   "diverged": [
+    {
+     "id": "legend-ash-ambush",
+     "ghost": "npc:legend-ash",
+     "reason": "npc:hale is dead",
+     "cause": "T0001: NPCS ## npc:hale [T0000] (written)"
+    }
+   ],
+   "cast": [],
+   "rejected": []
+  },
+  "tick_act1": {
+   "fired": [],
+   "diverged": [
+    {
+     "id": "legend-ash-fate-triumph",
+     "ghost": "npc:legend-ash",
+     "reason": "the hero holds Dawn Sword now",
+     "cause": "T0002: CHARACTER.items (+ Dawn Sword x1)"
+    }
+   ],
+   "cast": [],
+   "rejected": []
+  },
+  "tick_act2": {
+   "fired": [],
+   "diverged": [],
+   "cast": [],
+   "rejected": []
+  },
+  "tick_act3": {
+   "fired": [],
+   "diverged": [
+    {
+     "id": "legend-ash-blackmail",
+     "ghost": "npc:legend-ash",
+     "reason": "the secret is out: the reeve's ledger",
+     "cause": ""
+    }
+   ],
+   "cast": [],
+   "rejected": []
+  },
+  "tick_later": {
+   "fired": [],
+   "diverged": [
+    {
+     "id": "legend-ash-grief",
+     "ghost": "npc:legend-ash",
+     "reason": "npc:tove is still alive",
+     "cause": "T0001: NPCS npc:tove.type (INFJ)"
+    },
+    {
+     "id": "legend-ash-duel",
+     "ghost": "npc:legend-ash",
+     "reason": "trust npc:legend-ash -> @protagonist is 80 (needs 0..40)",
+     "cause": "T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80)"
+    }
+   ],
+   "cast": [],
+   "rejected": []
+  },
+  "rewrite_vars_met": "- T0001: NPCS ## npc:hale [T0000] (written): npc:hale is dead\n- T0001: NPCS npc:tove.type (INFJ): npc:tove is still alive\n- T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80): trust npc:legend-ash -> @protagonist is 80 (needs 0..40)\n- T0002: CHARACTER.items (+ Dawn Sword x1): the hero holds Dawn Sword now",
+  "rewrites": {
+   "rewritten": [
+    "legend-ash-duel-r1"
+   ],
+   "dropped": [
+    "legend-ash-grief"
+   ],
+   "kept": [],
+   "flagged": [
+    "legend-ash-fate-death"
+   ],
+   "errors": [],
+   "feeling": {
+    "feeling": "gratitude",
+    "trust": 85
+   }
+  },
+  "tick_end": {
+   "fired": [
+    {
+     "id": "legend-ash-duel-r1",
+     "ghost": "npc:legend-ash",
+     "seen": true,
+     "what": "teaches the stranger Tove's sword forms, out of gratitude",
+     "place": "loc:tankard"
+    }
+   ],
+   "diverged": [],
+   "cast": [
+    "npc:legend-ash"
+   ],
+   "rejected": []
+  },
+  "versions": [
+   {
+    "beat": "legend-ash-ambush",
+    "was": "Hale's men cut down Tove, Ash's old teacher",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "T0001: NPCS ## npc:hale [T0000] (written)",
+    "reason": "npc:hale is dead"
+   },
+   {
+    "beat": "legend-ash-grief",
+    "was": "buries Tove and swears to kill Hale",
+    "now": "gone from their story",
+    "state": "dropped",
+    "cause": "T0001: NPCS npc:tove.type (INFJ)",
+    "reason": "npc:tove is still alive"
+   },
+   {
+    "beat": "legend-ash-duel",
+    "was": "a hidden path",
+    "now": "teaches the stranger Tove's sword forms, out of gratitude",
+    "state": "done",
+    "cause": "T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80)",
+    "reason": "trust npc:legend-ash -> @protagonist is 80 (needs 0..40)"
+   },
+   {
+    "beat": "legend-ash-blackmail",
+    "was": "a hidden path",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "",
+    "reason": "the secret is out: the reeve's ledger"
+   },
+   {
+    "beat": "legend-ash-fate-death",
+    "was": "dies on Hale's stair, avenging Tove",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "",
+    "reason": "depends on beat legend-ash-grief, which was dropped"
+   },
+   {
+    "beat": "legend-ash-fate-triumph",
+    "was": "raises the Dawn Sword over Greyhold",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "T0002: CHARACTER.items (+ Dawn Sword x1)",
+    "reason": "the hero holds Dawn Sword now"
+   }
+  ],
+  "versions_all": [
+   {
+    "beat": "legend-ash-ambush",
+    "was": "Hale's men cut down Tove, Ash's old teacher",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "T0001: NPCS ## npc:hale [T0000] (written)",
+    "reason": "npc:hale is dead"
+   },
+   {
+    "beat": "legend-ash-grief",
+    "was": "buries Tove and swears to kill Hale",
+    "now": "gone from their story",
+    "state": "dropped",
+    "cause": "T0001: NPCS npc:tove.type (INFJ)",
+    "reason": "npc:tove is still alive"
+   },
+   {
+    "beat": "legend-ash-duel",
+    "was": "picks a fight with the nosy stranger",
+    "now": "teaches the stranger Tove's sword forms, out of gratitude",
+    "state": "done",
+    "cause": "T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80)",
+    "reason": "trust npc:legend-ash -> @protagonist is 80 (needs 0..40)"
+   },
+   {
+    "beat": "legend-ash-blackmail",
+    "was": "leans on the reeve with what the ledger hides",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "",
+    "reason": "the secret is out: the reeve's ledger"
+   },
+   {
+    "beat": "legend-ash-fate-death",
+    "was": "dies on Hale's stair, avenging Tove",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "",
+    "reason": "depends on beat legend-ash-grief, which was dropped"
+   },
+   {
+    "beat": "legend-ash-fate-triumph",
+    "was": "raises the Dawn Sword over Greyhold",
+    "now": "unsure: the world changed under it",
+    "state": "diverged",
+    "cause": "T0002: CHARACTER.items (+ Dawn Sword x1)",
+    "reason": "the hero holds Dawn Sword now"
+   }
+  ],
+  "fate": {
+   "beat": "legend-ash-fate-triumph",
+   "was": "raises the Dawn Sword over Greyhold",
+   "now": "unsure: the world changed under it",
+   "state": "diverged"
+  },
+  "states": {
+   "legend-ash-ambush": "diverged",
+   "legend-ash-grief": "dropped",
+   "legend-ash-duel": "rewritten",
+   "legend-ash-blackmail": "diverged",
+   "legend-ash-duel-r1": "done",
+   "legend-ash-fate-death": "diverged",
+   "legend-ash-fate-triumph": "diverged"
+  },
+  "knowledge": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the mill floods | character-known | T0000 |\n| npc:legend-ash | The stranger (@protagonist) changed my path (T0001: NPCS ## npc:hale [T0000] (written)): npc:hale is dead | character-known | T0001 |\n| npc:legend-ash | The stranger (@protagonist) changed my path (T0002: CHARACTER.items (+ Dawn Sword x1)): the hero holds Dawn Sword now | character-known | T0002 |\n| @protagonist | the reeve's ledger hides the mill debt | character-known | T0004 |\n| npc:legend-ash | The stranger (@protagonist) changed my path (T0001: NPCS npc:tove.type (INFJ)): npc:tove is still alive | character-known | T0004 |\n| npc:legend-ash | The stranger (@protagonist) changed my path (T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80)): trust npc:legend-ash -> @protagonist is 80 (needs 0..40) | character-known | T0004 |\n| npc:legend-ash | I feel gratitude toward @protagonist (trust 85) | character-known | T0004 |\n| npc:legend-ash | teaches the stranger Tove's sword forms, out of gratitude | character-known | T0004 |\n| @protagonist | teaches the stranger Tove's sword forms, out of gratitude | character-known | T0004 |\n",
+  "view": "Ghost heroes\nAsh (npc:legend-ash) — goal: avenge the mentor · drift 100% · 1 beats lived, 0 ahead\n  last seen: The Tankard\n  · Year 312 · 1/9 · 08:00: teaches the stranger Tove's sword forms, out of gratitude (The Tankard)\n  you changed their path: T0001: NPCS ## npc:hale [T0000] (written): Hale's men cut down Tove, Ash's old teacher\n  you changed their path: T0001: NPCS npc:tove.type (INFJ): buries Tove and swears to kill Hale\n  you changed their path: T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80): a hidden path\n  you changed their path: T0002: CHARACTER.items (+ Dawn Sword x1): raises the Dawn Sword over Greyhold\n  was: Hale's men cut down Tove, Ash's old teacher -> now: unsure: the world changed under it (your act T0001: NPCS ## npc:hale [T0000] (written))\n  was: buries Tove and swears to kill Hale -> now: gone from their story (your act T0001: NPCS npc:tove.type (INFJ))\n  was: a hidden path -> now: teaches the stranger Tove's sword forms, out of gratitude (your act T0003: RELATIONSHIPS += (source=npc:legend-ash; target=@protagonist; trust=80))\n  was: a hidden path -> now: unsure: the world changed under it\n  was: dies on Hale's stair, avenging Tove -> now: unsure: the world changed under it\n  was: raises the Dawn Sword over Greyhold -> now: unsure: the world changed under it (your act T0002: CHARACTER.items (+ Dawn Sword x1))"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "_doc": "Party companions (docs/features/party-companions.md, Phase 3 wave 1). Shared by party.py and party.rs. Loyalty is 0..max; bands are [lowest value, name]; below leave_below a companion is warned in CODE FACTS first and may leave on its own only on a later turn; turn_cap bounds the summed loyalty change per companion per turn; watch_min = lowest loyalty that still keeps watch at rest.",
+  "cap": 3,
+  "item_len": 60,
+  "list_max": 12,
+  "loyalty": {"max": 100, "start": 50, "turn_cap": 10, "leave_below": 20, "watch_min": 30},
+  "bands": [[0, "breaking"], [20, "wavering"], [40, "steady"], [60, "loyal"], [80, "devoted"]],
+  "acts": ["join", "leave", "away", "back", "loyalty", "skills", "gear", "quest"],
+  "text": {
+    "head": "PARTY {n}/{cap} companions (each acts as its own NPC agent; propose party ops, code applies them).",
+    "fact": "PARTY {name} ({npc}): {where}, loyalty {loyalty}/{max} ({band}); skills: {skills}; gear: {gear}; personal quest: {quest}; {watch}.",
+    "where": {"joined": "with the hero", "away": "away from the hero"},
+    "watch_yes": "can keep watch at rest",
+    "watch_no": "cannot keep watch",
+    "none": "none",
+    "warn": "WARNING {name}'s loyalty is {band} ({loyalty}/{max}): unless the hero mends it, {name} may leave from the next turn.",
+    "may_leave": "{name} MAY LEAVE now (loyalty {loyalty}/{max}): the story decides whether they go."
+ },
+  "doc_head": "# Party — kept by the app (code-owned companions; skills / gear = JSON lists; the .md copy for export / import; do not edit)\n\n| npc | name | status | loyalty | skills | gear | quest | joined_turn | warned_turn | moved_turn | moved |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
+}

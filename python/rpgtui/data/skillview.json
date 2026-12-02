@@ -1,0 +1,13 @@
+{
+  "_doc": "docs/features/ui-merchant-skilltree-design.md section 3.3: a skill's atoms -> the LPC row the hero acts out + the fx clip drawn over it. First rule with a matching word wins. Read by power/skillview.py and power/skillview.rs.",
+  "rules": [
+    {"any": ["blade", "sword", "cut", "slash"], "row": "slash", "dir": "right", "frames": 6, "fx": "moves/sword-combo", "swift_row": "backslash", "element_fx": true},
+    {"any": ["lance", "spear", "thrust", "pierce"], "row": "thrust", "dir": "right", "frames": 8, "fx": "moves/dash-strike"},
+    {"any": ["bow", "ranged", "shot", "gun"], "row": "shoot", "dir": "right", "frames": 13, "fx": "", "element_fx": true},
+    {"any": ["spirit", "qi", "mind", "rune", "ritual", "heal", "holy", "shadow", "fire", "frost", "ice", "storm", "lightning", "earth", "water", "nature", "arcane", "power"], "row": "spellcast", "dir": "down", "frames": 7, "fx": "arcane/spell-charge", "spell_fx": true},
+    {"any": ["step", "dash", "footwork", "stepped"], "row": "run", "dir": "right", "frames": 8, "fx": "moves/dash-strike"}
+  ],
+  "mundane": {"row": "idle", "dir": "down", "frames": 2, "fx": ""},
+  "element_fx": {"fire": "fire/fireball", "frost": "ice/ice-lance", "ice": "ice/ice-lance", "storm": "lightning/chain-lightning", "lightning": "lightning/chain-lightning"},
+  "spell_fx": {"qi": "cultivation/qi-charge", "spirit": "cultivation/qi-charge", "heal": "holy/heal", "holy": "holy/heal", "rune": "arcane/spell-charge", "mind": "arcane/spell-charge", "ritual": "arcane/spell-charge", "shadow": "shadow/void-orb", "earth": "nature/earth-spike", "nature": "nature/earth-spike", "water": "water/water-jet", "fire": "fire/fireball", "frost": "ice/ice-lance", "ice": "ice/ice-lance", "storm": "lightning/chain-lightning", "lightning": "lightning/chain-lightning"}
+}

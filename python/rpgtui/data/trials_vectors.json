@@ -1,0 +1,1275 @@
+{
+ "_doc": "trials.py <-> trials.rs parity (python -m rpgtui.trials --regen rewrites want).",
+ "fixtures": {
+  "fresh": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n"
+  },
+  "first": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| trial:azure-cloud-sect:1 | Azure Cloud Sect | sect | 3 | aptitude,endurance,bout,character | | open | | | T0011 |\n"
+  },
+  "last": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| trial:azure-cloud-sect:1 | Azure Cloud Sect | sect | 3 | aptitude,endurance,bout,character | 2,3,1 | open | | | T0011 |\n"
+  },
+  "lastclass": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| trial:hall-of-jobs:1 | Hall of Jobs | class | 1 | aptitude,bout,insight | 2,2 | open | | | T0011 |\n"
+  },
+  "lastbad": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| trial:azure-cloud-sect:1 | Azure Cloud Sect | sect | 3 | aptitude,endurance,bout,character | 0,0,1 | open | | | T0011 |\n"
+  },
+  "failed": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "TRIALS.md": "# TRIALS\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| trial:azure-cloud-sect:1 | Azure Cloud Sect | sect | 3 | aptitude,endurance,bout,character | 0,0,1,0 | failed | | 99999999 | T0011 |\n"
+  },
+  "fight": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "FOES.md": "# FOES\n\n## Foes\n| foe | family | role | tier | name | seed | state | turn |\n|---|---|---|---|---|---|---|---|\n| foe:1 | beast | brute | boss | Old Ironhide | 77 | present | T0011 |\n| foe:2 | undead | swarm | minion | | 78 | present | T0011 |\n| foe:3 | fiend | caster | elite | Gone One | 79 | gone | T0011 |\n"
+  }
+ },
+ "cases": [
+  {
+   "name": "kind  Azure Cloud Sect",
+   "fn": "kind_of",
+   "args": {
+    "kind": "",
+    "institution": "Azure Cloud Sect"
+   },
+   "want": "sect"
+  },
+  {
+   "name": "kind guild Hunters Guild",
+   "fn": "kind_of",
+   "args": {
+    "kind": "guild",
+    "institution": "Hunters Guild"
+   },
+   "want": "rank"
+  },
+  {
+   "name": "kind class x",
+   "fn": "kind_of",
+   "args": {
+    "kind": "class",
+    "institution": "x"
+   },
+   "want": "class"
+  },
+  {
+   "name": "kind None Job Advancement Hall",
+   "fn": "kind_of",
+   "args": {
+    "kind": null,
+    "institution": "Job Advancement Hall"
+   },
+   "want": "class"
+  },
+  {
+   "name": "kind  Royal Academy",
+   "fn": "kind_of",
+   "args": {
+    "kind": "",
+    "institution": "Royal Academy"
+   },
+   "want": "rank"
+  },
+  {
+   "name": "place sect 0",
+   "fn": "placement",
+   "args": {
+    "kind": "sect",
+    "pct": 0
+   },
+   "want": null
+  },
+  {
+   "name": "place sect 45",
+   "fn": "placement",
+   "args": {
+    "kind": "sect",
+    "pct": 45
+   },
+   "want": [
+    35,
+    "outer disciple",
+    "minor",
+    "Outer Disciple of {institution}"
+   ]
+  },
+  {
+   "name": "place sect 70",
+   "fn": "placement",
+   "args": {
+    "kind": "sect",
+    "pct": 70
+   },
+   "want": [
+    60,
+    "inner disciple",
+    "major",
+    "Inner Disciple of {institution}"
+   ]
+  },
+  {
+   "name": "place sect 95",
+   "fn": "placement",
+   "args": {
+    "kind": "sect",
+    "pct": 95
+   },
+   "want": [
+    80,
+    "core disciple",
+    "epic",
+    "Core Disciple of {institution}"
+   ]
+  },
+  {
+   "name": "place class 0",
+   "fn": "placement",
+   "args": {
+    "kind": "class",
+    "pct": 0
+   },
+   "want": null
+  },
+  {
+   "name": "place class 45",
+   "fn": "placement",
+   "args": {
+    "kind": "class",
+    "pct": 45
+   },
+   "want": [
+    45,
+    "class granted",
+    "major",
+    "Chosen of {institution}"
+   ]
+  },
+  {
+   "name": "place class 70",
+   "fn": "placement",
+   "args": {
+    "kind": "class",
+    "pct": 70
+   },
+   "want": [
+    45,
+    "class granted",
+    "major",
+    "Chosen of {institution}"
+   ]
+  },
+  {
+   "name": "place class 95",
+   "fn": "placement",
+   "args": {
+    "kind": "class",
+    "pct": 95
+   },
+   "want": [
+    75,
+    "class advanced",
+    "epic",
+    "Ascendant of {institution}"
+   ]
+  },
+  {
+   "name": "place rank 0",
+   "fn": "placement",
+   "args": {
+    "kind": "rank",
+    "pct": 0
+   },
+   "want": null
+  },
+  {
+   "name": "place rank 45",
+   "fn": "placement",
+   "args": {
+    "kind": "rank",
+    "pct": 45
+   },
+   "want": [
+    45,
+    "passed",
+    "minor",
+    "Graduate of {institution}"
+   ]
+  },
+  {
+   "name": "place rank 70",
+   "fn": "placement",
+   "args": {
+    "kind": "rank",
+    "pct": 70
+   },
+   "want": [
+    65,
+    "ranked",
+    "major",
+    "Badge-holder of {institution}"
+   ]
+  },
+  {
+   "name": "place rank 95",
+   "fn": "placement",
+   "args": {
+    "kind": "rank",
+    "pct": 95
+   },
+   "want": [
+    85,
+    "top of the cohort",
+    "epic",
+    "First of {institution}"
+   ]
+  },
+  {
+   "name": "swap mind I out-think the puzzle with my mind",
+   "fn": "swap_ok",
+   "fixture": "fresh",
+   "args": {
+    "approach": "I out-think the puzzle with my mind",
+    "role": "mind",
+    "save": true
+   },
+   "want": true
+  },
+  {
+   "name": "swap vigor I trust my Body to endure",
+   "fn": "swap_ok",
+   "fixture": "fresh",
+   "args": {
+    "approach": "I trust my Body to endure",
+    "role": "vigor",
+    "save": true
+   },
+   "want": true
+  },
+  {
+   "name": "swap mind I just hit it",
+   "fn": "swap_ok",
+   "fixture": "fresh",
+   "args": {
+    "approach": "I just hit it",
+    "role": "mind",
+    "save": true
+   },
+   "want": false
+  },
+  {
+   "name": "swap presence my spirit sings",
+   "fn": "swap_ok",
+   "fixture": "fresh",
+   "args": {
+    "approach": "my spirit sings",
+    "role": "presence",
+    "save": true
+   },
+   "want": true
+  },
+  {
+   "name": "start sect",
+   "fn": "start",
+   "fixture": "fresh",
+   "args": {
+    "p": {
+     "institution": "Azure Cloud Sect",
+     "grade": 3,
+     "kind": "sect"
+    }
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "create": "\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n",
+      "why": "trial (code)",
+      "values": {
+       "trial": "trial:azure-cloud-sect:1",
+       "institution": "Azure Cloud Sect",
+       "kind": "sect",
+       "grade": "3",
+       "stages": "aptitude,endurance,bout,character",
+       "scores": "",
+       "state": "open",
+       "placement": "",
+       "retry_after": ""
+      }
+     }
+    ],
+    "note": "Trial begun: Azure Cloud Sect (sect, grade 3) — stages: aptitude, endurance, bout, character. Stage 1: aptitude (spirit, T10)."
+   }
+  },
+  {
+   "name": "start class brutal",
+   "fn": "start",
+   "fixture": "fresh",
+   "args": {
+    "p": {
+     "institution": "Hall of Jobs",
+     "grade": 5
+    },
+    "level": "brutal"
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "create": "\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n",
+      "why": "trial (code)",
+      "values": {
+       "trial": "trial:hall-of-jobs:1",
+       "institution": "Hall of Jobs",
+       "kind": "class",
+       "grade": "5",
+       "stages": "aptitude,bout,insight,endurance,character",
+       "scores": "",
+       "state": "open",
+       "placement": "",
+       "retry_after": ""
+      }
+     }
+    ],
+    "note": "Trial begun: Hall of Jobs (class, grade 5) — stages: aptitude, bout, insight, endurance, character. Stage 1: aptitude (spirit, T13)."
+   }
+  },
+  {
+   "name": "start no inst",
+   "fn": "start",
+   "fixture": "fresh",
+   "args": {
+    "p": {
+     "grade": 2
+    }
+   },
+   "want": {
+    "error": "trial_start: needs institution (its name)"
+   }
+  },
+  {
+   "name": "start while open",
+   "fn": "start",
+   "fixture": "first",
+   "args": {
+    "p": {
+     "institution": "Other"
+    }
+   },
+   "want": {
+    "error": "trial_start: Azure Cloud Sect is still open — finish it with trial_stage"
+   }
+  },
+  {
+   "name": "start retry wait",
+   "fn": "start",
+   "fixture": "failed",
+   "args": {
+    "p": {
+     "institution": "Azure Cloud Sect"
+    }
+   },
+   "want": {
+    "error": "trial_start: Azure Cloud Sect turned the hero away until Year 193 · 11/25 · 10:39"
+   }
+  },
+  {
+   "name": "stage none",
+   "fn": "stage",
+   "fixture": "fresh",
+   "args": {
+    "p": {
+     "approach": "x"
+    }
+   },
+   "want": {
+    "error": "trial_stage: no trial is open (trial_start first)"
+   }
+  },
+  {
+   "name": "stage no approach",
+   "fn": "stage",
+   "fixture": "first",
+   "args": {
+    "p": {}
+   },
+   "want": {
+    "error": "trial_stage: needs approach (what the player does in this stage)"
+   }
+  },
+  {
+   "name": "stage aptitude",
+   "fn": "stage",
+   "fixture": "first",
+   "args": {
+    "p": {
+     "approach": "I let the stone read me"
+    },
+    "seed": 5
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial aptitude",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        5
+       ],
+       "capability": 4,
+       "situational": 0,
+       "target": 10,
+       "total": 14,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 4,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "ops": [
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 1/4 aptitude: 14 vs T10 (full success) -> 2 pts. Aptitude reading: force 3 · finesse 3 · mind 2 · spirit 4 · vigor 3 · presence 4. Next: endurance (vigor/spirit, T10)."
+   }
+  },
+  {
+   "name": "stage swap ok",
+   "fn": "stage",
+   "fixture": "first",
+   "args": {
+    "p": {
+     "approach": "I calm my spirit and let presence speak",
+     "role": "presence"
+    },
+    "seed": 5
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial aptitude",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        5
+       ],
+       "capability": 4,
+       "situational": 0,
+       "target": 10,
+       "total": 14,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 4,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "ops": [
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 1/4 aptitude: 14 vs T10 (full success) -> 2 pts (ingenuity: presence instead). Aptitude reading: force 3 · finesse 3 · mind 2 · spirit 4 · vigor 3 · presence 4. Next: endurance (vigor/spirit, T10)."
+   }
+  },
+  {
+   "name": "stage swap refused",
+   "fn": "stage",
+   "fixture": "first",
+   "args": {
+    "p": {
+     "approach": "I wait",
+     "role": "presence"
+    },
+    "seed": 5
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial aptitude",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        5
+       ],
+       "capability": 4,
+       "situational": 0,
+       "target": 10,
+       "total": 14,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 4,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "ops": [
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 1/4 aptitude: 14 vs T10 (full success) -> 2 pts (swap to presence refused: the approach must name how presence applies). Aptitude reading: force 3 · finesse 3 · mind 2 · spirit 4 · vigor 3 · presence 4. Next: endurance (vigor/spirit, T10)."
+   }
+  },
+  {
+   "name": "stage last seed 1",
+   "fn": "stage",
+   "fixture": "last",
+   "args": {
+    "p": {
+     "approach": "I hold my ground"
+    },
+    "seed": 1
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial character",
+       "stakes": "breakthrough",
+       "dice": [
+        4,
+        1
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 10,
+       "total": 10,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 0,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "title": "Inner Disciple of Azure Cloud Sect",
+    "deed": {
+     "deed": {
+      "deed": "deed:inner-disciple-at-azure-cloud-sect",
+      "what": "inner disciple at Azure Cloud Sect",
+      "tier": "major"
+     },
+     "note": "deed: inner disciple at Azure Cloud Sect = major (reward floor: 4 DP, a uncommon+ item or a skill at envelope step 2+)"
+    },
+    "ops": [
+     {
+      "op": "row",
+      "file": "TITLES.md",
+      "values": {
+       "actor": "lin",
+       "perk": "renown",
+       "reason": "Azure Cloud Sect trial",
+       "title": "Inner Disciple of Azure Cloud Sect"
+      }
+     },
+     {
+      "op": "row",
+      "file": "CLASS.md",
+      "values": {
+       "actor": "lin",
+       "archetype": "Temple Priest",
+       "skills": "blessing, sermon, ward-against-evil"
+      }
+     },
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2,3,1,2",
+       "state": "passed",
+       "placement": "inner disciple"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 4/4 character: 10 vs T10 (full success) -> 2 pts.\nTRIAL DONE: Azure Cloud Sect — score 66%: inner disciple. Rivals placed near you: one core disciple, one outer disciple — name them and give them a grudge or a bond. The deed is major. Class granted: Temple Priest (Blessing, Sermon, Ward Against Evil) — the mark of Azure Cloud Sect (CLASS-01; rank grows by practice)."
+   }
+  },
+  {
+   "name": "stage last seed 5",
+   "fn": "stage",
+   "fixture": "last",
+   "args": {
+    "p": {
+     "approach": "I hold my ground"
+    },
+    "seed": 5
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial character",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        5
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 10,
+       "total": 15,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 5,
+       "degree": "exceptional success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "title": "Inner Disciple of Azure Cloud Sect",
+    "deed": {
+     "deed": {
+      "deed": "deed:inner-disciple-at-azure-cloud-sect",
+      "what": "inner disciple at Azure Cloud Sect",
+      "tier": "major"
+     },
+     "note": "deed: inner disciple at Azure Cloud Sect = major (reward floor: 4 DP, a uncommon+ item or a skill at envelope step 2+)"
+    },
+    "ops": [
+     {
+      "op": "row",
+      "file": "TITLES.md",
+      "values": {
+       "actor": "lin",
+       "perk": "renown",
+       "reason": "Azure Cloud Sect trial",
+       "title": "Inner Disciple of Azure Cloud Sect"
+      }
+     },
+     {
+      "op": "row",
+      "file": "CLASS.md",
+      "values": {
+       "actor": "lin",
+       "archetype": "Temple Priest",
+       "skills": "blessing, sermon, ward-against-evil"
+      }
+     },
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2,3,1,3",
+       "state": "passed",
+       "placement": "inner disciple"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 4/4 character: 15 vs T10 (exceptional success) -> 3 pts.\nTRIAL DONE: Azure Cloud Sect — score 75%: inner disciple. Rivals placed near you: one core disciple, one outer disciple — name them and give them a grudge or a bond. The deed is major. Class granted: Temple Priest (Blessing, Sermon, Ward Against Evil) — the mark of Azure Cloud Sect (CLASS-01; rank grows by practice)."
+   }
+  },
+  {
+   "name": "stage last seed 7",
+   "fn": "stage",
+   "fixture": "last",
+   "args": {
+    "p": {
+     "approach": "I hold my ground"
+    },
+    "seed": 7
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial character",
+       "stakes": "breakthrough",
+       "dice": [
+        1,
+        1
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 10,
+       "total": 7,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": -3,
+       "degree": "partial success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "title": "Outer Disciple of Azure Cloud Sect",
+    "deed": {
+     "deed": {
+      "deed": "deed:outer-disciple-at-azure-cloud-sect",
+      "what": "outer disciple at Azure Cloud Sect",
+      "tier": "minor"
+     },
+     "note": "deed: outer disciple at Azure Cloud Sect = minor (reward floor: 0 DP)"
+    },
+    "ops": [
+     {
+      "op": "row",
+      "file": "TITLES.md",
+      "values": {
+       "actor": "lin",
+       "perk": "renown",
+       "reason": "Azure Cloud Sect trial",
+       "title": "Outer Disciple of Azure Cloud Sect"
+      }
+     },
+     {
+      "op": "row",
+      "file": "CLASS.md",
+      "values": {
+       "actor": "lin",
+       "archetype": "Temple Priest",
+       "skills": "blessing, sermon, ward-against-evil"
+      }
+     },
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2,3,1,1",
+       "state": "passed",
+       "placement": "outer disciple"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 4/4 character: 7 vs T10 (partial success) -> 1 pts.\nTRIAL DONE: Azure Cloud Sect — score 58%: outer disciple. Rivals placed near you: one inner disciple, one who failed — name them and give them a grudge or a bond. The deed is minor. Class granted: Temple Priest (Blessing, Sermon, Ward Against Evil) — the mark of Azure Cloud Sect (CLASS-01; rank grows by practice)."
+   }
+  },
+  {
+   "name": "stage last fail",
+   "fn": "stage",
+   "fixture": "lastbad",
+   "args": {
+    "p": {
+     "approach": "I flail"
+    },
+    "seed": 1
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial character",
+       "stakes": "breakthrough",
+       "dice": [
+        4,
+        1
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 10,
+       "total": 10,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 0,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "ops": [
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "0,0,1,2",
+       "state": "failed",
+       "retry_after": "144480"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 4/4 character: 10 vs T10 (full success) -> 2 pts.\nTRIAL FAILED: Azure Cloud Sect — score 25%. Retry after Year 1 · 4/11 · 08:00, or seek another institution. A rival who passed remembers the hero."
+   }
+  },
+  {
+   "name": "stage last class",
+   "fn": "stage",
+   "fixture": "lastclass",
+   "args": {
+    "p": {
+     "approach": "I solve it"
+    },
+    "seed": 2
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial insight",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        2
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 8,
+       "total": 12,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 4,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "title": "Chosen of Hall of Jobs",
+    "deed": {
+     "deed": {
+      "deed": "deed:class-granted-at-hall-of-jobs",
+      "what": "class granted at Hall of Jobs",
+      "tier": "major"
+     },
+     "note": "deed: class granted at Hall of Jobs = major (reward floor: 4 DP, a uncommon+ item or a skill at envelope step 2+)"
+    },
+    "ops": [
+     {
+      "op": "row",
+      "file": "TITLES.md",
+      "values": {
+       "actor": "lin",
+       "perk": "renown",
+       "reason": "Hall of Jobs trial",
+       "title": "Chosen of Hall of Jobs"
+      }
+     },
+     {
+      "op": "row",
+      "file": "CLASS.md",
+      "values": {
+       "actor": "lin",
+       "archetype": "Temple Priest",
+       "skills": "blessing, sermon, ward-against-evil"
+      }
+     },
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:hall-of-jobs:1"
+      },
+      "values": {
+       "scores": "2,2,2",
+       "state": "passed",
+       "placement": "class granted"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Hall of Jobs, stage 3/3 insight: 12 vs T8 (full success) -> 2 pts.\nTRIAL DONE: Hall of Jobs — score 66%: class granted. Rivals placed near you: one class advanced, one who failed — name them and give them a grudge or a bond. The deed is major. Class granted: Temple Priest (Blessing, Sermon, Ward Against Evil) — the mark of Hall of Jobs (CLASS-01; rank grows by practice)."
+   }
+  },
+  {
+   "name": "facts fresh",
+   "fn": "facts",
+   "fixture": "fresh",
+   "args": {},
+   "want": ""
+  },
+  {
+   "name": "facts first",
+   "fn": "facts",
+   "fixture": "first",
+   "args": {},
+   "want": "- Trial open: Azure Cloud Sect (sect, grade 3) — stage 1/4: aptitude (spirit, T10); scores so far -. After the player picks an approach: {\"op\": \"trial_stage\", \"approach\", \"role\"?} (one stage per turn; naming another role's word in the approach may swap the role)."
+  },
+  {
+   "name": "facts last",
+   "fn": "facts",
+   "fixture": "last",
+   "args": {},
+   "want": "- Trial open: Azure Cloud Sect (sect, grade 3) — stage 4/4: character (presence/spirit, T10); scores so far 2,3,1. After the player picks an approach: {\"op\": \"trial_stage\", \"approach\", \"role\"?} (one stage per turn; naming another role's word in the approach may swap the role)."
+  },
+  {
+   "name": "facts lastclass",
+   "fn": "facts",
+   "fixture": "lastclass",
+   "args": {},
+   "want": "- Trial open: Hall of Jobs (class, grade 1) — stage 3/3: insight (mind/spirit, T8); scores so far 2,2. After the player picks an approach: {\"op\": \"trial_stage\", \"approach\", \"role\"?} (one stage per turn; naming another role's word in the approach may swap the role)."
+  },
+  {
+   "name": "facts lastbad",
+   "fn": "facts",
+   "fixture": "lastbad",
+   "args": {},
+   "want": "- Trial open: Azure Cloud Sect (sect, grade 3) — stage 4/4: character (presence/spirit, T10); scores so far 0,0,1. After the player picks an approach: {\"op\": \"trial_stage\", \"approach\", \"role\"?} (one stage per turn; naming another role's word in the approach may swap the role)."
+  },
+  {
+   "name": "facts failed",
+   "fn": "facts",
+   "fixture": "failed",
+   "args": {},
+   "want": "- Trial: Azure Cloud Sect turned the hero away — retry after Year 193 · 11/25 · 10:39, or another institution."
+  },
+  {
+   "name": "stage last archetype",
+   "fn": "stage",
+   "fixture": "last",
+   "args": {
+    "p": {
+     "approach": "I hold",
+     "archetype": "Cultivator"
+    },
+    "seed": 1
+   },
+   "want": {
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "trial character",
+       "stakes": "breakthrough",
+       "dice": [
+        4,
+        1
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 10,
+       "total": 10,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 0,
+       "degree": "full success"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "title": "Inner Disciple of Azure Cloud Sect",
+    "deed": {
+     "deed": {
+      "deed": "deed:inner-disciple-at-azure-cloud-sect",
+      "what": "inner disciple at Azure Cloud Sect",
+      "tier": "major"
+     },
+     "note": "deed: inner disciple at Azure Cloud Sect = major (reward floor: 4 DP, a uncommon+ item or a skill at envelope step 2+)"
+    },
+    "ops": [
+     {
+      "op": "row",
+      "file": "TITLES.md",
+      "values": {
+       "actor": "lin",
+       "perk": "renown",
+       "reason": "Azure Cloud Sect trial",
+       "title": "Inner Disciple of Azure Cloud Sect"
+      }
+     },
+     {
+      "op": "row",
+      "file": "CLASS.md",
+      "values": {
+       "actor": "lin",
+       "archetype": "Cultivator",
+       "skills": "meditation, inner-sight, spirit-breath"
+      }
+     },
+     {
+      "op": "row",
+      "file": "TRIALS.md",
+      "match": {
+       "trial": "trial:azure-cloud-sect:1"
+      },
+      "values": {
+       "scores": "2,3,1,2",
+       "state": "passed",
+       "placement": "inner disciple"
+      },
+      "why": "trial (code)"
+     }
+    ],
+    "note": "Trial Azure Cloud Sect, stage 4/4 character: 10 vs T10 (full success) -> 2 pts.\nTRIAL DONE: Azure Cloud Sect — score 66%: inner disciple. Rivals placed near you: one core disciple, one outer disciple — name them and give them a grudge or a bond. The deed is major. Class granted: Cultivator (Meditation, Inner Sight, Spirit Breath) — the mark of Azure Cloud Sect (CLASS-01; rank grows by practice)."
+   }
+  },
+  {
+   "name": "foe add",
+   "fn": "foe",
+   "fixture": "fresh",
+   "args": {
+    "p": {
+     "family": "beast",
+     "role": "brute",
+     "tier": "standard",
+     "name": "Iron-tusk Boar"
+    }
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "FOES.md",
+      "create": "\n## Foes\n| foe | family | role | tier | name | seed | state | turn |\n|---|---|---|---|---|---|---|---|\n",
+      "why": "foe (code)",
+      "values": {
+       "foe": "foe:1",
+       "family": "beast",
+       "role": "brute",
+       "tier": "standard",
+       "name": "Iron-tusk Boar",
+       "seed": "753868077",
+       "state": "present"
+      }
+     }
+    ],
+    "note": "foe: foe:1 Iron-tusk Boar (beast brute, standard) is here — code holds its numbers."
+   }
+  },
+  {
+   "name": "foe add second",
+   "fn": "foe",
+   "fixture": "fight",
+   "args": {
+    "p": {
+     "family": "spirit",
+     "role": "caster",
+     "tier": "elite"
+    }
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "FOES.md",
+      "create": "\n## Foes\n| foe | family | role | tier | name | seed | state | turn |\n|---|---|---|---|---|---|---|---|\n",
+      "why": "foe (code)",
+      "values": {
+       "foe": "foe:4",
+       "family": "spirit",
+       "role": "caster",
+       "tier": "elite",
+       "name": "Vengeful Ghost Caster",
+       "seed": "753868080",
+       "state": "present"
+      }
+     }
+    ],
+    "note": "foe: foe:4 Vengeful Ghost Caster (spirit caster, elite) is here — code holds its numbers."
+   }
+  },
+  {
+   "name": "foe bad",
+   "fn": "foe",
+   "fixture": "fresh",
+   "args": {
+    "p": {
+     "family": "dragonish",
+     "role": "brute",
+     "tier": "boss"
+    }
+   },
+   "want": {
+    "error": "foe: needs family (beast, undead, construct, spirit, bandit, aberration, plant, elemental, swarm, machine, fae, fiend, dragon, cultist, giant, deep), role (brute, caster, controller, leader, skirmisher, swarm), tier (minion, standard, elite, boss, legendary)"
+   }
+  },
+  {
+   "name": "foe slain boss",
+   "fn": "foe",
+   "fixture": "fight",
+   "args": {
+    "p": {
+     "act": "slain",
+     "id": "foe:1"
+    }
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "FOES.md",
+      "match": {
+       "foe": "foe:1"
+      },
+      "values": {
+       "state": "slain"
+      },
+      "why": "foe (code)"
+     }
+    ],
+    "note": "foe: Old Ironhide slain (epic hunt).",
+    "deed": {
+     "deed": {
+      "deed": "deed:old-ironhide-slain",
+      "what": "Old Ironhide slain",
+      "tier": "epic"
+     },
+     "note": "deed: Old Ironhide slain = epic (reward floor: 10 DP, a epic+ item or a skill at envelope step 3+, a title)"
+    }
+   }
+  },
+  {
+   "name": "foe slain minion",
+   "fn": "foe",
+   "fixture": "fight",
+   "args": {
+    "p": {
+     "act": "slain",
+     "id": "foe:2"
+    }
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "FOES.md",
+      "match": {
+       "foe": "foe:2"
+      },
+      "values": {
+       "state": "slain"
+      },
+      "why": "foe (code)"
+     }
+    ],
+    "note": "foe: Jiangshi Horde slain (minor hunt)."
+   }
+  },
+  {
+   "name": "foe gone not present",
+   "fn": "foe",
+   "fixture": "fight",
+   "args": {
+    "p": {
+     "act": "gone",
+     "id": "foe:3"
+    }
+   },
+   "want": {
+    "error": "foe: foe:3 is not present"
+   }
+  },
+  {
+   "name": "foe bad act",
+   "fn": "foe",
+   "fixture": "fight",
+   "args": {
+    "p": {
+     "act": "eaten",
+     "id": "foe:1"
+    }
+   },
+   "want": {
+    "error": "foe: act must be slain or gone"
+   }
+  },
+  {
+   "name": "foes facts",
+   "fn": "foes_facts",
+   "fixture": "fight",
+   "want": "- Bestiary (code): Old Ironhide = beast brute, boss (fights at 4, health 24; hunt: epic deed); weaknesses unknown | Jiangshi Horde = undead swarm, minion (fights at 1, health 1; hunt: minor deed); weaknesses unknown\n- Foes present (ids): foe:1 = Old Ironhide, foe:2 = Jiangshi Horde. When one dies or leaves: {\"op\": \"foe\", \"act\": \"slain|gone\", \"id\"}."
+  },
+  {
+   "name": "foes facts none",
+   "fn": "foes_facts",
+   "fixture": "fresh",
+   "want": ""
+  }
+ ]
+}

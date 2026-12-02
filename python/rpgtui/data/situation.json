@@ -1,0 +1,59 @@
+{
+ "_doc": "Situational difficulty (docs/features/situational-difficulty.md, Phase 2e). Read by python situation.py and rust situation.rs (include_str!). A shift is added to an unopposed check's target T or an opposed check's opp_capability (+ = harder). The needs penalty (needs.apply, on capability) counts inside the cap but is applied by needs. Relationship axes are -1..1 (RELATIONSHIPS.md, latest non-blank cell per axis wins); disposition = sum(axis * weight). Rewards are never touched.",
+ "hero_ids": ["hero", "@protagonist", "protagonist", "player", "pc", "you"],
+ "cap_up": 3,
+ "cap_down": -2,
+ "health_tracks": ["health", "hp", "vitality", "hit points"],
+ "wounds": [[25, 2], [50, 1]],
+ "rel_axes": {"trust": 1.0, "affection": 1.0, "respect": 0.5, "rivalry": -1.0},
+ "hostile_at": -0.5,
+ "ally_at": 1.0,
+ "rel_cap": 2,
+ "grudge_trust_at": -0.5,
+ "grudge_rivalry_at": 0.5,
+ "outmatched_gap": 3,
+ "prepared": -1,
+ "rushed": 1,
+ "rushed_outmatched": 2,
+ "train_recent_turns": 10,
+ "skilled_rank": 3,
+ "enmity_fields": ["rivals", "rival", "enemies", "enemy", "hates"],
+ "closed_status": ["resolved", "closed", "abandoned", "failed", "done", "retired", "complete", "completed"],
+ "skills": {"gear": {"lockpick": ["lockpick", "lockpicks", "picks", "pick set", "thieves tools"], "ranged": ["bow", "longbow", "shortbow", "crossbow", "sling", "gun"], "medicine": ["med kit", "medkit", "bandage", "bandages", "salve", "surgeon kit", "healer kit"], "craft_smith": ["hammer", "tongs", "anvil", "forge"], "ride": ["horse", "mount", "pony", "saddle"], "fish": ["rod", "fishing rod", "net", "line"], "cook": ["pot", "pan", "knife"], "climb": ["rope", "grapnel"]}, "skilled": ["any", 3]},
+ "why": {
+  "needs": "Worn down (hunger / fatigue): +{n}",
+  "wounds": "Wounded ({cur}/{max} {key}): +{n}",
+  "fed": "Well fed: {n}",
+  "gear": "No {gear} for {skill}: +{n}",
+  "trained": "Trained {skill} recently: {n}",
+  "prepared": "Prepared for this: {n}",
+  "rushed": "Rushed in although warned: +{n}",
+  "unwarned": "Too little warning ({thread}) to call it rushing: no penalty",
+  "outmatched": "{name} outclasses you ({opp} vs {cap})",
+  "obstruct": "{name} distrusts you: +{n}",
+  "ally": "{name} is on your side: {n}",
+  "grudge": "{name} holds a grudge ({thread}): +{n}",
+  "rival_mark": "Your {mark} marks you as {group}, and {rival} are their enemies: +{n}",
+  "cap": "Capped at {cap} in all (fairness)",
+  "floor": "Prepared, rested and skilled: never harder than the world's baseline",
+  "norig": "Limited so the best roll still wins (never rigged)",
+  "tfloor": "Target kept at 2 or more"
+ },
+ "play": {
+  "outmatched": "@prompt:situation/play-outmatched",
+  "rushed": "@prompt:situation/play-rushed",
+  "obstruct": "@prompt:situation/play-obstruct",
+  "ally": "@prompt:situation/play-ally",
+  "grudge": "@prompt:situation/play-grudge"
+ },
+ "director_head": "@prompt:situation/director-head",
+ "facts": {
+  "wounds": "@prompt:situation/facts-wounds",
+  "for": "@prompt:situation/facts-for",
+  "against": "@prompt:situation/facts-against"
+ },
+ "prompt": [
+  "@prompt:situation/prompt-0",
+  "@prompt:situation/prompt-1"
+ ]
+}

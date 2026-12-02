@@ -1,0 +1,52 @@
+{
+ "spec": "docs/features/compaction-and-memory.md problem 2; cases = [player_text, state_present, state_position, expected]",
+ "MEM_MAX": 12,
+ "fixture": {
+  "CAMPAIGN.md": "| field | value |\n|---|---|\n| title | Saltmarsh Ledger |\n| genre | canal noir |\n",
+  "CHARACTER.md": "| field | value |\n|---|---|\n| name | James Corr |\n",
+  "STATE.md": "last_turn: 0050\nposition: location=loc:harbor-docks, district=lower\npresent: npc:velora@loc:harbor-docks [T0050], @protagonist\n",
+  "NPCS.md": "# NPCS\n## npc:velora  [T0001]\n| field | value |\n|---|---|\n| identity | Velora Saye; fence of the lower harbor |\n\n## npc:garrick  [T0002]\n| field | value |\n|---|---|\n| identity | Garrick Dunn; harbormaster |\n",
+  "KNOWLEDGE.md": "| owner | content | class | turn |\n|---|---|---|---|\n| npc:velora | Velora sold the serpent seal to James. | player-visible | T0047 |\n| npc:velora | The north gate is sealed at night. | character-known | T0012 |\n| npc:velora | Velora is secretly the Duke's assassin. | gm-secret | T0049 |\n| npc:velora | Velora hid the ledger key under the chapel altar. | actor-known | T0030 |\n| npc:velora | The north gate is sealed at night. | player-visible | T0010 |\n| npc:garrick | Garrick owes the dock guild forty crowns. | player-visible | T0020 |\n| npc:garrick | Garrick buried his brother at sea. |  | T0021 |\n| npc:garrick | Garrick keeps a spare skiff at pier nine. | character-known |  |\n",
+  "TURNS/T0047.md": "# T0047\n\nVelora slides the serpent seal across the table to James.\n",
+  "TURNS/T0020.md": "# T0020\n\nGarrick counts his debts by lamplight at the docks.\n",
+  "TURNS/T0030.md": "# T0030\n\nAt the chapel Velora is secretly the Duke's assassin. The duke's carriage rolled past the chapel at dusk.\n\n## Committed deltas\n| op | target | value | class |\n|---|---|---|---|\n| add | knowledge:velora | the duke's carriage hides the ledger key | gm-secret |\n",
+  "TURNS/T0031.md": "# T0031\n\n## GM secret\nThe bell-ringer took the duke's coin for the carriage.\n\n## Scene\nJames asked the bell-ringer about the duke's carriage at the chapel.\n"
+ },
+ "cases": [
+  [
+   "I ask Velora about the serpent seal.",
+   [],
+   "",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0047 · Velora sold the serpent seal to James.\n- T0012 · The north gate is sealed at night.\n=== end MEMORY ===\n\nI ask Velora about the serpent seal."
+  ],
+  [
+   "I look around.",
+   [
+    "Garrick Dunn"
+   ],
+   "Harbor Docks",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0020 · Garrick owes the dock guild forty crowns.\n- · Garrick keeps a spare skiff at pier nine.\n=== end MEMORY ===\n\nI look around."
+  ],
+  [
+   "I wait by the water.",
+   [],
+   "Chapel Square",
+   "I wait by the water."
+  ],
+  [
+   "Anyone seen the duke?",
+   [
+    "Velora Saye",
+    "Garrick Dunn"
+   ],
+   "Harbor Docks",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0047 · Velora sold the serpent seal to James.\n- T0020 · Garrick owes the dock guild forty crowns.\n- T0012 · The north gate is sealed at night.\n- · Garrick keeps a spare skiff at pier nine.\n- T0030 · scene: The duke's carriage rolled past the chapel at dusk.\n- T0031 · scene: James asked the bell-ringer about the duke's carriage at the chapel.\n=== end MEMORY ===\n\nAnyone seen the duke?"
+  ],
+  [
+   "Where was the duke's carriage seen?",
+   [],
+   "",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0031 · scene: James asked the bell-ringer about the duke's carriage at the chapel.\n- T0030 · scene: The duke's carriage rolled past the chapel at dusk.\n=== end MEMORY ===\n\nWhere was the duke's carriage seen?"
+  ]
+ ]
+}

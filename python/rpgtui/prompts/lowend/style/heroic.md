@@ -1,0 +1,1 @@
+placeholder: 2-3 short example passages for the "heroic" tone go here (docs/features/low-end-phase-CDE.md, Expressive pack). While this file starts with "placeholder" the loader treats it as empty and adds no style text.

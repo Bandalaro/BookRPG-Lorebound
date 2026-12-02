@@ -1,0 +1,170 @@
+{
+ "commit": [
+  [
+   0,
+   "34da2fe4dcfd96b9ae5a837d463ce7a53b6591cecf6082326defdb5231037761"
+  ],
+  [
+   7,
+   "eb0a7c152d74b049acfeced9f4cbb56adffa2065e910bb1581dc19272d4cde6b"
+  ],
+  [
+   4294967295,
+   "e841f3acfbe9bdc1e85ab64104b72e47342bb89d7fbe3cc83ef6aece28d019c0"
+  ]
+ ],
+ "entry": {
+  "args": [
+   "genesis",
+   3,
+   0,
+   "2d6+2+0 vs T8",
+   [
+    3,
+    5
+   ],
+   10,
+   "full success",
+   0
+  ],
+  "hash": "48f0ae64e68421d2c42f1abaf445d576099b6d528ac4e81bfed48e519e35e7cc"
+ },
+ "cases": [
+  {
+   "name": "solo",
+   "seed": 839689206,
+   "tamper": [
+    [
+     "| 4,3,1,1 |",
+     "| 4,3,1,2 |"
+    ],
+    [
+     "| 3 | 0 | 0 | 2d6+3-2 vs T7 | 4,5 | 10 | full success | 81cd01c493c3d8a4aedb2d5443c91eeb4cedbd4e8073018c0b3f1b992be35d29 |",
+     "| 3 | 0 | 0 | 2d6+3-2 vs T7 | 6,6 | 13 | exceptional success | c11a6e87712e597d7b1fe7583fbfa050977c83c42c8ff50dabc6e0e18d6f14ff |"
+    ],
+    [
+     "commitment: 9e",
+     "commitment: 9e0"
+    ],
+    [
+     "| 2 | 0 | 6 | 2d6+0+3 vs T9 | 1,3 | 7 | partial success | 142b73c0927ae6068bf6da0d7445f203f4b6e01cf94fe4c5cafa53c65d8c6d99 |\n",
+     ""
+    ],
+    [
+     "| 2 | 0 | 6 |",
+     "| 2 | x | 6 |"
+    ]
+   ],
+   "turns": [
+    {
+     "turn": 1,
+     "cursor": 0,
+     "checks": [
+      {
+       "actor": "hero",
+       "action": "climb",
+       "stakes": "fall",
+       "capability": 2,
+       "situational": 0,
+       "target": 8,
+       "opposed_by": "",
+       "opp_capability": 0,
+       "opp_situational": 0
+      },
+      {
+       "actor": "hero",
+       "action": "shove",
+       "stakes": "",
+       "capability": 1,
+       "situational": -1,
+       "target": 0,
+       "opposed_by": "Bandit | Chief",
+       "opp_capability": 2,
+       "opp_situational": 1
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "cursor": 6,
+     "checks": [
+      {
+       "actor": "hero",
+       "action": "sneak",
+       "stakes": "seen",
+       "capability": 0,
+       "situational": 5,
+       "target": 9,
+       "opposed_by": "",
+       "opp_capability": 0,
+       "opp_situational": 0
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "cursor": 0,
+     "checks": [
+      {
+       "actor": "hero",
+       "action": "lie",
+       "stakes": "",
+       "capability": 3,
+       "situational": -2,
+       "target": 7,
+       "opposed_by": "",
+       "opp_capability": 0,
+       "opp_situational": 0
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "doc": "# Dice ledger\ncommitment: 9e754f71b0f134c2e913ed111a41f6d27c1313415d831b3c397c3558551b21ff\n\n| turn | idx | cursor | roll | dice | total | outcome | hash |\n|---|---|---|---|---|---|---|---|\n| 1 | 0 | 0 | 2d6+2+0 vs T8 | 4,5 | 11 | full success | 6b88a1668c045d11e55d6f72425106880f443b2f2ce6ea11e5a6072dd4e9ae2a |\n| 1 | 1 | 2 | 2d6+1-1 vs Bandit / Chief 2d6+2+1 | 4,3,1,1 | 7 | full success | 0711119c7aca65b3ecf9ed012fbb4ef13f2c18ebb74fedbccd88c3346c65bc67 |\n| 2 | 0 | 6 | 2d6+0+3 vs T9 | 1,3 | 7 | partial success | 142b73c0927ae6068bf6da0d7445f203f4b6e01cf94fe4c5cafa53c65d8c6d99 |\n| 3 | 0 | 0 | 2d6+3-2 vs T7 | 4,5 | 10 | full success | 81cd01c493c3d8a4aedb2d5443c91eeb4cedbd4e8073018c0b3f1b992be35d29 |\n",
+    "verify": [
+     true,
+     -1,
+     "4 rolls verified: chain intact, every roll matches the seed"
+    ],
+    "verify_noseed": [
+     true,
+     -1,
+     "4 rolls verified: chain intact, seed not checked"
+    ],
+    "verify_wrongseed": [
+     false,
+     0,
+     "the seed does not match the commitment"
+    ],
+    "book": "<section class=\"dice-ledger\">\n<h2>Dice ledger</h2>\n<p>Seed <code>839689206</code> &middot; commitment <code>9e754f71b0f134c2e913ed111a41f6d27c1313415d831b3c397c3558551b21ff</code></p>\n<p class=\"verify ok\">4 rolls verified: chain intact, every roll matches the seed</p>\n<table>\n<tr><th>Turn</th><th>Cursor</th><th>Roll</th><th>Dice</th><th>Total</th><th>Outcome</th><th>Hash</th></tr>\n<tr><td>T0001</td><td>0</td><td>2d6+2+0 vs T8</td><td>4,5</td><td>11</td><td>full success</td><td><code>6b88a1668c045d11e55d6f72425106880f443b2f2ce6ea11e5a6072dd4e9ae2a</code></td></tr>\n<tr><td>T0001</td><td>2</td><td>2d6+1-1 vs Bandit / Chief 2d6+2+1</td><td>4,3,1,1</td><td>7</td><td>full success</td><td><code>0711119c7aca65b3ecf9ed012fbb4ef13f2c18ebb74fedbccd88c3346c65bc67</code></td></tr>\n<tr><td>T0002</td><td>6</td><td>2d6+0+3 vs T9</td><td>1,3</td><td>7</td><td>partial success</td><td><code>142b73c0927ae6068bf6da0d7445f203f4b6e01cf94fe4c5cafa53c65d8c6d99</code></td></tr>\n<tr><td>T0003</td><td>0</td><td>2d6+3-2 vs T7</td><td>4,5</td><td>10</td><td>full success</td><td><code>81cd01c493c3d8a4aedb2d5443c91eeb4cedbd4e8073018c0b3f1b992be35d29</code></td></tr>\n</table>\n<p>Check it yourself: commitment = sha256(<code>lorebound-dice/1:SEED</code>); each hash = sha256(<code>prev|turn|idx|roll|dice|total|outcome|cursor</code>), the first prev being the commitment; dice = Mulberry32(SEED) draws from the cursor, die = 1 + floor(u &times; 6 / 2<sup>32</sup>).</p>\n</section>\n",
+    "tamper": [
+     [
+      false,
+      1,
+      "entry 2: hash chain broken (edited, removed or reordered)"
+     ],
+     [
+      false,
+      3,
+      "entry 4: dice do not match the seeded stream at cursor 0"
+     ],
+     [
+      false,
+      0,
+      "the ledger has no commitment"
+     ],
+     [
+      false,
+      2,
+      "entry 3: hash chain broken (edited, removed or reordered)"
+     ],
+     [
+      false,
+      2,
+      "entry 3: unreadable row"
+     ]
+    ]
+   }
+  }
+ ]
+}

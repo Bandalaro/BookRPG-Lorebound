@@ -1,0 +1,65 @@
+{
+  "_doc": "LPC tile catalogue for bg_samples.py. Packs live in D:/_vendor/lpc-tiles (see bg_credits.txt). x,y,w,h are in 32px tiles unless 'px' [x,y,w,h] is given. kind=terrain = a standard LPC 3x6 terrain sheet (fill (1,3), edges (0..2,2..4), inner corners (1..2,0..1), fill variants row 5).",
+  "packs": {
+    "base": "base/LPC Base Assets/tiles/",
+    "dungeon": "dungeon/"
+  },
+  "tiles": {
+    "grass":        {"pack": "base", "file": "grass.png",   "kind": "terrain", "tags": ["outdoor", "ground", "grass"]},
+    "dirt":         {"pack": "base", "file": "dirt.png",    "kind": "terrain", "tags": ["outdoor", "ground", "path", "road"]},
+    "water":        {"pack": "base", "file": "water.png",   "kind": "terrain", "tags": ["outdoor", "water", "river", "pond"]},
+    "carpet_red":   {"pack": "base", "file": "castlefloors.png", "kind": "terrain9", "x": 1, "y": 6, "tags": ["interior", "castle", "carpet", "throne"]},
+
+    "tree_canopy":  {"pack": "base", "file": "treetop.png", "x": 0, "y": 0, "w": 3, "h": 3, "tags": ["outdoor", "tree", "oak", "forest"]},
+    "tree_trunk":   {"pack": "base", "file": "trunk.png",   "x": 0, "y": 0, "w": 3, "h": 2, "tags": ["outdoor", "tree", "forest"]},
+    "pine":         {"pack": "base", "file": "treetop.png", "x": 3, "y": 3, "w": 3, "h": 4, "tags": ["outdoor", "tree", "pine", "forest"]},
+    "pine_small":   {"pack": "base", "file": "treetop.png", "x": 0, "y": 3, "w": 3, "h": 3, "tags": ["outdoor", "tree", "pine", "forest"]},
+
+    "house_wall_l": {"pack": "base", "file": "house.png", "x": 0, "y": 1, "tags": ["village", "house", "wall", "brick"]},
+    "house_wall":   {"pack": "base", "file": "house.png", "x": 1, "y": 1, "tags": ["village", "house", "wall", "brick"]},
+    "house_wall_r": {"pack": "base", "file": "house.png", "x": 2, "y": 1, "tags": ["village", "house", "wall", "brick"]},
+    "house_base_l": {"pack": "base", "file": "house.png", "x": 0, "y": 2, "tags": ["village", "house", "wall"]},
+    "house_base":   {"pack": "base", "file": "house.png", "x": 1, "y": 2, "tags": ["village", "house", "wall"]},
+    "house_base_r": {"pack": "base", "file": "house.png", "x": 2, "y": 2, "tags": ["village", "house", "wall"]},
+    "roof":         {"pack": "base", "file": "house.png", "x": 0, "y": 3, "w": 3, "h": 4, "tags": ["village", "house", "roof", "slate"]},
+    "house_door":   {"pack": "base", "file": "house.png", "x": 3, "y": 0, "w": 1, "h": 2, "tags": ["village", "house", "door"]},
+    "house_window": {"pack": "base", "file": "house.png", "x": 7, "y": 0, "tags": ["village", "house", "window"]},
+
+    "bridge_v":     {"pack": "base", "file": "bridges.png", "x": 0, "y": 2, "w": 2, "h": 3, "tags": ["outdoor", "bridge", "river", "wood"]},
+
+    "plaster_wall_top": {"pack": "base", "file": "inside.png", "x": 1, "y": 0, "tags": ["interior", "wall", "tavern", "house"]},
+    "plaster_wall":     {"pack": "base", "file": "inside.png", "x": 1, "y": 1, "tags": ["interior", "wall", "tavern", "house"]},
+    "plaster_wall_bot": {"pack": "base", "file": "inside.png", "x": 1, "y": 2, "tags": ["interior", "wall", "tavern", "house"]},
+    "plaster_wall_base":{"pack": "base", "file": "inside.png", "x": 1, "y": 3, "tags": ["interior", "wall", "tavern", "house"]},
+    "wood_floor":       {"pack": "base", "file": "inside.png", "x": 0, "y": 4, "tags": ["interior", "floor", "wood", "tavern"]},
+    "wood_door_double": {"pack": "base", "file": "inside.png", "px": [256, 16, 64, 48], "tags": ["interior", "door", "wood"]},
+
+    "castle_panel":     {"pack": "base", "file": "castlewalls.png", "x": 4, "y": 1, "w": 4, "h": 4, "tags": ["interior", "castle", "wall", "door", "arch"]},
+    "castle_bay":       {"pack": "base", "file": "castlewalls.png", "x": 6, "y": 1, "w": 2, "h": 4, "tags": ["interior", "castle", "wall", "window", "arch"]},
+    "castle_tile":      {"pack": "base", "file": "castlefloors.png", "x": 6, "y": 1, "tags": ["interior", "castle", "floor", "tile"]},
+    "stone_floor":      {"pack": "base", "file": "castlefloors.png", "x": 6, "y": 6, "tags": ["interior", "floor", "stone", "dungeon", "cobble"]},
+    "torch_wall":       {"pack": "base", "file": "castle_lightsources.png", "x": 2, "y": 0, "w": 1, "h": 2, "tags": ["light", "torch", "fire", "castle", "dungeon"]},
+    "torch_small":      {"pack": "base", "file": "castle_lightsources.png", "x": 1, "y": 0, "tags": ["light", "torch", "candle"]},
+
+    "dungeon_wall_top": {"pack": "base", "file": "dungeon.png", "x": 1, "y": 0, "tags": ["dungeon", "wall", "brick"]},
+    "dungeon_wall":     {"pack": "base", "file": "dungeon.png", "x": 1, "y": 1, "tags": ["dungeon", "wall", "brick"]},
+    "dungeon_wall_bot": {"pack": "base", "file": "dungeon.png", "x": 1, "y": 2, "tags": ["dungeon", "wall", "brick"]},
+    "dungeon_grate":    {"pack": "base", "file": "dungeon.png", "x": 12, "y": 3, "tags": ["dungeon", "drain", "grate"]},
+    "hay":              {"pack": "base", "file": "dungeon.png", "x": 11, "y": 5, "w": 2, "h": 2, "tags": ["dungeon", "stable", "hay", "bed"]},
+
+    "dirt_floor":   {"pack": "dungeon", "file": "dungeonex.png", "x": 3, "y": 9, "tags": ["interior", "floor", "dungeon", "dirt", "cellar"]},
+    "cauldron":     {"pack": "dungeon", "file": "dungeonex.png", "x": 1, "y": 0, "tags": ["dungeon", "witch", "kitchen", "cauldron"]},
+    "chair_n":      {"pack": "dungeon", "file": "dungeonex.png", "x": 2, "y": 0, "tags": ["furniture", "chair", "tavern"]},
+    "chair_e":      {"pack": "dungeon", "file": "dungeonex.png", "x": 2, "y": 1, "tags": ["furniture", "chair", "tavern"]},
+    "chair_w":      {"pack": "dungeon", "file": "dungeonex.png", "x": 4, "y": 1, "tags": ["furniture", "chair", "tavern"]},
+    "table_round":  {"pack": "dungeon", "file": "dungeonex.png", "x": 3, "y": 1, "tags": ["furniture", "table", "tavern", "food"]},
+    "table_long":   {"pack": "dungeon", "file": "dungeonex.png", "px": [160, 32, 96, 40], "tags": ["furniture", "table", "bar", "tavern"]},
+    "skeleton":     {"pack": "dungeon", "file": "dungeonex.png", "x": 0, "y": 8, "w": 1, "h": 2, "tags": ["dungeon", "skeleton", "death", "chains"]},
+    "chains":       {"pack": "dungeon", "file": "dungeonex.png", "x": 1, "y": 8, "tags": ["dungeon", "chains", "prison"]},
+    "skulls":       {"pack": "dungeon", "file": "dungeonex.png", "x": 1, "y": 9, "tags": ["dungeon", "skull", "bones", "death"]},
+    "bones":        {"pack": "dungeon", "file": "dungeonex.png", "x": 2, "y": 9, "tags": ["dungeon", "bones", "death"]},
+    "web":          {"pack": "dungeon", "file": "dungeonex.png", "x": 9, "y": 4, "tags": ["dungeon", "cobweb", "abandoned"]},
+    "cell_bars":    {"pack": "dungeon", "file": "dungeonex.png", "x": 8, "y": 6, "w": 1, "h": 2, "tags": ["dungeon", "prison", "bars", "cell"]},
+    "barrel":       {"pack": "base", "file": "barrel.png", "x": 0, "y": 0, "w": 1, "h": 2, "tags": ["furniture", "barrel", "tavern", "storage"]}
+  }
+}

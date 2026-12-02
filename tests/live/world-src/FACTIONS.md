@@ -1,0 +1,10 @@
+# FACTIONS   (standing = hero's standing with the faction, -1..1; changes only by committed events)
+- house:yao | name: Imperial House Yao | rank: Emperor (major) | seat: the far capital | head: npc:yao-shenlu | standing: 0.0 | agenda: find the Ninth Prince | look: yellow silk, nine-dragon emblem [T0000]
+- house:han | name: House Han | rank: Governor (major) | seat: Lanshan | head: npc:han-mo | allegiance: house:yao | standing: 0.0 | agenda: keep the tax and the peace | look: dark blue robes, crane badge [T0000]
+- house:tie | name: House Tie | rank: Marquis (minor) | seat: Emberfall | head: npc:tie-gang | allegiance: house:yao | standing: 0.0 | agenda: own the tower's treasure | look: bronze scale, red axe banner [T0000]
+- sect:cloudpeak | name: Cloudpeak Sect | rank: 3rd of the righteous sects (major) | seat: Cloudpeak Sect | head: npc:yun-hai | standing: 0.0 | agenda: find worthy disciples; trial in nine days | look: white-and-blue robes, silver cloud emblem [T0000]
+- guild:lanshan-merchants | name: Lanshan Merchants' Guild | rank: guild (minor) | seat: Lanshan | head: npc:fat-bao | standing: 0.0 | agenda: profit from the festival | look: orange aprons, abacus badge [T0000]
+- corp:helix-kaiyo | name: Helix-Kaiyo Combine | rank: corporation (major) | seat: Helix Arcology | head: npc:ferro-vance | standing: 0.0 | agenda: extend the hundred-year lease | look: charcoal suits, chrome helix logo [T0000]
+- gang:azure-fang | name: Azure Fang Syndicate | rank: gang (minor) | seat: Lowstack Night Market | head: npc:whisper-li | rivals: gang:red-lotus | standing: 0.0 | agenda: own the chip trade | look: blue fang masks, long pocketed coats [T0000]
+- gang:red-lotus | name: Red Lotus Knives | rank: gang (minor) | seat: Red Lotus Ink Alley | head: npc:little-rui | rivals: gang:azure-fang | standing: 0.0 | agenda: protect the street kids; own the ink trade | look: red lotus tattoos, torn denim [T0000]
+- kingdom:ashen | name: Ashen Kingdom | rank: kingdom (major) | seat: beyond the Cinder Wall | head: npc:hollow-saint | enemies: house:yao | standing: -0.2 | agenda: spring war on the Azure Dynasty | look: grey ash robes, paper lanterns [T0000]

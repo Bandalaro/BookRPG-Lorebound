@@ -1,0 +1,358 @@
+{
+ "format": "lpc_look/1",
+ "_doc": "LPC look + wardrobe (docs/features/lpc-look.md; python rpgtui/lpc_look.py, rust src/lpc_look.rs via include_str!). Slots are lpc_words slots (data/lpc_vocab.json slot_of_type). LOOK.md rows: | who | slot | item | color | (who = hero or an npc id; slot = a look slot or item:<slug> = how that item looks when worn; item '-' = keep, 'none' = take off; color '-' = keep).",
+ "slots": [
+  [
+   "body",
+   "skin"
+  ],
+  [
+   "hair",
+   "hair"
+  ],
+  [
+   "beard",
+   "beard"
+  ],
+  [
+   "torso",
+   "top"
+  ],
+  [
+   "outer",
+   "armour"
+  ],
+  [
+   "arms",
+   "gloves"
+  ],
+  [
+   "shoulders",
+   "shoulders"
+  ],
+  [
+   "legs",
+   "legs"
+  ],
+  [
+   "feet",
+   "feet"
+  ],
+  [
+   "belt",
+   "belt"
+  ],
+  [
+   "cape",
+   "cape"
+  ],
+  [
+   "neck",
+   "neck"
+  ],
+  [
+   "earrings",
+   "earrings"
+  ],
+  [
+   "hat",
+   "hat"
+  ],
+  [
+   "shield",
+   "shield"
+  ],
+  [
+   "weapon",
+   "weapon"
+  ]
+ ],
+ "must": [
+  "body",
+  "torso",
+  "legs"
+ ],
+ "slot_rank": [
+  "weapon",
+  "shield",
+  "outer",
+  "hat",
+  "arms",
+  "shoulders",
+  "neck",
+  "earrings",
+  "ring",
+  "belt",
+  "cape",
+  "torso",
+  "legs",
+  "feet",
+  "back"
+ ],
+ "slot_default": {
+  "weapon": [
+   "weapon_sword_arming"
+  ],
+  "shield": [
+   "shield_round"
+  ],
+  "outer": [
+   "torso_armour_leather"
+  ],
+  "hat": [
+   "hat_cap_leather"
+  ],
+  "arms": [
+   "arms_gloves"
+  ],
+  "shoulders": [
+   "shoulders_pauldrons"
+  ],
+  "neck": [
+   "neck_necklace_simple"
+  ],
+  "earrings": [
+   "facial_earrings_stud"
+  ],
+  "ring": [
+   "arms_hands_ring_stud"
+  ],
+  "belt": [
+   "belt_leather"
+  ],
+  "cape": [
+   "cape_solid"
+  ],
+  "torso": [
+   "torso_clothes_longsleeve"
+  ],
+  "legs": [
+   "legs_pants"
+  ],
+  "feet": [
+   "feet_boots_basic"
+  ],
+  "back": [
+   "backpack"
+  ]
+ },
+ "kind_default": {
+  "weapon": [
+   "weapon_sword_arming"
+  ],
+  "armor": [
+   "torso_armour_leather"
+  ],
+  "shield": [
+   "shield_round"
+  ],
+  "outfit": [
+   "torso_clothes_longsleeve"
+  ],
+  "clothing": [
+   "torso_clothes_longsleeve"
+  ]
+ },
+ "finish": {
+  "_doc": "Grade / rarity -> a step on the ladder (metal parts: the step's metal as colour or variant). Precedence: the loot rarity, then the ware grade, then a grade word in the name, else 0 (plain). Upgrade +N (N > 0) lifts one step, capped. A colour / metal word in the item's own name wins over the ladder. glow: legendary swords that LPC draws glowing.",
+  "steps": [
+   {
+    "name": "plain",
+    "metal": "iron"
+   },
+   {
+    "name": "fine",
+    "metal": "steel"
+   },
+   {
+    "name": "masterwork",
+    "metal": "silver"
+   },
+   {
+    "name": "epic",
+    "metal": "gold"
+   },
+   {
+    "name": "legendary",
+    "metal": "gold",
+    "glow": true
+   }
+  ],
+  "words": {
+   "plain": 0,
+   "common": 0,
+   "crude": 0,
+   "rusty": 0,
+   "worn": 0,
+   "fine": 1,
+   "uncommon": 1,
+   "quality": 1,
+   "masterwork": 2,
+   "masterful": 2,
+   "rare": 2,
+   "exquisite": 2,
+   "epic": 3,
+   "legendary": 4,
+   "mythic": 4
+  }
+ },
+ "glow": {
+  "weapon_sword_arming": [
+   "weapon_sword_glowsword",
+   "blue"
+  ],
+  "weapon_sword_longsword": [
+   "weapon_sword_glowsword",
+   "blue"
+  ]
+ },
+ "sections": [
+  [
+   "clothes",
+   "Clothes"
+  ],
+  [
+   "armour",
+   "Armour"
+  ],
+  [
+   "accessories",
+   "Accessories"
+  ],
+  [
+   "weapons",
+   "Weapons"
+  ]
+ ],
+ "section_of": [
+  [
+   "hat_helmet",
+   "armour"
+  ],
+  [
+   "weapon",
+   "weapons"
+  ],
+  [
+   "shield",
+   "weapons"
+  ],
+  [
+   "outer",
+   "armour"
+  ],
+  [
+   "arms",
+   "armour"
+  ],
+  [
+   "shoulders",
+   "armour"
+  ],
+  [
+   "neck",
+   "accessories"
+  ],
+  [
+   "earrings",
+   "accessories"
+  ],
+  [
+   "ring",
+   "accessories"
+  ],
+  [
+   "belt",
+   "accessories"
+  ],
+  [
+   "back",
+   "accessories"
+  ],
+  [
+   "torso",
+   "clothes"
+  ],
+  [
+   "legs",
+   "clothes"
+  ],
+  [
+   "feet",
+   "clothes"
+  ],
+  [
+   "cape",
+   "clothes"
+  ],
+  [
+   "hat",
+   "clothes"
+  ]
+ ],
+ "attack": [
+  [
+   "weapon_ranged",
+   "shoot",
+   8
+  ],
+  [
+   "weapon_polearm",
+   "thrust",
+   5
+  ],
+  [
+   "weapon_magic",
+   "spellcast",
+   4
+  ],
+  [
+   "",
+   "slash",
+   3
+  ]
+ ],
+ "canvas": 192,
+ "outfit_slot": {
+  "head": "hat",
+  "hat": "hat",
+  "helmet": "hat",
+  "torso": "torso",
+  "chest": "torso",
+  "armour": "outer",
+  "armor": "outer",
+  "legs": "legs",
+  "feet": "feet",
+  "boots": "feet",
+  "cloak": "cape",
+  "cape": "cape",
+  "hands": "arms",
+  "gloves": "arms",
+  "neck": "neck",
+  "belt": "belt"
+ },
+ "picture": {
+  "_doc": "Subject colours: every step-th px (step = max(1, max(w, h) // 160)) with alpha >= 128; border = outside the inner 6..94 % box, centre = x 25..75 %, y 15..90 %; median_cut(centre, 6) ranked by count (ties: colour order), minus clusters within bg_dist of median_cut(border, 3). A hero / npc picture colours main (outer, else torso), legs, cape in that order.",
+  "step_px": 160,
+  "border_pct": 6,
+  "centre": [
+   25,
+   75,
+   15,
+   90
+  ],
+  "k": 6,
+  "k_bg": 3,
+  "bg_dist": 6000,
+  "hero_slots": [
+   "main",
+   "legs",
+   "cape"
+  ]
+ },
+ "extra_colours": {
+  "metal": [
+   "all.lpcr.black"
+  ]
+ }
+}

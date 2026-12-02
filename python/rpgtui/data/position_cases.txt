@@ -1,0 +1,110 @@
+# Real STATE.md `position` values from every save under Test_Games (2026-11-17), with the
+# real places of each campaign, and what resolve_place must return. Read by BOTH
+# python -m rpgtui.looks and the Rust test looks::tests::resolve_positions.
+# `== name` starts a section; `place<TAB>id<TAB>label`; `case<TAB>expected id or -<TAB>text`.
+== the-hundredth-wish
+place	city:avelune	Avelune
+place	city:halewick	Halewick
+place	city:larkspur	Larkspur
+place	city:mosscairn	Mosscairn
+place	city:redhaven	Redhaven
+place	city:saint-neris	Saint Neris
+place	city:vesper	Vesper
+place	country:avel	Avel
+place	country:brann	Brann
+place	country:oriel	Oriel
+place	country:sereva	Sereva
+place	country:thal	Thal
+place	loc:afterlight-hall	Afterlight Guild Hall
+place	loc:alderwick-house	Alderwick House
+place	loc:bellweather	Bellweather district
+place	loc:bellweather-square	Bellweather square
+place	loc:blue-hour	Blue Hour music room
+place	loc:civic-training-annex	Civic Rune Registry Training Annex
+place	loc:coil-yard	Coil Yard
+place	loc:glasshouse	Glasshouse clubhouse
+place	loc:harbor-hospital	Harbor General
+place	loc:marigold	Marigold clinic
+place	loc:merrow-house	Merrow House
+place	loc:rookery	The Rookery gym
+place	loc:room-307	Rian's room
+place	loc:room-309	Nella's room
+place	loc:rose-market	Rose Market
+place	loc:saint-vell	Saint Vell temple
+place	loc:second-bell	Second Bell Sporting Goods
+place	loc:tower-quay	Tower Quay
+place	loc:tram-nine	Tram 9 / Canal Bridge
+place	loc:vey-annex	Vey Systems annex
+place	loc:west-docks	West Docks
+place	loc:wren-corridor	Third-floor corridor
+place	loc:wren-court	Wren Court
+place	tower:001	Rainwell
+place	tower:002	Folded Orchard
+place	tower:003	Bone Tram
+place	tower:004	Red Kitchen
+place	tower:005	Bell of Five Hands
+place	tower:006	Paper Zoo
+place	tower:007	Hammerfall
+place	tower:008	Salt Aquarium
+place	tower:009	Moth Theatre
+place	tower:010	Copper Funeral
+case	tower:007	location=loc:tower-007, posture=standing just inside the entry chamber in full tower gear; physically healthy
+case	loc:room-309	location=loc:nella-room, posture=seated beside Nella's workbench with water while Nella sorts the four correspondence folders and administrative updates; physically healthy, mentally tired, no new injury; Alderwick Phase One substantially complete with final inspection and damp readings scheduled; Springwood, fruit-dye, Rootline Measure Rune, Heatproof Ceramic, Antidote Recipe, and Pulse Bronze secured
+case	loc:room-309	location=loc:room-309, posture=beside Nella at the workbench while tea is prepared; still in formal clothes; physically healthy, no new injury
+== reborn-prince-of-astrelia
+place	city:valedawn	Valedawn
+place	continent:aetheria	Aetheria
+place	country:astrelia	Astrelia
+place	country:brightwater	Brightwater
+place	country:greyaven	Greyaven
+place	country:jade	Jade
+place	country:kharad	Kharad
+place	country:lyradis	Lyradis
+place	country:varkessian	Varkessian
+place	loc:adventurers-guild	Adventurers Guild
+place	loc:ashen-depths	Ashen Depths
+place	loc:caelan-nursery	Caelan Nursery
+place	loc:caelan-private-room	Caelan Private Room
+place	loc:family-garden-terrace	Family Garden Terrace
+place	loc:family-sunroom	Family Sunroom
+place	loc:private-mana-chamber	Private Mana Chamber
+place	loc:private-training-hall	Private Training Hall
+place	loc:queen-mirelle-room	Queen Mirelle Room
+place	loc:royal-academy	Royal Academy
+place	loc:royal-council-chamber	Royal Council Chamber
+place	loc:temple-of-the-first-spark	Temple Of The First Spark
+case	-	@protagonist=northern estate; private household and academy access remain under Caelan's control
+case	-	@protagonist=northern estate; capital fronts deteriorating without him
+case	-	@protagonist=deceased, last confirmed in old wine cellar beneath occupied palace [T1683]; active viewpoint=Seraphine returned childhood [T1701]
+case	-	Private temporal training yard, field active; external anchor remains Asterian palace. [T2544]
+case	-	Asterian royal palace; domestic council and preparation offices. [T2525]
+case	-	Private sitting room adjoining the Asterian palace communications chamber. [T2562]
+case	loc:royal-council-chamber	Asterian royal palace, secure war-council chamber. [T2565]
+case	-	Asterian royal palace, domestic war-council gallery. [T2608]
+case	-	Asterian royal palace, returning from the neutral council. [T2607]
+case	-	Private study or quiet royal room; exact room unspecified [T2191 reconstructed]
+case	loc:caelan-private-room	{ location: loc:caelan-private-room, standing: beside the writing desk }
+== ashes-of-regression
+case	-	Origin memorial forge; Veyr interred; Hardik holds Gungnir; Aren stewards the sanctuary; Asterion Null remains an independent guardian
+== migrate-fixtures
+case	-	location=keep-gate, standing=under the portcullis
+case	-	location=ridge-watchpost, standing=at the parapet
+== synthetic
+place	loc:caelan-nursery	Caelan Nursery
+place	loc:keep-gate	Keep Gate
+place	loc:room-309	Nella's room
+place	loc:tower-012	Café Spire
+place	tower:006	Paper Zoo
+place	tower:007	Hammerfall
+case	loc:keep-gate	location=keep-gate, standing=under the portcullis
+case	tower:007	location=loc:tower-007, posture=standing
+case	tower:007	tower-7, on the stairs
+case	loc:tower-012	at tower:012 with the others
+case	loc:room-309	@room-309, by the fire
+case	tower:006	inside the Paper Zoo, second cage row
+case	tower:007	Tower 7 entry chamber
+case	loc:tower-012	the cafe spire roof
+case	loc:room-309	in one of Nella's rooms
+case	loc:caelan-nursery	nursery
+case	-	the open sea
+case	-	

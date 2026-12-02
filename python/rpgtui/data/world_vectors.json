@@ -1,0 +1,1581 @@
+{
+ "pick": {
+  "a xianxia cultivation sect story": "wuxia",
+  "gritty medieval knight court intrigue": "medieval",
+  "cyberpunk heist": "scifi",
+  "steampunk victorian detective mystery": "industrial+modern",
+  "": "medieval",
+  "wuxia modern city": "wuxia+modern",
+  "space opera": "scifi"
+ },
+ "validate": [
+  {
+   "name": "ok",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": []
+  },
+  {
+   "name": "bad id + dup",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     },
+     {
+      "id": "Bad Id",
+      "level": "top"
+     },
+     {
+      "id": "continent:aster",
+      "level": "top"
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "places[8]: bad id 'Bad Id' (lowercase prefix:slug)",
+    "continent:aster: duplicate id"
+   ]
+  },
+  {
+   "name": "kind + level",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "moon",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "spaceport",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "city:greyhold: unknown level 'moon' (top, realm, domain, settlement, place)",
+    "loc:tankard: kind 'spaceport' is not a place of this era (tavern, market, temple, shrine, hall, gate, dock, palace, barracks, shop, workshop, library, prison, street, house, forest, cave, ruins, other)"
+   ]
+  },
+  {
+   "name": "orphan + upside",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "village:fenwick",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:nowhere",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "county:renn: parent 'village:fenwick' is not above it",
+    "village:fenwick: parent 'county:nowhere' not found"
+   ]
+  },
+  {
+   "name": "size + service",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "metropolis",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city",
+      "services": [
+       "guild",
+       "sect"
+      ]
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "village:fenwick: size 'metropolis' is not one of village, town, city",
+    "city:greyhold: service 'sect' does not fit a city (lodging, meal, market, smith, healer, temple, transport, guild, school)"
+   ]
+  },
+  {
+   "name": "no offices",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "country:ostmark: a kingdom needs a ruler office (title + npc)",
+    "village:fenwick: a city / town / village needs a ruler office (title + npc)"
+   ]
+  },
+  {
+   "name": "home stub + deep stub",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ],
+      "stub": true
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city",
+      "stub": true
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "home: 'village:fenwick' on the home chain is a stub",
+    "village:fenwick: in the home domain, so it cannot be a stub",
+    "city:greyhold: in the home domain, so it cannot be a stub"
+   ]
+  },
+  {
+   "name": "relations + gov",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "anarchy",
+      "relations": {
+       "country:zed": "ally",
+       "country:ostmark": "hug"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "country:valdmark: gov 'anarchy' is not one of monarchy, feudal, theocracy, elective monarchy",
+    "country:valdmark: relation 'hug' is not one of ally, rival, war, trade, vassal, overlord, neutral",
+    "country:valdmark: relation to unknown 'country:zed'"
+   ]
+  },
+  {
+   "name": "min levels",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     }
+    ]
+   },
+   "errors": [
+    "county:renn: parent 'country:valdmark' not found",
+    "city:ostburg: parent 'country:ostmark' not found",
+    "offices[0]: place 'country:valdmark' not found",
+    "offices[1]: place 'country:ostmark' not found",
+    "needs at least 2 kingdom (realm), got 0"
+   ]
+  },
+  {
+   "name": "bad npc",
+   "data": {
+    "era": "medieval",
+    "home": "village:fenwick",
+    "places": [
+     {
+      "id": "continent:aster",
+      "level": "top",
+      "kind": "continent",
+      "name": "Aster"
+     },
+     {
+      "id": "country:valdmark",
+      "level": "realm",
+      "kind": "kingdom",
+      "parent": "continent:aster",
+      "name": "Valdmark",
+      "gov": "monarchy",
+      "relations": {
+       "country:ostmark": "rival"
+      }
+     },
+     {
+      "id": "country:ostmark",
+      "level": "realm",
+      "kind": "empire",
+      "parent": "continent:aster",
+      "name": "Ostmark",
+      "gov": "feudal",
+      "relations": {
+       "country:valdmark": "rival"
+      },
+      "stub": true
+     },
+     {
+      "id": "county:renn",
+      "level": "domain",
+      "kind": "county",
+      "parent": "country:valdmark",
+      "name": "Renn",
+      "house": "house:renn"
+     },
+     {
+      "id": "village:fenwick",
+      "level": "settlement",
+      "kind": "village",
+      "parent": "county:renn",
+      "name": "Fenwick",
+      "size": "village",
+      "services": [
+       "lodging",
+       "meal"
+      ]
+     },
+     {
+      "id": "city:greyhold",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "county:renn",
+      "name": "Greyhold",
+      "size": "city"
+     },
+     {
+      "id": "loc:tankard",
+      "level": "place",
+      "kind": "tavern",
+      "parent": "village:fenwick",
+      "name": "The Tankard"
+     },
+     {
+      "id": "city:ostburg",
+      "level": "settlement",
+      "kind": "city",
+      "parent": "country:ostmark",
+      "name": "Ostburg",
+      "stub": true
+     }
+    ],
+    "offices": [
+     {
+      "place": "country:valdmark",
+      "title": "King",
+      "npc": "npc:aldric"
+     },
+     {
+      "place": "country:ostmark",
+      "title": "Empress",
+      "npc": "npc:irsa"
+     },
+     {
+      "place": "county:renn",
+      "title": "Count",
+      "npc": "npc:tove"
+     },
+     {
+      "place": "village:fenwick",
+      "title": "Reeve",
+      "npc": "npc:bo"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "Lord Mayor",
+      "npc": "npc:hale"
+     },
+     {
+      "place": "loc:tankard",
+      "title": "Innkeeper",
+      "npc": "npc:nella"
+     },
+     {
+      "place": "city:greyhold",
+      "title": "",
+      "npc": "Hale"
+     }
+    ]
+   },
+   "errors": [
+    "offices[6]: no title",
+    "offices[6]: npc 'Hale' is not an npc: id"
+   ]
+  },
+  {
+   "name": "not object",
+   "data": [
+    1
+   ],
+   "errors": [
+    "genesis is not a JSON object"
+   ]
+  },
+  {
+   "name": "unknown era",
+   "data": {
+    "era": "steam",
+    "places": [
+     {}
+    ]
+   },
+   "errors": [
+    "unknown era 'steam' (one of tribal, ancient, medieval, wuxia, renaissance, industrial, modern, scifi)"
+   ]
+  }
+ ],
+ "schema_medieval": {
+  "type": "object",
+  "required": [
+   "era",
+   "home",
+   "places",
+   "offices"
+  ],
+  "properties": {
+   "era": {
+    "const": "medieval"
+   },
+   "home": {
+    "type": "string"
+   },
+   "places": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "required": [
+      "id",
+      "level",
+      "kind",
+      "name"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*:[a-z0-9][a-z0-9_-]*$"
+      },
+      "level": {
+       "enum": [
+        "top",
+        "realm",
+        "domain",
+        "settlement",
+        "place"
+       ]
+      },
+      "kind": {
+       "enum": [
+        "continent",
+        "isle",
+        "land",
+        "kingdom",
+        "empire",
+        "principality",
+        "theocracy",
+        "free city",
+        "duchy",
+        "march",
+        "county",
+        "barony",
+        "city",
+        "town",
+        "village",
+        "castle",
+        "port",
+        "tavern",
+        "market",
+        "temple",
+        "shrine",
+        "hall",
+        "gate",
+        "dock",
+        "palace",
+        "barracks",
+        "shop",
+        "workshop",
+        "library",
+        "prison",
+        "street",
+        "house",
+        "forest",
+        "cave",
+        "ruins",
+        "other"
+       ]
+      },
+      "parent": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "gov": {
+       "enum": [
+        "monarchy",
+        "feudal",
+        "theocracy",
+        "elective monarchy"
+       ]
+      },
+      "house": {
+       "type": "string"
+      },
+      "size": {
+       "enum": [
+        "village",
+        "town",
+        "city"
+       ]
+      },
+      "services": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "guild",
+         "healer",
+         "lodging",
+         "market",
+         "meal",
+         "school",
+         "smith",
+         "temple",
+         "transport"
+        ]
+       }
+      },
+      "relations": {
+       "type": "object",
+       "additionalProperties": {
+        "enum": [
+         "ally",
+         "rival",
+         "war",
+         "trade",
+         "vassal",
+         "overlord",
+         "neutral"
+        ]
+       }
+      },
+      "stub": {
+       "type": "boolean"
+      }
+     }
+    }
+   },
+   "offices": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "place",
+      "title",
+      "npc"
+     ],
+     "properties": {
+      "place": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string",
+       "minLength": 1
+      },
+      "npc": {
+       "type": "string",
+       "pattern": "^npc:[a-z0-9][a-z0-9_-]*$"
+      }
+     }
+    }
+   }
+  }
+ },
+ "prompt_sha": "c0596552aea925abc12929e9ffd245dc6683514e79e9140ca1857b5cb1640953",
+ "blend_kinds": [
+  "city",
+  "town",
+  "village",
+  "sect",
+  "port",
+  "suburb",
+  "district"
+ ],
+ "doc": "# WORLDTREE — the world's place tree, kept by the app's code [T0000]\nValidated against the era template (data/eras.json); change it through the app, not by hand.\n\nera: medieval\nhome: village:fenwick\n\n## Places\n| id | level | kind | parent | name | size | gov | house | relations | state | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n| continent:aster | top | continent |  | Aster |  |  |  |  | locked | T0000 |\n| country:valdmark | realm | kingdom | continent:aster | Valdmark |  | monarchy |  | country:ostmark=rival | locked | T0000 |\n| country:ostmark | realm | empire | continent:aster | Ostmark |  | feudal |  | country:valdmark=rival | stub | T0000 |\n| county:renn | domain | county | country:valdmark | Renn |  |  | house:renn |  | locked | T0000 |\n| village:fenwick | settlement | village | county:renn | Fenwick | village |  |  |  | locked | T0000 |\n| city:greyhold | settlement | city | county:renn | Greyhold | city |  |  |  | locked | T0000 |\n| loc:tankard | place | tavern | village:fenwick | The Tankard |  |  |  |  | locked | T0000 |\n| city:ostburg | settlement | city | country:ostmark | Ostburg |  |  |  |  | stub | T0000 |\n\n## Offices\n| place | title | npc |\n|---|---|---|\n| country:valdmark | King | npc:aldric |\n| country:ostmark | Empress | npc:irsa |\n| county:renn | Count | npc:tove |\n| village:fenwick | Reeve | npc:bo |\n| city:greyhold | Lord Mayor | npc:hale |\n| loc:tankard | Innkeeper | npc:nella |\n\n## Services (pennies)\n| place | service | tier | price |\n|---|---|---|---|\n| village:fenwick | lodging | common room | 2 |\n| village:fenwick | lodging | private room | 6 |\n| village:fenwick | lodging | suite | 24 |\n| village:fenwick | meal | plain | 1 |\n| village:fenwick | meal | hearty | 2 |\n| village:fenwick | meal | feast | 10 |\n| city:greyhold | lodging | common room | 3 |\n| city:greyhold | lodging | private room | 10 |\n| city:greyhold | lodging | suite | 39 |\n| city:greyhold | meal | plain | 1 |\n| city:greyhold | meal | hearty | 4 |\n| city:greyhold | meal | feast | 16 |\n| city:greyhold | market | rations | 3 |\n| city:greyhold | market | gear | 13 |\n| city:greyhold | smith | repair | 4 |\n| city:greyhold | smith | weapon | 33 |\n| city:greyhold | smith | armour | 104 |\n| city:greyhold | healer | bandage | 3 |\n| city:greyhold | healer | treatment | 13 |\n| city:greyhold | healer | surgery | 52 |\n| city:greyhold | temple | blessing | 3 |\n| city:greyhold | temple | rite | 20 |\n| city:greyhold | transport | cart | 3 |\n| city:greyhold | transport | coach | 13 |\n| city:greyhold | transport | ship passage | 39 |\n| city:greyhold | guild | entry fee | 65 |\n| city:greyhold | school | lesson | 7 |\n| city:greyhold | school | enrolment | 130 |\n",
+ "facts_tankard": [
+  "World: The Tankard (tavern) < Fenwick (village) < Renn (county) < Valdmark (kingdom) < Aster (continent) · era medieval",
+  "Held by: The Tankard: Innkeeper npc:nella; Fenwick: Reeve npc:bo; Renn: Count npc:tove; Valdmark: King npc:aldric",
+  "Services at Fenwick (pennies, before standing): inn: common room 2, private room 6, suite 24; meal: plain 1, hearty 2, feast 10"
+ ],
+ "facts_ostburg_stub": [
+  "World: Ostburg (city) < Ostmark (empire) < Aster (continent) · era medieval",
+  "Held by: Ostmark: Empress npc:irsa",
+  "Ostburg is an unfilled stub: fill it (world fill prompt) before describing it"
+ ],
+ "fill_prompt": "WORLD STUB FILL (code-checked). The story reached Ostburg (city:ostburg), a city (city / town / village) of Ostmark, era medieval, coin pennies. It is a named stub. Fill it as ONE JSON object and nothing else: {\"place\": {\"id\": \"city:ostburg\", \"level\": \"settlement\", \"kind\": \"city\", \"name\": \"Ostburg\", \"parent\": \"country:ostmark\", \"gov\": \"...\", \"house\": \"...\", \"size\": \"...\", \"services\": [...]}, \"places\": [child places, each with parent inside this place], \"offices\": [{\"place\": \"...\", \"title\": \"...\", \"npc\": \"npc:...\"}]}. Keep its id, name, kind and parent. A settlement needs a size (village, town, city), services that size allows, and a ruler office; a domain or realm needs its holder office. Once filled it is locked.",
+ "prices": [
+  [
+   "loc:tankard",
+   "lodging",
+   "private room",
+   0.0,
+   6
+  ],
+  [
+   "village:fenwick",
+   "lodging",
+   "suite",
+   1.0,
+   18
+  ],
+  [
+   "city:greyhold",
+   "smith",
+   "armour",
+   -1.0,
+   130
+  ],
+  [
+   "city:greyhold",
+   "guild",
+   "entry fee",
+   0.29,
+   60
+  ],
+  [
+   "village:fenwick",
+   "smith",
+   "repair",
+   0.0,
+   null
+  ],
+  [
+   "city:greyhold",
+   "meal",
+   "plain",
+   0.5,
+   1
+  ]
+ ],
+ "services_greyhold": [
+  [
+   "lodging",
+   "common room",
+   3
+  ],
+  [
+   "lodging",
+   "private room",
+   10
+  ],
+  [
+   "lodging",
+   "suite",
+   39
+  ],
+  [
+   "meal",
+   "plain",
+   1
+  ],
+  [
+   "meal",
+   "hearty",
+   4
+  ],
+  [
+   "meal",
+   "feast",
+   16
+  ],
+  [
+   "market",
+   "rations",
+   3
+  ],
+  [
+   "market",
+   "gear",
+   13
+  ],
+  [
+   "smith",
+   "repair",
+   4
+  ],
+  [
+   "smith",
+   "weapon",
+   33
+  ],
+  [
+   "smith",
+   "armour",
+   104
+  ],
+  [
+   "healer",
+   "bandage",
+   3
+  ],
+  [
+   "healer",
+   "treatment",
+   13
+  ],
+  [
+   "healer",
+   "surgery",
+   52
+  ],
+  [
+   "temple",
+   "blessing",
+   3
+  ],
+  [
+   "temple",
+   "rite",
+   20
+  ],
+  [
+   "transport",
+   "cart",
+   3
+  ],
+  [
+   "transport",
+   "coach",
+   13
+  ],
+  [
+   "transport",
+   "ship passage",
+   39
+  ],
+  [
+   "guild",
+   "entry fee",
+   65
+  ],
+  [
+   "school",
+   "lesson",
+   7
+  ],
+  [
+   "school",
+   "enrolment",
+   130
+  ]
+ ],
+ "fill_errors_bad": [
+  "city:ostburg: service 'guild' does not fit a village (lodging, meal, market)",
+  "city:ostburg: a city / town / village needs a ruler office (title + npc)"
+ ],
+ "fill_errors_locked": [
+  "village:fenwick: locked (already filled)"
+ ],
+ "doc_filled": "# WORLDTREE — the world's place tree, kept by the app's code [T0000]\nValidated against the era template (data/eras.json); change it through the app, not by hand.\n\nera: medieval\nhome: village:fenwick\n\n## Places\n| id | level | kind | parent | name | size | gov | house | relations | state | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n| continent:aster | top | continent |  | Aster |  |  |  |  | locked | T0000 |\n| country:valdmark | realm | kingdom | continent:aster | Valdmark |  | monarchy |  | country:ostmark=rival | locked | T0000 |\n| country:ostmark | realm | empire | continent:aster | Ostmark |  | feudal |  | country:valdmark=rival | stub | T0000 |\n| county:renn | domain | county | country:valdmark | Renn |  |  | house:renn |  | locked | T0000 |\n| village:fenwick | settlement | village | county:renn | Fenwick | village |  |  |  | locked | T0000 |\n| city:greyhold | settlement | city | county:renn | Greyhold | city |  |  |  | locked | T0000 |\n| loc:tankard | place | tavern | village:fenwick | The Tankard |  |  |  |  | locked | T0000 |\n| city:ostburg | settlement | city | country:ostmark | Ostburg | town |  |  |  | locked | T0007 |\n| loc:ost-gate | place | gate | city:ostburg | Iron Gate |  |  |  |  | locked | T0007 |\n\n## Offices\n| place | title | npc |\n|---|---|---|\n| country:valdmark | King | npc:aldric |\n| country:ostmark | Empress | npc:irsa |\n| county:renn | Count | npc:tove |\n| village:fenwick | Reeve | npc:bo |\n| city:greyhold | Lord Mayor | npc:hale |\n| loc:tankard | Innkeeper | npc:nella |\n| city:ostburg | Burgomaster | npc:kell |\n\n## Services (pennies)\n| place | service | tier | price |\n|---|---|---|---|\n| village:fenwick | lodging | common room | 2 |\n| village:fenwick | lodging | private room | 6 |\n| village:fenwick | lodging | suite | 24 |\n| village:fenwick | meal | plain | 1 |\n| village:fenwick | meal | hearty | 2 |\n| village:fenwick | meal | feast | 10 |\n| city:greyhold | lodging | common room | 3 |\n| city:greyhold | lodging | private room | 10 |\n| city:greyhold | lodging | suite | 39 |\n| city:greyhold | meal | plain | 1 |\n| city:greyhold | meal | hearty | 4 |\n| city:greyhold | meal | feast | 16 |\n| city:greyhold | market | rations | 3 |\n| city:greyhold | market | gear | 13 |\n| city:greyhold | smith | repair | 4 |\n| city:greyhold | smith | weapon | 33 |\n| city:greyhold | smith | armour | 104 |\n| city:greyhold | healer | bandage | 3 |\n| city:greyhold | healer | treatment | 13 |\n| city:greyhold | healer | surgery | 52 |\n| city:greyhold | temple | blessing | 3 |\n| city:greyhold | temple | rite | 20 |\n| city:greyhold | transport | cart | 3 |\n| city:greyhold | transport | coach | 13 |\n| city:greyhold | transport | ship passage | 39 |\n| city:greyhold | guild | entry fee | 65 |\n| city:greyhold | school | lesson | 7 |\n| city:greyhold | school | enrolment | 130 |\n| city:ostburg | lodging | common room | 2 |\n| city:ostburg | lodging | private room | 8 |\n| city:ostburg | lodging | suite | 30 |\n| city:ostburg | smith | repair | 3 |\n| city:ostburg | smith | weapon | 25 |\n| city:ostburg | smith | armour | 80 |\n",
+ "facts_gate": [
+  "World: Iron Gate (gate) < Ostburg (city, town) < Ostmark (empire) < Aster (continent) · era medieval",
+  "Held by: Ostburg: Burgomaster npc:kell; Ostmark: Empress npc:irsa",
+  "Services at Ostburg (pennies, before standing): inn: common room 2, private room 8, suite 30; smith: repair 3, weapon 25, armour 80"
+ ],
+ "here": [
+  [
+   "scene=night, location=loc:tankard [T0003]",
+   "loc:tankard"
+  ],
+  [
+   "Greyhold",
+   "city:greyhold"
+  ],
+  [
+   "location=village:fenwick",
+   "village:fenwick"
+  ],
+  [
+   "the moon",
+   ""
+  ],
+  [
+   "location=tankerd-inn",
+   "loc:tankard"
+  ],
+  [
+   "the tavern",
+   ""
+  ],
+  [
+   "grey hold",
+   "city:greyhold"
+  ]
+ ]
+}

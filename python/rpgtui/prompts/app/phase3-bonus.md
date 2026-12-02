@@ -1,0 +1,1 @@
+- Gear, class and titles add +{n} to the hero's check "{action}" ({parts}): let them show in how it goes.

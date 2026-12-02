@@ -1,0 +1,1372 @@
+{
+ "_doc": "charsheet.py / charsheet.rs shared vectors. Synthetic fixtures; expectations via `python -m rpgtui.charsheet --regen`.",
+ "fixtures": {
+  "old": {
+   "CHARACTER.md": "# CHARACTER — Wren Hollis, the Lamp-Tender\n\n[lb-0a0001]\n## Header\n| field | value |\n|---|---|\n| LOCKED | false |\n\n[lb-0a0002]\n## Attributes  (0-5 scale)\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n| spirit | 5 |\n\n[lb-0a0003]\n## Skills  (0-5 scale)\n| skill | rating |\n|---|---|\n| tinkering | 4 |\n| bargaining | 1 |\n| night-sight | 5 |\n\n[lb-0a0004]\n## Abilities (powers)  (ranks apply ONLY to listed powers)\n| ability | rank |\n|---|---|\n| Ember Whisper | 1 |\n| ghost-step | 4 |\n\n[lb-0a0005]\n## Equipment / resources\n| item | note |\n|---|---|\n| brass lantern | dented, smells of whale oil |\n| bent crowbar | good for doors, bad for conversation |\n| tin of matches | damp at the edges |\n\n| resource | amount |\n|---|---|\n| coin | 12 |\n| oil | 2 |\n\n[lb-0a0006]\n## Progression\n| field | value |\n|---|---|\n| dp | 9 |\n| observed_growth | 0 |\n",
+   "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| campaign_id | lamp-test |\n| last_turn | T0003 |\n| dp | 3 |\n| resources | coin=12, oil=2 |\n| tracks | stress=1 |\n| last_event | \"Wren lights the lamp.\"\n| integrity | ok |\n",
+   "CAMPAIGN.md": "# CAMPAIGN\n\n[lb-0a0010]\n## Rules\n| field | value |\n|---|---|\n| advancement_costs | skill=\"3+2*r\", attribute=\"6+5*r\", specialization=\"3+3*r\", ability_tiers=[5,9,15] |\n"
+  },
+  "new": {
+   "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | main-hand | 1 | sharper than it looks |\n| reading lens | tool | off-hand | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | pack | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+   "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=silver letter-opener; off-hand=reading lens; body=greyweave coat; head=; accessory= |\n| integrity | ok |\n"
+  },
+  "crlf": {
+   "CHARACTER.md": "# CHARACTER — Wren Hollis, the Lamp-Tender\r\n\r\n[lb-0a0001]\r\n## Header\r\n| field | value |\r\n|---|---|\r\n| LOCKED | false |\r\n\r\n[lb-0a0002]\r\n## Attributes  (0-5 scale)\r\n| attribute | rating |\r\n|---|---|\r\n| body | 2 |\r\n| mind | 3 |\r\n| spirit | 5 |\r\n\r\n[lb-0a0003]\r\n## Skills  (0-5 scale)\r\n| skill | rating |\r\n|---|---|\r\n| tinkering | 4 |\r\n| bargaining | 1 |\r\n| night-sight | 5 |\r\n\r\n[lb-0a0004]\r\n## Abilities (powers)  (ranks apply ONLY to listed powers)\r\n| ability | rank |\r\n|---|---|\r\n| Ember Whisper | 1 |\r\n| ghost-step | 4 |\r\n\r\n[lb-0a0005]\r\n## Equipment / resources\r\n| item | note |\r\n|---|---|\r\n| brass lantern | dented, smells of whale oil |\r\n| bent crowbar | good for doors, bad for conversation |\r\n| tin of matches | damp at the edges |\r\n\r\n| resource | amount |\r\n|---|---|\r\n| coin | 12 |\r\n| oil | 2 |\r\n\r\n[lb-0a0006]\r\n## Progression\r\n| field | value |\r\n|---|---|\r\n| dp | 9 |\r\n| observed_growth | 0 |\r\n",
+   "STATE.md": "# STATE\r\n\r\n| field | value |\r\n|---|---|\r\n| dp | 0 |\r\n| equipped | main-hand=bent crowbar; off-hand=; body=; head=; accessory= |\r\n"
+  },
+  "nostate": {
+   "CHARACTER.md": "# CHARACTER\n\n## Skills\n| skill | rating |\n|---|---|\n| hauling | 2 |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| maul | weapon | both-hands | 1 | |\n| buckler | shield | pack | 1 | |\n| knife | weapon | pack | 2 | |\n"
+  },
+  "drift": {
+   "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | main-hand | 1 | sharper than it looks |\n| reading lens | tool | off-hand | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | pack | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+   "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=boarding axe; off-hand=reading lens; body=greyweave coat; head=; accessory= |\n| integrity | ok |\n"
+  }
+ },
+ "parse": [
+  {
+   "fixture": "old",
+   "reqs": [
+    {
+     "node": "sk:tinkering@5",
+     "status": [
+      [
+       "sk:tinkering",
+       null,
+       true
+      ]
+     ],
+     "affordable": false
+    },
+    {
+     "node": "ab:ember-whisper@2",
+     "status": [
+      [
+       "ab:ember-whisper",
+       null,
+       true
+      ]
+     ],
+     "affordable": false
+    }
+   ],
+   "sheet": {
+    "items": [
+     {
+      "item": "brass lantern",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "dented, smells of whale oil"
+     },
+     {
+      "item": "bent crowbar",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "good for doors, bad for conversation"
+     },
+     {
+      "item": "tin of matches",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "damp at the edges"
+     }
+    ],
+    "resources": [
+     {
+      "name": "coin",
+      "amount": "12"
+     },
+     {
+      "name": "oil",
+      "amount": "2"
+     }
+    ],
+    "equipped": {
+     "main-hand": "",
+     "off-hand": "",
+     "both-hands": "",
+     "body": "",
+     "armor": "",
+     "head": "",
+     "accessory": ""
+    },
+    "equipped_source": "none",
+    "mirror_ok": true,
+    "attributes": [
+     {
+      "name": "body",
+      "rating": 2,
+      "desc": ""
+     },
+     {
+      "name": "mind",
+      "rating": 3,
+      "desc": ""
+     },
+     {
+      "name": "spirit",
+      "rating": 5,
+      "desc": ""
+     }
+    ],
+    "skills": [
+     {
+      "name": "tinkering",
+      "rating": 4,
+      "desc": ""
+     },
+     {
+      "name": "bargaining",
+      "rating": 1,
+      "desc": ""
+     },
+     {
+      "name": "night-sight",
+      "rating": 5,
+      "desc": ""
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Ember Whisper",
+      "rating": 1,
+      "desc": ""
+     },
+     {
+      "name": "ghost-step",
+      "rating": 4,
+      "desc": ""
+     }
+    ],
+    "dp": 3,
+    "costs": {
+     "skill": [
+      3,
+      2
+     ],
+     "attribute": [
+      6,
+      5
+     ],
+     "specialization": [
+      3,
+      3
+     ],
+     "ability_tiers": [
+      5,
+      9,
+      15
+     ]
+    },
+    "tree_derived": true,
+    "tree": [
+     {
+      "node": "attr:body",
+      "name": "body",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 2,
+      "requires": [],
+      "cost_dp": 16,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:body@3",
+      "name": "body 3",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 3,
+      "requires": [
+       [
+        "attr:body",
+        null
+       ]
+      ],
+      "cost_dp": 21,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:mind",
+      "name": "mind",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 3,
+      "requires": [],
+      "cost_dp": 21,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:mind@4",
+      "name": "mind 4",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 4,
+      "requires": [
+       [
+        "attr:mind",
+        null
+       ]
+      ],
+      "cost_dp": 26,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:spirit",
+      "name": "spirit",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 5,
+      "requires": [],
+      "cost_dp": 31,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:tinkering",
+      "name": "tinkering",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 4,
+      "requires": [],
+      "cost_dp": 11,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:tinkering@5",
+      "name": "tinkering 5",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 5,
+      "requires": [
+       [
+        "sk:tinkering",
+        null
+       ]
+      ],
+      "cost_dp": 13,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:bargaining",
+      "name": "bargaining",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 1,
+      "requires": [],
+      "cost_dp": 5,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:bargaining@2",
+      "name": "bargaining 2",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 2,
+      "requires": [
+       [
+        "sk:bargaining",
+        null
+       ]
+      ],
+      "cost_dp": 7,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:night-sight",
+      "name": "night-sight",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 5,
+      "requires": [],
+      "cost_dp": 13,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "ab:ember-whisper",
+      "name": "Ember Whisper",
+      "branch": "Abilities",
+      "kind": "ability",
+      "tier": 1,
+      "requires": [],
+      "cost_dp": 5,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "ab:ember-whisper@2",
+      "name": "Ember Whisper 2",
+      "branch": "Abilities",
+      "kind": "ability",
+      "tier": 2,
+      "requires": [
+       [
+        "ab:ember-whisper",
+        null
+       ]
+      ],
+      "cost_dp": 9,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "ab:ghost-step",
+      "name": "ghost-step",
+      "branch": "Abilities",
+      "kind": "ability",
+      "tier": 4,
+      "requires": [],
+      "cost_dp": 0,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     }
+    ]
+   }
+  },
+  {
+   "fixture": "new",
+   "reqs": [
+    {
+     "node": "ab:ink-sight@2",
+     "status": [
+      [
+       "ab:ink-sight",
+       null,
+       true
+      ]
+     ],
+     "affordable": false
+    },
+    {
+     "node": "sp:palimpsest",
+     "status": [
+      [
+       "sk:observation",
+       5,
+       false
+      ],
+      [
+       "ab:ink-sight@2",
+       null,
+       false
+      ]
+     ],
+     "affordable": false
+    },
+    {
+     "node": "sk:lore",
+     "status": [
+      [
+       "attr:mind",
+       3,
+       true
+      ]
+     ],
+     "affordable": false
+    },
+    {
+     "node": "ab:cheap-trick",
+     "status": [],
+     "affordable": true
+    }
+   ],
+   "sheet": {
+    "items": [
+     {
+      "item": "silver letter-opener",
+      "kind": "weapon",
+      "slot": "main-hand",
+      "qty": 1,
+      "note": "sharper than it looks"
+     },
+     {
+      "item": "reading lens",
+      "kind": "tool",
+      "slot": "off-hand",
+      "qty": 1,
+      "note": "cracked at the rim"
+     },
+     {
+      "item": "greyweave coat",
+      "kind": "armor",
+      "slot": "body",
+      "qty": 1,
+      "note": "many pockets"
+     },
+     {
+      "item": "boarding axe",
+      "kind": "weapon",
+      "slot": "pack",
+      "qty": 1,
+      "note": "heavy, two hands"
+     },
+     {
+      "item": "wax candles",
+      "kind": "consumable",
+      "slot": "pack",
+      "qty": 6,
+      "note": ""
+     },
+     {
+      "item": "odd thing",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "kind and slot unknown"
+     }
+    ],
+    "resources": [
+     {
+      "name": "marks",
+      "amount": "30"
+     },
+     {
+      "name": "favours",
+      "amount": "1"
+     }
+    ],
+    "equipped": {
+     "main-hand": "silver letter-opener",
+     "off-hand": "reading lens",
+     "both-hands": "",
+     "body": "greyweave coat",
+     "armor": "",
+     "head": "",
+     "accessory": ""
+    },
+    "equipped_source": "character",
+    "mirror_ok": true,
+    "attributes": [
+     {
+      "name": "body",
+      "rating": 1,
+      "desc": "slight, tires quickly"
+     },
+     {
+      "name": "mind",
+      "rating": 4,
+      "desc": "catalogues everything"
+     }
+    ],
+    "skills": [
+     {
+      "name": "lore",
+      "rating": 3,
+      "desc": "old scripts and older lies"
+     },
+     {
+      "name": "observation",
+      "rating": 4,
+      "desc": ""
+     }
+    ],
+    "abilities": [
+     {
+      "name": "ink-sight",
+      "rating": 1,
+      "desc": "reads the last words written on any page"
+     }
+    ],
+    "dp": 6,
+    "costs": {
+     "skill": [
+      2,
+      2
+     ],
+     "attribute": [
+      6,
+      4
+     ],
+     "specialization": [
+      3,
+      3
+     ],
+     "ability_tiers": [
+      4,
+      8,
+      14,
+      22
+     ]
+    },
+    "tree_derived": false,
+    "tree": [
+     {
+      "node": "sk:lore",
+      "name": "Lore",
+      "branch": "Scholar",
+      "kind": "skill",
+      "tier": 3,
+      "requires": [
+       [
+        "attr:mind",
+        3
+       ]
+      ],
+      "cost_dp": 8,
+      "status": "owned",
+      "desc": "old scripts",
+      "since": "T0000"
+     },
+     {
+      "node": "ab:ink-sight",
+      "name": "Ink Sight",
+      "branch": "Inkcraft",
+      "kind": "ability",
+      "tier": 1,
+      "requires": [
+       [
+        "sk:lore",
+        3
+       ]
+      ],
+      "cost_dp": 4,
+      "status": "owned",
+      "desc": "reads last words",
+      "since": "T0000"
+     },
+     {
+      "node": "ab:ink-sight@2",
+      "name": "Ink Sight II",
+      "branch": "Inkcraft",
+      "kind": "ability",
+      "tier": 2,
+      "requires": [
+       [
+        "ab:ink-sight",
+        null
+       ]
+      ],
+      "cost_dp": 8,
+      "status": "available",
+      "desc": "reads the last page",
+      "since": "T0004"
+     },
+     {
+      "node": "sp:palimpsest",
+      "name": "Palimpsest",
+      "branch": "Inkcraft",
+      "kind": "specialization",
+      "tier": 1,
+      "requires": [
+       [
+        "sk:observation",
+        5
+       ],
+       [
+        "ab:ink-sight@2",
+        null
+       ]
+      ],
+      "cost_dp": 6,
+      "status": "locked",
+      "desc": "scraped-away text",
+      "since": "T0007"
+     },
+     {
+      "node": "ab:cheap-trick",
+      "name": "Cheap Trick",
+      "branch": "Inkcraft",
+      "kind": "ability",
+      "tier": 1,
+      "requires": [],
+      "cost_dp": 4,
+      "status": "available",
+      "desc": "",
+      "since": "T0008"
+     }
+    ]
+   }
+  },
+  {
+   "fixture": "crlf",
+   "sheet": {
+    "items": [
+     {
+      "item": "brass lantern",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "dented, smells of whale oil"
+     },
+     {
+      "item": "bent crowbar",
+      "kind": "misc",
+      "slot": "main-hand",
+      "qty": 1,
+      "note": "good for doors, bad for conversation"
+     },
+     {
+      "item": "tin of matches",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "damp at the edges"
+     }
+    ],
+    "resources": [
+     {
+      "name": "coin",
+      "amount": "12"
+     },
+     {
+      "name": "oil",
+      "amount": "2"
+     }
+    ],
+    "equipped": {
+     "main-hand": "bent crowbar",
+     "off-hand": "",
+     "both-hands": "",
+     "body": "",
+     "armor": "",
+     "head": "",
+     "accessory": ""
+    },
+    "equipped_source": "state",
+    "mirror_ok": true,
+    "attributes": [
+     {
+      "name": "body",
+      "rating": 2,
+      "desc": ""
+     },
+     {
+      "name": "mind",
+      "rating": 3,
+      "desc": ""
+     },
+     {
+      "name": "spirit",
+      "rating": 5,
+      "desc": ""
+     }
+    ],
+    "skills": [
+     {
+      "name": "tinkering",
+      "rating": 4,
+      "desc": ""
+     },
+     {
+      "name": "bargaining",
+      "rating": 1,
+      "desc": ""
+     },
+     {
+      "name": "night-sight",
+      "rating": 5,
+      "desc": ""
+     }
+    ],
+    "abilities": [
+     {
+      "name": "Ember Whisper",
+      "rating": 1,
+      "desc": ""
+     },
+     {
+      "name": "ghost-step",
+      "rating": 4,
+      "desc": ""
+     }
+    ],
+    "dp": 0,
+    "costs": {
+     "skill": [
+      2,
+      2
+     ],
+     "attribute": [
+      6,
+      4
+     ],
+     "specialization": [
+      3,
+      3
+     ],
+     "ability_tiers": [
+      4,
+      8,
+      14,
+      22
+     ]
+    },
+    "tree_derived": true,
+    "tree": [
+     {
+      "node": "attr:body",
+      "name": "body",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 2,
+      "requires": [],
+      "cost_dp": 14,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:body@3",
+      "name": "body 3",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 3,
+      "requires": [
+       [
+        "attr:body",
+        null
+       ]
+      ],
+      "cost_dp": 18,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:mind",
+      "name": "mind",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 3,
+      "requires": [],
+      "cost_dp": 18,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:mind@4",
+      "name": "mind 4",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 4,
+      "requires": [
+       [
+        "attr:mind",
+        null
+       ]
+      ],
+      "cost_dp": 22,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "attr:spirit",
+      "name": "spirit",
+      "branch": "Attributes",
+      "kind": "attribute",
+      "tier": 5,
+      "requires": [],
+      "cost_dp": 26,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:tinkering",
+      "name": "tinkering",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 4,
+      "requires": [],
+      "cost_dp": 10,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:tinkering@5",
+      "name": "tinkering 5",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 5,
+      "requires": [
+       [
+        "sk:tinkering",
+        null
+       ]
+      ],
+      "cost_dp": 12,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:bargaining",
+      "name": "bargaining",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 1,
+      "requires": [],
+      "cost_dp": 4,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:bargaining@2",
+      "name": "bargaining 2",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 2,
+      "requires": [
+       [
+        "sk:bargaining",
+        null
+       ]
+      ],
+      "cost_dp": 6,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:night-sight",
+      "name": "night-sight",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 5,
+      "requires": [],
+      "cost_dp": 12,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "ab:ember-whisper",
+      "name": "Ember Whisper",
+      "branch": "Abilities",
+      "kind": "ability",
+      "tier": 1,
+      "requires": [],
+      "cost_dp": 4,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "ab:ember-whisper@2",
+      "name": "Ember Whisper 2",
+      "branch": "Abilities",
+      "kind": "ability",
+      "tier": 2,
+      "requires": [
+       [
+        "ab:ember-whisper",
+        null
+       ]
+      ],
+      "cost_dp": 8,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "ab:ghost-step",
+      "name": "ghost-step",
+      "branch": "Abilities",
+      "kind": "ability",
+      "tier": 4,
+      "requires": [],
+      "cost_dp": 22,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     }
+    ]
+   }
+  },
+  {
+   "fixture": "nostate",
+   "sheet": {
+    "items": [
+     {
+      "item": "maul",
+      "kind": "weapon",
+      "slot": "both-hands",
+      "qty": 1,
+      "note": ""
+     },
+     {
+      "item": "buckler",
+      "kind": "shield",
+      "slot": "pack",
+      "qty": 1,
+      "note": ""
+     },
+     {
+      "item": "knife",
+      "kind": "weapon",
+      "slot": "pack",
+      "qty": 2,
+      "note": ""
+     }
+    ],
+    "resources": [],
+    "equipped": {
+     "main-hand": "",
+     "off-hand": "",
+     "both-hands": "maul",
+     "body": "",
+     "armor": "",
+     "head": "",
+     "accessory": ""
+    },
+    "equipped_source": "character",
+    "mirror_ok": true,
+    "attributes": [],
+    "skills": [
+     {
+      "name": "hauling",
+      "rating": 2,
+      "desc": ""
+     }
+    ],
+    "abilities": [],
+    "dp": 0,
+    "costs": {
+     "skill": [
+      2,
+      2
+     ],
+     "attribute": [
+      6,
+      4
+     ],
+     "specialization": [
+      3,
+      3
+     ],
+     "ability_tiers": [
+      4,
+      8,
+      14,
+      22
+     ]
+    },
+    "tree_derived": true,
+    "tree": [
+     {
+      "node": "sk:hauling",
+      "name": "hauling",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 2,
+      "requires": [],
+      "cost_dp": 6,
+      "status": "owned",
+      "desc": "",
+      "since": ""
+     },
+     {
+      "node": "sk:hauling@3",
+      "name": "hauling 3",
+      "branch": "Skills",
+      "kind": "skill",
+      "tier": 3,
+      "requires": [
+       [
+        "sk:hauling",
+        null
+       ]
+      ],
+      "cost_dp": 8,
+      "status": "available",
+      "desc": "",
+      "since": ""
+     }
+    ]
+   }
+  },
+  {
+   "fixture": "drift",
+   "sheet": {
+    "items": [
+     {
+      "item": "silver letter-opener",
+      "kind": "weapon",
+      "slot": "main-hand",
+      "qty": 1,
+      "note": "sharper than it looks"
+     },
+     {
+      "item": "reading lens",
+      "kind": "tool",
+      "slot": "off-hand",
+      "qty": 1,
+      "note": "cracked at the rim"
+     },
+     {
+      "item": "greyweave coat",
+      "kind": "armor",
+      "slot": "body",
+      "qty": 1,
+      "note": "many pockets"
+     },
+     {
+      "item": "boarding axe",
+      "kind": "weapon",
+      "slot": "pack",
+      "qty": 1,
+      "note": "heavy, two hands"
+     },
+     {
+      "item": "wax candles",
+      "kind": "consumable",
+      "slot": "pack",
+      "qty": 6,
+      "note": ""
+     },
+     {
+      "item": "odd thing",
+      "kind": "misc",
+      "slot": "pack",
+      "qty": 1,
+      "note": "kind and slot unknown"
+     }
+    ],
+    "resources": [
+     {
+      "name": "marks",
+      "amount": "30"
+     },
+     {
+      "name": "favours",
+      "amount": "1"
+     }
+    ],
+    "equipped": {
+     "main-hand": "silver letter-opener",
+     "off-hand": "reading lens",
+     "both-hands": "",
+     "body": "greyweave coat",
+     "armor": "",
+     "head": "",
+     "accessory": ""
+    },
+    "equipped_source": "character",
+    "mirror_ok": false,
+    "attributes": [
+     {
+      "name": "body",
+      "rating": 1,
+      "desc": "slight, tires quickly"
+     },
+     {
+      "name": "mind",
+      "rating": 4,
+      "desc": "catalogues everything"
+     }
+    ],
+    "skills": [
+     {
+      "name": "lore",
+      "rating": 3,
+      "desc": "old scripts and older lies"
+     },
+     {
+      "name": "observation",
+      "rating": 4,
+      "desc": ""
+     }
+    ],
+    "abilities": [
+     {
+      "name": "ink-sight",
+      "rating": 1,
+      "desc": "reads the last words written on any page"
+     }
+    ],
+    "dp": 6,
+    "costs": {
+     "skill": [
+      2,
+      2
+     ],
+     "attribute": [
+      6,
+      4
+     ],
+     "specialization": [
+      3,
+      3
+     ],
+     "ability_tiers": [
+      4,
+      8,
+      14,
+      22
+     ]
+    },
+    "tree_derived": false,
+    "tree": [
+     {
+      "node": "sk:lore",
+      "name": "Lore",
+      "branch": "Scholar",
+      "kind": "skill",
+      "tier": 3,
+      "requires": [
+       [
+        "attr:mind",
+        3
+       ]
+      ],
+      "cost_dp": 8,
+      "status": "owned",
+      "desc": "old scripts",
+      "since": "T0000"
+     },
+     {
+      "node": "ab:ink-sight",
+      "name": "Ink Sight",
+      "branch": "Inkcraft",
+      "kind": "ability",
+      "tier": 1,
+      "requires": [
+       [
+        "sk:lore",
+        3
+       ]
+      ],
+      "cost_dp": 4,
+      "status": "owned",
+      "desc": "reads last words",
+      "since": "T0000"
+     },
+     {
+      "node": "ab:ink-sight@2",
+      "name": "Ink Sight II",
+      "branch": "Inkcraft",
+      "kind": "ability",
+      "tier": 2,
+      "requires": [
+       [
+        "ab:ink-sight",
+        null
+       ]
+      ],
+      "cost_dp": 8,
+      "status": "available",
+      "desc": "reads the last page",
+      "since": "T0004"
+     },
+     {
+      "node": "sp:palimpsest",
+      "name": "Palimpsest",
+      "branch": "Inkcraft",
+      "kind": "specialization",
+      "tier": 1,
+      "requires": [
+       [
+        "sk:observation",
+        5
+       ],
+       [
+        "ab:ink-sight@2",
+        null
+       ]
+      ],
+      "cost_dp": 6,
+      "status": "locked",
+      "desc": "scraped-away text",
+      "since": "T0007"
+     },
+     {
+      "node": "ab:cheap-trick",
+      "name": "Cheap Trick",
+      "branch": "Inkcraft",
+      "kind": "ability",
+      "tier": 1,
+      "requires": [],
+      "cost_dp": 4,
+      "status": "available",
+      "desc": "",
+      "since": "T0008"
+     }
+    ]
+   }
+  }
+ ],
+ "equip": [
+  {
+   "fixture": "old",
+   "item": "Brass Lantern",
+   "slot": "main-hand",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — main-hand: empty -> brass lantern]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Wren Hollis, the Lamp-Tender\n\n[lb-0a0001]\n## Header\n| field | value |\n|---|---|\n| LOCKED | false |\n\n[lb-0a0002]\n## Attributes  (0-5 scale)\n| attribute | rating |\n|---|---|\n| body | 2 |\n| mind | 3 |\n| spirit | 5 |\n\n[lb-0a0003]\n## Skills  (0-5 scale)\n| skill | rating |\n|---|---|\n| tinkering | 4 |\n| bargaining | 1 |\n| night-sight | 5 |\n\n[lb-0a0004]\n## Abilities (powers)  (ranks apply ONLY to listed powers)\n| ability | rank |\n|---|---|\n| Ember Whisper | 1 |\n| ghost-step | 4 |\n\n[lb-0a0005]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| brass lantern | misc | main-hand | 1 | dented, smells of whale oil |\n| bent crowbar | misc | pack | 1 | good for doors, bad for conversation |\n| tin of matches | misc | pack | 1 | damp at the edges |\n\n| resource | amount |\n|---|---|\n| coin | 12 |\n| oil | 2 |\n\n[lb-0a0006]\n## Progression\n| field | value |\n|---|---|\n| dp | 9 |\n| observed_growth | 0 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| campaign_id | lamp-test |\n| last_turn | T0003 |\n| dp | 3 |\n| resources | coin=12, oil=2 |\n| equipped | main-hand=brass lantern; off-hand=; body=; armor=; head=; accessory= |\n| tracks | stress=1 |\n| last_event | \"Wren lights the lamp.\"\n| integrity | ok |\n"
+    }
+   }
+  },
+  {
+   "fixture": "old",
+   "item": "lute",
+   "slot": "main-hand",
+   "want": {
+    "ok": false,
+    "error": "no such item: lute"
+   }
+  },
+  {
+   "fixture": "old",
+   "item": "brass lantern",
+   "slot": "pocket",
+   "want": {
+    "ok": false,
+    "error": "unknown slot: pocket"
+   }
+  },
+  {
+   "fixture": "old",
+   "item": "brass lantern",
+   "slot": "pack",
+   "want": {
+    "ok": false,
+    "error": "already in pack: brass lantern"
+   }
+  },
+  {
+   "fixture": "new",
+   "item": "boarding axe",
+   "slot": "main-hand",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — main-hand: silver letter-opener -> boarding axe]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | pack | 1 | sharper than it looks |\n| reading lens | tool | off-hand | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | main-hand | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=boarding axe; off-hand=reading lens; body=greyweave coat; armor=; head=; accessory= |\n| integrity | ok |\n"
+    }
+   }
+  },
+  {
+   "fixture": "new",
+   "item": "boarding axe",
+   "slot": "both-hands",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — main-hand: silver letter-opener -> empty; off-hand: reading lens -> empty; both-hands: empty -> boarding axe]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | pack | 1 | sharper than it looks |\n| reading lens | tool | pack | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | both-hands | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=; off-hand=; both-hands=boarding axe; body=greyweave coat; armor=; head=; accessory= |\n| integrity | ok |\n"
+    }
+   }
+  },
+  {
+   "fixture": "new",
+   "item": "silver letter-opener",
+   "slot": "pack",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — main-hand: silver letter-opener -> empty]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | pack | 1 | sharper than it looks |\n| reading lens | tool | off-hand | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | pack | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=; off-hand=reading lens; body=greyweave coat; armor=; head=; accessory= |\n| integrity | ok |\n"
+    }
+   }
+  },
+  {
+   "fixture": "new",
+   "item": "silver letter-opener",
+   "slot": "off-hand",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — main-hand: silver letter-opener -> empty; off-hand: reading lens -> silver letter-opener]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | off-hand | 1 | sharper than it looks |\n| reading lens | tool | pack | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | pack | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=; off-hand=silver letter-opener; body=greyweave coat; armor=; head=; accessory= |\n| integrity | ok |\n"
+    }
+   }
+  },
+  {
+   "fixture": "new",
+   "item": "wax candles",
+   "slot": "accessory",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — accessory: empty -> wax candles]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | main-hand | 1 | sharper than it looks |\n| reading lens | tool | off-hand | 1 | cracked at the rim |\n| greyweave coat | armor | body | 1 | many pockets |\n| boarding axe | weapon | pack | 1 | heavy, two hands |\n| wax candles | consumable | accessory | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=silver letter-opener; off-hand=reading lens; body=greyweave coat; armor=; head=; accessory=wax candles |\n| integrity | ok |\n"
+    }
+   }
+  },
+  {
+   "fixture": "crlf",
+   "item": "tin of matches",
+   "slot": "main-hand",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — main-hand: bent crowbar -> tin of matches]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Wren Hollis, the Lamp-Tender\r\n\r\n[lb-0a0001]\r\n## Header\r\n| field | value |\r\n|---|---|\r\n| LOCKED | false |\r\n\r\n[lb-0a0002]\r\n## Attributes  (0-5 scale)\r\n| attribute | rating |\r\n|---|---|\r\n| body | 2 |\r\n| mind | 3 |\r\n| spirit | 5 |\r\n\r\n[lb-0a0003]\r\n## Skills  (0-5 scale)\r\n| skill | rating |\r\n|---|---|\r\n| tinkering | 4 |\r\n| bargaining | 1 |\r\n| night-sight | 5 |\r\n\r\n[lb-0a0004]\r\n## Abilities (powers)  (ranks apply ONLY to listed powers)\r\n| ability | rank |\r\n|---|---|\r\n| Ember Whisper | 1 |\r\n| ghost-step | 4 |\r\n\r\n[lb-0a0005]\r\n## Equipment / resources\r\n| item | kind | slot | qty | note |\r\n|---|---|---|---|---|\r\n| brass lantern | misc | pack | 1 | dented, smells of whale oil |\r\n| bent crowbar | misc | pack | 1 | good for doors, bad for conversation |\r\n| tin of matches | misc | main-hand | 1 | damp at the edges |\r\n\r\n| resource | amount |\r\n|---|---|\r\n| coin | 12 |\r\n| oil | 2 |\r\n\r\n[lb-0a0006]\r\n## Progression\r\n| field | value |\r\n|---|---|\r\n| dp | 9 |\r\n| observed_growth | 0 |\r\n",
+     "STATE.md": "# STATE\r\n\r\n| field | value |\r\n|---|---|\r\n| dp | 0 |\r\n| equipped | main-hand=tin of matches; off-hand=; body=; armor=; head=; accessory= |\r\n"
+    }
+   }
+  },
+  {
+   "fixture": "nostate",
+   "item": "buckler",
+   "slot": "off-hand",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — off-hand: empty -> buckler; both-hands: maul -> empty]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER\n\n## Skills\n| skill | rating |\n|---|---|\n| hauling | 2 |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| maul | weapon | pack | 1 | |\n| buckler | shield | off-hand | 1 | |\n| knife | weapon | pack | 2 | |\n"
+    }
+   }
+  },
+  {
+   "fixture": "nostate",
+   "item": "knife",
+   "slot": "head",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — head: empty -> knife]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER\n\n## Skills\n| skill | rating |\n|---|---|\n| hauling | 2 |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| maul | weapon | both-hands | 1 | |\n| buckler | shield | pack | 1 | |\n| knife | weapon | head | 2 | |\n"
+    }
+   }
+  },
+  {
+   "fixture": "new",
+   "item": "greyweave coat",
+   "slot": "armor",
+   "want": {
+    "ok": true,
+    "line": "[app: equipment changed outside the story — body: greyweave coat -> empty; armor: empty -> greyweave coat]",
+    "files": {
+     "CHARACTER.md": "# CHARACTER — Ilse Marrow, the Quiet Archivist\n\n[lb-0b0001]\n## Attributes\n| attribute | rating | desc |\n|---|---|---|\n| body | 1 | slight, tires quickly |\n| mind | 4 | catalogues everything |\n\n[lb-0b0002]\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| lore | 3 | old scripts and older lies |\n| observation | 4 |\n\n[lb-0b0003]\n## Abilities\n| ability | rank | desc |\n|---|---|---|\n| ink-sight | 1 | reads the last words written on any page |\n\n[lb-0b0004]\n## Equipment / resources\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| silver letter-opener | weapon | main-hand | 1 | sharper than it looks |\n| reading lens | tool | off-hand | 1 | cracked at the rim |\n| greyweave coat | armor | armor | 1 | many pockets |\n| boarding axe | weapon | pack | 1 | heavy, two hands |\n| wax candles | consumable | Pack | 6 | |\n| odd thing | gizmo | belt | x | kind and slot unknown |\n\n| resource | amount |\n|---|---|\n| marks | 30 |\n\n[lb-0b0005]\n## Progression\n| field | value |\n|---|---|\n| dp | 2 |\n\n[lb-0b0006]\n## Skill tree\n| node | name | branch | kind | tier | requires | cost_dp | status | desc | since |\n|---|---|---|---|---|---|---|---|---|---|\n| sk:lore | Lore | Scholar | skill | 3 | attr:mind>=3 | 8 | owned | old scripts | T0000 |\n| ab:ink-sight | Ink Sight | Inkcraft | ability | 1 | sk:lore>=3 | 4 | owned | reads last words | T0000 |\n| ab:ink-sight@2 | Ink Sight II | Inkcraft | ability | 2 | ab:ink-sight | 8 | available | reads the last page | T0004 |\n| sp:palimpsest | Palimpsest | Inkcraft | specialization | 1 | sk:observation>=5, ab:ink-sight@2 | 6 | locked | scraped-away text | T0007 |\n| ab:cheap-trick | Cheap Trick | Inkcraft | ability | 1 | - | 4 | AVAILABLE | | T0008 |\n",
+     "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| last_turn | T0009 |\n| dp | 6 |\n| resources | marks=30, favours=1 |\n| equipped | main-hand=silver letter-opener; off-hand=reading lens; body=; armor=greyweave coat; head=; accessory= |\n| integrity | ok |\n"
+    }
+   }
+  }
+ ]
+}

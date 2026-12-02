@@ -1,0 +1,23 @@
+{
+  "_doc": "Consequence dial (docs/features/consequence-dial.md). Read by python difficulty.py and rust difficulty.rs (include_str!). target = added to every unopposed check's target T; enemy = added to an opposed check's opp_capability; harm = scale on harm / losses (applied by code where code applies harm, else stated to the AI); warn_turns = least turns of warning before a steep challenge. Rewards are never scaled.",
+  "default": "fair",
+  "levels": {
+    "gentle": {"label": "Gentle", "blurb": "forgiving: lighter harm, weaker foes, early warnings",
+               "target": -1, "enemy": -1, "harm": 0.5, "warn_turns": 3,
+               "risk": "@prompt:difficulty/gentle-risk"},
+    "fair":   {"label": "Fair", "blurb": "the standard game: real risk, fair play",
+               "target": 0, "enemy": 0, "harm": 1.0, "warn_turns": 2,
+               "risk": "@prompt:difficulty/fair-risk"},
+    "brutal": {"label": "Brutal", "blurb": "harsh: heavy harm, stronger foes, little slack",
+               "target": 1, "enemy": 1, "harm": 1.5, "warn_turns": 1,
+               "risk": "@prompt:difficulty/brutal-risk"}
+  },
+  "prompt": [
+    "@prompt:difficulty/prompt-0",
+    "@prompt:difficulty/prompt-1",
+    "@prompt:difficulty/prompt-2",
+    "@prompt:difficulty/prompt-3",
+    "@prompt:difficulty/prompt-4"
+  ],
+  "brief": "@prompt:difficulty/brief"
+}

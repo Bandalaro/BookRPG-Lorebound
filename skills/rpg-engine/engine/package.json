@@ -1,0 +1,19 @@
+{
+  "name": "rpg-engine-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic Node layer for the RPG-Engine skill (validator, and later Bookkeeper/resolution/recall/clocks). Pure stdlib, no dependencies. The .md files remain the source of truth; this layer only computes/checks/projects over them. Dev/OOC only — never shown to a player (CODE-01).",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "rpg": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node test/selftest.mjs && node test/lite.mjs",
+    "selftest": "node test/selftest.mjs",
+    "replay": "node test/replay.mjs",
+    "lite": "node test/lite.mjs"
+  }
+}

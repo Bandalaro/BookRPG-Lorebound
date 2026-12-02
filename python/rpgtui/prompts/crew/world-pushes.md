@@ -1,0 +1,1 @@
+- pushes: 2-3 forward pushes the NEXT turn could use, each one concrete (a front ticks, a thread advances, an NPC acts on their own goal, a scheduled event lands). The player's next move decides which, if any, fits.

@@ -1,0 +1,27 @@
+BEFORE YOU PLAY - checked 2026-11-27 (host terms change often; we re-check before every release)
+
+BookRPG narrates with an AI model. Unless you use a local model (Ollama), your story text is sent to
+the company that runs that model, and their terms apply.
+
+PRIVACY AND TRAINING - how to opt out, per host
+- Claude Code: turn off model training in your Claude account's privacy settings. Chats you give
+  feedback on, or that are flagged for safety review, can still be used.
+- Codex (ChatGPT account): ChatGPT Settings > Data Controls > turn off "Improve the model for everyone".
+  A thumbs up/down on a reply makes that conversation usable for training again.
+- OpenCode: on the free Zen models, some models keep and train on what you send. There is no account
+  switch: the opt-out is picking a model whose data note says no training / zero retention.
+- Antigravity CLI: Google uses your prompts to improve its products and human reviewers may read them.
+  Turn off "Enable Telemetry" in /config. To delete data, e-mail antigravity-support@google.com.
+- Local model (Ollama): nothing leaves your PC.
+
+RULES
+- The "mature-18" content rating is for adults only. Sexual content always fades to black, at every
+  rating.
+- The host's own rules come first. If a host's terms or filters forbid something, they override
+  BookRPG's settings.
+- One account per person. Use the host's official app with your own login. Never make extra accounts
+  to stretch a free quota.
+- On free tiers, set "crew small" in the game: it uses far fewer model calls per turn, so your quota
+  lasts longer.
+
+Your saves are plain .md files in your games folder, so a campaign can move to another host or app.

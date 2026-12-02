@@ -1,0 +1,1 @@
+- A steep challenge is always signposted first (a warning the hero can perceive) with at least {warn_turns} turn(s) of fair time to prepare, flee or seek help.

@@ -1,0 +1,176 @@
+{
+  "_doc": "App-driven turns (docs/features/app-driven-turns.md). Shared by python engine.py/memory.py and rust engine.rs/memory.rs (include_str!). wrapper replaces the classic SPEED + tools paragraphs and documents the @@SAVE block (no save/write tools in app mode); setup follows it in the setup-phase prompt only (live Qwen printed CAMPAIGN.md as prose and saved nothing); nudge = the app-mode commit nudge; setup_nudge = the one for a setup turn that saved nothing (campaign known or not); files.order picks the save files attached to each play turn (rule text: resume P8 reads STATE.md + reloads NPCS.md of everyone in STATE.present; Stage 1 reads GM_SECRET arc objective + THREADS.md; recall window = THREADS.md + CHRONICLE.md always, present NPC cards, last ~8 active TURNS/). STATE.md is always attached; every other entry is skipped whole when it would pass cap chars. TURNS@n = the n newest top-level TURNS/*.md (by the digits in the name; ones already attached are not repeated); NPCS@present = the '## npc:' cards (NPCS.md, NPCS_*.md, NPCS/*.md) of the cast in STATE present. Speed pass (2026-11-20): tools = read_file + list_dir only (no topic: inline.<phase> = the rule files the phase's [topic `x`] pointers name, their sections not already in the phase are added to the system prompt and the pointers are cut; inline.skip = pointed-at files a turn does not need: the companion skills, acceptance tests, and in setup the app-done recall + save roles); attached = the read_file reply for a file FILES already holds whole (no read count, no strike); remind = the last line of every app-mode player message.",
+  "wrapper": "@prompt:app/wrapper",
+  "setup": "@prompt:app/setup",
+  "setup_nudge": "@prompt:app/setup-nudge",
+  "nudge": "@prompt:app/nudge",
+  "tools": [
+    "read_file",
+    "list_dir"
+  ],
+  "rules_open": "@prompt:app/rules-open",
+  "rules_close": "@prompt:app/rules-close",
+  "files": {
+    "cap": 16000,
+    "head": "@prompt:app/files-head",
+    "order": [
+      "STATE.md",
+      "TURNS@1",
+      "NPCS@present",
+      "THREADS.md",
+      "GM_SECRET.md",
+      "CAMPAIGN.md",
+      "CHARACTER.md",
+      "CHRONICLE.md",
+      "TURNS@8"
+    ]
+  },
+  "settings_label": "Turn engine",
+  "settings": [
+    [
+      "app",
+      "App-driven (fast, any model)"
+    ],
+    [
+      "tools",
+      "Classic tools (strong tool-callers)"
+    ],
+    [
+      "pipeline",
+      "Pipeline (plan, narrate, save in background)"
+    ],
+    [
+      "crew",
+      "Agent crew (default: director + NPC agents + scene writer)"
+    ]
+  ],
+  "crew_label": "Agent crew size  (crew mode: more agents = deeper NPCs, more calls)",
+  "crew_sizes": [
+    [
+      "full",
+      "Full: one agent per NPC in the scene (full immersion)"
+    ],
+    [
+      "medium",
+      "Medium: one agent for the whole cast"
+    ],
+    [
+      "small",
+      "Small: director + scene writer only"
+    ]
+  ],
+  "quit_wait": "Saving the turn: quitting as soon as it is done.",
+  "excerpt": "@prompt:app/excerpt",
+  "cut": "@prompt:app/cut",
+  "retry": "@prompt:app/retry",
+  "save_errors": "⚠ Part of this turn's save failed: {errors}",
+  "cancelled": "*(Turn cancelled: nothing was saved. Your move is back in the box.)*",
+  "no_scene": "⚠ The scene came back empty or was withheld: this turn was not saved.",
+  "rng_reset": "⚠ STATE rng_cursor {cursor} is out of range: the dice stream restarts at 0.",
+  "attached": "@prompt:app/attached",
+  "remind": "@prompt:app/remind",
+  "inline": {
+    "setup": [
+      "resolution",
+      "integrity",
+      "world-and-characters"
+    ],
+    "play": [
+      "world-and-characters",
+      "commands",
+      "state-files",
+      "integrity"
+    ],
+    "skip": [
+      "recall-rag",
+      "async-save",
+      "acceptance-tests",
+      "rpg-audit/SKILL",
+      "rpg-sync/SKILL",
+      "rpg-patchwork/SKILL"
+    ]
+  },
+  "scene_files": {
+    "cap": 14000,
+    "head": "@prompt:app/scene-files-head",
+    "order": [
+      "STATE.md",
+      "TURNS@1",
+      "NPCS@present",
+      "CHARACTER.md",
+      "CAMPAIGN.md"
+    ],
+    "_doc": "agent-crew.md: the Scene Writer's files. No GM_SECRET (the one call the player sees never holds a secret), no chronicle / threads / old turns (the Director already planned with them)."
+  },
+  "pack_files": {
+    "cap": 48000,
+    "head": "@prompt:app/files-head",
+    "order": [
+      "PACK.md",
+      "CAMPAIGN.md",
+      "FORMER_HERO.md",
+      "STATE.md",
+      "NPCS.md",
+      "WORLD.md",
+      "GAZETTEER.md",
+      "FACTIONS.md",
+      "GM_SECRET.md",
+      "KNOWLEDGE.md",
+      "RELATIONSHIPS.md",
+      "THREADS.md"
+    ],
+    "_doc": "test 1b: a world-pack start brief carries the unpacked folder's files (one setup round instead of ~15 one-file read_file rounds, each re-sending the whole context)."
+  },
+  "phase2": {
+    "_doc": "docs/features/phase2-app-mode.md: the single-GM app mode under the Phase 2 code clock. time_ask goes into every play turn's MEMORY block (after CODE FACTS): the GM reports the turn's time + practice as STATE @@ROW rows, which the app takes OUT of the block (never saved) and feeds to the commit (clock advance, needs tick, practice log). rolls = the hero-check shift code computes from the save (needs -> situation, plan-free) for the GM's own dice; play_head heads the situation lines to play out. time_rows = the rows taken out; clock_rows = the rows the GM may not write (the clock writes them).",
+    "time_rows": ["minutes", "action_kind", "practice"],
+    "clock_rows": ["world_date", "absolute_day"],
+    "time_ask": "@prompt:app/phase2-time-ask",
+    "rolls": "@prompt:app/phase2-rolls",
+    "play_head": "@prompt:app/phase2-play-head"
+  },
+  "phase3": {
+    "_doc": "docs/features/phase3-wave1-integration.md: quests / loot / class / titles / reputation / merchants / party wired into every turn mode. ops + loot + title + class (while there is no class) + reaction + party = the request menu every play turn's AI gets (crew: scene memory; pipeline: BOOKKEEP memory; app: MEMORY block); app / pipeline put the requests in a trailing @@CHANGES list of the save block. bonus = the Scene Writer line for loot.check_bonus; refused = a Phase 3 refusal in the next CODE FACTS; merchant / json_only = the merchant fill ask; haggle = the voice instruction after /haggle (next CODE FACTS). shops: /identify /repair /upgrade cost the cheapest tier of the first service here x mult (x the new level for /upgrade). giver_every: the quest giver asks on turns divisible by it while no quest is open.",
+    "ops": "@prompt:app/phase3-ops",
+    "loot": "@prompt:loot/propose-loot",
+    "title": "@prompt:loot/propose-title",
+    "class": "@prompt:loot/propose-class",
+    "reaction": "@prompt:trade/reaction",
+    "party": "@prompt:party/ops",
+    "merchant": "@prompt:trade/merchant",
+    "haggle": "@prompt:trade/haggle",
+    "bonus": "@prompt:app/phase3-bonus",
+    "refused": "@prompt:app/phase3-refused",
+    "json_only": "@prompt:app/phase3-json-only",
+    "wave2": "@prompt:app/phase3-wave2",
+    "giver_every": 5,
+    "board_fact": "- Board game open: {game} vs {npc}; to move: {turn}; last move {last}; stake {stake}. The board is code's: narrate only the moves code reports.",
+    "shops": {
+      "/identify": {"services": ["temple", "school", "market"], "mult": 1},
+      "/repair": {"services": ["smith"], "mult": 1},
+      "/upgrade": {"services": ["smith"], "mult": 2}
+    },
+    "no_shop": "no {services} here to {what} it",
+    "no_ware": "no merchant here sells '{ware}' (merchants and their wares: CODE FACTS / the GM)",
+    "paid": " Paid {price} {coin}.",
+    "no_home": "no home of the hero's here (rent or buy one first: /rent, /buyhome)",
+    "home_wish": "The player wants to {tenure} this: {what}. Fit the property to that wish and to this place."
+  },
+  "scene_length_label": "Scene length  (crew and pipeline narration)",
+  "json_model_label": "JSON roles model  (Director, NPC agents, idle wave on API providers; blank = the same model)",
+  "json_model_hint": "blank = the same model",
+  "scene_lengths": [
+    [
+      "standard",
+      "Standard (the rules' full scenes)"
+    ],
+    [
+      "short",
+      "Short (quicker turns)"
+    ],
+    [
+      "long",
+      "Long (rich, slow)"
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+=== FILES (the save as it is now: the CURRENT, COMPLETE text of each file below, already read for you: use it, never read_file it again; an EXCERPT holds only the cards it names. GM_SECRET is never shown to the player) ===

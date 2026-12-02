@@ -1,0 +1,236 @@
+{
+ "_doc": "Phase 1d parity vectors (knows.py check / knows.rs test). Edit files/args, then `python -m rpgtui.knows --write` and review the diff of expect.",
+ "files": {
+  "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Rhen Iseya (this world) / Darius Kade (Earth, private) |\n",
+  "NPCS.md": "# NPCS\n## npc:bo-renn [T0001]\n| name | Bo Renn |\n| voice | dry |\n\n## npc:auntie-bel  [T0000]\nidentity: Belinda Oh, 63, landlady\nlook: silver bob\n",
+  "NPCS/ann.md": "# Ann\nname: Ann Vey\nlook: red coat\n",
+  "KNOWLEDGE.md": "# KNOWLEDGE\n# status: confirmed | known | suspected | rumor | false\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| npc:bo-renn | known | the mill floods every spring | firsthand | actor-known | T0001 |\n| npc:bo-renn | suspected | Rhen hides a locker key | saw him at the station | actor-known | T0003 |\n| npc:bo-renn | known | SECRET-VAULT the vault is under the mill | gm | gm-secret | T0002 |\n| npc:bo-renn | superseded | Ann left town | gossip | actor-known | T0002 |\n| npc:bo-renn | false | Bel is a retired nurse | gossip | actor-known | T0004 |\n| npc:bo-renn | known | UNCLASSED-ROW the miller owes money | ledger | mystery | T0004 |\n| npc:ann | confirmed | Bo stole flour from the mill | firsthand | actor-known | T0002 |\n| @protagonist | known | the mill floods each spring and every spring | Bel | character-known | T0001 |\n| @protagonist | known | Bo Renn keeps a ledger of debts in the mill loft | saw it | character-known | T0005 |\n| @protagonist | known | the 4th floor clinic belongs to Marrow | badge | character-known | T0006 |\n| @protagonist | suspected | Groer works for Marrow | hunch | character-known | T0006 |\n| npc:auntie-bel | confirmed | the boy is Lantern Subject 9 | firsthand | actor-known | T0000 |\n| npc:auntie-bel | known | HERO-SECRET the boy has a bounty | gm | gm-secret | T0000 |\n\n## Notes\n| note | turn |\n|---|---|\n| keep rows short | T0000 |\n\n| npc:bo-renn | rumor | the river guard takes bribes | tavern | actor-known | T0006 |\n| world | known | the bridge closed after the storm | notice | player-visible | T0006 |\n",
+  "JOURNAL.md": "# JOURNAL\n| turn | world_date | salience | class | deed / memory |\n|---|---|---|---|---|\n| T0001 | day 1 | 0.6 | player-visible | Rhen met Bo Renn at the mill gate. |\n| T0002 | day 1 | 0.6 | gm-secret | JOURNAL-SECRET Bo buried the vault key. |\n| T0003 | day 2 | 0.5 | player-visible | Bel cooked soup; Rhen ate it. |\n- [T0004] day 2 — Ann Vey and Bo argued over flour.\n- [T0005] day 3 — Rhen went to the station alone.\n",
+  "RELATIONSHIPS.md": "# RELATIONSHIPS\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| npc:bo-renn | @protagonist | 0.1 | | T0001 |\n| npc:ann | npc:bo-renn | -0.4 | | T0004 |\n| npc:bo-renn | @protagonist | 0.1 | | T0003 |\n| npc:bo-renn | @protagonist | 0.3 | 0.2 | T0005 |\n| npc:bo-renn | npc:ann | -0.2 | | T0004 |\n"
+ },
+ "knows_args": [
+  "bo",
+  "Bo Renn",
+  "npc:auntie-bel",
+  "bel",
+  "belinda oh",
+  "ann",
+  "nobody",
+  "",
+  "r"
+ ],
+ "consolidate_ids": [
+  "npc:bo-renn",
+  "npc:auntie-bel",
+  "npc:ann"
+ ],
+ "parse_in": [
+  "```text\n# Bo's diary\nTurn 1. I met the boy at the gate and did not like his eyes.\n\n\n\nTurn 3. Rain.\n@@CHANGES []\n```",
+  "too short",
+  ""
+ ],
+ "never_in_output": [
+  "SECRET-VAULT",
+  "HERO-SECRET",
+  "JOURNAL-SECRET",
+  "UNCLASSED-ROW",
+  "Darius"
+ ],
+ "private_of_other": {
+  "npc:bo-renn": [
+   "Bo stole flour"
+  ]
+ },
+ "expect": {
+  "knows": {
+   "bo": "What Bo Renn knows (npc:bo-renn)\nKnows (2):\n- T0004 · Bel is a retired nurse\n- T0001 · the mill floods every spring\nSuspects (2):\n- T0006 · the river guard takes bribes\n- T0003 · Rhen hides a locker key\nNever saw — things you know that Bo Renn has no record of:\n- T0005 · Bo Renn keeps a ledger of debts in the mill loft\n- T0006 · the 4th floor clinic belongs to Marrow\n- T0006 · the bridge closed after the storm",
+   "Bo Renn": "What Bo Renn knows (npc:bo-renn)\nKnows (2):\n- T0004 · Bel is a retired nurse\n- T0001 · the mill floods every spring\nSuspects (2):\n- T0006 · the river guard takes bribes\n- T0003 · Rhen hides a locker key\nNever saw — things you know that Bo Renn has no record of:\n- T0005 · Bo Renn keeps a ledger of debts in the mill loft\n- T0006 · the 4th floor clinic belongs to Marrow\n- T0006 · the bridge closed after the storm",
+   "npc:auntie-bel": "What Auntie Bel knows (npc:auntie-bel)\nKnows (1):\n- T0000 · the boy is Lantern Subject 9\nSuspects (0):\n- (nothing recorded)\nNever saw — things you know that Auntie Bel has no record of:\n- T0006 · the 4th floor clinic belongs to Marrow\n- T0006 · the bridge closed after the storm\n- T0005 · Bo Renn keeps a ledger of debts in the mill loft\n- T0001 · the mill floods each spring and every spring",
+   "bel": "What Auntie Bel knows (npc:auntie-bel)\nKnows (1):\n- T0000 · the boy is Lantern Subject 9\nSuspects (0):\n- (nothing recorded)\nNever saw — things you know that Auntie Bel has no record of:\n- T0006 · the 4th floor clinic belongs to Marrow\n- T0006 · the bridge closed after the storm\n- T0005 · Bo Renn keeps a ledger of debts in the mill loft\n- T0001 · the mill floods each spring and every spring",
+   "belinda oh": "What Auntie Bel knows (npc:auntie-bel)\nKnows (1):\n- T0000 · the boy is Lantern Subject 9\nSuspects (0):\n- (nothing recorded)\nNever saw — things you know that Auntie Bel has no record of:\n- T0006 · the 4th floor clinic belongs to Marrow\n- T0006 · the bridge closed after the storm\n- T0005 · Bo Renn keeps a ledger of debts in the mill loft\n- T0001 · the mill floods each spring and every spring",
+   "ann": "What Ann Vey knows (npc:ann)\nKnows (1):\n- T0002 · Bo stole flour from the mill\nSuspects (0):\n- (nothing recorded)\nNever saw — things you know that Ann Vey has no record of:\n- T0006 · the 4th floor clinic belongs to Marrow\n- T0006 · the bridge closed after the storm\n- T0005 · Bo Renn keeps a ledger of debts in the mill loft\n- T0001 · the mill floods each spring and every spring",
+   "nobody": "No one called \"nobody\" in this save.",
+   "": "Usage: /knows <npc name>",
+   "r": "No one called \"r\" in this save."
+  },
+  "consolidate": {
+   "npc:bo-renn": {
+    "id": "npc:bo-renn",
+    "name": "Bo Renn",
+    "hero": "Rhen Iseya",
+    "entries": [
+     {
+      "turn": 1,
+      "kind": "did",
+      "text": "Rhen met Bo Renn at the mill gate."
+     },
+     {
+      "turn": 1,
+      "kind": "learned",
+      "text": "the mill floods every spring"
+     },
+     {
+      "turn": 1,
+      "kind": "felt",
+      "text": "toward Rhen Iseya: trust 0.1"
+     },
+     {
+      "turn": 3,
+      "kind": "suspected",
+      "text": "Rhen hides a locker key"
+     },
+     {
+      "turn": 4,
+      "kind": "learned",
+      "text": "Bel is a retired nurse"
+     },
+     {
+      "turn": 4,
+      "kind": "felt",
+      "text": "toward Ann Vey: trust -0.2"
+     },
+     {
+      "turn": 5,
+      "kind": "felt",
+      "text": "toward Rhen Iseya: trust 0.1 → 0.3, affection 0.2"
+     },
+     {
+      "turn": 6,
+      "kind": "suspected",
+      "text": "the river guard takes bribes"
+     }
+    ]
+   },
+   "npc:auntie-bel": {
+    "id": "npc:auntie-bel",
+    "name": "Auntie Bel",
+    "hero": "Rhen Iseya",
+    "entries": [
+     {
+      "turn": 0,
+      "kind": "learned",
+      "text": "the boy is Lantern Subject 9"
+     },
+     {
+      "turn": 3,
+      "kind": "did",
+      "text": "Bel cooked soup."
+     }
+    ]
+   },
+   "npc:ann": {
+    "id": "npc:ann",
+    "name": "Ann Vey",
+    "hero": "Rhen Iseya",
+    "entries": [
+     {
+      "turn": 2,
+      "kind": "learned",
+      "text": "Bo stole flour from the mill"
+     },
+     {
+      "turn": 4,
+      "kind": "did",
+      "text": "Ann Vey and Bo argued over flour."
+     },
+     {
+      "turn": 4,
+      "kind": "felt",
+      "text": "toward Bo Renn: trust -0.4"
+     }
+    ]
+   }
+  },
+  "majors": [
+   "npc:bo-renn",
+   "npc:ann"
+  ],
+  "fallback": {
+   "npc:bo-renn": "Turn 1. Rhen met Bo Renn at the mill gate. I learned that the mill floods every spring. My feelings toward Rhen Iseya: trust 0.1.\n\nTurn 3. I suspect that Rhen hides a locker key.\n\nTurn 4. I learned that Bel is a retired nurse. My feelings toward Ann Vey: trust -0.2.\n\nTurn 5. My feelings toward Rhen Iseya: trust 0.1 → 0.3, affection 0.2.\n\nTurn 6. I suspect that the river guard takes bribes.",
+   "npc:auntie-bel": "Turn 0. I learned that the boy is Lantern Subject 9.\n\nTurn 3. Bel cooked soup.",
+   "npc:ann": "Turn 2. I learned that Bo stole flour from the mill.\n\nTurn 4. Ann Vey and Bo argued over flour. My feelings toward Bo Renn: trust -0.4."
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Bo Renn, a character in an ongoing story. Write your private diary in the first person, in your own voice, dated by turn (start each entry with \"Turn N.\"). Use ONLY the facts in the RECORD you are given: it is everything you know. Never add events, names, places, secrets or outcomes that are not in the RECORD, never explain things you only suspect as if they were true, and never mention game terms (turns as mechanics, stats, numbers on feelings, classes, ids). Correct the record's clumsy wording, turn the feeling numbers into feelings, and keep every entry short. Plain prose, blank line between entries, no headings, no markdown.\n\nRATING: teen"
+   },
+   {
+    "role": "user",
+    "content": "RECORD for Bo Renn (each line: turn, kind, fact):\nT0001 did: Rhen met Bo Renn at the mill gate.\nT0001 learned: the mill floods every spring\nT0001 felt: toward Rhen Iseya: trust 0.1\nT0003 suspected: Rhen hides a locker key\nT0004 learned: Bel is a retired nurse\nT0004 felt: toward Ann Vey: trust -0.2\nT0005 felt: toward Rhen Iseya: trust 0.1 → 0.3, affection 0.2\nT0006 suspected: the river guard takes bribes\n\nWrite Bo Renn's diary now."
+   }
+  ],
+  "parse": [
+   "Turn 1. I met the boy at the gate and did not like his eyes.\n\nTurn 3. Rain.",
+   null,
+   null
+  ],
+  "sentences": [
+   [
+    "Bel: the auditor (S. Groer) left a card, back Thursday.",
+    "Sent Bel.",
+    "bought it!",
+    "A. B?",
+    "end"
+   ],
+   [
+    "Ünïcode café.",
+    "Two  spaces;x"
+   ],
+   [
+    "Mr.",
+    "Okabe paid 5.5k.",
+    "Done"
+   ],
+   []
+  ],
+  "toks": [
+   [
+    "bel",
+    "the",
+    "auditor",
+    "s",
+    "groer",
+    "left",
+    "a",
+    "card",
+    "back",
+    "thursday",
+    "sent",
+    "bel",
+    "bought",
+    "it",
+    "a",
+    "b",
+    "end"
+   ],
+   [
+    "n",
+    "code",
+    "caf",
+    "two",
+    "spaces",
+    "x"
+   ],
+   [
+    "mr",
+    "okabe",
+    "paid",
+    "5",
+    "5k",
+    "done"
+   ],
+   []
+  ],
+  "book": [
+   "<li><a href=\"#diaries\">Diaries</a> <span>1 voice</span></li>",
+   "<section class=\"book\" id=\"diaries\">\n<h2>Diaries</h2>\n<article id=\"diary-bo-renn\">\n<h3>Bo &lt;Renn&gt;</h3>\n<p>Turn 1. A &amp; B.<br>line 2</p>\n<p>Turn 2.</p>\n</article>\n</section>\n"
+  ]
+ },
+ "sentences_in": [
+  "Bel: the auditor (S. Groer) left a card, back Thursday. Sent Bel; bought it! A. B? end",
+  "Ünïcode café.  Two  spaces;x",
+  "Mr. Okabe paid 5.5k. Done",
+  ""
+ ]
+}

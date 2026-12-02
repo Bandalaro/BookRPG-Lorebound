@@ -1,0 +1,21 @@
+{
+  "name": "lorebound",
+  "version": "1.0.0",
+  "description": "BookRPG — a text RPG Game Master for Claude Code and Codex.",
+  "type": "module",
+  "bin": { "lorebound": "bin/lorebound.mjs" },
+  "files": ["bin/"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "pack:skill": "node tools/build-pack.mjs",
+    "build": "node tools/build-pack.mjs && node tools/build-sea.mjs",
+    "test": "node test/selftest.mjs",
+    "test:exe": "node test/exe-mcp.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "postject": "1.0.0-alpha.6"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

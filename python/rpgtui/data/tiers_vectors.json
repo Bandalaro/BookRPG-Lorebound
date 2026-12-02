@@ -1,0 +1,1017 @@
+{
+ "_doc": "hw.py / hw.rs parity (python -m rpgtui.hw --regen)",
+ "cases": {
+  "hw": [
+   {
+    "ram_gb": 15.7,
+    "ram_free_gb": 7.85,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "nvidia",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_gb": 4.0,
+    "vram_free_gb": 4.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 7.8,
+    "ram_free_gb": 3.9,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "none",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 15.9,
+    "ram_free_gb": 7.95,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "none",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 4.0,
+    "ram_free_gb": 2.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "none",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 7.8,
+    "ram_free_gb": 3.9,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": false,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "none",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 7.9,
+    "ram_free_gb": 3.95,
+    "cores": 4,
+    "threads": 4,
+    "arch": "aarch64",
+    "avx2": true,
+    "avx512": false,
+    "neon": true,
+    "gpu_vendor": "none",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 31.9,
+    "ram_free_gb": 15.95,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "nvidia",
+    "gpu_name": "",
+    "vram_gb": 8.0,
+    "vram_free_gb": 8.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 31.9,
+    "ram_free_gb": 15.95,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "amd",
+    "gpu_name": "",
+    "vram_gb": 12.0,
+    "vram_free_gb": 12.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 64.0,
+    "ram_free_gb": 32.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "nvidia",
+    "gpu_name": "",
+    "vram_gb": 24.0,
+    "vram_free_gb": 24.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 16.0,
+    "ram_free_gb": 8.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "nvidia",
+    "gpu_name": "",
+    "vram_gb": 2.0,
+    "vram_free_gb": 2.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 16.0,
+    "ram_free_gb": 8.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "intel",
+    "gpu_name": "",
+    "vram_gb": 0.1,
+    "vram_free_gb": 0.1,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 32.0,
+    "ram_free_gb": 16.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "aarch64",
+    "avx2": true,
+    "avx512": false,
+    "neon": true,
+    "gpu_vendor": "apple",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 16.0,
+    "ram_free_gb": 8.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "nvidia",
+    "gpu_name": "",
+    "vram_gb": 6.0,
+    "vram_free_gb": 6.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 16.0,
+    "ram_free_gb": 8.0,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "nvidia",
+    "gpu_name": "",
+    "vram_gb": 16.0,
+    "vram_free_gb": 16.0,
+    "disk_free_gb": 120.0
+   },
+   {
+    "ram_gb": 6.5,
+    "ram_free_gb": 3.25,
+    "cores": 4,
+    "threads": 8,
+    "arch": "x86_64",
+    "avx2": true,
+    "avx512": false,
+    "neon": false,
+    "gpu_vendor": "none",
+    "gpu_name": "",
+    "vram_gb": 0.0,
+    "vram_free_gb": 0.0,
+    "disk_free_gb": 120.0
+   }
+  ],
+  "pick": [
+   [
+    "G4",
+    298,
+    26
+   ],
+   [
+    "G4",
+    1500,
+    50
+   ],
+   [
+    "G8",
+    2500,
+    80
+   ],
+   [
+    "G8",
+    800,
+    40
+   ],
+   [
+    "T1",
+    100,
+    12
+   ],
+   [
+    "T2",
+    150,
+    14
+   ],
+   [
+    "T1",
+    40,
+    4
+   ],
+   [
+    "S",
+    100,
+    10
+   ],
+   [
+    "G12",
+    3000,
+    55
+   ]
+  ],
+  "adapt": [
+   [
+    "g4",
+    "g4",
+    "stream",
+    [
+     [
+      {
+       "prompt_n": 3000,
+       "pp": 200,
+       "eval_n": 300,
+       "tg": 20
+      }
+     ],
+     [
+      {
+       "prompt_n": 3000,
+       "pp": 200,
+       "eval_n": 300,
+       "tg": 20
+      }
+     ],
+     [
+      {
+       "prompt_n": 3000,
+       "pp": 200,
+       "eval_n": 300,
+       "tg": 20
+      }
+     ]
+    ]
+   ],
+   [
+    "g8",
+    "g4",
+    "turn",
+    [
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ],
+     [
+      {
+       "prompt_n": 4000,
+       "pp": 6000,
+       "eval_n": 900,
+       "tg": 200
+      }
+     ]
+    ]
+   ],
+   [
+    "cpu16",
+    "cpu16",
+    "stream",
+    [
+     [
+      {
+       "prompt_n": 10,
+       "pp": 5,
+       "eval_n": 5,
+       "tg": 1
+      }
+     ],
+     [],
+     [
+      {
+       "prompt_n": 10,
+       "pp": 5,
+       "eval_n": 5,
+       "tg": 1
+      }
+     ],
+     []
+    ]
+   ],
+   [
+    "cpu16",
+    "cpu8",
+    "stream",
+    [
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ],
+     [
+      {
+       "prompt_n": 1600,
+       "pp": 2000,
+       "eval_n": 400,
+       "tg": 60
+      }
+     ]
+    ]
+   ]
+  ]
+ },
+ "want": {
+  "hw": [
+   {
+    "tier": "G4",
+    "rec": {
+     "ram_gb": 15.7,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "nvidia",
+     "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+     "vram_gb": 4.0,
+     "disk_free_gb": 120.0,
+     "tier": "G4",
+     "profile": "g4",
+     "app": "rust",
+     "model": "qwen3-4b-2507",
+     "quant": "Q4_K_M",
+     "model_gb": 2.5,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "15.7 GB RAM, 4 cores AVX2, NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, 120 GB free -> tier G4: local qwen3-4b-2507 Q4_K_M (2.5 GB)"
+    },
+    "budget": 3.0,
+    "split": false
+   },
+   {
+    "tier": "T1",
+    "rec": {
+     "ram_gb": 7.8,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "none",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "T1",
+     "profile": "cpu8",
+     "app": "rust",
+     "model": "qwen3-4b-2507",
+     "quant": "Q4_K_M",
+     "model_gb": 2.5,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "7.8 GB RAM, 4 cores AVX2, no GPU, 120 GB free -> tier T1: local qwen3-4b-2507 Q4_K_M (2.5 GB)"
+    },
+    "budget": 4.3,
+    "split": false
+   },
+   {
+    "tier": "T2",
+    "rec": {
+     "ram_gb": 15.9,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "none",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "T2",
+     "profile": "cpu16",
+     "app": "rust",
+     "model": "gemma-4-e4b",
+     "quant": "Q4_K_M",
+     "model_gb": 4.98,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "15.9 GB RAM, 4 cores AVX2, no GPU, 120 GB free -> tier T2: local gemma-4-e4b Q4_K_M (4.98 GB)"
+    },
+    "budget": 9.54,
+    "split": false
+   },
+   {
+    "tier": "S",
+    "rec": {
+     "ram_gb": 4.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "none",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "S",
+     "profile": "",
+     "app": "rust",
+     "model": "",
+     "quant": "",
+     "model_gb": 0.0,
+     "hybrid": 0,
+     "skill": 1,
+     "summary": "4 GB RAM, 4 cores AVX2, no GPU, 120 GB free -> tier S: an API model or the skill version"
+    },
+    "budget": 0.5,
+    "split": false
+   },
+   {
+    "tier": "T0",
+    "rec": {
+     "ram_gb": 7.8,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 0,
+     "avx512": 0,
+     "gpu_vendor": "none",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "T0",
+     "profile": "cpu8",
+     "app": "rust",
+     "model": "qwen3.5-0.8b",
+     "quant": "Q4_K_M",
+     "model_gb": 0.53,
+     "hybrid": 0,
+     "skill": 1,
+     "summary": "7.8 GB RAM, 4 cores, no GPU, 120 GB free -> tier T0: local qwen3.5-0.8b Q4_K_M (0.53 GB)"
+    },
+    "budget": 4.3,
+    "split": false
+   },
+   {
+    "tier": "T1",
+    "rec": {
+     "ram_gb": 7.9,
+     "cores": 4,
+     "threads": 4,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "none",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "T1",
+     "profile": "cpu8",
+     "app": "rust",
+     "model": "qwen3-4b-2507",
+     "quant": "Q4_K_M",
+     "model_gb": 2.5,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "7.9 GB RAM, 4 cores AVX2, no GPU, 120 GB free -> tier T1: local qwen3-4b-2507 Q4_K_M (2.5 GB)"
+    },
+    "budget": 4.4,
+    "split": false
+   },
+   {
+    "tier": "G8",
+    "rec": {
+     "ram_gb": 31.9,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "nvidia",
+     "gpu_name": "",
+     "vram_gb": 8.0,
+     "disk_free_gb": 120.0,
+     "tier": "G8",
+     "profile": "g8",
+     "app": "rust",
+     "model": "ministral-3-8b",
+     "quant": "Q4_K_M",
+     "model_gb": 5.2,
+     "hybrid": 0,
+     "skill": 0,
+     "summary": "31.9 GB RAM, 4 cores AVX2,  8 GB, 120 GB free -> tier G8: local ministral-3-8b Q4_K_M (5.2 GB)"
+    },
+    "budget": 7.0,
+    "split": true
+   },
+   {
+    "tier": "G12",
+    "rec": {
+     "ram_gb": 31.9,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "amd",
+     "gpu_name": "",
+     "vram_gb": 12.0,
+     "disk_free_gb": 120.0,
+     "tier": "G12",
+     "profile": "g8",
+     "app": "rust",
+     "model": "gemma-4-12b",
+     "quant": "Q4_K_M",
+     "model_gb": 7.12,
+     "hybrid": 0,
+     "skill": 0,
+     "summary": "31.9 GB RAM, 4 cores AVX2,  12 GB, 120 GB free -> tier G12: local gemma-4-12b Q4_K_M (7.12 GB)"
+    },
+    "budget": 10.56,
+    "split": true
+   },
+   {
+    "tier": "G24",
+    "rec": {
+     "ram_gb": 64.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "nvidia",
+     "gpu_name": "",
+     "vram_gb": 24.0,
+     "disk_free_gb": 120.0,
+     "tier": "G24",
+     "profile": "g8",
+     "app": "rust",
+     "model": "gemma-4-31b",
+     "quant": "Q4_K_M",
+     "model_gb": 18.32,
+     "hybrid": 0,
+     "skill": 0,
+     "summary": "64 GB RAM, 4 cores AVX2,  24 GB, 120 GB free -> tier G24: local gemma-4-31b Q4_K_M (18.32 GB)"
+    },
+    "budget": 21.12,
+    "split": true
+   },
+   {
+    "tier": "G2",
+    "rec": {
+     "ram_gb": 16.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "nvidia",
+     "gpu_name": "",
+     "vram_gb": 2.0,
+     "disk_free_gb": 120.0,
+     "tier": "G2",
+     "profile": "g4",
+     "app": "rust",
+     "model": "qwen3.5-0.8b",
+     "quant": "Q8_0",
+     "model_gb": 0.81,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "16 GB RAM, 4 cores AVX2,  2 GB, 120 GB free -> tier G2: local qwen3.5-0.8b Q8_0 (0.81 GB)"
+    },
+    "budget": 1.0,
+    "split": false
+   },
+   {
+    "tier": "T2",
+    "rec": {
+     "ram_gb": 16.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "intel",
+     "gpu_name": "",
+     "vram_gb": 0.1,
+     "disk_free_gb": 120.0,
+     "tier": "T2",
+     "profile": "cpu16",
+     "app": "rust",
+     "model": "gemma-4-e4b",
+     "quant": "Q4_K_M",
+     "model_gb": 4.98,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "16 GB RAM, 4 cores AVX2,  0.1 GB, 120 GB free -> tier T2: local gemma-4-e4b Q4_K_M (4.98 GB)"
+    },
+    "budget": 9.6,
+    "split": false
+   },
+   {
+    "tier": "G16",
+    "rec": {
+     "ram_gb": 32.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "apple",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "G16",
+     "profile": "g8",
+     "app": "rust",
+     "model": "gemma-4-26b-a4b",
+     "quant": "UD-Q3_K_M",
+     "model_gb": 12.73,
+     "hybrid": 0,
+     "skill": 0,
+     "summary": "32 GB RAM, 4 cores AVX2,  0 GB, 120 GB free -> tier G16: local gemma-4-26b-a4b UD-Q3_K_M (12.73 GB)"
+    },
+    "budget": 18.59,
+    "split": true
+   },
+   {
+    "tier": "G6",
+    "rec": {
+     "ram_gb": 16.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "nvidia",
+     "gpu_name": "",
+     "vram_gb": 6.0,
+     "disk_free_gb": 120.0,
+     "tier": "G6",
+     "profile": "g4",
+     "app": "rust",
+     "model": "gemma-4-e4b",
+     "quant": "Q3_K_M",
+     "model_gb": 4.06,
+     "hybrid": 1,
+     "skill": 0,
+     "summary": "16 GB RAM, 4 cores AVX2,  6 GB, 120 GB free -> tier G6: local gemma-4-e4b Q3_K_M (4.06 GB)"
+    },
+    "budget": 5.0,
+    "split": false
+   },
+   {
+    "tier": "G16",
+    "rec": {
+     "ram_gb": 16.0,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "nvidia",
+     "gpu_name": "",
+     "vram_gb": 16.0,
+     "disk_free_gb": 120.0,
+     "tier": "G16",
+     "profile": "g8",
+     "app": "rust",
+     "model": "gemma-4-26b-a4b",
+     "quant": "UD-Q3_K_M",
+     "model_gb": 12.73,
+     "hybrid": 0,
+     "skill": 0,
+     "summary": "16 GB RAM, 4 cores AVX2,  16 GB, 120 GB free -> tier G16: local gemma-4-26b-a4b UD-Q3_K_M (12.73 GB)"
+    },
+    "budget": 14.08,
+    "split": true
+   },
+   {
+    "tier": "T0",
+    "rec": {
+     "ram_gb": 6.5,
+     "cores": 4,
+     "threads": 8,
+     "avx2": 1,
+     "avx512": 0,
+     "gpu_vendor": "none",
+     "gpu_name": "",
+     "vram_gb": 0.0,
+     "disk_free_gb": 120.0,
+     "tier": "T0",
+     "profile": "cpu8",
+     "app": "rust",
+     "model": "qwen3.5-0.8b",
+     "quant": "Q4_K_M",
+     "model_gb": 0.53,
+     "hybrid": 0,
+     "skill": 1,
+     "summary": "6.5 GB RAM, 4 cores AVX2, no GPU, 120 GB free -> tier T0: local qwen3.5-0.8b Q4_K_M (0.53 GB)"
+    },
+    "budget": 3.0,
+    "split": false
+   }
+  ],
+  "pick": [
+   {
+    "profile": "cpu8",
+    "gate": "stream",
+    "over": true,
+    "first": 13.75,
+    "turn": 31.06
+   },
+   {
+    "profile": "g4",
+    "gate": "stream",
+    "over": false,
+    "first": 9.07,
+    "turn": 31.07
+   },
+   {
+    "profile": "g4",
+    "gate": "turn",
+    "over": false,
+    "first": 5.72,
+    "turn": 19.48
+   },
+   {
+    "profile": "cpu16",
+    "gate": "stream",
+    "over": false,
+    "first": 7.25,
+    "turn": 22.25
+   },
+   {
+    "profile": "cpu8",
+    "gate": "stream",
+    "over": true,
+    "first": 34.67,
+    "turn": 72.17
+   },
+   {
+    "profile": "cpu8",
+    "gate": "stream",
+    "over": true,
+    "first": 25.98,
+    "turn": 58.12
+   },
+   {
+    "profile": "cpu8",
+    "gate": "stream",
+    "over": true,
+    "first": 93.0,
+    "turn": 205.5
+   },
+   {
+    "profile": "",
+    "gate": "stream",
+    "over": false,
+    "first": 0.0,
+    "turn": 0.0
+   },
+   {
+    "profile": "g4",
+    "gate": "stream",
+    "over": false,
+    "first": 6.17,
+    "turn": 26.17
+   }
+  ],
+  "adapt": [
+   {
+    "seq": [
+     "g4",
+     "cpu16",
+     "cpu16"
+    ],
+    "pp": 200.0,
+    "tg": 20.0
+   },
+   {
+    "seq": [
+     "g4",
+     "g4",
+     "g4",
+     "g4",
+     "g4",
+     "g4",
+     "g4",
+     "g4",
+     "g4",
+     "g8",
+     "g8"
+    ],
+    "pp": 6000.0,
+    "tg": 200.0
+   },
+   {
+    "seq": [
+     "cpu16",
+     "cpu16",
+     "cpu16",
+     "cpu16"
+    ],
+    "pp": 0,
+    "tg": 0
+   },
+   {
+    "seq": [
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu8",
+     "cpu16"
+    ],
+    "pp": 2000.0,
+    "tg": 60.0
+   }
+  ]
+ }
+}

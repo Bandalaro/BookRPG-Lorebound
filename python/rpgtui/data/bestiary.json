@@ -1,0 +1,55 @@
+{
+ "_doc": "Bestiary catalogue (docs/features/class-bestiary-catalogues.md). Read by python catalog.py and rust catalog.rs (include_str!). A monster = family x role x tier, seeded per world. family.nature = skillatoms ids that say what it IS; its WEAKNESSES are every atom that skillatoms.react() CANCELS against the nature (systematic counters: fire beast -> frost), max_weak kept, in reaction-table order; RESISTS = its nature elements. elemental: nature[0] is replaced by pick[seed hash]. Traits are skillatoms.compose() kinds at the tier's rank: attack (role verb/form/target/delivery + the first nature element), ward (ward + nature + self + passive, from traits 2), signature (role atoms + the whole nature + area, from traits 3); a role mod joins at rank >= mod_rank (compose drops it over budget). health = tier.health x role.hp_pct / 100 (>= 1); cap = the capability it fights at (arena foe_cap scale); size = the genre scale (power profile tier -> skillatoms scale) x tier.reach; hunt = a rewards.py deed tier (its reward floor). named (boss / legendary tier or leader role) = give it an NPC card: the cast-diversity pass (crew.assign_types) types it like any NPC. Weakness discovery reuses codex rules: a hero-visible KNOWLEDGE row unlocks a weakness when it names the family (words / reskin / lens name) AND one of weak_keys with the atom.",
+ "families": [
+  {"id": "beast", "name": "Beast", "nature": ["earth", "blood", "fear"], "words": ["beast", "beasts", "animal", "wolf", "wolves", "creature"], "reskins": {"eastern": "Spirit Beast", "system": "Field Monster", "scifi": "Xeno-Fauna", "gothic": "Night Hound", "crime": "Attack Dog", "modern": "Stray Dog", "court": "Hunting Beast", "frontier": "Wild Wolf", "history": "Wild Boar", "hero": "Mutant Beast"}},
+  {"id": "undead", "name": "Undead", "nature": ["decay", "bone", "shadow"], "words": ["undead", "corpse", "skeleton", "zombie", "ghoul", "revenant"], "reskins": {"eastern": "Jiangshi", "system": "Undead Mob", "scifi": "Reanimated Husk", "gothic": "Revenant", "crime": "Junkie Shambler", "modern": "Zombie Extra", "court": "Cursed Corpse", "frontier": "Walker", "history": "Plague Dead", "hero": "Zombie Villain"}},
+  {"id": "construct", "name": "Construct", "nature": ["metal", "earth", "wall"], "words": ["construct", "golem", "statue", "automaton", "guardian"], "reskins": {"eastern": "Puppet Golem", "system": "Golem", "scifi": "Combat Drone", "gothic": "Clockwork Horror", "crime": "Armoured Car", "modern": "Security Robot", "court": "Stone Guardian", "frontier": "Iron Golem", "history": "Clockwork Soldier", "hero": "Mecha Minion"}},
+  {"id": "spirit", "name": "Spirit", "nature": ["spirit", "mist", "fear"], "words": ["spirit", "ghost", "phantom", "wraith", "spectre", "specter"], "reskins": {"eastern": "Vengeful Ghost", "system": "Wraith", "scifi": "Ghost Signal", "gothic": "Ghost", "crime": "Haunting", "modern": "Poltergeist", "court": "Palace Ghost", "frontier": "Haunt", "history": "Phantom", "hero": "Spectre"}},
+  {"id": "bandit", "name": "Bandit", "nature": ["metal", "hide", "fear"], "words": ["bandit", "bandits", "thug", "thugs", "raider", "raiders", "gang"], "reskins": {"eastern": "Mountain Bandit", "system": "Player Killer", "scifi": "Ganger", "gothic": "Footpad", "crime": "Hood", "modern": "Thug", "court": "Hired Blade", "frontier": "Outlaw", "history": "Brigand", "hero": "Henchman"}},
+  {"id": "aberration", "name": "Aberration", "nature": ["void", "mind", "dream"], "words": ["aberration", "horror", "eldritch", "thing", "abomination"], "reskins": {"eastern": "Heart Demon", "system": "Glitch Horror", "scifi": "Void Entity", "gothic": "Eldritch Horror", "crime": "Nightmare", "modern": "Bad Dream", "court": "Madness", "frontier": "Thing", "history": "Abomination", "hero": "Dimension Fiend"}},
+  {"id": "plant", "name": "Plant", "nature": ["plant", "poison", "bind"], "words": ["plant", "vine", "vines", "thorn", "thorns", "fungus", "root"], "reskins": {"eastern": "Demon Vine", "system": "Mandrake", "scifi": "Bio-Weed", "gothic": "Strangling Vine", "crime": "Poison Garden", "modern": "Poison Ivy", "court": "Garden Poison", "frontier": "Thornbush", "history": "Creeper", "hero": "Plant Monster"}},
+  {"id": "elemental", "name": "Elemental", "nature": ["fire", "wave"], "words": ["elemental", "elementals", "flame", "flames"], "pick": ["fire", "frost", "storm", "earth", "light", "shadow"], "reskins": {"eastern": "Element Spirit", "system": "Elemental", "scifi": "Plasma Entity", "gothic": "Living Flame", "crime": "Firebug", "modern": "Wildfire", "court": "Living Element", "frontier": "Wildfire", "history": "Living Element", "hero": "Elemental"}},
+  {"id": "swarm", "name": "Swarm", "nature": ["poison", "swarm", "wave"], "words": ["swarm", "insect", "insects", "rats", "locusts", "vermin", "hive"], "reskins": {"eastern": "Poison Swarm", "system": "Mob Swarm", "scifi": "Nanite Swarm", "gothic": "Rat Swarm", "crime": "Rats", "modern": "Wasps", "court": "Locust Plague", "frontier": "Locusts", "history": "Rat Plague", "hero": "Insect Horde"}},
+  {"id": "machine", "name": "Machine", "nature": ["metal", "signal", "wall"], "words": ["machine", "robot", "drone", "android", "mech", "turret"], "reskins": {"eastern": "Puppet Array", "system": "Machine Golem", "scifi": "Combat Android", "gothic": "Infernal Engine", "crime": "Security System", "modern": "Malfunctioning Robot", "court": "Clockwork Sentry", "frontier": "Rogue Engine", "history": "War Machine", "hero": "Robot"}},
+  {"id": "fae", "name": "Fae", "nature": ["charm", "dream", "light"], "words": ["fae", "fairy", "fairies", "fey", "sprite", "sidhe"], "reskins": {"eastern": "Fox Spirit", "system": "Fairy", "scifi": "Holo-Siren", "gothic": "Fair Folk", "crime": "Femme Fatale", "modern": "Heartbreaker", "court": "Court Fae", "frontier": "Will-o'-Wisp", "history": "Changeling", "hero": "Fairy"}},
+  {"id": "fiend", "name": "Fiend", "nature": ["fire", "shadow", "fear"], "words": ["fiend", "demon", "demons", "devil", "imp"], "reskins": {"eastern": "Demon Cultivator", "system": "Demon", "scifi": "Hell-Code Daemon", "gothic": "Devil", "crime": "Devil of the City", "modern": "Devil", "court": "Court Devil", "frontier": "Hellhound", "history": "Imp", "hero": "Demon Lord"}},
+  {"id": "dragon", "name": "Dragon", "nature": ["fire", "fear", "horns"], "words": ["dragon", "dragons", "drake", "wyrm", "wyvern", "serpent"], "reskins": {"eastern": "True Dragon", "system": "Dragon", "scifi": "Dragon Mech", "gothic": "Wyrm", "crime": "Kingpin", "modern": "Big Boss", "court": "Dragon Throne Beast", "frontier": "Wyvern", "history": "Wyrm", "hero": "Dragon"}},
+  {"id": "cultist", "name": "Cultist", "nature": ["blood", "shadow", "hide"], "words": ["cultist", "cultists", "cult", "acolyte", "zealot"], "reskins": {"eastern": "Demonic Sect Disciple", "system": "Cultist", "scifi": "Techno-Cultist", "gothic": "Cultist", "crime": "Cult Fanatic", "modern": "Cult Recruiter", "court": "Secret Cabal", "frontier": "Doomsayer", "history": "Secret Society", "hero": "Cultist"}},
+  {"id": "giant", "name": "Giant", "nature": ["earth", "force", "move"], "words": ["giant", "giants", "ogre", "troll", "titan", "brute"], "reskins": {"eastern": "Mountain Giant", "system": "Ogre", "scifi": "Heavy Mech", "gothic": "Troll", "crime": "Heavyweight", "modern": "Heavyweight", "court": "Giant Champion", "frontier": "Mountain Man", "history": "Juggernaut", "hero": "Titan"}},
+  {"id": "deep", "name": "Deep One", "nature": ["water", "frost", "bind"], "words": ["deep", "sea", "kraken", "leviathan", "tentacle", "shark"], "reskins": {"eastern": "River Dragon", "system": "Sea Monster", "scifi": "Abyssal Leviathan", "gothic": "Deep One", "crime": "Shark", "modern": "Shark", "court": "Lake Serpent", "frontier": "Kraken", "history": "Sea Serpent", "hero": "Sea Monster"}}
+ ],
+ "roles": {
+  "brute": {"name": "Brute", "atoms": ["harm", "burst", "touch", "foe"], "mod": "heavy", "hp_pct": 150},
+  "skirmisher": {"name": "Stalker", "atoms": ["harm", "step", "touch", "foe"], "mod": "swift", "hp_pct": 100},
+  "caster": {"name": "Caster", "atoms": ["harm", "bolt", "ranged", "foe"], "mod": "piercing", "hp_pct": 70},
+  "controller": {"name": "Binder", "atoms": ["bind", "chain", "ranged", "area"], "mod": "lingering", "hp_pct": 90},
+  "leader": {"name": "Alpha", "atoms": ["empower", "aura", "voice", "ally"], "mod": "resonant", "hp_pct": 120, "named": true},
+  "swarm": {"name": "Horde", "atoms": ["harm", "swarm", "touch", "area"], "mod": "spreading", "hp_pct": 60}
+ },
+ "tiers": {
+  "minion": {"rank": 0, "health": 3, "cap": 1, "traits": 1, "reach": 1, "hunt": "minor"},
+  "standard": {"rank": 1, "health": 6, "cap": 2, "traits": 1, "reach": 1, "hunt": "minor"},
+  "elite": {"rank": 2, "health": 10, "cap": 3, "traits": 2, "reach": 2, "hunt": "major"},
+  "boss": {"rank": 3, "health": 16, "cap": 4, "traits": 3, "reach": 3, "hunt": "epic", "named": true},
+  "legendary": {"rank": 5, "health": 24, "cap": 5, "traits": 3, "reach": 5, "hunt": "legendary", "named": true}
+ },
+ "tier_order": ["minion", "standard", "elite", "boss", "legendary"],
+ "max_weak": 3,
+ "mod_rank": 2,
+ "weak_keys": ["weak to {w}", "vulnerable to {w}", "{w} hurts", "fears {w}", "hates {w}", "bane is {w}"],
+ "resist_keys": ["resists {w}", "immune to {w}", "shrugs off {w}"],
+ "skip_weak": ["harm", "heal"],
+ "text": {
+  "name": "{family} {role}",
+  "nature": "{name}: a {family} ({line}).",
+  "weak": "Weak to {w}: {w} cancels its {n}.",
+  "resist": "Resists {w}.",
+  "named": "named: give it an NPC card (the cast-diversity pass types it)",
+  "native_no": "above this world's power ceiling ({power} > {ceiling}): reskin or keep it rare",
+  "fact_head": "- Bestiary (code): ",
+  "fact": "{name} = {family} {role}, {tier} (fights at {cap}, health {health}; hunt: {hunt} deed){weak}",
+  "fact_weak": "; hero knows: {list}",
+  "fact_left": "; {n} weakness(es) still unknown",
+  "fact_none": "; weaknesses unknown"
+ }
+}

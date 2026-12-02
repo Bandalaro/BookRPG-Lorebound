@@ -1,0 +1,873 @@
+{
+ "_doc": "Parity vectors: python clock.check() and rust clock::tests (include_str!). Regenerate the wants only on purpose (scratch generator), then re-check both apps.",
+ "parse_calendar": [
+  {
+   "calendar": "week=7, month=30, year_length=360 (days; drives /timeskip + aging)",
+   "epoch": "\"Year 312\" (how absolute_day maps to the flavor date)",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Year",
+    "start_year": 312,
+    "months": [],
+    "gregorian": null
+   }
+  },
+  {
+   "calendar": "week=7, month=30, year_length=360",
+   "epoch": "\"Ascension Year\" (AY; counted from the night the Spires rose)",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Ascension Year",
+    "start_year": 1,
+    "months": [],
+    "gregorian": null
+   }
+  },
+  {
+   "calendar": "week=7, month=30, year_length=360; fictional civil calendar, twelve named months",
+   "epoch": "absolute_day=0 is 1 January 2146, 00:00 in the destination world's calendar",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Year",
+    "start_year": 1,
+    "months": [],
+    "gregorian": [
+     2146,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "calendar": "week=6, month=40, year_length=400, hours=26, months=Frost|Thaw|Bloom|Sun|Ember|Gale|Mist|Ash|Rime|Dusk, era=Cycle",
+   "epoch": "Cycle 9",
+   "want": {
+    "week": 6,
+    "month": 40,
+    "year_length": 400,
+    "hours": 26,
+    "era": "Cycle",
+    "start_year": 9,
+    "months": [
+     "Frost",
+     "Thaw",
+     "Bloom",
+     "Sun",
+     "Ember",
+     "Gale",
+     "Mist",
+     "Ash",
+     "Rime",
+     "Dusk"
+    ],
+    "gregorian": null
+   }
+  },
+  {
+   "calendar": "gregorian",
+   "epoch": "2024-02-28",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Year",
+    "start_year": 1,
+    "months": [],
+    "gregorian": [
+     2024,
+     2,
+     28
+    ]
+   }
+  },
+  {
+   "calendar": "gregorian, start_year=1999",
+   "epoch": "",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Year",
+    "start_year": 1,
+    "months": [],
+    "gregorian": [
+     1999,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "calendar": "",
+   "epoch": "",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Year",
+    "start_year": 1,
+    "months": [],
+    "gregorian": null
+   }
+  },
+  {
+   "calendar": "week=0, month=x, year_length=365",
+   "epoch": "The Third Age 3019",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 365,
+    "hours": 24,
+    "era": "The Third Age",
+    "start_year": 3019,
+    "months": [],
+    "gregorian": null
+   }
+  },
+  {
+   "calendar": "week=7, month=30, year_length=365",
+   "epoch": "AY 15, the founding",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 365,
+    "hours": 24,
+    "era": "AY",
+    "start_year": 15,
+    "months": [],
+    "gregorian": null
+   }
+  },
+  {
+   "calendar": "start=March 3, 1888",
+   "epoch": "Victorian",
+   "want": {
+    "week": 7,
+    "month": 30,
+    "year_length": 360,
+    "hours": 24,
+    "era": "Victorian",
+    "start_year": 1,
+    "months": [],
+    "gregorian": null
+   }
+  }
+ ],
+ "render": [
+  {
+   "calendar": "week=7, month=30, year_length=360 (days; drives /timeskip + aging)",
+   "epoch": "\"Year 312\" (how absolute_day maps to the flavor date)",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "Year 312 · 1/1 · 00:00",
+    "Year 312 · 1/1 · 00:59",
+    "Year 312 · 1/1 · 01:01",
+    "Year 312 · 1/1 · 06:29",
+    "Year 312 · 1/1 · 23:59",
+    "Year 312 · 1/2 · 00:00",
+    "Year 313 · 1/1 · 00:00",
+    "Year 313 · 1/6 · 00:00",
+    "Year 312 · 3/1 · 21:00",
+    "Year 336 · 5/9 · 18:00",
+    "Year 313 · 12/5 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "week=7, month=30, year_length=360",
+   "epoch": "\"Ascension Year\" (AY; counted from the night the Spires rose)",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "Ascension Year 1 · 1/1 · 00:00",
+    "Ascension Year 1 · 1/1 · 00:59",
+    "Ascension Year 1 · 1/1 · 01:01",
+    "Ascension Year 1 · 1/1 · 06:29",
+    "Ascension Year 1 · 1/1 · 23:59",
+    "Ascension Year 1 · 1/2 · 00:00",
+    "Ascension Year 2 · 1/1 · 00:00",
+    "Ascension Year 2 · 1/6 · 00:00",
+    "Ascension Year 1 · 3/1 · 21:00",
+    "Ascension Year 25 · 5/9 · 18:00",
+    "Ascension Year 2 · 12/5 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "week=7, month=30, year_length=360; fictional civil calendar, twelve named months",
+   "epoch": "absolute_day=0 is 1 January 2146, 00:00 in the destination world's calendar",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "1 January 2146 · 00:00",
+    "1 January 2146 · 00:59",
+    "1 January 2146 · 01:01",
+    "1 January 2146 · 06:29",
+    "1 January 2146 · 23:59",
+    "2 January 2146 · 00:00",
+    "27 December 2146 · 00:00",
+    "1 January 2147 · 00:00",
+    "2 March 2146 · 21:00",
+    "3 January 2170 · 18:00",
+    "26 November 2147 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "week=6, month=40, year_length=400, hours=26, months=Frost|Thaw|Bloom|Sun|Ember|Gale|Mist|Ash|Rime|Dusk, era=Cycle",
+   "epoch": "Cycle 9",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "Cycle 9 · 1 Frost · 00:00",
+    "Cycle 9 · 1 Frost · 00:59",
+    "Cycle 9 · 1 Frost · 01:01",
+    "Cycle 9 · 1 Frost · 06:29",
+    "Cycle 9 · 1 Frost · 23:59",
+    "Cycle 9 · 1 Frost · 24:00",
+    "Cycle 9 · 13 Rime · 08:00",
+    "Cycle 9 · 17 Rime · 24:00",
+    "Cycle 9 · 17 Thaw · 05:00",
+    "Cycle 29 · 15 Bloom · 06:00",
+    "Cycle 10 · 2 Mist · 00:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "morning",
+    "night",
+    "night",
+    "dawn",
+    "night"
+   ]
+  },
+  {
+   "calendar": "gregorian",
+   "epoch": "2024-02-28",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "28 February 2024 · 00:00",
+    "28 February 2024 · 00:59",
+    "28 February 2024 · 01:01",
+    "28 February 2024 · 06:29",
+    "28 February 2024 · 23:59",
+    "29 February 2024 · 00:00",
+    "22 February 2025 · 00:00",
+    "27 February 2025 · 00:00",
+    "28 April 2024 · 21:00",
+    "1 March 2048 · 18:00",
+    "22 January 2026 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "gregorian, start_year=1999",
+   "epoch": "",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "1 January 1999 · 00:00",
+    "1 January 1999 · 00:59",
+    "1 January 1999 · 01:01",
+    "1 January 1999 · 06:29",
+    "1 January 1999 · 23:59",
+    "2 January 1999 · 00:00",
+    "27 December 1999 · 00:00",
+    "1 January 2000 · 00:00",
+    "2 March 1999 · 21:00",
+    "3 January 2023 · 18:00",
+    "25 November 2000 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "",
+   "epoch": "",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "Year 1 · 1/1 · 00:00",
+    "Year 1 · 1/1 · 00:59",
+    "Year 1 · 1/1 · 01:01",
+    "Year 1 · 1/1 · 06:29",
+    "Year 1 · 1/1 · 23:59",
+    "Year 1 · 1/2 · 00:00",
+    "Year 2 · 1/1 · 00:00",
+    "Year 2 · 1/6 · 00:00",
+    "Year 1 · 3/1 · 21:00",
+    "Year 25 · 5/9 · 18:00",
+    "Year 2 · 12/5 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "week=0, month=x, year_length=365",
+   "epoch": "The Third Age 3019",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "The Third Age 3019 · 1/1 · 00:00",
+    "The Third Age 3019 · 1/1 · 00:59",
+    "The Third Age 3019 · 1/1 · 01:01",
+    "The Third Age 3019 · 1/1 · 06:29",
+    "The Third Age 3019 · 1/1 · 23:59",
+    "The Third Age 3019 · 1/2 · 00:00",
+    "The Third Age 3019 · 13/1 · 00:00",
+    "The Third Age 3020 · 1/1 · 00:00",
+    "The Third Age 3019 · 3/1 · 21:00",
+    "The Third Age 3043 · 1/9 · 18:00",
+    "The Third Age 3020 · 11/30 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "week=7, month=30, year_length=365",
+   "epoch": "AY 15, the founding",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "AY 15 · 1/1 · 00:00",
+    "AY 15 · 1/1 · 00:59",
+    "AY 15 · 1/1 · 01:01",
+    "AY 15 · 1/1 · 06:29",
+    "AY 15 · 1/1 · 23:59",
+    "AY 15 · 1/2 · 00:00",
+    "AY 15 · 13/1 · 00:00",
+    "AY 16 · 1/1 · 00:00",
+    "AY 15 · 3/1 · 21:00",
+    "AY 39 · 1/9 · 18:00",
+    "AY 16 · 11/30 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  },
+  {
+   "calendar": "start=March 3, 1888",
+   "epoch": "Victorian",
+   "minutes": [
+    0,
+    59,
+    61,
+    389,
+    1439,
+    1440,
+    518400,
+    525600,
+    87660,
+    12627000,
+    1000000
+   ],
+   "want": [
+    "Victorian 1 · 1/1 · 00:00",
+    "Victorian 1 · 1/1 · 00:59",
+    "Victorian 1 · 1/1 · 01:01",
+    "Victorian 1 · 1/1 · 06:29",
+    "Victorian 1 · 1/1 · 23:59",
+    "Victorian 1 · 1/2 · 00:00",
+    "Victorian 2 · 1/1 · 00:00",
+    "Victorian 2 · 1/6 · 00:00",
+    "Victorian 1 · 3/1 · 21:00",
+    "Victorian 25 · 5/9 · 18:00",
+    "Victorian 2 · 12/5 · 10:40"
+   ],
+   "parts": [
+    "night",
+    "night",
+    "night",
+    "dawn",
+    "night",
+    "night",
+    "night",
+    "night",
+    "night",
+    "evening",
+    "morning"
+   ]
+  }
+ ],
+ "parse_duration": [
+  [
+   "2 hours",
+   120
+  ],
+  [
+   "a night",
+   480
+  ],
+  [
+   "3 days",
+   4320
+  ],
+  [
+   "half an hour",
+   30
+  ],
+  [
+   "an hour and a half",
+   90
+  ],
+  [
+   "1h30",
+   90
+  ],
+  [
+   "90",
+   90
+  ],
+  [
+   "2 and a half days",
+   3600
+  ],
+  [
+   "a few hours",
+   180
+  ],
+  [
+   "a couple of days",
+   2880
+  ],
+  [
+   "a week",
+   10080
+  ],
+  [
+   "a month",
+   43200
+  ],
+  [
+   "a year",
+   518400
+  ],
+  [
+   "1 day 3 hours",
+   1620
+  ],
+  [
+   "overnight",
+   480
+  ],
+  [
+   "a fortnight",
+   20160
+  ],
+  [
+   "three bananas",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "a",
+   null
+  ],
+  [
+   "45 min",
+   45
+  ],
+  [
+   "1.5h",
+   90
+  ],
+  [
+   "wait for about two hours",
+   null
+  ],
+  [
+   "10 years",
+   5184000
+  ],
+  [
+   "hours",
+   60
+  ],
+  [
+   "quarter of an hour",
+   15
+  ],
+  [
+   "2-3 days",
+   4320
+  ],
+  [
+   "30 mins and 2 hours",
+   150
+  ]
+ ],
+ "clamp": [
+  [
+   "talk",
+   9999,
+   [
+    60,
+    true
+   ]
+  ],
+  [
+   "talk",
+   0,
+   [
+    1,
+    true
+   ]
+  ],
+  [
+   "talk",
+   30,
+   [
+    30,
+    false
+   ]
+  ],
+  [
+   "look",
+   null,
+   [
+    5,
+    false
+   ]
+  ],
+  [
+   "sleep",
+   60,
+   [
+    240,
+    true
+   ]
+  ],
+  [
+   "dance",
+   500,
+   [
+    240,
+    true
+   ]
+  ],
+  [
+   "dance",
+   "x",
+   [
+    10,
+    false
+   ]
+  ],
+  [
+   "none",
+   30,
+   [
+    0,
+    true
+   ]
+  ],
+  [
+   "travel_far",
+   100000,
+   [
+    43200,
+    true
+   ]
+  ],
+  [
+   "fight_round",
+   3,
+   [
+    3,
+    false
+   ]
+  ]
+ ],
+ "span_text": [
+  [
+   0,
+   "no time"
+  ],
+  [
+   1,
+   "1 minute"
+  ],
+  [
+   60,
+   "1 hour"
+  ],
+  [
+   61,
+   "1 hour 1 minute"
+  ],
+  [
+   1440,
+   "1 day"
+  ],
+  [
+   1441,
+   "1 day 1 minute"
+  ],
+  [
+   4380,
+   "3 days 1 hour"
+  ],
+  [
+   3000,
+   "2 days 2 hours"
+  ]
+ ],
+ "scenario": {
+  "campaign": "| field | value |\n|---|---|\n| calendar | week=7, month=30, year_length=360 |\n| epoch | \"Year 312\" |\n",
+  "state": "| field | value |\n|---|---|\n| world_date | Year 312, day 10, 06:30 |\n| absolute_day | 8774 |\n",
+  "events": [
+   {
+    "id": "Caravan Arrives!",
+    "in": "2 days",
+    "place": "east gate",
+    "who": "npc:merchant",
+    "what": "the caravan arrives"
+   },
+   {
+    "id": "storm",
+    "in": "1 day",
+    "what": "a storm breaks"
+   },
+   {
+    "id": "bad",
+    "in": "soonish",
+    "what": "never stored"
+   },
+   {
+    "at_minute": 99999999,
+    "what": "far off"
+   }
+  ],
+  "migrated": 12634950,
+  "event_ids": [
+   "caravan-arrives",
+   "storm",
+   "tev-99999999"
+  ],
+  "skip": {
+   "minutes": 1440,
+   "stopped": true,
+   "date": "Year 336 · 5/16 · 07:35",
+   "note": "[clock] 1 day passed (kept by code). Now: Year 336 · 5/16 · 07:35 (morning). Stopped early: an event needs the hero. Due now: a storm breaks. Narrate what happened in that time; do not change the date or the time yourself."
+  },
+  "skip_due": [
+   "storm"
+  ],
+  "state_fields": {
+   "world_date": "Year 336 · 5/16 · 07:35",
+   "absolute_day": "8775"
+  },
+  "facts": "CODE FACTS (kept by the app's code: never contradict them; narrate from them):\n- Time: Year 336 · 5/16 · 07:35 (morning), absolute_day 8775.\n- Hunger: fed."
+ }
+}

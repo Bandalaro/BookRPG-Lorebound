@@ -1,0 +1,1 @@
+- Condition: wounded, {cur}/{max} {key} (+{n} to the hero's checks until healed).

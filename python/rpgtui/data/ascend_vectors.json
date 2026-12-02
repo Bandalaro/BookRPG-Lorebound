@@ -1,0 +1,1389 @@
+{
+ "_doc": "ascend.py <-> ascend.rs parity (python -m rpgtui.ascend --regen rewrites want).",
+ "fixtures": {
+  "cultivator": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n"
+  },
+  "realm1": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 60 | 3000 | 9 |\n",
+   "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n| lin | 0 | 1 | success | x | x | 40 | | T0005 |\n"
+  },
+  "cooldown": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n",
+   "ASCEND.md": "# ASCEND\n\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n| lin | 0 | 0 | setback | x | x | 52 | 99999999 | T0011 |\n"
+  },
+  "noir": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | noir |\n| genre_lens | noir |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 5 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 52 | 3000 | 9 |\n"
+  },
+  "novice": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | ascend-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| resources | spirit stones=5 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 2 |\n| Spirit | 4 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 4 | the sect's sword art |\n| Herbalism | 2 | herbs |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Spirit Pill | consumable | pack | 2 | |\n| Thunder Jade | misc | pack | 1 | |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| lin | jade-sword | Jade Sword | 20 | 3000 | 9 |\n"
+  },
+  "mira": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | evomap-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Mira |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Crow-speech | 1 | talks to crows |\n| Stealth | 3 | quiet feet |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | ember-lance | Ember Lance | 9 | 300 | 4 |\n| mira | stealth | Stealth | 4 | 60 | 5 |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Skills\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\n|---|---|---|---|---|---|---|---|---|\n| mira | ember-lance | Ember Lance | a hurled spear of fire | only with a spear | 3/day | 2 | | T0004 |\n| npc:vael | cinder-lash | Cinder Lash | a whip of embers | | 2/day | 3 | | T0006 |\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| mira | ember-lance | delivery:ranged+element:fire+form:lance+target:foe+verb:harm | x | x | | T0004 |\n| mira | stealth | delivery:passive+target:self+verb:hide | x | x | 1 | T0005 |\n| npc:vael | cinder-lash | delivery:weapon+element:fire+form:chain+target:foe+verb:harm | x | x | | T0006 |\n"
+  }
+ },
+ "cases": [
+  {
+   "name": "targets 0 gentle",
+   "fn": "targets",
+   "args": {
+    "realm": 0,
+    "level": "gentle"
+   },
+   "want": {
+    "insight": 9,
+    "tribulation": 10
+   }
+  },
+  {
+   "name": "targets 0 fair",
+   "fn": "targets",
+   "args": {
+    "realm": 0,
+    "level": "fair"
+   },
+   "want": {
+    "insight": 10,
+    "tribulation": 11
+   }
+  },
+  {
+   "name": "targets 0 brutal",
+   "fn": "targets",
+   "args": {
+    "realm": 0,
+    "level": "brutal"
+   },
+   "want": {
+    "insight": 11,
+    "tribulation": 12
+   }
+  },
+  {
+   "name": "targets 2 gentle",
+   "fn": "targets",
+   "args": {
+    "realm": 2,
+    "level": "gentle"
+   },
+   "want": {
+    "insight": 11,
+    "tribulation": 12
+   }
+  },
+  {
+   "name": "targets 2 fair",
+   "fn": "targets",
+   "args": {
+    "realm": 2,
+    "level": "fair"
+   },
+   "want": {
+    "insight": 12,
+    "tribulation": 13
+   }
+  },
+  {
+   "name": "targets 2 brutal",
+   "fn": "targets",
+   "args": {
+    "realm": 2,
+    "level": "brutal"
+   },
+   "want": {
+    "insight": 13,
+    "tribulation": 14
+   }
+  },
+  {
+   "name": "targets 5 gentle",
+   "fn": "targets",
+   "args": {
+    "realm": 5,
+    "level": "gentle"
+   },
+   "want": {
+    "insight": 14,
+    "tribulation": 15
+   }
+  },
+  {
+   "name": "targets 5 fair",
+   "fn": "targets",
+   "args": {
+    "realm": 5,
+    "level": "fair"
+   },
+   "want": {
+    "insight": 15,
+    "tribulation": 16
+   }
+  },
+  {
+   "name": "targets 5 brutal",
+   "fn": "targets",
+   "args": {
+    "realm": 5,
+    "level": "brutal"
+   },
+   "want": {
+    "insight": 16,
+    "tribulation": 17
+   }
+  },
+  {
+   "name": "outcome failure None",
+   "fn": "outcome",
+   "args": {
+    "ins": "failure",
+    "trib": null
+   },
+   "want": "no_insight"
+  },
+  {
+   "name": "outcome partial success exceptional success",
+   "fn": "outcome",
+   "args": {
+    "ins": "partial success",
+    "trib": "exceptional success"
+   },
+   "want": "success"
+  },
+  {
+   "name": "outcome full success partial success",
+   "fn": "outcome",
+   "args": {
+    "ins": "full success",
+    "trib": "partial success"
+   },
+   "want": "wounded"
+  },
+  {
+   "name": "outcome exceptional success failure",
+   "fn": "outcome",
+   "args": {
+    "ins": "exceptional success",
+    "trib": "failure"
+   },
+   "want": "setback"
+  },
+  {
+   "name": "growth cap binds: max 10, 50%, rating 9 -> growth 14 capped to 10 (10 -> 20)",
+   "fn": "growth",
+   "args": {
+    "max": 10,
+    "rating": 9
+   },
+   "want": 10
+  },
+  {
+   "name": "growth under the cap: max 10, 50%, rating 2 -> 7 (10 -> 17)",
+   "fn": "growth",
+   "args": {
+    "max": 10,
+    "rating": 2
+   },
+   "want": 7
+  },
+  {
+   "name": "status cultivator",
+   "fn": "status",
+   "fixture": "cultivator",
+   "args": {},
+   "want": {
+    "ladder": true,
+    "realm": 0,
+    "name": "below the first realm",
+    "next": "Qi Condensation",
+    "ready": true,
+    "why": "",
+    "more": 0,
+    "targets": {
+     "insight": 10,
+     "tribulation": 11
+    },
+    "icap": 5,
+    "tcap": 5,
+    "days": 30
+   }
+  },
+  {
+   "name": "facts cultivator",
+   "fn": "facts",
+   "fixture": "cultivator",
+   "args": {},
+   "want": "- Breakthrough ready: Jade Sword at Master, realm 0 (below the first realm) -> Qi Condensation. Closed-door seclusion >= 30 days (the world moves on). Insight T10 (+5 mind/spirit), tribulation T11 (+5 vigor/spirit); bonuses: seclusion >= 60 days, 1+ resource units, a master, a mission insight, pills / treasures (carried, consumed). Failure = wounds, the qi bar emptied, retry after 30 days — never death. Only when the player chooses it AND saw this risk: {\"op\": \"breakthrough\", \"duration\", \"resources\"?: [{\"name\", \"qty\"}], \"help\"?: [{\"kind\": \"pill|treasure|master|insight\", \"name\"}], \"confirm\": true}."
+  },
+  {
+   "name": "status realm1",
+   "fn": "status",
+   "fixture": "realm1",
+   "args": {},
+   "want": {
+    "ladder": true,
+    "realm": 1,
+    "name": "Qi Condensation",
+    "next": "Foundation",
+    "ready": false,
+    "why": "more",
+    "more": 10,
+    "targets": {
+     "insight": 11,
+     "tribulation": 12
+    },
+    "icap": 5,
+    "tcap": 5,
+    "days": 60
+   }
+  },
+  {
+   "name": "facts realm1",
+   "fn": "facts",
+   "fixture": "realm1",
+   "args": {},
+   "want": "- Realm (code): Qi Condensation (1/9).\n- Ladder: Jade Sword Master — the next breakthrough (Foundation) needs it at Master and 10 more practice sessions in this realm."
+  },
+  {
+   "name": "status cooldown",
+   "fn": "status",
+   "fixture": "cooldown",
+   "args": {},
+   "want": {
+    "ladder": true,
+    "realm": 0,
+    "name": "below the first realm",
+    "next": "Qi Condensation",
+    "ready": false,
+    "why": "cooldown",
+    "more": 0,
+    "targets": {
+     "insight": 10,
+     "tribulation": 11
+    },
+    "icap": 5,
+    "tcap": 5,
+    "days": 30
+   }
+  },
+  {
+   "name": "facts cooldown",
+   "fn": "facts",
+   "fixture": "cooldown",
+   "args": {},
+   "want": "- Breakthrough: recovering from the last tribulation — retry after Year 193 · 11/25 · 10:39."
+  },
+  {
+   "name": "status noir",
+   "fn": "status",
+   "fixture": "noir",
+   "args": {},
+   "want": {
+    "ladder": false,
+    "realm": 0,
+    "name": "below the first realm",
+    "next": "",
+    "ready": false,
+    "why": "no_ladder",
+    "more": 0,
+    "targets": {
+     "insight": 10,
+     "tribulation": 11
+    },
+    "icap": 5,
+    "tcap": 5,
+    "days": 30
+   }
+  },
+  {
+   "name": "facts noir",
+   "fn": "facts",
+   "fixture": "noir",
+   "args": {},
+   "want": "- Mastery: Jade Sword is at Master. This world has no realms past Master: a mastery title (title op, CLASS-03) marks it."
+  },
+  {
+   "name": "status novice",
+   "fn": "status",
+   "fixture": "novice",
+   "args": {},
+   "want": {
+    "ladder": true,
+    "realm": 0,
+    "name": "below the first realm",
+    "next": "Qi Condensation",
+    "ready": false,
+    "why": "not_master",
+    "more": 0,
+    "targets": {
+     "insight": 10,
+     "tribulation": 11
+    },
+    "icap": 5,
+    "tcap": 5,
+    "days": 30
+   }
+  },
+  {
+   "name": "facts novice",
+   "fn": "facts",
+   "fixture": "novice",
+   "args": {},
+   "want": "- Ladder: Jade Sword Expert — the next breakthrough (Qi Condensation) needs it at Master."
+  },
+  {
+   "name": "preview",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": false
+    }
+   },
+   "want": {
+    "note": "Breakthrough weighed (not attempted): Jade Sword -> Qi Condensation; insight T10 at +8, tribulation T11 at +6; failure = wounds, the qi bar emptied, retry after 30 days. Tell the player; resend with \"confirm\": true if they go ahead."
+   }
+  },
+  {
+   "name": "too short",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "10 days",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    }
+   },
+   "want": {
+    "error": "breakthrough: seclusion at realm 0 needs at least 30 days"
+   }
+  },
+  {
+   "name": "not carried",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 9
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    }
+   },
+   "want": {
+    "error": "breakthrough: spirit stones x9 is not carried"
+   }
+  },
+  {
+   "name": "bad help",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "luck",
+       "name": "x"
+      }
+     ],
+     "confirm": true
+    }
+   },
+   "want": {
+    "error": "breakthrough: help kind must be pill, treasure, master or insight (x)"
+   }
+  },
+  {
+   "name": "not ready",
+   "fn": "breakthrough",
+   "fixture": "realm1",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    }
+   },
+   "want": {
+    "error": "breakthrough: Jade Sword needs 10 more practice sessions in this realm"
+   }
+  },
+  {
+   "name": "no ladder",
+   "fn": "breakthrough",
+   "fixture": "noir",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    }
+   },
+   "want": {
+    "error": "breakthrough: this world has no realms past Master (a mastery title marks it instead)"
+   }
+  },
+  {
+   "name": "attempt seed 1",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    },
+    "seed": 1,
+    "cursor": 0
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "stat",
+      "key": "spirit stones",
+      "delta": -2,
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "item",
+      "name": "Spirit Pill",
+      "qty": -1,
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "section",
+      "file": "CHARACTER.md",
+      "heading": "## Realm",
+      "text": "realm: 1 (Qi Condensation) — reached by breakthrough (code-kept)",
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "qi",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "row",
+      "file": "ASCEND.md",
+      "create": "\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+      "why": "breakthrough (ascend, code)",
+      "values": {
+       "hero": "lin",
+       "realm": "0",
+       "to": "1",
+       "result": "success",
+       "insight": "insight 13 vs T10 (full success)",
+       "tribulation": "tribulation 16 vs T11 (exceptional success)",
+       "sessions": "52",
+       "retry_after": ""
+      }
+     }
+    ],
+    "note": "[ascend] Closed-door seclusion: 90 days. [clock] 90 days passed (kept by code). Now: Year 1 · 4/11 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself. Fasting cultivator: hunger / fatigue rose at 10% while secluded; no starvation in seclusion.\nBREAKTHROUGH: the hero reaches Qi Condensation (realm 1) — insight 13 vs T10 (full success); tribulation 16 vs T11 (exceptional success). Narrate it big {{fx:cultivation/qi-charge}}; the deed is legendary (pay its reward floor). The realm widens the hero's pools (code): qi max 8 -> 16, health max 10 -> 18.",
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "insight",
+       "stakes": "breakthrough",
+       "dice": [
+        4,
+        1
+       ],
+       "capability": 5,
+       "situational": 3,
+       "target": 10,
+       "total": 13,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 3,
+       "degree": "full success"
+      },
+      2
+     ],
+     [
+      2,
+      {
+       "actor": "hero",
+       "action": "tribulation",
+       "stakes": "breakthrough",
+       "dice": [
+        4,
+        6
+       ],
+       "capability": 5,
+       "situational": 1,
+       "target": 11,
+       "total": 16,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 5,
+       "degree": "exceptional success"
+      },
+      4
+     ]
+    ],
+    "cursor": 4,
+    "fx": [
+     {
+      "event": "level_up",
+      "archetype": "Breakthrough",
+      "rank": "Qi Condensation"
+     }
+    ],
+    "result": "success",
+    "realm": 1,
+    "deed": {
+     "deed": {
+      "deed": "deed:breakthrough-to-qi-condensation",
+      "what": "Breakthrough to Qi Condensation",
+      "tier": "legendary"
+     },
+     "note": "deed: Breakthrough to Qi Condensation = legendary (reward floor: 25 DP, a legendary+ item or a skill at envelope step 5+, a title)"
+    }
+   }
+  },
+  {
+   "name": "attempt seed 3",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    },
+    "seed": 3,
+    "cursor": 0
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "stat",
+      "key": "spirit stones",
+      "delta": -2,
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "item",
+      "name": "Spirit Pill",
+      "qty": -1,
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "section",
+      "file": "CHARACTER.md",
+      "heading": "## Realm",
+      "text": "realm: 1 (Qi Condensation) — reached by breakthrough (code-kept)",
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -3,
+      "why": "tribulation (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "qi",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "row",
+      "file": "ASCEND.md",
+      "create": "\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+      "why": "breakthrough (ascend, code)",
+      "values": {
+       "hero": "lin",
+       "realm": "0",
+       "to": "1",
+       "result": "wounded",
+       "insight": "insight 14 vs T10 (full success)",
+       "tribulation": "tribulation 10 vs T11 (partial success)",
+       "sessions": "52",
+       "retry_after": ""
+      }
+     }
+    ],
+    "note": "[ascend] Closed-door seclusion: 90 days. [clock] 90 days passed (kept by code). Now: Year 1 · 4/11 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself. Fasting cultivator: hunger / fatigue rose at 10% while secluded; no starvation in seclusion.\nBREAKTHROUGH at a cost: the hero reaches Qi Condensation (realm 1) but the tribulation tore through (tribulation 10 vs T11 (partial success)): health -3. {{fx:lightning/lightning-strike}} The deed is legendary (pay its reward floor). The realm widens the hero's pools (code): qi max 8 -> 16, health max 10 -> 18.",
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "insight",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        1
+       ],
+       "capability": 5,
+       "situational": 3,
+       "target": 10,
+       "total": 14,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 4,
+       "degree": "full success"
+      },
+      2
+     ],
+     [
+      2,
+      {
+       "actor": "hero",
+       "action": "tribulation",
+       "stakes": "breakthrough",
+       "dice": [
+        3,
+        1
+       ],
+       "capability": 5,
+       "situational": 1,
+       "target": 11,
+       "total": 10,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": -1,
+       "degree": "partial success"
+      },
+      4
+     ]
+    ],
+    "cursor": 4,
+    "fx": [
+     {
+      "event": "level_up",
+      "archetype": "Breakthrough",
+      "rank": "Qi Condensation"
+     }
+    ],
+    "result": "wounded",
+    "realm": 1,
+    "deed": {
+     "deed": {
+      "deed": "deed:breakthrough-to-qi-condensation",
+      "what": "Breakthrough to Qi Condensation",
+      "tier": "legendary"
+     },
+     "note": "deed: Breakthrough to Qi Condensation = legendary (reward floor: 25 DP, a legendary+ item or a skill at envelope step 5+, a title)"
+    }
+   }
+  },
+  {
+   "name": "attempt brutal",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    },
+    "seed": 3,
+    "level": "brutal"
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "stat",
+      "key": "spirit stones",
+      "delta": -2,
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "item",
+      "name": "Spirit Pill",
+      "qty": -1,
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "section",
+      "file": "CHARACTER.md",
+      "heading": "## Realm",
+      "text": "realm: 1 (Qi Condensation) — reached by breakthrough (code-kept)",
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -3,
+      "why": "tribulation (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "qi",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "row",
+      "file": "ASCEND.md",
+      "create": "\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+      "why": "breakthrough (ascend, code)",
+      "values": {
+       "hero": "lin",
+       "realm": "0",
+       "to": "1",
+       "result": "wounded",
+       "insight": "insight 14 vs T11 (full success)",
+       "tribulation": "tribulation 10 vs T12 (partial success)",
+       "sessions": "52",
+       "retry_after": ""
+      }
+     }
+    ],
+    "note": "[ascend] Closed-door seclusion: 90 days. [clock] 90 days passed (kept by code). Now: Year 1 · 4/11 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself. Fasting cultivator: hunger / fatigue rose at 10% while secluded; no starvation in seclusion.\nBREAKTHROUGH at a cost: the hero reaches Qi Condensation (realm 1) but the tribulation tore through (tribulation 10 vs T12 (partial success)): health -3. {{fx:lightning/lightning-strike}} The deed is legendary (pay its reward floor). The realm widens the hero's pools (code): qi max 8 -> 16, health max 10 -> 18.",
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "insight",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        1
+       ],
+       "capability": 5,
+       "situational": 3,
+       "target": 11,
+       "total": 14,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 3,
+       "degree": "full success"
+      },
+      2
+     ],
+     [
+      2,
+      {
+       "actor": "hero",
+       "action": "tribulation",
+       "stakes": "breakthrough",
+       "dice": [
+        3,
+        1
+       ],
+       "capability": 5,
+       "situational": 1,
+       "target": 12,
+       "total": 10,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": -2,
+       "degree": "partial success"
+      },
+      4
+     ]
+    ],
+    "cursor": 4,
+    "fx": [
+     {
+      "event": "level_up",
+      "archetype": "Breakthrough",
+      "rank": "Qi Condensation"
+     }
+    ],
+    "result": "wounded",
+    "realm": 1,
+    "deed": {
+     "deed": {
+      "deed": "deed:breakthrough-to-qi-condensation",
+      "what": "Breakthrough to Qi Condensation",
+      "tier": "legendary"
+     },
+     "note": "deed: Breakthrough to Qi Condensation = legendary (reward floor: 25 DP, a legendary+ item or a skill at envelope step 5+, a title)"
+    }
+   }
+  },
+  {
+   "name": "guard",
+   "fn": "guard",
+   "args": {
+    "changes": [
+     {
+      "op": "section",
+      "file": "CHARACTER.md",
+      "heading": "## Realm",
+      "text": "realm: 9"
+     },
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "x",
+      "value": "y"
+     }
+    ]
+   },
+   "want": [
+    [
+     "{\"file\": \"CHARACTER.md\", \"heading\": \"## Realm\", \"op\": \"section\", \"text\": \"realm: 9\"}",
+     "the realm is kept by code: a breakthrough op moves it"
+    ]
+   ]
+  },
+  {
+   "name": "bare brutal seed 4",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "30 days",
+     "confirm": true
+    },
+    "seed": 4,
+    "level": "brutal"
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -5,
+      "why": "tribulation (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "qi",
+      "set": 0,
+      "why": "tribulation (ascend, code)"
+     },
+     {
+      "op": "row",
+      "file": "ASCEND.md",
+      "create": "\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+      "why": "breakthrough (ascend, code)",
+      "values": {
+       "hero": "lin",
+       "realm": "0",
+       "to": "0",
+       "result": "setback",
+       "insight": "insight 13 vs T11 (full success)",
+       "tribulation": "tribulation 8 vs T12 (failure)",
+       "sessions": "52",
+       "retry_after": "101280"
+      }
+     }
+    ],
+    "note": "[ascend] Closed-door seclusion: 30 days. [clock] 30 days passed (kept by code). Now: Year 1 · 2/11 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.\nTRIBULATION FAILED (insight 13 vs T11 (full success); tribulation 8 vs T12 (failure)): health -5, the qi bar emptied; the barrier holds until Year 1 · 3/11 · 08:00. {{fx:lightning/lightning-strike}} Never death — a priced setback; missions, masters and treasures make the retry safer.",
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "insight",
+       "stakes": "breakthrough",
+       "dice": [
+        6,
+        2
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 11,
+       "total": 13,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 2,
+       "degree": "full success"
+      },
+      2
+     ],
+     [
+      2,
+      {
+       "actor": "hero",
+       "action": "tribulation",
+       "stakes": "breakthrough",
+       "dice": [
+        2,
+        1
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 12,
+       "total": 8,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": -4,
+       "degree": "failure"
+      },
+      4
+     ]
+    ],
+    "cursor": 4,
+    "fx": [],
+    "result": "setback",
+    "realm": 0
+   }
+  },
+  {
+   "name": "bare brutal seed 7",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "30 days",
+     "confirm": true
+    },
+    "seed": 7,
+    "level": "brutal"
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "ASCEND.md",
+      "create": "\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+      "why": "breakthrough (ascend, code)",
+      "values": {
+       "hero": "lin",
+       "realm": "0",
+       "to": "0",
+       "result": "no_insight",
+       "insight": "insight 7 vs T11 (failure)",
+       "tribulation": "-",
+       "sessions": "52",
+       "retry_after": "68160"
+      }
+     }
+    ],
+    "note": "[ascend] Closed-door seclusion: 30 days. [clock] 30 days passed (kept by code). Now: Year 1 · 2/11 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.\nBreakthrough failed at the insight: comprehension did not come (insight 7 vs T11 (failure)). The resources are spent; retry after Year 1 · 2/18 · 08:00.",
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "insight",
+       "stakes": "breakthrough",
+       "dice": [
+        1,
+        1
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 11,
+       "total": 7,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": -4,
+       "degree": "failure"
+      },
+      2
+     ]
+    ],
+    "cursor": 2,
+    "fx": [],
+    "result": "no_insight",
+    "realm": 0
+   }
+  },
+  {
+   "name": "bare brutal seed 2",
+   "fn": "breakthrough",
+   "fixture": "cultivator",
+   "args": {
+    "plan": {
+     "duration": "30 days",
+     "confirm": true
+    },
+    "seed": 2,
+    "level": "brutal"
+   },
+   "want": {
+    "ops": [
+     {
+      "op": "section",
+      "file": "CHARACTER.md",
+      "heading": "## Realm",
+      "text": "realm: 1 (Qi Condensation) — reached by breakthrough (code-kept)",
+      "why": "breakthrough (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -3,
+      "why": "tribulation (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "qi",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": 8,
+      "grow": 8,
+      "why": "realm growth (ascend, code)"
+     },
+     {
+      "op": "row",
+      "file": "ASCEND.md",
+      "create": "\n## Breakthroughs\n| hero | realm | to | result | insight | tribulation | sessions | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|\n",
+      "why": "breakthrough (ascend, code)",
+      "values": {
+       "hero": "lin",
+       "realm": "0",
+       "to": "1",
+       "result": "wounded",
+       "insight": "insight 12 vs T11 (full success)",
+       "tribulation": "tribulation 11 vs T12 (partial success)",
+       "sessions": "52",
+       "retry_after": ""
+      }
+     }
+    ],
+    "note": "[ascend] Closed-door seclusion: 30 days. [clock] 30 days passed (kept by code). Now: Year 1 · 2/11 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.\nBREAKTHROUGH at a cost: the hero reaches Qi Condensation (realm 1) but the tribulation tore through (tribulation 11 vs T12 (partial success)): health -3. {{fx:lightning/lightning-strike}} The deed is legendary (pay its reward floor). The realm widens the hero's pools (code): qi max 8 -> 16, health max 10 -> 18.",
+    "rolls": [
+     [
+      0,
+      {
+       "actor": "hero",
+       "action": "insight",
+       "stakes": "breakthrough",
+       "dice": [
+        5,
+        2
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 11,
+       "total": 12,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": 1,
+       "degree": "full success"
+      },
+      2
+     ],
+     [
+      2,
+      {
+       "actor": "hero",
+       "action": "tribulation",
+       "stakes": "breakthrough",
+       "dice": [
+        2,
+        4
+       ],
+       "capability": 5,
+       "situational": 0,
+       "target": 12,
+       "total": 11,
+       "opposed_by": "",
+       "opp_dice": [],
+       "opp_total": 0,
+       "margin": -1,
+       "degree": "partial success"
+      },
+      4
+     ]
+    ],
+    "cursor": 4,
+    "fx": [
+     {
+      "event": "level_up",
+      "archetype": "Breakthrough",
+      "rank": "Qi Condensation"
+     }
+    ],
+    "result": "wounded",
+    "realm": 1,
+    "deed": {
+     "deed": {
+      "deed": "deed:breakthrough-to-qi-condensation",
+      "what": "Breakthrough to Qi Condensation",
+      "tier": "legendary"
+     },
+     "note": "deed: Breakthrough to Qi Condensation = legendary (reward floor: 25 DP, a legendary+ item or a skill at envelope step 5+, a title)"
+    }
+   }
+  },
+  {
+   "name": "reached node",
+   "fn": "reached",
+   "fixture": "mira",
+   "args": {
+    "r": {
+     "ops": [
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "atoms": "delivery:ranged+element:fire+element:wind+form:lance+target:foe+verb:harm"
+       }
+      }
+     ]
+    }
+   },
+   "want": [
+    "- New form reached: Ember Lance took a predicted shape of the evolution map (??? · harm · fire · wind · lance · foe · ranged, branch) — code name Fire Wind Lance until you name it. Name it and describe it this turn — open with {{fx:arcane/spell-charge}}."
+   ]
+  },
+  {
+   "name": "reached nothing",
+   "fn": "reached",
+   "fixture": "mira",
+   "args": {
+    "r": {
+     "ops": [
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "atoms": "verb:heal"
+       }
+      }
+     ]
+    }
+   },
+   "want": []
+  },
+  {
+   "name": "seclusion bare, realm 0, no supplies: needs at the full rate; growth qi/health",
+   "fixture": "cultivator",
+   "fn": "seclusion",
+   "args": {
+    "plan": {
+     "duration": "30 days",
+     "confirm": true
+    },
+    "seed": 2,
+    "level": "brutal"
+   },
+   "want": {
+    "result": "wounded",
+    "needs": {
+     "hunger": 100,
+     "fatigue": 100
+    },
+    "tracks": "health=15/18, qi=16/16, stamina=6/6, hunger=100/100, fatigue=100/100, grime=100/100"
+   }
+  },
+  {
+   "name": "seclusion with supplies consumed: fasting cultivator, needs at 10%; growth",
+   "fixture": "cultivator",
+   "fn": "seclusion",
+   "args": {
+    "plan": {
+     "duration": "3 months",
+     "resources": [
+      {
+       "name": "spirit stones",
+       "qty": 2
+      }
+     ],
+     "help": [
+      {
+       "kind": "pill",
+       "name": "Spirit Pill"
+      },
+      {
+       "kind": "master",
+       "name": "Elder Wu"
+      }
+     ],
+     "confirm": true
+    },
+    "seed": 1,
+    "cursor": 0
+   },
+   "want": {
+    "result": "success",
+    "needs": {
+     "hunger": 10,
+     "fatigue": 10
+    },
+    "tracks": "health=18/18, qi=16/16, stamina=6/6, hunger=10/100, fatigue=10/100, grime=100/100"
+   }
+  }
+ ]
+}

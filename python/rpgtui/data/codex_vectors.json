@@ -1,0 +1,690 @@
+{
+ "phrase": [
+  [
+   "Ash wolves hunt",
+   "ash wolves",
+   true
+  ],
+  [
+   "the ashen wolves",
+   "ash wolves",
+   false
+  ],
+  [
+   "wolves ash",
+   "ash wolves",
+   false
+  ],
+  [
+   "x",
+   "",
+   false
+  ],
+  [
+   "Ash-wolves!",
+   "ash wolves",
+   true
+  ],
+  [
+   "an ash wolf",
+   "ash wolf",
+   true
+  ]
+ ],
+ "scenario": {
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| absolute_day | 2 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=15 |\n| rng_cursor | 0 |\n"
+  },
+  "proposals": [
+   {
+    "id": "codex:ash-wolf",
+    "kind": "beast",
+    "title": "Ash Wolf",
+    "sections": [
+     {
+      "text": "Grey-furred wolves that hunt in packs at dusk.",
+      "keys": [
+       "ash wolves",
+       "Ash wolf",
+       "ash wolves"
+      ]
+     },
+     {
+      "text": "They fear fire; a torch keeps a pack at bay.",
+      "keys": [
+       "fear fire",
+       "afraid of fire"
+      ]
+     },
+     {
+      "text": "SECRET weakness: silver kills them outright.",
+      "keys": [
+       "silver"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "lore",
+    "title": "The Drowned King",
+    "sections": [
+     {
+      "text": "A king drowned in the marsh centuries ago; folk say he still walks.",
+      "keys": [
+       "drowned king"
+      ]
+     },
+     {
+      "text": "SECRET: he is bound by the ring.",
+      "keys": [
+       "bound by the ring"
+      ]
+     },
+     {
+      "text": "SECRET: he hates bells.",
+      "keys": [
+       "hates bells"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "spell",
+    "title": "",
+    "sections": []
+   },
+   {
+    "kind": "beast",
+    "title": "Marsh eel",
+    "sections": [
+     {
+      "text": "Long and grey.",
+      "keys": []
+     },
+     "oops"
+    ]
+   },
+   {
+    "kind": "lore",
+    "title": "The Crown",
+    "sections": [
+     {
+      "text": "Part 1",
+      "keys": [
+       "crown part 1"
+      ]
+     },
+     {
+      "text": "Part 2",
+      "keys": [
+       "crown part 2"
+      ]
+     },
+     {
+      "text": "Part 3",
+      "keys": [
+       "crown part 3"
+      ]
+     },
+     {
+      "text": "Part 4",
+      "keys": [
+       "crown part 4"
+      ]
+     },
+     {
+      "text": "Part 5",
+      "keys": [
+       "crown part 5"
+      ]
+     },
+     {
+      "text": "Part 6",
+      "keys": [
+       "crown part 6"
+      ]
+     },
+     {
+      "text": "Part 7",
+      "keys": [
+       "crown part 7"
+      ]
+     },
+     {
+      "text": "Part 8",
+      "keys": [
+       "crown part 8"
+      ]
+     },
+     {
+      "text": "Part 9",
+      "keys": [
+       "crown part 9"
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "lore",
+    "title": "Many keys",
+    "sections": [
+     {
+      "text": "Keys galore.",
+      "keys": [
+       "a",
+       "alpha",
+       "bravo",
+       "charlie",
+       "delta",
+       "echo",
+       "foxtrot",
+       "golf",
+       "hotel"
+      ]
+     }
+    ]
+   },
+   "not an object"
+  ],
+  "knowledge": [
+   "# KNOWLEDGE\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| npc:bo | known | ash wolves fear fire | firsthand | actor-known | T0001 |\n| npc:bo | known | the drowned king is bound by the ring | gm | gm-secret | T0001 |\n| world | known | silver kills an ash wolf outright | gm | gm-secret | T0001 |\n| @protagonist | known | Bo keeps a ledger of debts | saw it | character-known | T0002 |\n",
+   "# KNOWLEDGE\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| npc:bo | known | ash wolves fear fire | firsthand | actor-known | T0001 |\n| npc:bo | known | the drowned king is bound by the ring | gm | gm-secret | T0001 |\n| world | known | silver kills an ash wolf outright | gm | gm-secret | T0001 |\n| @protagonist | known | Bo keeps a ledger of debts | saw it | character-known | T0002 |\n| @protagonist | known | Ash wolves hunt in packs at dusk | saw it | character-known | T0003 |\n| world | known | the bridge closed after the storm | notice | player-visible | T0003 |\n| @protagonist | rumor | the Drowned King still walks the marsh | tavern | character-known | T0004 |\n| npc:ann | known | the drowned king hates bells | firsthand | actor-known | T0004 |\n",
+   "# KNOWLEDGE\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| npc:bo | known | ash wolves fear fire | firsthand | actor-known | T0001 |\n| npc:bo | known | the drowned king is bound by the ring | gm | gm-secret | T0001 |\n| world | known | silver kills an ash wolf outright | gm | gm-secret | T0001 |\n| @protagonist | known | Bo keeps a ledger of debts | saw it | character-known | T0002 |\n| @protagonist | known | Ash wolves hunt in packs at dusk | saw it | character-known | T0003 |\n| world | known | the bridge closed after the storm | notice | player-visible | T0003 |\n| @protagonist | rumor | the Drowned King still walks the marsh | tavern | character-known | T0004 |\n| npc:ann | known | the drowned king hates bells | firsthand | actor-known | T0004 |\n| @protagonist | known | ash wolves fear fire, a torch saved me | fought | character-known | T0006 |\n| @protagonist | false | silver kills ash wolves | gossip | character-known | T0006 |\n| @protagonist | superseded | the drowned king is a myth | Bo | character-known | T0005 |\n| world | confirmed | The drowned king rose at the mill pond | seen by all | player-visible | T0007 |\n| @protagonist | known | wolves with a white blaze lead the pack | saw it | character-known | T0007 |\n"
+  ],
+  "grow": [
+   {
+    "id": "codex:ash-wolf",
+    "kind": "lore",
+    "title": "Ash Wolf (renamed)",
+    "sections": [
+     {
+      "text": "They fear fire; a torch keeps a pack at bay.",
+      "keys": [
+       "torch"
+      ]
+     },
+     {
+      "text": "Pack leaders have a white blaze.",
+      "keys": [
+       "white blaze"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "codex:the-crown",
+    "kind": "lore",
+    "title": "The Crown",
+    "sections": [
+     {
+      "text": "Part 10",
+      "keys": [
+       "crown part 10"
+      ]
+     }
+    ]
+   }
+  ],
+  "since_turn": 4
+ },
+ "want": {
+  "adds": [
+   {
+    "entry": {
+     "id": "codex:ash-wolf",
+     "kind": "beast",
+     "title": "Ash Wolf",
+     "sections": [
+      [
+       "Grey-furred wolves that hunt in packs at dusk.",
+       [
+        "ash wolves",
+        "ash wolf"
+       ]
+      ],
+      [
+       "They fear fire; a torch keeps a pack at bay.",
+       [
+        "fear fire",
+        "afraid of fire"
+       ]
+      ],
+      [
+       "SECRET weakness: silver kills them outright.",
+       [
+        "silver"
+       ]
+      ]
+     ]
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "entry": {
+     "id": "codex:the-drowned-king",
+     "kind": "lore",
+     "title": "The Drowned King",
+     "sections": [
+      [
+       "A king drowned in the marsh centuries ago; folk say he still walks.",
+       [
+        "drowned king"
+       ]
+      ],
+      [
+       "SECRET: he is bound by the ring.",
+       [
+        "bound by the ring"
+       ]
+      ],
+      [
+       "SECRET: he hates bells.",
+       [
+        "hates bells"
+       ]
+      ]
+     ]
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "entry": null,
+    "errors": [
+     "kind: 'spell' is not one of beast, lore",
+     "title: required",
+     "sections: a list of {text, keys}"
+    ],
+    "notes": []
+   },
+   {
+    "entry": null,
+    "errors": [
+     "sections[1]: needs text and at least one key phrase (words the hero would learn)",
+     "sections[2]: needs text and at least one key phrase (words the hero would learn)"
+    ],
+    "notes": []
+   },
+   {
+    "entry": {
+     "id": "codex:the-crown",
+     "kind": "lore",
+     "title": "The Crown",
+     "sections": [
+      [
+       "Part 1",
+       [
+        "crown part 1"
+       ]
+      ],
+      [
+       "Part 2",
+       [
+        "crown part 2"
+       ]
+      ],
+      [
+       "Part 3",
+       [
+        "crown part 3"
+       ]
+      ],
+      [
+       "Part 4",
+       [
+        "crown part 4"
+       ]
+      ],
+      [
+       "Part 5",
+       [
+        "crown part 5"
+       ]
+      ],
+      [
+       "Part 6",
+       [
+        "crown part 6"
+       ]
+      ],
+      [
+       "Part 7",
+       [
+        "crown part 7"
+       ]
+      ],
+      [
+       "Part 8",
+       [
+        "crown part 8"
+       ]
+      ]
+     ]
+    },
+    "errors": [],
+    "notes": [
+     "sections cut to 8"
+    ]
+   },
+   {
+    "entry": {
+     "id": "codex:many-keys",
+     "kind": "lore",
+     "title": "Many keys",
+     "sections": [
+      [
+       "Keys galore.",
+       [
+        "alpha",
+        "bravo",
+        "charlie",
+        "delta",
+        "echo",
+        "foxtrot"
+       ]
+      ]
+     ]
+    },
+    "errors": [],
+    "notes": [
+     "sections[1]: keys cut to 6"
+    ]
+   },
+   {
+    "entry": null,
+    "errors": [
+     "entry: needs a JSON object"
+    ],
+    "notes": []
+   }
+  ],
+  "steps": [
+   {
+    "entries": [],
+    "unmatched": [
+     {
+      "turn": 2,
+      "status": "known",
+      "content": "Bo keeps a ledger of debts"
+     }
+    ],
+    "facts": "",
+    "locked_beast": null
+   },
+   {
+    "entries": [
+     {
+      "id": "codex:ash-wolf",
+      "kind": "beast",
+      "title": "Ash Wolf",
+      "sections": [
+       {
+        "text": "Grey-furred wolves that hunt in packs at dusk.",
+        "status": "known",
+        "turn": 3
+       }
+      ],
+      "locked": 2
+     },
+     {
+      "id": "codex:the-drowned-king",
+      "kind": "lore",
+      "title": "The Drowned King",
+      "sections": [
+       {
+        "text": "A king drowned in the marsh centuries ago; folk say he still walks.",
+        "status": "rumour",
+        "turn": 4
+       }
+      ],
+      "locked": 2
+     }
+    ],
+    "unmatched": [
+     {
+      "turn": 3,
+      "status": "known",
+      "content": "the bridge closed after the storm"
+     },
+     {
+      "turn": 2,
+      "status": "known",
+      "content": "Bo keeps a ledger of debts"
+     }
+    ],
+    "facts": "- Codex (what the hero has learned; never reveal more than this): Ash Wolf (beast, 1 known); The Drowned King (lore, 0 known, 1 rumour(s))",
+    "locked_beast": {
+     "id": "codex:ash-wolf",
+     "kind": "beast",
+     "title": "Ash Wolf",
+     "sections": [
+      {
+       "text": "Grey-furred wolves that hunt in packs at dusk.",
+       "status": "known",
+       "turn": 3
+      }
+     ],
+     "locked": 2
+    }
+   },
+   {
+    "entries": [
+     {
+      "id": "codex:ash-wolf",
+      "kind": "beast",
+      "title": "Ash Wolf",
+      "sections": [
+       {
+        "text": "Grey-furred wolves that hunt in packs at dusk.",
+        "status": "known",
+        "turn": 3
+       },
+       {
+        "text": "They fear fire; a torch keeps a pack at bay.",
+        "status": "known",
+        "turn": 6
+       }
+      ],
+      "locked": 1
+     },
+     {
+      "id": "codex:the-drowned-king",
+      "kind": "lore",
+      "title": "The Drowned King",
+      "sections": [
+       {
+        "text": "A king drowned in the marsh centuries ago; folk say he still walks.",
+        "status": "known",
+        "turn": 7
+       }
+      ],
+      "locked": 2
+     }
+    ],
+    "unmatched": [
+     {
+      "turn": 7,
+      "status": "known",
+      "content": "wolves with a white blaze lead the pack"
+     },
+     {
+      "turn": 3,
+      "status": "known",
+      "content": "the bridge closed after the storm"
+     },
+     {
+      "turn": 2,
+      "status": "known",
+      "content": "Bo keeps a ledger of debts"
+     }
+    ],
+    "facts": "- Codex (what the hero has learned; never reveal more than this): Ash Wolf (beast, 2 known); The Drowned King (lore, 1 known)",
+    "locked_beast": {
+     "id": "codex:ash-wolf",
+     "kind": "beast",
+     "title": "Ash Wolf",
+     "sections": [
+      {
+       "text": "Grey-furred wolves that hunt in packs at dusk.",
+       "status": "known",
+       "turn": 3
+      },
+      {
+       "text": "They fear fire; a torch keeps a pack at bay.",
+       "status": "known",
+       "turn": 6
+      }
+     ],
+     "locked": 1
+    }
+   }
+  ],
+  "grow": [
+   {
+    "entry": {
+     "id": "codex:ash-wolf",
+     "kind": "beast",
+     "title": "Ash Wolf",
+     "sections": [
+      [
+       "Grey-furred wolves that hunt in packs at dusk.",
+       [
+        "ash wolves",
+        "ash wolf"
+       ]
+      ],
+      [
+       "They fear fire; a torch keeps a pack at bay.",
+       [
+        "fear fire",
+        "afraid of fire",
+        "torch"
+       ]
+      ],
+      [
+       "SECRET weakness: silver kills them outright.",
+       [
+        "silver"
+       ]
+      ],
+      [
+       "Pack leaders have a white blaze.",
+       [
+        "white blaze"
+       ]
+      ]
+     ]
+    },
+    "errors": [],
+    "notes": [
+     "codex:ash-wolf grew by 1 section(s)"
+    ]
+   },
+   {
+    "entry": {
+     "id": "codex:the-crown",
+     "kind": "lore",
+     "title": "The Crown",
+     "sections": [
+      [
+       "Part 1",
+       [
+        "crown part 1"
+       ]
+      ],
+      [
+       "Part 2",
+       [
+        "crown part 2"
+       ]
+      ],
+      [
+       "Part 3",
+       [
+        "crown part 3"
+       ]
+      ],
+      [
+       "Part 4",
+       [
+        "crown part 4"
+       ]
+      ],
+      [
+       "Part 5",
+       [
+        "crown part 5"
+       ]
+      ],
+      [
+       "Part 6",
+       [
+        "crown part 6"
+       ]
+      ],
+      [
+       "Part 7",
+       [
+        "crown part 7"
+       ]
+      ],
+      [
+       "Part 8",
+       [
+        "crown part 8"
+       ]
+      ]
+     ]
+    },
+    "errors": [],
+    "notes": [
+     "codex:the-crown is full (8 sections): 'Part 10' dropped",
+     "codex:the-crown grew by 0 section(s)"
+    ]
+   }
+  ],
+  "after": [
+   {
+    "id": "codex:ash-wolf",
+    "kind": "beast",
+    "title": "Ash Wolf",
+    "sections": [
+     {
+      "text": "Grey-furred wolves that hunt in packs at dusk.",
+      "status": "known",
+      "turn": 3
+     },
+     {
+      "text": "They fear fire; a torch keeps a pack at bay.",
+      "status": "known",
+      "turn": 6
+     },
+     {
+      "text": "Pack leaders have a white blaze.",
+      "status": "known",
+      "turn": 7
+     }
+    ],
+    "locked": 1
+   },
+   {
+    "id": "codex:the-drowned-king",
+    "kind": "lore",
+    "title": "The Drowned King",
+    "sections": [
+     {
+      "text": "A king drowned in the marsh centuries ago; folk say he still walks.",
+      "status": "known",
+      "turn": 7
+     }
+    ],
+    "locked": 2
+   }
+  ],
+  "since": [],
+  "doc": "# Codex — kept by the app's codex (code-owned; sections = [text, [key phrases]]; a section stays gm-secret until a hero KNOWLEDGE row matches a key; do not edit)\n\n| id | kind | title | sections | since |\n|---|---|---|---|---|\n| codex:ash-wolf | beast | Ash Wolf | [[\"Grey-furred wolves that hunt in packs at dusk.\",[\"ash wolves\",\"ash wolf\"]],[\"They fear fire; a torch keeps a pack at bay.\",[\"fear fire\",\"afraid of fire\",\"torch\"]],[\"SECRET weakness: silver kills them outright.\",[\"silver\"]],[\"Pack leaders have a white blaze.\",[\"white blaze\"]]] | 3360 |\n| codex:the-drowned-king | lore | The Drowned King | [[\"A king drowned in the marsh centuries ago; folk say he still walks.\",[\"drowned king\"]],[\"SECRET: he is bound by the ring.\",[\"bound by the ring\"]],[\"SECRET: he hates bells.\",[\"hates bells\"]]] | 3360 |\n| codex:the-crown | lore | The Crown | [[\"Part 1\",[\"crown part 1\"]],[\"Part 2\",[\"crown part 2\"]],[\"Part 3\",[\"crown part 3\"]],[\"Part 4\",[\"crown part 4\"]],[\"Part 5\",[\"crown part 5\"]],[\"Part 6\",[\"crown part 6\"]],[\"Part 7\",[\"crown part 7\"]],[\"Part 8\",[\"crown part 8\"]]] | 3360 |\n| codex:many-keys | lore | Many keys | [[\"Keys galore.\",[\"alpha\",\"bravo\",\"charlie\",\"delta\",\"echo\",\"foxtrot\"]]] | 3360 |\n",
+  "reimport": true
+ }
+}

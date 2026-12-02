@@ -1,0 +1,80 @@
+{
+ "_doc": "Hero appearance + dress codes (docs/features/appearance-dress.md). Read by python appearance.py and rust appearance.rs (include_str!). styles = style tag -> words matched (whole lowercase tokens / phrases) in what the hero WEARS: equipped item names + kinds, the LOOK.md hero part names, a try-on ware; none matched but something worn = default_style. quality = the best lpc_look finish step (0..4) of the worn non-weapon items; ragged caps it at 0. venues = first venue (venue_order) whose words are in the place text (the world row's kind + name, else STATE position): expects / frowns style tags, min = the finish expected, max = above it the hero stands out (mugging risk, prices up), clean = grime / torn / blood count against, arms = a weapon at hand counts against, gate = guards / bouncers may refuse at score <= gate_at (never a hard block: ways in). lens = per genre lens, a venue's expects override (a corp HQ is the court of cyberpunk). score = -2..+2 -> presence checks shift by -score (intimidation: never worse than 0, -1 when armed / bloodied), prices by -score*price_per_fit % (+stand_out_pct when standing out), NPC first impressions by MBTI weight.",
+ "default_style": "common",
+ "style_order": ["noble", "formal", "corporate", "clerical", "scholarly", "arcane", "martial", "military", "tribal", "street", "criminal", "ragged", "common"],
+ "styles": {
+  "noble": ["silk", "silken", "velvet", "brocade", "ermine", "satin", "damask", "gown", "ballgown", "doublet", "signet", "circlet", "coronet", "tiara", "crown", "jewelled", "jeweled", "gilded", "noble", "royal", "regal", "courtly", "court", "finery", "cravat", "lace", "jade", "couture", "designer", "bespoke", "pearl", "pearls", "fur trimmed", "ermine trimmed"],
+  "formal": ["formal", "suit", "tailored", "tuxedo", "waistcoat", "frock coat", "tailcoat", "evening dress", "dress shoes", "kimono", "hanfu", "qipao", "sari", "dress", "dress uniform"],
+  "corporate": ["corporate", "business", "executive", "blazer", "necktie", "tie", "briefcase", "pinstripe", "pantsuit", "lanyard", "id badge", "keycard"],
+  "clerical": ["robe", "robes", "vestment", "vestments", "cassock", "habit", "surplice", "mitre", "priest", "priestly", "clerical", "holy", "rosary", "prayer beads", "censer", "monk", "nun", "acolyte", "templar"],
+  "scholarly": ["scholar", "scholarly", "academic", "spectacles", "glasses", "monocle", "satchel", "inkpot", "quill", "tome", "lab coat", "labcoat", "uniform blazer", "student", "mortarboard"],
+  "arcane": ["wizard", "witch", "mage", "magus", "sorcerer", "sorceress", "arcane", "magic", "occult", "grimoire", "wand", "pointed hat", "star robe"],
+  "martial": ["sect", "disciple", "gi", "dobok", "martial", "sash", "wraps", "hand wraps", "cultivator", "dao robe", "taoist"],
+  "military": ["armor", "armour", "plate", "mail", "chainmail", "chain mail", "helm", "helmet", "shield", "gambeson", "brigandine", "cuirass", "breastplate", "pauldrons", "greaves", "gauntlets", "tabard", "uniform", "fatigues", "camo", "camouflage", "kevlar", "tactical", "military", "soldier", "legion", "power armor", "power armour"],
+  "tribal": ["hide", "hides", "fur", "furs", "pelt", "bone", "bones", "feather", "feathers", "beads", "warpaint", "war paint", "totem", "loincloth", "tribal", "woad"],
+  "street": ["hoodie", "hood", "jacket", "leather jacket", "jeans", "sneakers", "trainers", "bandana", "cap", "street", "streetwear", "synthleather", "neon", "mohawk"],
+  "criminal": ["mask", "masked", "balaclava", "lockpick", "lockpicks", "thieves", "thief", "shiv", "brass knuckles", "knuckles", "gang", "cutpurse", "smuggler", "bandit", "outlaw", "assassin"],
+  "ragged": ["rags", "ragged", "tattered", "torn", "patched", "threadbare", "shabby", "filthy", "moth eaten", "sackcloth", "burlap", "prison", "prisoner", "slave"],
+  "common": ["tunic", "shirt", "trousers", "pants", "skirt", "apron", "homespun", "wool", "woolen", "linen", "cotton", "plain", "simple", "peasant", "work clothes", "overalls", "sandals", "boots", "clothes", "clothing"]
+ },
+ "signals": {
+  "holy symbol": ["holy symbol", "amulet", "rosary", "prayer beads", "ankh", "icon", "relic", "talisman", "sacred"],
+  "cyberware": ["cyber", "cyberware", "cyberarm", "cyberarms", "cybereye", "cybereyes", "chrome", "implant", "implants", "augment", "augments", "augmented", "bionic", "neural"],
+  "marks": ["tattoo", "tattoos", "brand", "branded", "gang ink", "ink", "sect mark", "scar", "scars", "slave mark", "warpaint"]
+ },
+ "signal_order": ["holy symbol", "cyberware", "marks"],
+ "disguise_words": ["disguise", "disguised", "costume", "borrowed", "stolen", "forged", "fake", "false", "impostor"],
+ "weapon_slots": ["main-hand", "off-hand", "both-hands"],
+ "torn_pct": 50,
+ "quality_words": ["plain", "decent", "fine", "rich", "splendid"],
+ "presence_words": ["presence", "charisma", "persuasion", "persuade", "diplomacy", "etiquette", "courtesy", "manners", "charm", "seduction", "seduce", "flirt", "deception", "deceive", "bluff", "lie", "disguise", "performance", "perform", "oratory", "rhetoric", "leadership", "command", "negotiation", "negotiate", "haggle", "haggling", "bargain", "barter", "social", "intimidation", "intimidate", "streetwise", "insight", "presence check"],
+ "intimidate_words": ["intimidation", "intimidate", "menace", "threaten"],
+ "venue_order": ["black_market", "court", "club", "sect", "temple", "academy", "guild", "slum", "battlefield"],
+ "venues": {
+  "black_market": {"label": "the black market", "words": ["black market", "thieves guild", "thieves den", "den", "hideout", "smuggler", "smugglers", "fence", "speakeasy", "underground market", "night market"], "expects": ["criminal", "street", "common", "ragged"], "frowns": ["military", "clerical", "noble", "corporate"], "min": 0, "max": 2, "clean": false, "arms": false, "gate": true},
+  "court": {"label": "the court", "words": ["court", "palace", "throne", "throne room", "royal", "castle", "manor", "estate", "ballroom", "embassy", "consulate", "salon", "mansion", "villa", "penthouse", "boardroom", "executive", "headquarters", "hq", "corp", "corporate", "senate", "parliament", "council chamber", "noble house", "great hall", "keep"], "expects": ["noble", "formal"], "frowns": ["ragged", "criminal", "tribal", "street"], "min": 2, "max": null, "clean": true, "arms": true, "gate": true},
+  "club": {"label": "the club", "words": ["club", "nightclub", "casino", "lounge", "opera", "theatre", "theater", "gala", "gentlemens club", "members club"], "expects": ["formal", "noble", "corporate", "street"], "frowns": ["ragged", "military", "tribal"], "min": 1, "max": null, "clean": true, "arms": true, "gate": true},
+  "sect": {"label": "the sect grounds", "words": ["sect", "dojo", "martial hall", "sect grounds", "ashram", "training hall", "dao hall", "peak"], "expects": ["martial", "clerical"], "frowns": ["corporate", "criminal"], "min": 0, "max": null, "clean": false, "arms": false, "gate": true},
+  "temple": {"label": "the temple", "words": ["temple", "shrine", "church", "chapel", "cathedral", "monastery", "abbey", "sanctuary", "mosque", "synagogue", "pagoda", "sanctum"], "expects": ["clerical", "formal", "noble", "common"], "frowns": ["criminal", "ragged"], "min": 0, "max": null, "clean": true, "arms": true, "gate": false},
+  "academy": {"label": "the academy", "words": ["academy", "school", "university", "college", "library", "archive", "archives", "observatory", "institute", "lab", "laboratory"], "expects": ["scholarly", "arcane", "formal", "clerical"], "frowns": ["criminal", "ragged"], "min": 0, "max": null, "clean": false, "arms": true, "gate": false},
+  "guild": {"label": "the guild hall", "words": ["guild", "guildhall", "guild hall", "bank", "exchange", "counting house", "office", "firm", "agency", "chamber of commerce", "hall"], "expects": ["formal", "corporate", "noble", "scholarly"], "frowns": ["ragged", "criminal"], "min": 1, "max": null, "clean": true, "arms": false, "gate": false},
+  "slum": {"label": "the slums", "words": ["slum", "slums", "alley", "alleys", "gutter", "shanty", "shantytown", "undercity", "warrens", "ghetto", "rookery", "lower ward", "skid row", "favela", "squat"], "expects": ["ragged", "common", "street", "criminal"], "frowns": ["noble", "corporate"], "min": 0, "max": 1, "clean": false, "arms": false, "gate": false},
+  "battlefield": {"label": "the battlefield", "words": ["battlefield", "battle", "front", "frontline", "trench", "trenches", "barracks", "fort", "fortress", "outpost", "garrison", "warcamp", "war camp", "armory", "armoury", "siege"], "expects": ["military", "martial", "tribal"], "frowns": ["noble", "corporate"], "min": 0, "max": null, "clean": false, "arms": false, "gate": false}
+ },
+ "lens": {
+  "cyberpunk": {"court": ["corporate", "formal", "noble"], "club": ["street", "formal", "corporate"]},
+  "science-fiction": {"court": ["corporate", "formal", "noble"]},
+  "space-opera": {"court": ["noble", "formal", "military"]},
+  "military": {"court": ["military", "formal", "noble"]},
+  "wuxia": {"court": ["noble", "formal", "martial"]},
+  "xuanhuan": {"court": ["noble", "formal", "martial"]},
+  "mafia": {"club": ["formal", "corporate", "criminal"]},
+  "noir": {"club": ["formal", "corporate", "criminal"]}
+ },
+ "gate_at": -1,
+ "price_per_fit": 2,
+ "stand_out_pct": 6,
+ "mbti": {
+  "_doc": "How much a type weighs looks: heavy = the impression moves one step further from 0, light = one step toward 0 (never past it).",
+  "heavy": ["ESTJ", "ESFJ", "ISFJ", "ISTJ", "ENTJ", "ESFP"],
+  "light": ["INTP", "INFP", "ISTP", "ENTP", "INFJ"]
+ },
+ "impressions": {"-2": "contempt", "-1": "disdain", "0": "indifferent", "1": "approving", "2": "impressed"},
+ "max_impressions": 4,
+ "merchant_bands": ["cold", "cool", "plain", "warm", "devoted"],
+ "text": {
+  "line": "- Appearance: {desc} - {venue} expects {expects}: {score} presence{extra}",
+  "gate": ", guards may refuse (ways in: a bribe, a disguise, an escort, another door)",
+  "blend": ", blends in",
+  "stand_out": ", stands out: mugging risk, prices {pct}",
+  "price": ", prices {pct}",
+  "disguise": ", disguised: a close look = a deception roll (presence / finesse), exposed = -2 and alarm",
+  "first": "- First looks: {list}",
+  "first_item": "{name} ({type}) {word}",
+  "why": "Appearance {n}: {desc} at {venue}",
+  "try": "{venue}: {with} (now {now})",
+  "merchant": " First look at the hero: {word}.",
+  "mark_kin": "they read your {mark} as {group}'s own: {n}",
+  "mutation_kin": "they see your {mark} and read you as kin ({group}): {n}"
+ }
+}

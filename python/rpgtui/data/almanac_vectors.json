@@ -1,0 +1,1313 @@
+{
+ "date_of": [
+  {
+   "calendar": "",
+   "epoch": "Year 312",
+   "days": [
+    0,
+    6,
+    7,
+    29,
+    30,
+    359,
+    360,
+    725
+   ],
+   "want": [
+    [
+     0,
+     1,
+     1,
+     1,
+     30
+    ],
+    [
+     0,
+     1,
+     7,
+     7,
+     30
+    ],
+    [
+     0,
+     1,
+     8,
+     1,
+     30
+    ],
+    [
+     0,
+     1,
+     30,
+     2,
+     30
+    ],
+    [
+     0,
+     2,
+     1,
+     3,
+     30
+    ],
+    [
+     0,
+     12,
+     30,
+     3,
+     30
+    ],
+    [
+     1,
+     1,
+     1,
+     4,
+     30
+    ],
+    [
+     2,
+     1,
+     6,
+     5,
+     30
+    ]
+   ]
+  },
+  {
+   "calendar": "week=6, month=30, year_length=365, months=Frost|Thaw|Bloom",
+   "epoch": "Year 1",
+   "days": [
+    0,
+    329,
+    330,
+    334,
+    335,
+    364,
+    365
+   ],
+   "want": [
+    [
+     0,
+     1,
+     1,
+     1,
+     30
+    ],
+    [
+     0,
+     11,
+     30,
+     6,
+     30
+    ],
+    [
+     0,
+     12,
+     1,
+     1,
+     30
+    ],
+    [
+     0,
+     12,
+     5,
+     5,
+     30
+    ],
+    [
+     0,
+     12,
+     6,
+     6,
+     30
+    ],
+    [
+     0,
+     13,
+     5,
+     5,
+     5
+    ],
+    [
+     1,
+     1,
+     1,
+     6,
+     30
+    ]
+   ]
+  },
+  {
+   "calendar": "",
+   "epoch": "1 January 2146",
+   "days": [
+    0,
+    30,
+    31,
+    58,
+    59,
+    365,
+    789,
+    790,
+    1154
+   ],
+   "want": [
+    [
+     2146,
+     1,
+     1,
+     6,
+     31
+    ],
+    [
+     2146,
+     1,
+     31,
+     1,
+     31
+    ],
+    [
+     2146,
+     2,
+     1,
+     2,
+     28
+    ],
+    [
+     2146,
+     2,
+     28,
+     1,
+     28
+    ],
+    [
+     2146,
+     3,
+     1,
+     2,
+     31
+    ],
+    [
+     2147,
+     1,
+     1,
+     7,
+     31
+    ],
+    [
+     2148,
+     2,
+     29,
+     4,
+     29
+    ],
+    [
+     2148,
+     3,
+     1,
+     5,
+     31
+    ],
+    [
+     2149,
+     2,
+     28,
+     5,
+     28
+    ]
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "calendar": "",
+   "epoch": "1 January 2146",
+   "range": [
+    0,
+    130
+   ],
+   "event": {
+    "recur": "monthly",
+    "month": 0,
+    "day": 31,
+    "days": 1
+   },
+   "want": [
+    30,
+    58,
+    89,
+    119
+   ]
+  },
+  {
+   "calendar": "",
+   "epoch": "1 January 2146",
+   "range": [
+    0,
+    20
+   ],
+   "event": {
+    "recur": "weekly",
+    "month": 0,
+    "day": 1,
+    "days": 1
+   },
+   "want": [
+    2,
+    9,
+    16
+   ]
+  },
+  {
+   "calendar": "",
+   "epoch": "1 January 2148",
+   "range": [
+    0,
+    800
+   ],
+   "event": {
+    "recur": "yearly",
+    "month": 2,
+    "day": 29,
+    "days": 1
+   },
+   "want": [
+    59,
+    424,
+    789
+   ]
+  },
+  {
+   "calendar": "week=6, month=30, year_length=365",
+   "epoch": "Year 1",
+   "range": [
+    300,
+    400
+   ],
+   "event": {
+    "recur": "monthly",
+    "month": 0,
+    "day": 30,
+    "days": 1
+   },
+   "want": [
+    329,
+    359,
+    364,
+    394
+   ]
+  },
+  {
+   "calendar": "",
+   "epoch": "Year 312",
+   "range": [
+    0,
+    40
+   ],
+   "event": {
+    "recur": "yearly",
+    "month": 1,
+    "day": 5,
+    "days": 3
+   },
+   "want": [
+    4
+   ]
+  }
+ ],
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy"
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   }
+  ]
+ },
+ "scenario": {
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| absolute_day | 2 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=15 |\n| rng_cursor | 0 |\n"
+  },
+  "routine": [
+   [
+    "npc:bo",
+    "06:00",
+    "20:00",
+    "the mill"
+   ],
+   [
+    "npc:ann",
+    "08:00",
+    "18:00",
+    "The Tankard"
+   ],
+   [
+    "npc:hale",
+    "09:00",
+    "17:00",
+    "Greyhold hall"
+   ]
+  ],
+  "proposals": [
+   {
+    "id": "cal:market",
+    "kind": "market",
+    "title": "Market day",
+    "place": "village:fenwick",
+    "recur": "weekly",
+    "day": 3,
+    "about": "stalls on the green, farmers sell cheap",
+    "shifts": [
+     {
+      "npc": "npc:bo",
+      "from": "08:00",
+      "to": "14:00",
+      "place": "the green"
+     }
+    ]
+   },
+   {
+    "kind": "festival",
+    "title": "Harvest Fair",
+    "place": "Renn",
+    "recur": "yearly",
+    "month": 1,
+    "day": 5,
+    "days": 10,
+    "about": "dancing, a pie contest, the Count's ale"
+   },
+   {
+    "kind": "holy",
+    "title": "Moon vigil",
+    "recur": "monthly",
+    "day": 31
+   },
+   {
+    "id": "cal:founders",
+    "kind": "festival",
+    "title": "Founders' Day",
+    "place": "city:greyhold",
+    "recur": "yearly",
+    "month": 1,
+    "day": 8,
+    "about": "a parade to the hall",
+    "shifts": [
+     {
+      "npc": "npc:hale",
+      "from": "10:00",
+      "to": "16:00",
+      "place": "the parade route"
+     }
+    ]
+   },
+   {
+    "kind": "party",
+    "title": "Bad",
+    "recur": "daily",
+    "day": 1
+   },
+   {
+    "kind": "festival",
+    "title": "Late feast",
+    "recur": "monthly",
+    "day": 2,
+    "shifts": [
+     {
+      "npc": "npc:ann",
+      "from": "25:00",
+      "to": "26:00",
+      "place": "x"
+     }
+    ]
+   },
+   {
+    "id": "cal:market",
+    "kind": "market",
+    "title": "Market day",
+    "place": "village:fenwick",
+    "recur": "weekly",
+    "day": 3,
+    "days": 2,
+    "about": "stalls on the green",
+    "shifts": [
+     {
+      "npc": "npc:bo",
+      "from": "08:00",
+      "to": "14:00",
+      "place": "the green"
+     },
+     {
+      "npc": "npc:ann",
+      "from": "07:00",
+      "to": "12:00",
+      "place": "the bread stall"
+     }
+    ]
+   },
+   {
+    "kind": "festival",
+    "title": "Sunken fair",
+    "place": "Atlantis",
+    "recur": "weekly",
+    "day": 1
+   },
+   {
+    "kind": "holy",
+    "title": "Day of Ash",
+    "recur": "monthly",
+    "day": 1,
+    "about": "fasting until dusk"
+   },
+   "not an object"
+  ],
+  "days": [
+   0,
+   2,
+   4,
+   6,
+   7,
+   9,
+   12
+  ],
+  "greyhold_day": 7
+ },
+ "want": {
+  "none": "- Calendar: no festivals, market days or holy days known yet (propose some as almanac events; code keeps them on the clock)",
+  "adds": [
+   {
+    "event": {
+     "id": "cal:market",
+     "kind": "market",
+     "title": "Market day",
+     "place": "village:fenwick",
+     "recur": "weekly",
+     "month": 0,
+     "day": 3,
+     "days": 1,
+     "about": "stalls on the green, farmers sell cheap",
+     "shifts": [
+      [
+       "npc:bo",
+       "08:00",
+       "14:00",
+       "the green"
+      ]
+     ],
+     "since": 3360
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "event": {
+     "id": "cal:harvest-fair",
+     "kind": "festival",
+     "title": "Harvest Fair",
+     "place": "county:renn",
+     "recur": "yearly",
+     "month": 1,
+     "day": 5,
+     "days": 7,
+     "about": "dancing, a pie contest, the Count's ale",
+     "shifts": [],
+     "since": 3360
+    },
+    "errors": [],
+    "notes": [
+     "days 10 -> 7"
+    ]
+   },
+   {
+    "event": null,
+    "errors": [
+     "day: a whole number 1-30 (day of the month)"
+    ],
+    "notes": []
+   },
+   {
+    "event": {
+     "id": "cal:founders",
+     "kind": "festival",
+     "title": "Founders' Day",
+     "place": "city:greyhold",
+     "recur": "yearly",
+     "month": 1,
+     "day": 8,
+     "days": 1,
+     "about": "a parade to the hall",
+     "shifts": [
+      [
+       "npc:hale",
+       "10:00",
+       "16:00",
+       "the parade route"
+      ]
+     ],
+     "since": 3360
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "event": null,
+    "errors": [
+     "kind: 'party' is not one of festival, market, holy, other",
+     "recur: one of weekly, monthly, yearly"
+    ],
+    "notes": []
+   },
+   {
+    "event": null,
+    "errors": [
+     "shifts: each needs npc, place and from / to as HH:MM"
+    ],
+    "notes": []
+   },
+   {
+    "event": {
+     "id": "cal:market",
+     "kind": "market",
+     "title": "Market day",
+     "place": "village:fenwick",
+     "recur": "weekly",
+     "month": 0,
+     "day": 3,
+     "days": 2,
+     "about": "stalls on the green",
+     "shifts": [
+      [
+       "npc:bo",
+       "08:00",
+       "14:00",
+       "the green"
+      ],
+      [
+       "npc:ann",
+       "07:00",
+       "12:00",
+       "the bread stall"
+      ]
+     ],
+     "since": 3360
+    },
+    "errors": [],
+    "notes": [
+     "cal:market replaced"
+    ]
+   },
+   {
+    "event": null,
+    "errors": [
+     "place: 'Atlantis' is not in the world tree (use a place id, or leave it empty for everywhere)"
+    ],
+    "notes": []
+   },
+   {
+    "event": {
+     "id": "cal:day-of-ash",
+     "kind": "holy",
+     "title": "Day of Ash",
+     "place": "",
+     "recur": "monthly",
+     "month": 0,
+     "day": 1,
+     "days": 1,
+     "about": "fasting until dusk",
+     "shifts": [],
+     "since": 3360
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "event": null,
+    "errors": [
+     "event: needs a JSON object"
+    ],
+    "notes": []
+   }
+  ],
+  "days": {
+   "0": {
+    "today": [
+     {
+      "id": "cal:day-of-ash",
+      "kind": "holy",
+      "title": "Day of Ash",
+      "place": "",
+      "recur": "monthly",
+      "month": 0,
+      "day": 1,
+      "days": 1,
+      "about": "fasting until dusk",
+      "shifts": [],
+      "since": 3360,
+      "day_n": 1
+     }
+    ],
+    "upcoming": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 2,
+      "date": "Year 312 · 1/3"
+     },
+     {
+      "id": "cal:harvest-fair",
+      "kind": "festival",
+      "title": "Harvest Fair",
+      "place": "county:renn",
+      "recur": "yearly",
+      "month": 1,
+      "day": 5,
+      "days": 7,
+      "about": "dancing, a pie contest, the Count's ale",
+      "shifts": [],
+      "since": 3360,
+      "in": 4,
+      "date": "Year 312 · 1/5"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:bo",
+      "from": "06:00",
+      "to": "20:00",
+      "place": "the mill",
+      "why": ""
+     },
+     {
+      "npc": "npc:ann",
+      "from": "08:00",
+      "to": "18:00",
+      "place": "The Tankard",
+      "why": ""
+     },
+     {
+      "npc": "npc:hale",
+      "from": "09:00",
+      "to": "17:00",
+      "place": "Greyhold hall",
+      "why": ""
+     }
+    ],
+    "facts": "- Today: Day of Ash (holy) everywhere: fasting until dusk\n- Soon: Market day (market) at Fenwick in 2 day(s), Year 312 · 1/3\n- Soon: Harvest Fair (festival) at Renn in 4 day(s), Year 312 · 1/5"
+   },
+   "2": {
+    "today": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "day_n": 1
+     }
+    ],
+    "upcoming": [
+     {
+      "id": "cal:harvest-fair",
+      "kind": "festival",
+      "title": "Harvest Fair",
+      "place": "county:renn",
+      "recur": "yearly",
+      "month": 1,
+      "day": 5,
+      "days": 7,
+      "about": "dancing, a pie contest, the Count's ale",
+      "shifts": [],
+      "since": 3360,
+      "in": 2,
+      "date": "Year 312 · 1/5"
+     },
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 7,
+      "date": "Year 312 · 1/10"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:hale",
+      "from": "09:00",
+      "to": "17:00",
+      "place": "Greyhold hall",
+      "why": ""
+     },
+     {
+      "npc": "npc:bo",
+      "from": "08:00",
+      "to": "14:00",
+      "place": "the green",
+      "why": "cal:market"
+     },
+     {
+      "npc": "npc:ann",
+      "from": "07:00",
+      "to": "12:00",
+      "place": "the bread stall",
+      "why": "cal:market"
+     }
+    ],
+    "facts": "- Today: Market day (market, day 1 of 2) at Fenwick: stalls on the green; NPCs today: npc:bo at the green 08:00-14:00; npc:ann at the bread stall 07:00-12:00\n- Soon: Harvest Fair (festival) at Renn in 2 day(s), Year 312 · 1/5\n- Soon: Market day (market) at Fenwick in 7 day(s), Year 312 · 1/10"
+   },
+   "4": {
+    "today": [
+     {
+      "id": "cal:harvest-fair",
+      "kind": "festival",
+      "title": "Harvest Fair",
+      "place": "county:renn",
+      "recur": "yearly",
+      "month": 1,
+      "day": 5,
+      "days": 7,
+      "about": "dancing, a pie contest, the Count's ale",
+      "shifts": [],
+      "since": 3360,
+      "day_n": 1
+     }
+    ],
+    "upcoming": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 5,
+      "date": "Year 312 · 1/10"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:bo",
+      "from": "06:00",
+      "to": "20:00",
+      "place": "the mill",
+      "why": ""
+     },
+     {
+      "npc": "npc:ann",
+      "from": "08:00",
+      "to": "18:00",
+      "place": "The Tankard",
+      "why": ""
+     },
+     {
+      "npc": "npc:hale",
+      "from": "09:00",
+      "to": "17:00",
+      "place": "Greyhold hall",
+      "why": ""
+     }
+    ],
+    "facts": "- Today: Harvest Fair (festival, day 1 of 7) at Renn: dancing, a pie contest, the Count's ale\n- Soon: Market day (market) at Fenwick in 5 day(s), Year 312 · 1/10"
+   },
+   "6": {
+    "today": [
+     {
+      "id": "cal:harvest-fair",
+      "kind": "festival",
+      "title": "Harvest Fair",
+      "place": "county:renn",
+      "recur": "yearly",
+      "month": 1,
+      "day": 5,
+      "days": 7,
+      "about": "dancing, a pie contest, the Count's ale",
+      "shifts": [],
+      "since": 3360,
+      "day_n": 3
+     }
+    ],
+    "upcoming": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 3,
+      "date": "Year 312 · 1/10"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:bo",
+      "from": "06:00",
+      "to": "20:00",
+      "place": "the mill",
+      "why": ""
+     },
+     {
+      "npc": "npc:ann",
+      "from": "08:00",
+      "to": "18:00",
+      "place": "The Tankard",
+      "why": ""
+     },
+     {
+      "npc": "npc:hale",
+      "from": "09:00",
+      "to": "17:00",
+      "place": "Greyhold hall",
+      "why": ""
+     }
+    ],
+    "facts": "- Today: Harvest Fair (festival, day 3 of 7) at Renn: dancing, a pie contest, the Count's ale\n- Soon: Market day (market) at Fenwick in 3 day(s), Year 312 · 1/10"
+   },
+   "7": {
+    "today": [
+     {
+      "id": "cal:harvest-fair",
+      "kind": "festival",
+      "title": "Harvest Fair",
+      "place": "county:renn",
+      "recur": "yearly",
+      "month": 1,
+      "day": 5,
+      "days": 7,
+      "about": "dancing, a pie contest, the Count's ale",
+      "shifts": [],
+      "since": 3360,
+      "day_n": 4
+     }
+    ],
+    "upcoming": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 2,
+      "date": "Year 312 · 1/10"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:bo",
+      "from": "06:00",
+      "to": "20:00",
+      "place": "the mill",
+      "why": ""
+     },
+     {
+      "npc": "npc:ann",
+      "from": "08:00",
+      "to": "18:00",
+      "place": "The Tankard",
+      "why": ""
+     },
+     {
+      "npc": "npc:hale",
+      "from": "10:00",
+      "to": "16:00",
+      "place": "the parade route",
+      "why": "cal:founders"
+     }
+    ],
+    "facts": "- Today: Harvest Fair (festival, day 4 of 7) at Renn: dancing, a pie contest, the Count's ale\n- Soon: Market day (market) at Fenwick in 2 day(s), Year 312 · 1/10"
+   },
+   "9": {
+    "today": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "day_n": 1
+     },
+     {
+      "id": "cal:harvest-fair",
+      "kind": "festival",
+      "title": "Harvest Fair",
+      "place": "county:renn",
+      "recur": "yearly",
+      "month": 1,
+      "day": 5,
+      "days": 7,
+      "about": "dancing, a pie contest, the Count's ale",
+      "shifts": [],
+      "since": 3360,
+      "day_n": 6
+     }
+    ],
+    "upcoming": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 7,
+      "date": "Year 312 · 1/17"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:hale",
+      "from": "09:00",
+      "to": "17:00",
+      "place": "Greyhold hall",
+      "why": ""
+     },
+     {
+      "npc": "npc:bo",
+      "from": "08:00",
+      "to": "14:00",
+      "place": "the green",
+      "why": "cal:market"
+     },
+     {
+      "npc": "npc:ann",
+      "from": "07:00",
+      "to": "12:00",
+      "place": "the bread stall",
+      "why": "cal:market"
+     }
+    ],
+    "facts": "- Today: Market day (market, day 1 of 2) at Fenwick: stalls on the green; NPCs today: npc:bo at the green 08:00-14:00; npc:ann at the bread stall 07:00-12:00\n- Today: Harvest Fair (festival, day 6 of 7) at Renn: dancing, a pie contest, the Count's ale\n- Soon: Market day (market) at Fenwick in 7 day(s), Year 312 · 1/17"
+   },
+   "12": {
+    "today": [],
+    "upcoming": [
+     {
+      "id": "cal:market",
+      "kind": "market",
+      "title": "Market day",
+      "place": "village:fenwick",
+      "recur": "weekly",
+      "month": 0,
+      "day": 3,
+      "days": 2,
+      "about": "stalls on the green",
+      "shifts": [
+       [
+        "npc:bo",
+        "08:00",
+        "14:00",
+        "the green"
+       ],
+       [
+        "npc:ann",
+        "07:00",
+        "12:00",
+        "the bread stall"
+       ]
+      ],
+      "since": 3360,
+      "in": 4,
+      "date": "Year 312 · 1/17"
+     }
+    ],
+    "routines": [
+     {
+      "npc": "npc:bo",
+      "from": "06:00",
+      "to": "20:00",
+      "place": "the mill",
+      "why": ""
+     },
+     {
+      "npc": "npc:ann",
+      "from": "08:00",
+      "to": "18:00",
+      "place": "The Tankard",
+      "why": ""
+     },
+     {
+      "npc": "npc:hale",
+      "from": "09:00",
+      "to": "17:00",
+      "place": "Greyhold hall",
+      "why": ""
+     }
+    ],
+    "facts": "- Soon: Market day (market) at Fenwick in 4 day(s), Year 312 · 1/17"
+   }
+  },
+  "greyhold": [
+   {
+    "id": "cal:harvest-fair",
+    "kind": "festival",
+    "title": "Harvest Fair",
+    "place": "county:renn",
+    "recur": "yearly",
+    "month": 1,
+    "day": 5,
+    "days": 7,
+    "about": "dancing, a pie contest, the Count's ale",
+    "shifts": [],
+    "since": 3360,
+    "day_n": 4
+   },
+   {
+    "id": "cal:founders",
+    "kind": "festival",
+    "title": "Founders' Day",
+    "place": "city:greyhold",
+    "recur": "yearly",
+    "month": 1,
+    "day": 8,
+    "days": 1,
+    "about": "a parade to the hall",
+    "shifts": [
+     [
+      "npc:hale",
+      "10:00",
+      "16:00",
+      "the parade route"
+     ]
+    ],
+    "since": 3360,
+    "day_n": 1
+   }
+  ],
+  "doc": "# Almanac — kept by the app's calendar (code-owned; recurring events; shifts = NPC routines on those days; do not edit)\n\n| id | kind | title | place | recur | month | day | days | about | shifts | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n| cal:market | market | Market day | village:fenwick | weekly | 0 | 3 | 2 | stalls on the green | [[\"npc:bo\",\"08:00\",\"14:00\",\"the green\"],[\"npc:ann\",\"07:00\",\"12:00\",\"the bread stall\"]] | 3360 |\n| cal:harvest-fair | festival | Harvest Fair | county:renn | yearly | 1 | 5 | 7 | dancing, a pie contest, the Count's ale | [] | 3360 |\n| cal:founders | festival | Founders' Day | city:greyhold | yearly | 1 | 8 | 1 | a parade to the hall | [[\"npc:hale\",\"10:00\",\"16:00\",\"the parade route\"]] | 3360 |\n| cal:day-of-ash | holy | Day of Ash |  | monthly | 0 | 1 | 1 | fasting until dusk | [] | 3360 |\n",
+  "reimport": true
+ }
+}

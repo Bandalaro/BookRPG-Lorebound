@@ -1,0 +1,187 @@
+{
+ "note": "lpc.frame parity (python lpc.py -> rust lpc.rs): sha256 of the 64x64 RGBA bytes, row-major",
+ "cases": [
+  {
+   "spec": "A",
+   "row": "walk",
+   "direction": "down",
+   "col": 0,
+   "sha256": "f8f3cb9710d0dd4acda6fe9da3c6e65d0b34bb41318e0193dde8d8212c4b757b"
+  },
+  {
+   "spec": "A",
+   "row": "walk",
+   "direction": "left",
+   "col": 3,
+   "sha256": "c4271a3457cd946374d21ef0fa475bb44fe04fe0de25f5bfbad0dbb27c1e26dc"
+  },
+  {
+   "spec": "A",
+   "row": "slash",
+   "direction": "right",
+   "col": 2,
+   "sha256": "b5837409dc5b2cdbf5c03543d63a18ee70afbdba83c133d8866089367a006b22"
+  },
+  {
+   "spec": "A",
+   "row": "hurt",
+   "direction": "down",
+   "col": 5,
+   "sha256": "cae5d91398e1eb593db11498b5da997234fb2fae767945036ebf25ed4a001f3c"
+  },
+  {
+   "spec": "B",
+   "row": "walk",
+   "direction": "down",
+   "col": 0,
+   "sha256": "1be012285c108cfbe1c4df5a1a3fb18f362390df4fe3f7a5f23d55bbf3d7d6b7"
+  },
+  {
+   "spec": "B",
+   "row": "walk",
+   "direction": "left",
+   "col": 3,
+   "sha256": "88e16e9e71b036fe405b212e423cf8b9828349a686b875852891777d861885a1"
+  },
+  {
+   "spec": "B",
+   "row": "slash",
+   "direction": "right",
+   "col": 2,
+   "sha256": "d3aeb4bc309ec4712d37a980192c2a9bc34606b0eb7a9196176a5378af477bea"
+  },
+  {
+   "spec": "B",
+   "row": "hurt",
+   "direction": "down",
+   "col": 5,
+   "sha256": "69b57629226e9067cd5ed3c7cf381df145f05c89a323eda3b0dc2a4653adb37e"
+  },
+  {
+   "spec": "C",
+   "row": "walk",
+   "direction": "down",
+   "col": 0,
+   "sha256": "0fef7db27447e98b10720b0b0ac063bb4103046a89e027742e69b9dac7933795"
+  },
+  {
+   "spec": "C",
+   "row": "walk",
+   "direction": "left",
+   "col": 3,
+   "sha256": "ab27ed0f6bcbfb85012cd5034d09812c2bceaf20a00f299077e091fab491b54f"
+  },
+  {
+   "spec": "C",
+   "row": "slash",
+   "direction": "right",
+   "col": 2,
+   "sha256": "e828b3c00eba6b7b96d3a1b214bc91984489cdcfc93e42d3991055618923721d"
+  },
+  {
+   "spec": "C",
+   "row": "hurt",
+   "direction": "down",
+   "col": 5,
+   "sha256": "0fe70426fc2bbf121384f369feaa8cc386665f78369dafcbb66f6d84e8d3e15c"
+  }
+ ],
+ "specs": {
+  "A": {
+   "body_type": "male",
+   "parts": [
+    {
+     "item": "body",
+     "color": "light"
+    },
+    {
+     "item": "heads_human_male"
+    },
+    {
+     "item": "feet_shoes_basic",
+     "color": "black"
+    },
+    {
+     "item": "legs_pants",
+     "color": "brown"
+    },
+    {
+     "item": "torso_clothes_longsleeve",
+     "color": "blue"
+    },
+    {
+     "item": "hair_bob",
+     "color": "blonde"
+    },
+    {
+     "item": "weapon_sword_arming",
+     "variant": "iron"
+    }
+   ]
+  },
+  "B": {
+   "body_type": "female",
+   "parts": [
+    {
+     "item": "body",
+     "color": "amber"
+    },
+    {
+     "item": "heads_human_female"
+    },
+    {
+     "item": "legs_skirts_plain",
+     "color": "red"
+    },
+    {
+     "item": "feet_boots_basic",
+     "color": "brown"
+    },
+    {
+     "item": "torso_armour_plate",
+     "color": "gold"
+    },
+    {
+     "item": "hair_long",
+     "color": "raven"
+    },
+    {
+     "item": "weapon_sword_dagger",
+     "variant": "dagger"
+    }
+   ]
+  },
+  "C": {
+   "body_type": "teen",
+   "parts": [
+    {
+     "item": "body",
+     "color": "bronze"
+    },
+    {
+     "item": "heads_orc_male"
+    },
+    {
+     "item": "feet_shoes_basic",
+     "color": "brown"
+    },
+    {
+     "item": "legs_pants",
+     "color": "navy"
+    },
+    {
+     "item": "torso_clothes_longsleeve",
+     "color": "red"
+    },
+    {
+     "item": "hair_bob_side_part",
+     "color": "green"
+    },
+    {
+     "item": "weapon_magic_simple",
+     "variant": "simple"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+- Set every check target as for a Fair game; the app shifts targets ({target}) and foes' strength ({enemy}) for this level by itself. Never shift them again.

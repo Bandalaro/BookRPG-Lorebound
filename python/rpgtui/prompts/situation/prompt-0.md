@@ -1,0 +1,1 @@
+- checks[].prep: "prepared" when the hero scouted, trained, planned or gathered help for THIS challenge before acting; "rushed" when they charge in at once after the threat was signposted; else "".

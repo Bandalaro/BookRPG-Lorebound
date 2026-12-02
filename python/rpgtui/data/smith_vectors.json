@@ -1,0 +1,183 @@
+{
+ "_doc": "smith.py / smith.rs parity: the code names (template_name) and the Institution writer's code template. python -m rpgtui.smith --regen rewrites expect.",
+ "cases": [
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": [
+     "verb:harm",
+     "element:fire",
+     "form:lance",
+     "target:foe",
+     "delivery:ranged"
+    ]
+   },
+   "expect": "Fire Lance"
+  },
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": [
+     "verb:harm",
+     "element:fire",
+     "element:wind",
+     "form:lance"
+    ]
+   },
+   "expect": "Fire Wind Lance"
+  },
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": [
+     "verb:move",
+     "delivery:self",
+     "body:legs"
+    ]
+   },
+   "expect": "Move Self"
+  },
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": [
+     "wild:crow-speech"
+    ]
+   },
+   "expect": "Crow Speech"
+  },
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": [
+     "verb:heal"
+    ]
+   },
+   "expect": "Heal"
+  },
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": []
+   },
+   "expect": "Nameless Form"
+  },
+  {
+   "fn": "template_name",
+   "args": {
+    "atoms": [
+     "element:frost",
+     "form:blade",
+     "form:wall",
+     "mod:chained",
+     "verb:guard"
+    ]
+   },
+   "expect": "Frost Blade Wall"
+  },
+  {
+   "fn": "inst_template",
+   "args": {
+    "name": "Azure Cloud Sect",
+    "kind": "sect",
+    "lens": "xianxia"
+   },
+   "expect": {
+    "id": "azure-cloud-sect",
+    "name": "Azure Cloud Sect",
+    "kind": "sect",
+    "lens": "xianxia",
+    "creed": "Azure Cloud Sect tests all who would join it, and takes only what it can measure.",
+    "examiners": [
+     {
+      "id": "npc:elder-azure-cloud-sect",
+      "name": "Elder of Azure Cloud Sect",
+      "role": "Elder",
+      "type": "ISTJ",
+      "voice": "plain, exact, by the book; trusts precedent and duty; clings to rules under stress"
+     },
+     {
+      "id": "npc:senior-disciple-azure-cloud-sect",
+      "name": "Senior Disciple of Azure Cloud Sect",
+      "role": "Senior Disciple",
+      "type": "ESFP",
+      "voice": "playful, expressive, of the moment; chases fun and company; dodges hard truths under stress"
+     }
+    ],
+    "rivals": [
+     "a rival sect that wants Azure Cloud Sect's best candidates"
+    ],
+    "state": "template"
+   }
+  },
+  {
+   "fn": "inst_template",
+   "args": {
+    "name": "Royal Academy of Thaumaturgy",
+    "kind": "Academy"
+   },
+   "expect": {
+    "id": "royal-academy-of-thaumaturgy",
+    "name": "Royal Academy of Thaumaturgy",
+    "kind": "academy",
+    "lens": "",
+    "creed": "Royal Academy of Thaumaturgy tests all who would join it, and takes only what it can measure.",
+    "examiners": [
+     {
+      "id": "npc:master-thaumaturgy",
+      "name": "Master of Thaumaturgy",
+      "role": "Master",
+      "type": "ISFJ",
+      "voice": "polite, attentive, remembers details; protects their own; quietly martyrs themselves under stress"
+     },
+     {
+      "id": "npc:proctor-thaumaturgy",
+      "name": "Proctor of Thaumaturgy",
+      "role": "Proctor",
+      "type": "INTJ",
+      "voice": "few words, long-range plans; cool and certain; withdraws to scheme when cornered"
+     }
+    ],
+    "rivals": [
+     "a rival academy that wants Royal Academy of Thaumaturgy's best candidates"
+    ],
+    "state": "template"
+   }
+  },
+  {
+   "fn": "inst_template",
+   "args": {
+    "name": "Night Couriers",
+    "kind": "",
+    "lens": "noir"
+   },
+   "expect": {
+    "id": "night-couriers",
+    "name": "Night Couriers",
+    "kind": "institution",
+    "lens": "noir",
+    "creed": "Night Couriers tests all who would join it, and takes only what it can measure.",
+    "examiners": [
+     {
+      "id": "npc:examiner-night-couriers",
+      "name": "Examiner of Night Couriers",
+      "role": "Examiner",
+      "type": "ISTP",
+      "voice": "terse, practical, hands busy; fixes what is in front of them; goes silent then acts alone under stress"
+     },
+     {
+      "id": "npc:second-examiner-night-couriers",
+      "name": "Second Examiner of Night Couriers",
+      "role": "Second Examiner",
+      "type": "ENTP",
+      "voice": "quips and devil's advocate; tests ideas by arguing; scatters into schemes under stress"
+     }
+    ],
+    "rivals": [
+     "a rival institution that wants Night Couriers's best candidates"
+    ],
+    "state": "template"
+   }
+  }
+ ]
+}

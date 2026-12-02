@@ -1,0 +1,1322 @@
+{
+ "_doc": "evomap vectors: python -m rpgtui.evomap (--regen) and cargo test evomap both assert every case.",
+ "fixtures": {
+  "mira": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | high fantasy |\n| genre_lens | wuxia |\n| rng_seed | evomap-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | mira |\n| last_turn | T0009 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Mira |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Ember Lance | 2 | a spear of flame |\n| Crow-speech | 1 | talks to crows |\n| Stealth | 3 | quiet feet |\n",
+   "PRACTICE.md": "# PRACTICE\n\n| actor | skill | name | sessions | minutes | turn |\n|---|---|---|---|---|---|\n| mira | ember-lance | Ember Lance | 9 | 300 | 4 |\n| mira | stealth | Stealth | 4 | 60 | 5 |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Skills\n| actor | skill | name | effect | flaws | uses | rank | used | turn |\n|---|---|---|---|---|---|---|---|---|\n| mira | ember-lance | Ember Lance | a hurled spear of fire | only with a spear | 3/day | 2 | | T0004 |\n| npc:vael | cinder-lash | Cinder Lash | a whip of embers | | 2/day | 3 | | T0006 |\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| mira | ember-lance | delivery:ranged+element:fire+form:lance+target:foe+verb:harm | x | x | | T0004 |\n| mira | stealth | delivery:passive+target:self+verb:hide | x | x | 1 | T0005 |\n| npc:vael | cinder-lash | delivery:weapon+element:fire+form:chain+target:foe+verb:harm | x | x | | T0006 |\n"
+  },
+  "empty": {
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | bo |\n"
+  }
+ },
+ "cases": [
+  {
+   "name": "fire lance fantasy",
+   "fn": "neighbours",
+   "args": {
+    "atoms": [
+     "verb:harm",
+     "element:fire",
+     "form:lance",
+     "target:foe",
+     "delivery:ranged"
+    ],
+    "rank": 1,
+    "genre": "high fantasy",
+    "seed": 7
+   },
+   "want": [
+    {
+     "edge": "deepen",
+     "atoms": [
+      "delivery:ranged",
+      "element:fire",
+      "form:lance",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ranged+element:fire+form:lance+target:foe+verb:harm",
+     "kind_line": "??? · harm · fire · lance · foe · ranged",
+     "roles": [
+      "force"
+     ],
+     "power": "mundane",
+     "rank": 2,
+     "realm": 0,
+     "step": 2,
+     "unlock": "practice 5 sessions",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "delivery:ranged",
+      "element:fire",
+      "element:plant",
+      "form:lance",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ranged+element:fire+element:plant+form:lance+target:foe+verb:harm",
+     "kind_line": "??? · harm · fire · plant · lance · foe · ranged",
+     "roles": [
+      "force",
+      "spirit"
+     ],
+     "power": "mundane",
+     "rank": 1,
+     "realm": 0,
+     "step": 1,
+     "unlock": "a manual",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "delivery:ranged",
+      "element:fire",
+      "form:lance",
+      "mod:volatile",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ranged+element:fire+form:lance+mod:volatile+target:foe+verb:harm",
+     "kind_line": "??? · harm · fire · lance · foe · ranged · +volatile",
+     "roles": [
+      "force"
+     ],
+     "power": "mundane",
+     "rank": 1,
+     "realm": 0,
+     "step": 1,
+     "unlock": "practice 2 sessions",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "delivery:ranged",
+      "element:frost",
+      "form:lance",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ranged+element:frost+form:lance+target:foe+verb:harm",
+     "kind_line": "??? · harm · frost · lance · foe · ranged",
+     "roles": [
+      "force",
+      "mind"
+     ],
+     "power": "mundane",
+     "rank": 1,
+     "realm": 0,
+     "step": 1,
+     "unlock": "a manual or a mentor",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "delivery:ranged",
+      "element:plant",
+      "form:lance",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ranged+element:plant+form:lance+target:foe+verb:harm",
+     "kind_line": "??? · harm · plant · lance · foe · ranged",
+     "roles": [
+      "force",
+      "spirit"
+     ],
+     "power": "mundane",
+     "rank": 1,
+     "realm": 0,
+     "step": 1,
+     "unlock": "a manual or a mentor",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "awaken",
+     "atoms": [
+      "delivery:ranged",
+      "element:fire",
+      "element:light",
+      "form:lance",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ranged+element:fire+element:light+form:lance+target:foe+verb:harm",
+     "kind_line": "??? · harm · fire · light · lance · foe · ranged [heightened]",
+     "roles": [
+      "force",
+      "spirit"
+     ],
+     "power": "heightened",
+     "rank": 1,
+     "realm": 1,
+     "step": 1,
+     "unlock": "a breakthrough",
+     "distance": 3,
+     "partner": "",
+     "drawback": false
+    }
+   ]
+  },
+  {
+   "name": "master realm xianxia",
+   "fn": "neighbours",
+   "args": {
+    "atoms": [
+     "verb:harm",
+     "element:fire",
+     "form:blade",
+     "delivery:weapon"
+    ],
+    "rank": 5,
+    "realm": 1,
+    "genre": "xianxia",
+    "seed": 11
+   },
+   "want": [
+    {
+     "edge": "deepen",
+     "atoms": [
+      "delivery:weapon",
+      "element:fire",
+      "form:blade",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:weapon+element:fire+form:blade+verb:harm",
+     "kind_line": "??? · harm · fire · blade · weapon",
+     "roles": [
+      "force"
+     ],
+     "power": "mundane",
+     "rank": 5,
+     "realm": 2,
+     "step": 5,
+     "unlock": "a breakthrough",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "delivery:weapon",
+      "element:fire",
+      "form:blade",
+      "mod:delayed",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:weapon+element:fire+form:blade+mod:delayed+verb:harm",
+     "kind_line": "??? · harm · fire · blade · weapon · +delayed",
+     "roles": [
+      "force"
+     ],
+     "power": "mundane",
+     "rank": 5,
+     "realm": 1,
+     "step": 5,
+     "unlock": "practice 2 sessions",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "delivery:weapon",
+      "element:fire",
+      "form:blade",
+      "target:foe",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:weapon+element:fire+form:blade+target:foe+verb:harm",
+     "kind_line": "??? · harm · fire · blade · foe · weapon",
+     "roles": [
+      "force"
+     ],
+     "power": "mundane",
+     "rank": 5,
+     "realm": 1,
+     "step": 5,
+     "unlock": "a test",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "delivery:ritual",
+      "element:fire",
+      "form:blade",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:ritual+element:fire+form:blade+verb:harm",
+     "kind_line": "??? · harm · fire · blade · ritual",
+     "roles": [
+      "force"
+     ],
+     "power": "mundane",
+     "rank": 5,
+     "realm": 1,
+     "step": 5,
+     "unlock": "a manual or a mentor",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "delivery:weapon",
+      "element:sound",
+      "form:blade",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:weapon+element:sound+form:blade+verb:harm",
+     "kind_line": "??? · harm · sound · blade · weapon",
+     "roles": [
+      "force",
+      "mind"
+     ],
+     "power": "mundane",
+     "rank": 5,
+     "realm": 1,
+     "step": 5,
+     "unlock": "a manual or a mentor",
+     "distance": 3,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "awaken",
+     "atoms": [
+      "delivery:weapon",
+      "element:fire",
+      "element:storm",
+      "form:blade",
+      "verb:harm"
+     ],
+     "kind_key": "delivery:weapon+element:fire+element:storm+form:blade+verb:harm",
+     "kind_line": "??? · harm · fire · storm · blade · weapon [heightened]",
+     "roles": [
+      "force"
+     ],
+     "power": "heightened",
+     "rank": 5,
+     "realm": 2,
+     "step": 5,
+     "unlock": "a breakthrough",
+     "distance": 3,
+     "partner": "",
+     "drawback": false
+    }
+   ]
+  },
+  {
+   "name": "noir bluff",
+   "fn": "neighbours",
+   "args": {
+    "atoms": [
+     "verb:deceive",
+     "delivery:voice",
+     "target:foe"
+    ],
+    "rank": 2,
+    "genre": "noir detective",
+    "seed": 3
+   },
+   "want": [
+    {
+     "edge": "deepen",
+     "atoms": [
+      "delivery:voice",
+      "target:foe",
+      "verb:deceive"
+     ],
+     "kind_key": "delivery:voice+target:foe+verb:deceive",
+     "kind_line": "??? · deceive · foe · voice",
+     "roles": [
+      "presence"
+     ],
+     "power": "mundane",
+     "rank": 3,
+     "realm": 0,
+     "step": 3,
+     "unlock": "practice 8 sessions",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "delivery:voice",
+      "element:chance",
+      "target:foe",
+      "verb:deceive"
+     ],
+     "kind_key": "delivery:voice+element:chance+target:foe+verb:deceive",
+     "kind_line": "??? · deceive · chance · foe · voice",
+     "roles": [
+      "presence",
+      "finesse"
+     ],
+     "power": "mundane",
+     "rank": 2,
+     "realm": 0,
+     "step": 2,
+     "unlock": "a manual",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "delivery:voice",
+      "element:lore",
+      "target:foe",
+      "verb:deceive"
+     ],
+     "kind_key": "delivery:voice+element:lore+target:foe+verb:deceive",
+     "kind_line": "??? · deceive · lore · foe · voice",
+     "roles": [
+      "presence",
+      "mind"
+     ],
+     "power": "mundane",
+     "rank": 2,
+     "realm": 0,
+     "step": 2,
+     "unlock": "a manual",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "delivery:voice",
+      "target:foe",
+      "verb:reveal"
+     ],
+     "kind_key": "delivery:voice+target:foe+verb:reveal",
+     "kind_line": "??? · reveal · foe · voice",
+     "roles": [
+      "mind"
+     ],
+     "power": "mundane",
+     "rank": 2,
+     "realm": 0,
+     "step": 2,
+     "unlock": "a manual or a mentor",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "delivery:voice",
+      "target:foe",
+      "verb:insight"
+     ],
+     "kind_key": "delivery:voice+target:foe+verb:insight",
+     "kind_line": "??? · insight · foe · voice",
+     "roles": [
+      "presence"
+     ],
+     "power": "mundane",
+     "rank": 2,
+     "realm": 0,
+     "step": 2,
+     "unlock": "a manual or a mentor",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "mutate",
+     "atoms": [
+      "body:throat",
+      "delivery:voice",
+      "target:foe",
+      "verb:deceive"
+     ],
+     "kind_key": "body:throat+delivery:voice+target:foe+verb:deceive",
+     "kind_line": "??? · deceive · foe · voice · throat",
+     "roles": [
+      "presence",
+      "mind"
+     ],
+     "power": "mundane",
+     "rank": 2,
+     "realm": 0,
+     "step": 2,
+     "unlock": "a major deed (a priced drawback)",
+     "distance": 3,
+     "partner": "",
+     "drawback": true
+    }
+   ]
+  },
+  {
+   "name": "wild skill fuse",
+   "fn": "neighbours",
+   "args": {
+    "atoms": [
+     "mod:sure",
+     "element:water",
+     "wild:slip"
+    ],
+    "rank": 0,
+    "genre": "",
+    "seed": 5,
+    "others": [
+     {
+      "name": "Tide Step",
+      "atoms": [
+       "verb:move",
+       "element:storm",
+       "form:step"
+      ]
+     }
+    ]
+   },
+   "want": [
+    {
+     "edge": "deepen",
+     "atoms": [
+      "element:water",
+      "mod:sure",
+      "wild:slip"
+     ],
+     "kind_key": "element:water+mod:sure+wild:slip",
+     "kind_line": "??? · water · +sure · ~slip",
+     "roles": [
+      "spirit"
+     ],
+     "power": "mundane",
+     "rank": 1,
+     "realm": 0,
+     "step": 1,
+     "unlock": "practice 3 sessions",
+     "distance": 1,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "element:water",
+      "form:mist",
+      "mod:sure",
+      "wild:slip"
+     ],
+     "kind_key": "element:water+form:mist+mod:sure+wild:slip",
+     "kind_line": "??? · water · mist · +sure · ~slip",
+     "roles": [
+      "spirit",
+      "finesse"
+     ],
+     "power": "mundane",
+     "rank": 0,
+     "realm": 0,
+     "step": 0,
+     "unlock": "a test",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "branch",
+     "atoms": [
+      "element:water",
+      "element:wind",
+      "mod:sure",
+      "wild:slip"
+     ],
+     "kind_key": "element:water+element:wind+mod:sure+wild:slip",
+     "kind_line": "??? · water · wind · +sure · ~slip",
+     "roles": [
+      "spirit",
+      "finesse"
+     ],
+     "power": "mundane",
+     "rank": 0,
+     "realm": 0,
+     "step": 0,
+     "unlock": "a manual",
+     "distance": 2,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "fuse",
+     "atoms": [
+      "element:storm",
+      "element:water",
+      "form:step",
+      "mod:sure",
+      "verb:move",
+      "wild:slip"
+     ],
+     "kind_key": "element:storm+element:water+form:step+mod:sure+verb:move+wild:slip",
+     "kind_line": "??? · move · storm · water · step · +sure · ~slip [heightened]",
+     "roles": [
+      "finesse",
+      "force"
+     ],
+     "power": "heightened",
+     "rank": 0,
+     "realm": 0,
+     "step": 1,
+     "unlock": "fuse with Tide Step",
+     "distance": 2,
+     "partner": "Tide Step",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "element:earth",
+      "mod:sure",
+      "wild:slip"
+     ],
+     "kind_key": "element:earth+mod:sure+wild:slip",
+     "kind_line": "??? · earth · +sure · ~slip",
+     "roles": [
+      "vigor"
+     ],
+     "power": "mundane",
+     "rank": 0,
+     "realm": 0,
+     "step": 0,
+     "unlock": "a manual or a mentor",
+     "distance": 3,
+     "partner": "",
+     "drawback": false
+    },
+    {
+     "edge": "shift",
+     "atoms": [
+      "element:sound",
+      "mod:sure",
+      "wild:slip"
+     ],
+     "kind_key": "element:sound+mod:sure+wild:slip",
+     "kind_line": "??? · sound · +sure · ~slip",
+     "roles": [
+      "mind"
+     ],
+     "power": "mundane",
+     "rank": 0,
+     "realm": 0,
+     "step": 0,
+     "unlock": "a manual or a mentor",
+     "distance": 3,
+     "partner": "",
+     "drawback": false
+    }
+   ]
+  },
+  {
+   "name": "map mira",
+   "fn": "map",
+   "fixture": "mira",
+   "want": {
+    "hero": "mira",
+    "genre": "wuxia high fantasy",
+    "ceiling": "supernatural",
+    "seed": 4114273325,
+    "owned": [
+     {
+      "skill": "ember-lance",
+      "name": "Ember Lance",
+      "rank": 2,
+      "rank_name": "Apprentice",
+      "realm": 0,
+      "step": 3,
+      "atoms": [
+       "delivery:ranged",
+       "element:fire",
+       "form:lance",
+       "target:foe",
+       "verb:harm"
+      ],
+      "kind_line": "harm · fire · lance · foe · ranged",
+      "roles": [
+       "force"
+      ],
+      "power": "mundane",
+      "placed": false,
+      "used": 9,
+      "next": [
+       {
+        "edge": "deepen",
+        "atoms": [
+         "delivery:ranged",
+         "element:fire",
+         "form:lance",
+         "target:foe",
+         "verb:harm"
+        ],
+        "kind_key": "delivery:ranged+element:fire+form:lance+target:foe+verb:harm",
+        "kind_line": "??? · harm · fire · lance · foe · ranged",
+        "roles": [
+         "force"
+        ],
+        "power": "mundane",
+        "rank": 3,
+        "realm": 0,
+        "step": 4,
+        "unlock": "practice 8 sessions",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "branch",
+        "atoms": [
+         "delivery:ranged",
+         "element:fire",
+         "element:wind",
+         "form:lance",
+         "target:foe",
+         "verb:harm"
+        ],
+        "kind_key": "delivery:ranged+element:fire+element:wind+form:lance+target:foe+verb:harm",
+        "kind_line": "??? · harm · fire · wind · lance · foe · ranged",
+        "roles": [
+         "force",
+         "finesse"
+        ],
+        "power": "mundane",
+        "rank": 2,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "branch",
+        "atoms": [
+         "delivery:ranged",
+         "element:fire",
+         "element:plant",
+         "form:lance",
+         "target:foe",
+         "verb:harm"
+        ],
+        "kind_key": "delivery:ranged+element:fire+element:plant+form:lance+target:foe+verb:harm",
+        "kind_line": "??? · harm · fire · plant · lance · foe · ranged",
+        "roles": [
+         "force",
+         "spirit"
+        ],
+        "power": "mundane",
+        "rank": 2,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "shift",
+        "atoms": [
+         "delivery:ranged",
+         "element:plant",
+         "form:lance",
+         "target:foe",
+         "verb:harm"
+        ],
+        "kind_key": "delivery:ranged+element:plant+form:lance+target:foe+verb:harm",
+        "kind_line": "??? · harm · plant · lance · foe · ranged",
+        "roles": [
+         "force",
+         "spirit"
+        ],
+        "power": "mundane",
+        "rank": 2,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual or a mentor",
+        "distance": 2,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "shift",
+        "atoms": [
+         "delivery:ritual",
+         "element:fire",
+         "form:lance",
+         "target:foe",
+         "verb:harm"
+        ],
+        "kind_key": "delivery:ritual+element:fire+form:lance+target:foe+verb:harm",
+        "kind_line": "??? · harm · fire · lance · foe · ritual",
+        "roles": [
+         "force"
+        ],
+        "power": "mundane",
+        "rank": 2,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual or a mentor",
+        "distance": 2,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "awaken",
+        "atoms": [
+         "delivery:ranged",
+         "element:fire",
+         "element:light",
+         "form:lance",
+         "target:foe",
+         "verb:harm"
+        ],
+        "kind_key": "delivery:ranged+element:fire+element:light+form:lance+target:foe+verb:harm",
+        "kind_line": "??? · harm · fire · light · lance · foe · ranged [heightened]",
+        "roles": [
+         "force",
+         "spirit"
+        ],
+        "power": "heightened",
+        "rank": 2,
+        "realm": 1,
+        "step": 3,
+        "unlock": "a breakthrough",
+        "distance": 3,
+        "partner": "",
+        "drawback": false
+       }
+      ]
+     },
+     {
+      "skill": "crow-speech",
+      "name": "Crow-speech",
+      "rank": 1,
+      "rank_name": "Novice",
+      "realm": 0,
+      "step": 1,
+      "atoms": [
+       "delivery:voice"
+      ],
+      "kind_line": "voice",
+      "roles": [],
+      "power": "mundane",
+      "placed": true,
+      "used": 0,
+      "next": [
+       {
+        "edge": "deepen",
+        "atoms": [
+         "delivery:voice"
+        ],
+        "kind_key": "delivery:voice",
+        "kind_line": "??? · voice",
+        "roles": [],
+        "power": "mundane",
+        "rank": 2,
+        "realm": 0,
+        "step": 2,
+        "unlock": "practice 5 sessions",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "branch",
+        "atoms": [
+         "delivery:voice",
+         "element:fire"
+        ],
+        "kind_key": "delivery:voice+element:fire",
+        "kind_line": "??? · fire · voice",
+        "roles": [
+         "force"
+        ],
+        "power": "mundane",
+        "rank": 1,
+        "realm": 0,
+        "step": 1,
+        "unlock": "a manual",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "branch",
+        "atoms": [
+         "delivery:voice",
+         "element:plant"
+        ],
+        "kind_key": "delivery:voice+element:plant",
+        "kind_line": "??? · plant · voice",
+        "roles": [
+         "spirit"
+        ],
+        "power": "mundane",
+        "rank": 1,
+        "realm": 0,
+        "step": 1,
+        "unlock": "a manual",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "shift",
+        "atoms": [
+         "delivery:ritual"
+        ],
+        "kind_key": "delivery:ritual",
+        "kind_line": "??? · ritual",
+        "roles": [],
+        "power": "mundane",
+        "rank": 1,
+        "realm": 0,
+        "step": 1,
+        "unlock": "a manual or a mentor",
+        "distance": 2,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "shift",
+        "atoms": [
+         "delivery:weapon"
+        ],
+        "kind_key": "delivery:weapon",
+        "kind_line": "??? · weapon",
+        "roles": [],
+        "power": "mundane",
+        "rank": 1,
+        "realm": 0,
+        "step": 1,
+        "unlock": "a manual or a mentor",
+        "distance": 2,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "awaken",
+        "atoms": [
+         "delivery:voice",
+         "element:light"
+        ],
+        "kind_key": "delivery:voice+element:light",
+        "kind_line": "??? · light · voice [heightened]",
+        "roles": [
+         "spirit"
+        ],
+        "power": "heightened",
+        "rank": 1,
+        "realm": 1,
+        "step": 1,
+        "unlock": "a breakthrough",
+        "distance": 3,
+        "partner": "",
+        "drawback": false
+       }
+      ]
+     },
+     {
+      "skill": "stealth",
+      "name": "Stealth",
+      "rank": 3,
+      "rank_name": "Adept",
+      "realm": 0,
+      "step": 3,
+      "atoms": [
+       "delivery:passive",
+       "target:self",
+       "verb:hide"
+      ],
+      "kind_line": "hide · self · passive",
+      "roles": [
+       "finesse"
+      ],
+      "power": "mundane",
+      "placed": false,
+      "used": 4,
+      "next": [
+       {
+        "edge": "deepen",
+        "atoms": [
+         "delivery:passive",
+         "target:self",
+         "verb:hide"
+        ],
+        "kind_key": "delivery:passive+target:self+verb:hide",
+        "kind_line": "??? · hide · self · passive",
+        "roles": [
+         "finesse"
+        ],
+        "power": "mundane",
+        "rank": 4,
+        "realm": 0,
+        "step": 4,
+        "unlock": "practice 14 sessions",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "branch",
+        "atoms": [
+         "delivery:passive",
+         "form:blade",
+         "target:self",
+         "verb:hide"
+        ],
+        "kind_key": "delivery:passive+form:blade+target:self+verb:hide",
+        "kind_line": "??? · hide · blade · self · passive",
+        "roles": [
+         "finesse",
+         "force"
+        ],
+        "power": "mundane",
+        "rank": 3,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a test",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "branch",
+        "atoms": [
+         "delivery:passive",
+         "element:metal",
+         "target:self",
+         "verb:hide"
+        ],
+        "kind_key": "delivery:passive+element:metal+target:self+verb:hide",
+        "kind_line": "??? · hide · metal · self · passive",
+        "roles": [
+         "finesse",
+         "force"
+        ],
+        "power": "mundane",
+        "rank": 3,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual",
+        "distance": 1,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "shift",
+        "atoms": [
+         "delivery:weapon",
+         "target:self",
+         "verb:hide"
+        ],
+        "kind_key": "delivery:weapon+target:self+verb:hide",
+        "kind_line": "??? · hide · self · weapon",
+        "roles": [
+         "finesse"
+        ],
+        "power": "mundane",
+        "rank": 3,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual or a mentor",
+        "distance": 2,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "shift",
+        "atoms": [
+         "delivery:passive",
+         "target:self",
+         "verb:endure"
+        ],
+        "kind_key": "delivery:passive+target:self+verb:endure",
+        "kind_line": "??? · endure · self · passive",
+        "roles": [
+         "vigor"
+        ],
+        "power": "mundane",
+        "rank": 3,
+        "realm": 0,
+        "step": 3,
+        "unlock": "a manual or a mentor",
+        "distance": 2,
+        "partner": "",
+        "drawback": false
+       },
+       {
+        "edge": "awaken",
+        "atoms": [
+         "delivery:passive",
+         "form:rune",
+         "target:self",
+         "verb:hide"
+        ],
+        "kind_key": "delivery:passive+form:rune+target:self+verb:hide",
+        "kind_line": "??? · hide · rune · self · passive [heightened]",
+        "roles": [
+         "finesse",
+         "mind"
+        ],
+        "power": "heightened",
+        "rank": 3,
+        "realm": 1,
+        "step": 3,
+        "unlock": "a breakthrough",
+        "distance": 3,
+        "partner": "",
+        "drawback": false
+       }
+      ]
+     }
+    ],
+    "witnessed": [
+     {
+      "actor": "npc:vael",
+      "skill": "cinder-lash",
+      "name": "Cinder Lash",
+      "atoms": [
+       "delivery:weapon",
+       "element:fire",
+       "form:chain",
+       "target:foe",
+       "verb:harm"
+      ],
+      "kind_line": "harm · fire · chain · foe · weapon",
+      "roles": [
+       "force"
+      ],
+      "power": "mundane",
+      "distance": 4,
+      "actor_name": "Vael",
+      "unlock": "learn from Vael"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rows mira",
+   "fn": "rows",
+   "fixture": "mira",
+   "want": [
+    "GRIMOIRE · 3 skills · 18 paths",
+    "",
+    "● Ember Lance · Apprentice",
+    "  harm · fire · lance · foe · ranged",
+    "  ├─◌ ??? · harm · fire · lance · foe · ranged",
+    "  │    deepen · practice 8 sessions",
+    "  ├─◌ ??? · harm · fire · wind · lance · foe · ranged",
+    "  │    branch · a manual",
+    "  ├─◌ ??? · harm · fire · plant · lance · foe · ranged",
+    "  │    branch · a manual",
+    "  ├─◌ ??? · harm · plant · lance · foe · ranged",
+    "  │    shift · a manual or a mentor",
+    "  ├─◌ ??? · harm · fire · lance · foe · ritual",
+    "  │    shift · a manual or a mentor",
+    "  └─◌ ??? · harm · fire · light · lance · foe · ranged [heightened]",
+    "       awaken · a breakthrough",
+    "",
+    "● Crow-speech · Novice",
+    "  voice  (placed by its name)",
+    "  ├─◌ ??? · voice",
+    "  │    deepen · practice 5 sessions",
+    "  ├─◌ ??? · fire · voice",
+    "  │    branch · a manual",
+    "  ├─◌ ??? · plant · voice",
+    "  │    branch · a manual",
+    "  ├─◌ ??? · ritual",
+    "  │    shift · a manual or a mentor",
+    "  ├─◌ ??? · weapon",
+    "  │    shift · a manual or a mentor",
+    "  └─◌ ??? · light · voice [heightened]",
+    "       awaken · a breakthrough",
+    "",
+    "● Stealth · Adept",
+    "  hide · self · passive",
+    "  ├─◌ ??? · hide · self · passive",
+    "  │    deepen · practice 14 sessions",
+    "  ├─◌ ??? · hide · blade · self · passive",
+    "  │    branch · a test",
+    "  ├─◌ ??? · hide · metal · self · passive",
+    "  │    branch · a manual",
+    "  ├─◌ ??? · hide · self · weapon",
+    "  │    shift · a manual or a mentor",
+    "  ├─◌ ??? · endure · self · passive",
+    "  │    shift · a manual or a mentor",
+    "  └─◌ ??? · hide · rune · self · passive [heightened]",
+    "       awaken · a breakthrough",
+    "",
+    "WITNESSED",
+    "◇ Cinder Lash (Vael) · harm · fire · chain · foe · weapon",
+    "    learn from Vael"
+   ]
+  },
+  {
+   "name": "detail owned",
+   "fn": "detail",
+   "fixture": "mira",
+   "args": {
+    "key": "o0"
+   },
+   "want": [
+    [
+     "title",
+     "Ember Lance"
+    ],
+    [
+     "muted",
+     "Apprentice · envelope step 3 · scale ×4 · a district / a battlefield"
+    ],
+    [
+     "text",
+     "harm · fire · lance · foe · ranged"
+    ],
+    [
+     "muted",
+     "succeeds on force"
+    ],
+    [
+     "muted",
+     "power mundane · genre ceiling supernatural"
+    ],
+    [
+     "muted",
+     "9 practice sessions · 6 paths ahead"
+    ]
+   ]
+  },
+  {
+   "name": "detail predicted",
+   "fn": "detail",
+   "fixture": "mira",
+   "args": {
+    "key": "o0.2"
+   },
+   "want": [
+    [
+     "title",
+     "???"
+    ],
+    [
+     "muted",
+     "branch of Ember Lance"
+    ],
+    [
+     "text",
+     "??? · harm · fire · plant · lance · foe · ranged"
+    ],
+    [
+     "muted",
+     "succeeds on force + spirit"
+    ],
+    [
+     "muted",
+     "Apprentice · envelope step 3 · scale ×4 · a district / a battlefield"
+    ],
+    [
+     "accent",
+     "unlock: a manual"
+    ],
+    [
+     "muted",
+     "the GM names it when you reach it"
+    ]
+   ]
+  },
+  {
+   "name": "detail witnessed",
+   "fn": "detail",
+   "fixture": "mira",
+   "args": {
+    "key": "w0"
+   },
+   "want": [
+    [
+     "title",
+     "Cinder Lash"
+    ],
+    [
+     "muted",
+     "witnessed · Vael"
+    ],
+    [
+     "text",
+     "harm · fire · chain · foe · weapon"
+    ],
+    [
+     "muted",
+     "succeeds on force"
+    ],
+    [
+     "muted",
+     "power mundane · 4 atoms from your nearest skill"
+    ],
+    [
+     "accent",
+     "unlock: learn from Vael"
+    ]
+   ]
+  },
+  {
+   "name": "facts mira",
+   "fn": "facts",
+   "fixture": "mira",
+   "args": {
+    "n": 2
+   },
+   "want": [
+    "- Evolution map, Ember Lance: ??? · harm · fire · lance · foe · ranged (deepen, practice 8 sessions)",
+    "- Evolution map, Ember Lance: ??? · harm · fire · wind · lance · foe · ranged (branch, a manual)"
+   ]
+  },
+  {
+   "name": "rows empty",
+   "fn": "rows",
+   "fixture": "empty",
+   "want": [
+    "No skills yet: the GM adds them as the story offers paths.",
+    "Kinds native to this world (silhouettes, unnamed):",
+    "  ◌ ??? · ward · storm · chain · area · touch [heightened]",
+    "  ◌ ??? · charm · wind · wave · foe · ranged · +chained [heightened]",
+    "  ◌ ??? · create · frost · wall · ally · weapon · +silent"
+   ]
+  },
+  {
+   "name": "facts empty",
+   "fn": "facts",
+   "fixture": "empty",
+   "want": []
+  }
+ ]
+}

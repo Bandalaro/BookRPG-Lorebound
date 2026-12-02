@@ -1,0 +1,16 @@
+{
+ "note": "store parity (docs/features/agent-crew.md Part 1): import fixture -> dump must equal fixture_dump; test saves -> dump_hash",
+ "fixture": {
+  "STATE.md": "IyBTVEFURQp8IGZpZWxkIHwgdmFsdWUgfAp8LS0tfC0tLXwKfCBjaGFyYWN0ZXJfaWQgfCBhbmEgfAp8IGxhc3RfdHVybiB8IFQwMDAyIHwKfCB0cmFja3MgfCBoZWFsdGg9Ni84LCBtYW5hPTMvNSB8CnwgZHAgfCA0LjUgfAp8IHJlc291cmNlcyB8IGNvaW5zPTEyLCBnZW1zPTMgfAo=",
+  "CAMPAIGN.md": "IyBDQU1QQUlHTiDigJQgRGVtbw0KfCBmaWVsZCB8IHZhbHVlIHwNCnwtLS18LS0tfA0KfCB0aXRsZSB8IERlbW8gw6kgfA0KfCB0cmFja3MgfCBoZWFsdGg9MC04IHwNCg==",
+  "CHARACTER.md": "IyBDSEFSQUNURVIKbmFtZTogQW5hCiMjIEF0dHJpYnV0ZXMKfCBhdHRyaWJ1dGUgfCByYXRpbmcgfCBkZXNjIHwKfC0tLXwtLS18LS0tfAp8IE1pZ2h0IHwgMiB8IHN0cm9uZyB8CiMjIEVxdWlwbWVudAp8IGl0ZW0gfCBxdHkgfCBzbG90IHwKfC0tLXwtLS18LS0tfAp8IFJvcGUgfCAxIHwgcGFjayB8CnwgU3dvcmQgfCAxIHwgbWFpbl9oYW5kIHwKIyMgU2tpbGwgdHJlZQp8IG5vZGUgfCBuYW1lIHwgYnJhbmNoIHwga2luZCB8IHRpZXIgfCByZXF1aXJlcyB8IGNvc3RfZHAgfCBzdGF0dXMgfAp8LS0tfC0tLXwtLS18LS0tfC0tLXwtLS18LS0tfC0tLXwKfCBjdXQgfCBDdXQgfCBibGFkZSB8IGFjdGl2ZSB8IDEgfCAgfCAyIHwgdW5sb2NrZWQgfAp8IHNsYXNoIHwgU2xhc2ggfCBibGFkZSB8IGFjdGl2ZSB8IDIgfCBjdXQgfCA0IHwgbG9ja2VkIHwK",
+  "TURNS/T0001.md": "IyBUMDAwMQpoZWxsbwo=",
+  ".genesis/WORLD.md": "d29ybGQK"
+ },
+ "fixture_dump": "## doc\n.genesis/WORLD.md\tsha:e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317\nCAMPAIGN.md\tsha:0e94bd8c88a73e099f302ba6b0b13e15e30597cc2fe40bc5c1f02d51fdc1ec5b\nCHARACTER.md\tsha:1f71255784cdae74e91d4960c98bd7cc1fe1b46d201d677f4f0c311aa045496b\nSTATE.md\tsha:8e3286637f5b20de729caf18abce48db7b95e0b83726dc70322d18eaeb6afbba\nTURNS/T0001.md\tsha:59922437616f7223c091f4c9c14638bf68ded3096f8594ce0cc66a7b9bbece16\n## field\nCAMPAIGN.md\t0\ttitle\tDemo é\nCAMPAIGN.md\t1\ttracks\thealth=0-8\nCHARACTER.md\t0\tname\tAna\nSTATE.md\t0\tcharacter_id\tana\nSTATE.md\t1\tlast_turn\tT0002\nSTATE.md\t2\ttracks\thealth=6/8, mana=3/5\nSTATE.md\t3\tdp\t4.5\nSTATE.md\t4\tresources\tcoins=12, gems=3\n## stat\nana\tMight\t2.0\t∅\tstrong\tattribute\nana\tcoins\t12.0\t∅\t∅\tresource\nana\tdp\t4.5\t∅\t4.5\tdp\nana\tgems\t3.0\t∅\t∅\tresource\nana\thealth\t6.0\t8.0\t6/8\ttrack\nana\tmana\t3.0\t5.0\t3/5\ttrack\n## item\nana\t0\tRope\t1\tpack\t{\"item\": \"Rope\", \"kind\": \"misc\", \"note\": \"\", \"qty\": 1, \"slot\": \"pack\"}\nana\t1\tSword\t1\tpack\t{\"item\": \"Sword\", \"kind\": \"misc\", \"note\": \"\", \"qty\": 1, \"slot\": \"pack\"}\n## skill\nana\tcut\tCut\tblade\tactive\t1\tunlocked\t2\t[]\nana\tslash\tSlash\tblade\tactive\t2\tlocked\t4\t[[\"cut\", null]]\n## agenda\n## routine\n## event\n## clock\n## turn_log\n",
+ "saves": {
+  "Test_1_Game/games/reborn-prince-of-astrelia": "6a34c1d7f694e0875393dc3cef24ff45988febd62fc87e7e43ba2938f47b2581",
+  "Test_3_Game/games/the-hundredth-wish": "375b71573d07d780cc25dd6877baccf808db1a801227e0d93b1054e77f53a8b7",
+  "Test_Game_2/games/ashes-of-regression": "f66a68c503d64999072b404e5f03808618192382a6dcdbd2b34cea43177d05eb"
+ }
+}

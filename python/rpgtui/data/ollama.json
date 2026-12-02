@@ -1,0 +1,14 @@
+{
+  "_doc": "Ollama done right (docs/features/app-driven-turns.md stage 3). Shared by python ollama.py and rust ollama.rs (include_str!). An openai-compatible base URL on port `port`, or a custom endpoint whose GET {root}/api/version answers {version} (cached per root, probe_timeout seconds), is sent to native POST {root}/api/chat with options.num_ctx (config ollama_num_ctx / env RPGTUI_OLLAMA_NUM_CTX, blank or 0 = num_ctx), options.num_predict = max_tokens, keep_alive, think false. Pre-flight: est = chars of the messages / chars_per_token; est > warn_ratio * num_ctx -> notice_full once per session. Post-flight: prompt_eval_count < cut_ratio * est -> notice_cut once per session. Notices are status events starting with the warning sign (the apps show them as a notice, never as story).",
+  "port": 11434,
+  "num_ctx": 32768,
+  "keep_alive": "30m",
+  "probe_timeout": 1.5,
+  "chars_per_token": 3.5,
+  "warn_ratio": 0.9,
+  "cut_ratio": 0.6,
+  "notice_full": "⚠ The story so far (~{est} tokens) nearly fills the model's context ({ctx}). Raise the context in Settings (Ollama context) / OLLAMA_CONTEXT_LENGTH, or use a smaller model.",
+  "notice_cut": "⚠ The server cut the prompt (context too small: it read {got} of ~{est} tokens). Raise the context in Settings (Ollama context) / OLLAMA_CONTEXT_LENGTH, or use a smaller model.",
+  "settings_label": "Ollama context (under development)",
+  "settings_placeholder": "tokens (blank = 32768); used when the base URL is an Ollama server"
+}

@@ -1,0 +1,5 @@
+SKILLS BEFORE THE ROLL (plan fields; leave both [] when nothing applies):
+- `skill_acts`: a hero skill that helps one of this plan's checks, resolved WITH the dice, before the scene is written.
+  `{"op": "invoke", "skill": "<name>", "check": <index into checks>, "reason": "<one line: why it fits this roll>", "changes": "", "use": true}` — any skill on any roll it plainly fits: a small fixed bonus inside the gear cap; fatigue cost, a few per scene.
+  `{"op": "skill_use", "skill": "<a skill with an effect in CODE FACTS>", "check": <index or -1>, "reason": "<the situation: what, where, on whom>", "changes": "<the ruling as a JSON array of change requests, in a string>", "use": true}` — the app sizes it to the skill's envelope; its roll / reroll parts land on that check now, the rest is stored with the turn. Follow a precedent in CODE FACTS for the same situation.
+- `rulings`: for each modifier CODE FACTS lists as needing your ruling and that touches this turn: `{"id": "<id>", "applies": true|false}` (true only when its condition really holds now).

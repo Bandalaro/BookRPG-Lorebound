@@ -1,0 +1,1 @@
+refused: {path} would shrink from {old} to {new} bytes: the FILES block may show only an EXCERPT of it. Change one '## ' section with @@SECTION <path> <## heading>, add with @@APPEND, or write the whole file.

@@ -1,0 +1,1468 @@
+{
+ "cases": [
+  {
+   "kind": "item",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "8458b41885d1a999"
+  },
+  {
+   "kind": "item",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "c7f3d824b3aa2765"
+  },
+  {
+   "kind": "item",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "69a72cf5a4aeae13"
+  },
+  {
+   "kind": "item",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "4dd007a61bd138cc"
+  },
+  {
+   "kind": "item",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "9ef966998a23d66b"
+  },
+  {
+   "kind": "item",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "11dbe9dd4233933b"
+  },
+  {
+   "kind": "item",
+   "tick": 0,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "fe0a1f961c1e34c9"
+  },
+  {
+   "kind": "item",
+   "tick": 2,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "5388066e98aa3565"
+  },
+  {
+   "kind": "item",
+   "tick": 4,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "8fb2dfb9fe615695"
+  },
+  {
+   "kind": "item",
+   "tick": 6,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "566cf482f115a1af"
+  },
+  {
+   "kind": "item",
+   "tick": 9,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "6f00c7ed263a6398"
+  },
+  {
+   "kind": "item",
+   "tick": 13,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "ef031c668120ee3c"
+  },
+  {
+   "kind": "item",
+   "tick": 0,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "2179d37be5031eba"
+  },
+  {
+   "kind": "item",
+   "tick": 2,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "d31903ef889e0fe8"
+  },
+  {
+   "kind": "item",
+   "tick": 4,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "eb849f1cb486f62e"
+  },
+  {
+   "kind": "item",
+   "tick": 6,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "d3899cb9065c1f43"
+  },
+  {
+   "kind": "item",
+   "tick": 9,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "7400c8b04c8b7151"
+  },
+  {
+   "kind": "item",
+   "tick": 13,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "44df0c03ff26f42b"
+  },
+  {
+   "kind": "item",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "a294d2adf2c29c5b"
+  },
+  {
+   "kind": "chest",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "367c410924470b6e"
+  },
+  {
+   "kind": "chest",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "d6e4b6d519602dae"
+  },
+  {
+   "kind": "chest",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "437248e4fd10a352"
+  },
+  {
+   "kind": "chest",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "65668d6198d98a4b"
+  },
+  {
+   "kind": "chest",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "741e31b30529ae0c"
+  },
+  {
+   "kind": "chest",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "b44d96b09ebb03b0"
+  },
+  {
+   "kind": "chest",
+   "tick": 0,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "367c410924470b6e"
+  },
+  {
+   "kind": "chest",
+   "tick": 2,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "d6e4b6d519602dae"
+  },
+  {
+   "kind": "chest",
+   "tick": 4,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "437248e4fd10a352"
+  },
+  {
+   "kind": "chest",
+   "tick": 6,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "e06441a7dedb9dd5"
+  },
+  {
+   "kind": "chest",
+   "tick": 9,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "24944c4b222a7428"
+  },
+  {
+   "kind": "chest",
+   "tick": 13,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": false,
+   "digest": "34658320680964cb"
+  },
+  {
+   "kind": "chest",
+   "tick": 0,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "367c410924470b6e"
+  },
+  {
+   "kind": "chest",
+   "tick": 2,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "d6e4b6d519602dae"
+  },
+  {
+   "kind": "chest",
+   "tick": 4,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "437248e4fd10a352"
+  },
+  {
+   "kind": "chest",
+   "tick": 6,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "9bee45bf6205ae1f"
+  },
+  {
+   "kind": "chest",
+   "tick": 9,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "88e0cc75f94bc433"
+  },
+  {
+   "kind": "chest",
+   "tick": 13,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": false,
+   "digest": "e215131ac82985cf"
+  },
+  {
+   "kind": "chest",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "cde752611e477644"
+  },
+  {
+   "kind": "level",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "fd7bd2bd8b2e1156"
+  },
+  {
+   "kind": "level",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "4a1f0bddb8b9e679"
+  },
+  {
+   "kind": "level",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "c214917371a3fb27"
+  },
+  {
+   "kind": "level",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "54da8a51da99307d"
+  },
+  {
+   "kind": "level",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "33b10edccac792d9"
+  },
+  {
+   "kind": "level",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "3e1d242dcc185d4a"
+  },
+  {
+   "kind": "level",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "8352d12e2b435875"
+  },
+  {
+   "kind": "quest",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "0d7827266e643880"
+  },
+  {
+   "kind": "quest",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "7e7cd8e9f360e998"
+  },
+  {
+   "kind": "quest",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "b15758605c501098"
+  },
+  {
+   "kind": "quest",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "1c4bfd6c984a9a3e"
+  },
+  {
+   "kind": "quest",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "32840fa74b85ae12"
+  },
+  {
+   "kind": "quest",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "eaacdde6a9beb2ec"
+  },
+  {
+   "kind": "quest",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "7cb90aaec7786079"
+  },
+  {
+   "kind": "title",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "800e12a710f51623"
+  },
+  {
+   "kind": "title",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "1c660663584e9c8c"
+  },
+  {
+   "kind": "title",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "0858edae4d93a961"
+  },
+  {
+   "kind": "title",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "bf451cf94f507810"
+  },
+  {
+   "kind": "title",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "007c4c2ef22e5068"
+  },
+  {
+   "kind": "title",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "4a3a45125463cea6"
+  },
+  {
+   "kind": "title",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "36008b986c5e40c2"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "cf49de1635beb4d3"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "f36ced5f904fc3c7"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "8669fd7277d5c334"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "bf7ed1567348bab3"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "70ca973f83ad12dc"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "71d2f75ca836ef18"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "9ddf6b4a142ca008"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "31ba03f1c1fa4242"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "930f5cbc9a7fa81a"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "79efbe882440ac98"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "2f03dba2391286d4"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "ecddad603effb994"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "6f42fd5b3b5b0e16"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "028946f3351b5ea3"
+  },
+  {
+   "kind": "join",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "aaec12a0017bdc65"
+  },
+  {
+   "kind": "join",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "e5c646171c0ab2e0"
+  },
+  {
+   "kind": "join",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "946be3d1bbbd81ee"
+  },
+  {
+   "kind": "join",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "f36e43695df7e5ed"
+  },
+  {
+   "kind": "join",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "1fdd5f3e92a64baa"
+  },
+  {
+   "kind": "join",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": false,
+   "digest": "d12e2fa20a21806a"
+  },
+  {
+   "kind": "join",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": false,
+   "digest": "d352df2399805b25"
+  },
+  {
+   "kind": "item",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "3c4ccae870fedcda"
+  },
+  {
+   "kind": "item",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "86890c5047e125f6"
+  },
+  {
+   "kind": "item",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "f7c461c204af61df"
+  },
+  {
+   "kind": "item",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "34b2c528bb8a7934"
+  },
+  {
+   "kind": "item",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "d1ce7d54813f6dfe"
+  },
+  {
+   "kind": "item",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "feaeb79cd3dfba58"
+  },
+  {
+   "kind": "item",
+   "tick": 0,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "2e0822bbd868aa86"
+  },
+  {
+   "kind": "item",
+   "tick": 2,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "ecad6fbcffd7e0a4"
+  },
+  {
+   "kind": "item",
+   "tick": 4,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "d3590542f35f3ce1"
+  },
+  {
+   "kind": "item",
+   "tick": 6,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "b5ab43a2c7bafb9d"
+  },
+  {
+   "kind": "item",
+   "tick": 9,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "f0e1ebdbe640569d"
+  },
+  {
+   "kind": "item",
+   "tick": 13,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "8906eadf50b1ddee"
+  },
+  {
+   "kind": "item",
+   "tick": 0,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "61b5947691f55917"
+  },
+  {
+   "kind": "item",
+   "tick": 2,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "7918018c0a2a3b28"
+  },
+  {
+   "kind": "item",
+   "tick": 4,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "45844538e49d1eb8"
+  },
+  {
+   "kind": "item",
+   "tick": 6,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "475dde921bc7df6e"
+  },
+  {
+   "kind": "item",
+   "tick": 9,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "c3f1ba4d6b4fb690"
+  },
+  {
+   "kind": "item",
+   "tick": 13,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "cbfc615dad6c751f"
+  },
+  {
+   "kind": "item",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "ef6b1a7302998d34"
+  },
+  {
+   "kind": "chest",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "3d548f64f5a8adb5"
+  },
+  {
+   "kind": "chest",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "b20e4a55fa47934e"
+  },
+  {
+   "kind": "chest",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "360b00a86ad76e03"
+  },
+  {
+   "kind": "chest",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "eea2a9b667111b92"
+  },
+  {
+   "kind": "chest",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "174fe867e95f193e"
+  },
+  {
+   "kind": "chest",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "887edacf1000abc8"
+  },
+  {
+   "kind": "chest",
+   "tick": 0,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "3d548f64f5a8adb5"
+  },
+  {
+   "kind": "chest",
+   "tick": 2,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "b20e4a55fa47934e"
+  },
+  {
+   "kind": "chest",
+   "tick": 4,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "360b00a86ad76e03"
+  },
+  {
+   "kind": "chest",
+   "tick": 6,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "f59d0fbc488e22c2"
+  },
+  {
+   "kind": "chest",
+   "tick": 9,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "0e5a11a3048ac03e"
+  },
+  {
+   "kind": "chest",
+   "tick": 13,
+   "rarity": "rare",
+   "seed": 0,
+   "hd": true,
+   "digest": "80693389fce2044f"
+  },
+  {
+   "kind": "chest",
+   "tick": 0,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "3d548f64f5a8adb5"
+  },
+  {
+   "kind": "chest",
+   "tick": 2,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "b20e4a55fa47934e"
+  },
+  {
+   "kind": "chest",
+   "tick": 4,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "360b00a86ad76e03"
+  },
+  {
+   "kind": "chest",
+   "tick": 6,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "7770908d9e035e39"
+  },
+  {
+   "kind": "chest",
+   "tick": 9,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "0c4970055b044c40"
+  },
+  {
+   "kind": "chest",
+   "tick": 13,
+   "rarity": "legendary",
+   "seed": 0,
+   "hd": true,
+   "digest": "2ca14d07856241f0"
+  },
+  {
+   "kind": "chest",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "5e644b0ba223d40a"
+  },
+  {
+   "kind": "level",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "098369e38a23bce9"
+  },
+  {
+   "kind": "level",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "7c896cb340b4b76b"
+  },
+  {
+   "kind": "level",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "80cd79c2cf33ad64"
+  },
+  {
+   "kind": "level",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "b61b6acc14f01875"
+  },
+  {
+   "kind": "level",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "bf018aee87c82d69"
+  },
+  {
+   "kind": "level",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "332020a3f8ec1e60"
+  },
+  {
+   "kind": "level",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "c755d105a099f18f"
+  },
+  {
+   "kind": "quest",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "279185a034157cf0"
+  },
+  {
+   "kind": "quest",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "f0afd5d7c237ba37"
+  },
+  {
+   "kind": "quest",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "f9d88f3ec3790b2e"
+  },
+  {
+   "kind": "quest",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "92bd82f33075e7d9"
+  },
+  {
+   "kind": "quest",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "6e18f8da8ccc4874"
+  },
+  {
+   "kind": "quest",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "2e5006bc12e4bead"
+  },
+  {
+   "kind": "quest",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "4d5485c479f5ce00"
+  },
+  {
+   "kind": "title",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "142aa4434d0a7778"
+  },
+  {
+   "kind": "title",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "034dc854e0d65c08"
+  },
+  {
+   "kind": "title",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "a65299d3affa5acc"
+  },
+  {
+   "kind": "title",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "d9136938f33541e7"
+  },
+  {
+   "kind": "title",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "4cdc71a65b06b421"
+  },
+  {
+   "kind": "title",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "c0f4b21db23502ac"
+  },
+  {
+   "kind": "title",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "1143b0579cc37e69"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "5df09b44363d1b72"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "5cd1512812309ced"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "a90c6b48f124b9c6"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "a0a3cdbecdb3f4b2"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "fabbdad5708b1dc3"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "9d6d324de0751058"
+  },
+  {
+   "kind": "rep_up",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "0f8c50240e4224c0"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "b5c34c99b67f978f"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "abbccd637fba700c"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "f8c213ccd05511a3"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "eff6a7771e111daa"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "8f640c2f049de7f6"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "14a6a9ec290fed2d"
+  },
+  {
+   "kind": "rep_down",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "22ec0ce6e515f99c"
+  },
+  {
+   "kind": "join",
+   "tick": 0,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "f4dbe7dca7461b05"
+  },
+  {
+   "kind": "join",
+   "tick": 2,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "93efc1f8cf451e96"
+  },
+  {
+   "kind": "join",
+   "tick": 4,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "4117d5e0966738df"
+  },
+  {
+   "kind": "join",
+   "tick": 6,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "d6ec96b2ebdab73b"
+  },
+  {
+   "kind": "join",
+   "tick": 9,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "1a898f917689a411"
+  },
+  {
+   "kind": "join",
+   "tick": 13,
+   "rarity": "",
+   "seed": 0,
+   "hd": true,
+   "digest": "0af40f70327cda86"
+  },
+  {
+   "kind": "join",
+   "tick": 8,
+   "rarity": "epic",
+   "seed": 7,
+   "hd": true,
+   "digest": "911acc84b151eead"
+  }
+ ],
+ "triggers": [
+  {
+   "event": {
+    "event": "item_get",
+    "name": "  Moon   Blade ",
+    "rarity": "Epic"
+   },
+   "want": {
+    "kind": "item",
+    "rarity": "epic",
+    "head": "ITEM GET",
+    "line": "Moon Blade",
+    "color": "#a45ad8"
+   }
+  },
+  {
+   "event": {
+    "event": "item_get",
+    "name": "Rope",
+    "rarity": "shiny"
+   },
+   "want": {
+    "kind": "item",
+    "rarity": "common",
+    "head": "ITEM GET",
+    "line": "Rope",
+    "color": "#dfe4f0"
+   }
+  },
+  {
+   "event": {
+    "event": "chest_open",
+    "name": "Sun Amulet",
+    "rarity": "legendary"
+   },
+   "want": {
+    "kind": "chest",
+    "rarity": "legendary",
+    "head": "CHEST OPENED",
+    "line": "Sun Amulet",
+    "color": "#f2c75c"
+   }
+  },
+  {
+   "event": {
+    "event": "chest_open"
+   },
+   "want": {
+    "kind": "chest",
+    "rarity": "common",
+    "head": "CHEST OPENED",
+    "line": "",
+    "color": "#dfe4f0"
+   }
+  },
+  {
+   "event": {
+    "event": "level_up",
+    "archetype": "Spellblade",
+    "rank": "Journeyman"
+   },
+   "want": {
+    "kind": "level",
+    "rarity": "",
+    "head": "RANK UP",
+    "line": "Spellblade Journeyman",
+    "color": "#f2c75c"
+   }
+  },
+  {
+   "event": {
+    "event": "quest_done",
+    "title": "The Lost Brother of the Northern Marsh Who Never Came Home Again"
+   },
+   "want": {
+    "kind": "quest",
+    "rarity": "",
+    "head": "QUEST COMPLETE",
+    "line": "The Lost Brother of the Northern Marsh W",
+    "color": "#f2c75c"
+   }
+  },
+  {
+   "event": {
+    "event": "title_earned",
+    "title": "Wolfsbane"
+   },
+   "want": {
+    "kind": "title",
+    "rarity": "",
+    "head": "TITLE EARNED",
+    "line": "Wolfsbane",
+    "color": "#f2c75c"
+   }
+  },
+  {
+   "event": {
+    "event": "rep_tier",
+    "faction": "Iron Guild",
+    "from": 18,
+    "to": 26,
+    "tier": "friendly"
+   },
+   "want": {
+    "kind": "rep_up",
+    "rarity": "",
+    "head": "STANDING RISES",
+    "line": "Iron Guild: friendly",
+    "color": "#6ed47a"
+   }
+  },
+  {
+   "event": {
+    "event": "rep_tier",
+    "faction": "Iron Guild",
+    "from": -9,
+    "to": -31,
+    "tier": "hostile"
+   },
+   "want": {
+    "kind": "rep_down",
+    "rarity": "",
+    "head": "STANDING FALLS",
+    "line": "Iron Guild: hostile",
+    "color": "#c8323c"
+   }
+  },
+  {
+   "event": {
+    "event": "rep_tier",
+    "faction": "Iron Guild",
+    "from": 5,
+    "to": 5,
+    "tier": "neutral"
+   },
+   "want": null
+  },
+  {
+   "event": {
+    "event": "rep_tier",
+    "from": true,
+    "to": 3
+   },
+   "want": null
+  },
+  {
+   "event": {
+    "event": "party_join",
+    "name": "Ann Vey"
+   },
+   "want": {
+    "kind": "join",
+    "rarity": "",
+    "head": "JOINED THE PARTY",
+    "line": "Ann Vey",
+    "color": "#c8323c"
+   }
+  },
+  {
+   "event": {
+    "event": "party_join",
+    "name": 7
+   },
+   "want": {
+    "kind": "join",
+    "rarity": "",
+    "head": "JOINED THE PARTY",
+    "line": "",
+    "color": "#c8323c"
+   }
+  },
+  {
+   "event": {
+    "event": "dance"
+   },
+   "want": null
+  },
+  {
+   "event": {
+    "name": "x"
+   },
+   "want": null
+  }
+ ]
+}

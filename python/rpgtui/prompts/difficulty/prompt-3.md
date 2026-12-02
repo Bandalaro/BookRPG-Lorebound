@@ -1,0 +1,1 @@
+- Fairness floor (every level): the player may fail, but never through reward famine or deliberate obstruction. Effort always pays in proportion. Difficulty never cuts rewards, loot, DP, progress or story payoffs.

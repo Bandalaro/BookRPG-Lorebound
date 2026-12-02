@@ -1,0 +1,899 @@
+{
+ "cases": [
+  {
+   "name": "wuxia profile",
+   "fn": "profile",
+   "args": {
+    "text": "wuxia"
+   },
+   "want": {
+    "lens": "wuxia",
+    "derived": false,
+    "power": "supernatural",
+    "roles": {
+     "martial might": "force",
+     "footwork": "finesse",
+     "comprehension": "mind",
+     "meridians": "vigor"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "qi"
+    },
+    "ladder": [
+     "Qi Condensation",
+     "Foundation",
+     "Core Formation",
+     "Nascent Soul",
+     "Soul Transformation",
+     "Void Refinement",
+     "Integration",
+     "Great Ascension",
+     "Immortal"
+    ],
+    "tests": [
+     "sect entrance",
+     "inner-disciple trial",
+     "martial tournament"
+    ],
+    "learning": [
+     "manuals",
+     "pills",
+     "inheritances"
+    ],
+    "finds": [
+     "herbs",
+     "spirit stones",
+     "ruins"
+    ]
+   }
+  },
+  {
+   "name": "noir profile",
+   "fn": "profile",
+   "args": {
+    "text": "noir"
+   },
+   "want": {
+    "lens": "noir",
+    "derived": false,
+    "power": "heightened",
+    "roles": {
+     "nerve": "spirit"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "nerve",
+     "strain": "heat"
+    },
+    "ladder": [],
+    "tests": [
+     "detective exam"
+    ],
+    "learning": [
+     "case files",
+     "informants"
+    ],
+    "finds": [
+     "evidence",
+     "cash",
+     "contacts"
+    ]
+   }
+  },
+  {
+   "name": "typed genre via lens words",
+   "fn": "profile",
+   "args": {
+    "text": "a hardboiled private eye story"
+   },
+   "want": {
+    "lens": "noir",
+    "derived": false,
+    "power": "heightened",
+    "roles": {
+     "nerve": "spirit"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "nerve",
+     "strain": "heat"
+    },
+    "ladder": [],
+    "tests": [
+     "detective exam"
+    ],
+    "learning": [
+     "case files",
+     "informants"
+    ],
+    "finds": [
+     "evidence",
+     "cash",
+     "contacts"
+    ]
+   }
+  },
+  {
+   "name": "pantheon inherits mythic",
+   "fn": "profile",
+   "args": {
+    "text": "norse"
+   },
+   "want": {
+    "lens": "mythic",
+    "derived": false,
+    "power": "mythic",
+    "roles": {
+     "glory": "presence",
+     "favour": "spirit"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "divinity"
+    },
+    "ladder": [
+     "Hero",
+     "Demigod",
+     "Divine"
+    ],
+    "tests": [
+     "labours",
+     "divine trial"
+    ],
+    "learning": [
+     "oracles",
+     "gods",
+     "sacred texts"
+    ],
+    "finds": [
+     "relics",
+     "offerings",
+     "omens"
+    ]
+   }
+  },
+  {
+   "name": "override tier",
+   "fn": "profile",
+   "args": {
+    "text": "palace-drama"
+   },
+   "want": {
+    "lens": "palace-drama",
+    "derived": false,
+    "power": "mundane",
+    "roles": {
+     "favour": "presence",
+     "scheming": "mind"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "composure",
+     "strain": "stress"
+    },
+    "ladder": [],
+    "tests": [
+     "selection",
+     "rank promotion"
+    ],
+    "learning": [
+     "elder maids",
+     "classics"
+    ],
+    "finds": [
+     "gossip",
+     "poisons",
+     "tokens"
+    ]
+   }
+  },
+  {
+   "name": "derived ninja",
+   "fn": "profile",
+   "args": {
+    "text": "ninja village saga"
+   },
+   "want": {
+    "lens": "",
+    "derived": true,
+    "power": "supernatural",
+    "roles": {},
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "chakra"
+    },
+    "ladder": [],
+    "tests": [],
+    "learning": [],
+    "finds": []
+   }
+  },
+  {
+   "name": "derived blank (old save)",
+   "fn": "profile",
+   "args": {
+    "text": ""
+   },
+   "want": {
+    "lens": "",
+    "derived": true,
+    "power": "supernatural",
+    "roles": {},
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina"
+    },
+    "ladder": [],
+    "tests": [],
+    "learning": [],
+    "finds": []
+   }
+  },
+  {
+   "name": "derived office",
+   "fn": "profile",
+   "args": {
+    "text": "office life"
+   },
+   "want": {
+    "lens": "",
+    "derived": true,
+    "power": "mundane",
+    "roles": {},
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina"
+    },
+    "ladder": [],
+    "tests": [],
+    "learning": [],
+    "finds": []
+   }
+  },
+  {
+   "name": "role profile word",
+   "fn": "role_of",
+   "args": {
+    "word": "Martial might",
+    "words": [
+     "Martial might",
+     "Qi",
+     "Face"
+    ],
+    "lens": "wuxia"
+   },
+   "want": [
+    "force",
+    "finesse",
+    "vigor"
+   ]
+  },
+  {
+   "name": "role borrowed",
+   "fn": "role_of",
+   "args": {
+    "word": "Qi",
+    "words": [
+     "Martial might",
+     "Qi",
+     "Face"
+    ],
+    "lens": "wuxia"
+   },
+   "want": [
+    "mind",
+    "spirit"
+   ]
+  },
+  {
+   "name": "role d20",
+   "fn": "role_of",
+   "args": {
+    "word": "WIS",
+    "words": [
+     "STR",
+     "DEX",
+     "CON",
+     "INT",
+     "WIS",
+     "CHA"
+    ]
+   },
+   "want": [
+    "spirit"
+   ]
+  },
+  {
+   "name": "role single word",
+   "fn": "role_of",
+   "args": {
+    "word": "Body"
+   },
+   "want": [
+    "force",
+    "finesse",
+    "mind",
+    "spirit",
+    "vigor",
+    "presence"
+   ]
+  },
+  {
+   "name": "role noir nerve",
+   "fn": "role_of",
+   "args": {
+    "word": "Nerve",
+    "words": [
+     "Grit",
+     "Nerve",
+     "Charm"
+    ],
+    "lens": "noir"
+   },
+   "want": [
+    "mind",
+    "spirit"
+   ]
+  },
+  {
+   "name": "pool hp",
+   "fn": "pool_role",
+   "args": {
+    "track": "HP"
+   },
+   "want": "vital"
+  },
+  {
+   "name": "pool nerve noir",
+   "fn": "pool_role",
+   "args": {
+    "track": "Nerve",
+    "lens": "noir"
+   },
+   "want": "power"
+  },
+  {
+   "name": "pool sanity",
+   "fn": "pool_role",
+   "args": {
+    "track": "sanity"
+   },
+   "want": "strain"
+  },
+  {
+   "name": "pool unknown",
+   "fn": "pool_role",
+   "args": {
+    "track": "cash"
+   },
+   "want": ""
+  },
+  {
+   "name": "pool fatigue",
+   "fn": "pool_role",
+   "args": {
+    "track": "fatigue"
+   },
+   "want": "stamina"
+  },
+  {
+   "name": "cost spirit wuxia",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "spirit"
+    ],
+    "lens": "wuxia"
+   },
+   "want": {
+    "pool": "power",
+    "word": "qi"
+   }
+  },
+  {
+   "name": "cost force wuxia",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "force"
+    ],
+    "lens": "wuxia"
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "stamina"
+   }
+  },
+  {
+   "name": "cost supernatural force",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "force",
+     "spirit"
+    ],
+    "lens": "fantasy",
+    "tier": "supernatural"
+   },
+   "want": {
+    "pool": "power",
+    "word": "mana"
+   }
+  },
+  {
+   "name": "cost mundane presence noir",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "presence"
+    ],
+    "lens": "noir"
+   },
+   "want": {
+    "pool": "power",
+    "word": "nerve"
+   }
+  },
+  {
+   "name": "cost presence fantasy",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "presence"
+    ],
+    "lens": "fantasy"
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "stamina"
+   }
+  },
+  {
+   "name": "cost no power pool",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "spirit"
+    ],
+    "lens": "romance"
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "stamina"
+   }
+  },
+  {
+   "name": "cost hero tracks",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "spirit"
+    ],
+    "lens": "wuxia",
+    "tracks": [
+     "health",
+     "qi",
+     "stamina"
+    ]
+   },
+   "want": {
+    "pool": "power",
+    "word": "qi"
+   }
+  },
+  {
+   "name": "cost missing power track",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "spirit"
+    ],
+    "lens": "wuxia",
+    "tracks": [
+     "health",
+     "stamina"
+    ]
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "stamina"
+   }
+  },
+  {
+   "name": "cost no tracks",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [],
+    "lens": "wuxia",
+    "tracks": []
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "fatigue"
+   }
+  },
+  {
+   "name": "fact wuxia",
+   "fn": "fact",
+   "args": {
+    "lens": "wuxia",
+    "tracks": [
+     "health",
+     "qi",
+     "stamina"
+    ]
+   },
+   "want": "- POWER (code): wuxia world, ceiling supernatural; pools health=vital, qi=power, stamina=stamina; skills pay body -> stamina, spirit -> qi"
+  },
+  {
+   "name": "fact noir",
+   "fn": "fact",
+   "args": {
+    "lens": "noir",
+    "tracks": [
+     "health",
+     "nerve",
+     "heat",
+     "cash"
+    ]
+   },
+   "want": "- POWER (code): noir world, ceiling heightened; pools health=vital, nerve=power, heat=strain; skills pay body -> fatigue, spirit -> nerve"
+  },
+  {
+   "name": "fact old save no tracks",
+   "fn": "fact",
+   "args": {
+    "lens": "",
+    "tracks": []
+   },
+   "want": "- POWER (code): derived world, ceiling supernatural; pools health=vital, stamina=stamina; skills pay body -> stamina, spirit -> stamina"
+  },
+  {
+   "name": "world rule: fantasy fire blade pays mana",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "force"
+    ],
+    "lens": "fantasy",
+    "tier": "mundane",
+    "tracks": [
+     "health",
+     "mana",
+     "nerve",
+     "stamina",
+     "fatigue"
+    ],
+    "atoms": [
+     "verb:harm",
+     "element:fire",
+     "form:blade",
+     "target:foe",
+     "delivery:weapon"
+    ]
+   },
+   "want": {
+    "pool": "power",
+    "word": "mana"
+   }
+  },
+  {
+   "name": "world rule: fantasy steel blade stays stamina",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "force"
+    ],
+    "lens": "fantasy",
+    "tier": "mundane",
+    "tracks": [
+     "health",
+     "mana",
+     "nerve",
+     "stamina",
+     "fatigue"
+    ],
+    "atoms": [
+     "verb:harm",
+     "element:metal",
+     "form:blade",
+     "target:foe",
+     "delivery:weapon"
+    ]
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "stamina"
+   }
+  },
+  {
+   "name": "world rule: noir pistol shot pays stamina",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "force",
+     "finesse"
+    ],
+    "lens": "noir",
+    "tracks": [
+     "health",
+     "nerve",
+     "fatigue",
+     "heat"
+    ],
+    "tier": "mundane",
+    "atoms": [
+     "verb:harm",
+     "form:bolt",
+     "target:foe",
+     "delivery:ranged",
+     "element:fire"
+    ]
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "fatigue"
+   }
+  },
+  {
+   "name": "world rule: noir bluff pays nerve",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "presence",
+     "finesse"
+    ],
+    "lens": "noir",
+    "tracks": [
+     "health",
+     "nerve",
+     "fatigue",
+     "heat"
+    ],
+    "tier": "mundane",
+    "atoms": [
+     "verb:deceive",
+     "element:chance",
+     "delivery:voice",
+     "target:foe"
+    ]
+   },
+   "want": {
+    "pool": "power",
+    "word": "nerve"
+   }
+  },
+  {
+   "name": "heal rule: fantasy heal pays mana",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "spirit"
+    ],
+    "lens": "fantasy",
+    "tier": "mundane",
+    "tracks": [
+     "health",
+     "mana",
+     "stamina"
+    ],
+    "atoms": [
+     "verb:heal",
+     "target:ally",
+     "delivery:touch"
+    ]
+   },
+   "want": {
+    "pool": "power",
+    "word": "mana"
+   }
+  },
+  {
+   "name": "heal rule: fantasy heal with no spirit role still pays mana",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "finesse"
+    ],
+    "lens": "fantasy",
+    "tier": "mundane",
+    "tracks": [
+     "health",
+     "mana",
+     "stamina"
+    ],
+    "atoms": [
+     "verb:heal",
+     "body:hands",
+     "target:ally"
+    ]
+   },
+   "want": {
+    "pool": "power",
+    "word": "mana"
+   }
+  },
+  {
+   "name": "heal rule: noir first aid pays fatigue",
+   "fn": "pool_for_atoms",
+   "args": {
+    "roles": [
+     "spirit",
+     "finesse"
+    ],
+    "lens": "noir",
+    "tier": "mundane",
+    "tracks": [
+     "health",
+     "nerve",
+     "fatigue",
+     "heat"
+    ],
+    "atoms": [
+     "verb:heal",
+     "body:hands",
+     "target:ally",
+     "delivery:touch"
+    ]
+   },
+   "want": {
+    "pool": "stamina",
+    "word": "fatigue"
+   }
+  },
+  {
+   "name": "fact: bar maxes shown (they grow per realm)",
+   "fn": "fact",
+   "args": {
+    "lens": "wuxia",
+    "tracks": [
+     "health",
+     "qi",
+     "stamina"
+    ],
+    "maxes": {
+     "health": 15,
+     "qi": 16
+    }
+   },
+   "want": "- POWER (code): wuxia world, ceiling supernatural; pools health=vital max 15, qi=power max 16, stamina=stamina; skills pay body -> stamina, spirit -> qi"
+  },
+  {
+   "name": "override: tier + pools + ladder, none drops a pool, bad keys ignored",
+   "fn": "override",
+   "args": {
+    "lens": "noir",
+    "cell": "tier=mythic; power=none; strain=Sin; ladder=Low, High ; bogus=1; tier=nope"
+   },
+   "want": {
+    "lens": "noir",
+    "derived": false,
+    "power": "mythic",
+    "roles": {
+     "nerve": "spirit"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "strain": "sin"
+    },
+    "ladder": [
+     "Low",
+     "High"
+    ],
+    "tests": [
+     "detective exam"
+    ],
+    "learning": [
+     "case files",
+     "informants"
+    ],
+    "finds": [
+     "evidence",
+     "cash",
+     "contacts"
+    ]
+   }
+  },
+  {
+   "name": "override: empty cell = the lens profile",
+   "fn": "override",
+   "args": {
+    "lens": "wuxia",
+    "cell": ""
+   },
+   "want": {
+    "lens": "wuxia",
+    "derived": false,
+    "power": "supernatural",
+    "roles": {
+     "martial might": "force",
+     "footwork": "finesse",
+     "comprehension": "mind",
+     "meridians": "vigor"
+    },
+    "pools": {
+     "vital": "health",
+     "stamina": "stamina",
+     "power": "qi"
+    },
+    "ladder": [
+     "Qi Condensation",
+     "Foundation",
+     "Core Formation",
+     "Nascent Soul",
+     "Soul Transformation",
+     "Void Refinement",
+     "Integration",
+     "Great Ascension",
+     "Immortal"
+    ],
+    "tests": [
+     "sect entrance",
+     "inner-disciple trial",
+     "martial tournament"
+    ],
+    "learning": [
+     "manuals",
+     "pills",
+     "inheritances"
+    ],
+    "finds": [
+     "herbs",
+     "spirit stones",
+     "ruins"
+    ]
+   }
+  },
+  {
+   "name": "role_map: the stored genesis map decides role_of",
+   "fn": "role_map",
+   "args": {
+    "lens": "wuxia",
+    "cell": "force=Martial might, spirit=Qi, presence = Face , nope=X",
+    "word": "Qi",
+    "words": [
+     "Martial might",
+     "Qi",
+     "Face"
+    ]
+   },
+   "want": {
+    "map": {
+     "force": "Martial might",
+     "spirit": "Qi",
+     "presence": "Face"
+    },
+    "roles": [
+     "spirit"
+    ]
+   }
+  },
+  {
+   "name": "role_map: a word the map never names feeds nothing",
+   "fn": "role_map",
+   "args": {
+    "lens": "wuxia",
+    "cell": "force=Martial might",
+    "word": "Face",
+    "words": [
+     "Martial might",
+     "Face"
+    ]
+   },
+   "want": {
+    "map": {
+     "force": "Martial might"
+    },
+    "roles": []
+   }
+  }
+ ]
+}

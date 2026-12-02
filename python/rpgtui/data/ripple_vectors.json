@@ -1,0 +1,1725 @@
+{
+ "_doc": "ripple.py / ripple.rs parity: pure need / broken / subjects / says / base cases + the scenario (python -m rpgtui.ripple --regen rewrites the expected values).",
+ "refs": {
+  "places": [
+   [
+    "village:fenwick",
+    "Fenwick"
+   ],
+   [
+    "city:greyhold",
+    "Greyhold"
+   ],
+   [
+    "loc:tankard",
+    "The Tankard"
+   ]
+  ],
+  "npcs": [
+   "npc:bo",
+   "npc:hale",
+   "npc:mara"
+  ],
+  "quests": [
+   "quest:a"
+  ],
+  "factions": [
+   "house:renn"
+  ],
+  "ghost": ""
+ },
+ "need": [
+  [
+   {
+    "npc": "npc:bo"
+   },
+   [],
+   [
+    {
+     "kind": "alive",
+     "npc": "npc:bo",
+     "alive": true
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "npc": "npc:zed"
+   },
+   [],
+   [
+    null,
+    "npc 'npc:zed' is not an NPC of this world"
+   ]
+  ],
+  [
+   {
+    "skill": "Perception",
+    "rank": 2
+   },
+   [],
+   [
+    {
+     "kind": "skill",
+     "tag": "perceive",
+     "rank": 2,
+     "who": "@protagonist"
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "skill": "cards",
+    "rank": 9
+   },
+   [],
+   [
+    null,
+    "rank: 0-5"
+   ]
+  ],
+  [
+   {
+    "skill": "melee",
+    "rank": 3,
+    "who": "npc:hale"
+   },
+   [],
+   [
+    {
+     "kind": "skill",
+     "tag": "melee",
+     "rank": 3,
+     "who": "npc:hale"
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "skill": "melee",
+    "who": "npc:zed"
+   },
+   [],
+   [
+    null,
+    "who: an npc or the hero"
+   ]
+  ],
+  [
+   {
+    "price": "Rope",
+    "merchant": "npc:mara",
+    "min": 5,
+    "max": 10
+   },
+   [],
+   [
+    {
+     "kind": "price",
+     "ware": "Rope",
+     "merchant": "npc:mara",
+     "min": 5,
+     "max": 10
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "price": "Rope",
+    "merchant": "Mara"
+   },
+   [],
+   [
+    null,
+    "price: a ware and its merchant (npc id)"
+   ]
+  ],
+  [
+   {
+    "price": "Rope",
+    "merchant": "npc:mara",
+    "min": 9,
+    "max": 3
+   },
+   [],
+   [
+    null,
+    "price: min <= max, whole numbers"
+   ]
+  ],
+  [
+   {
+    "relation": [
+     "npc:hale",
+     "npc:bo"
+    ],
+    "min": 30
+   },
+   [],
+   [
+    {
+     "kind": "relation",
+     "a": "npc:hale",
+     "b": "npc:bo",
+     "min": 30,
+     "max": 100
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "relation": [
+     "npc:hale",
+     "npc:hale"
+    ]
+   },
+   [],
+   [
+    null,
+    "relation: two different npcs (or the hero)"
+   ]
+  ],
+  [
+   {
+    "relation": [
+     "@protagonist",
+     "npc:bo"
+    ],
+    "min": 50,
+    "max": 40
+   },
+   [],
+   [
+    null,
+    "relation: min <= max, whole numbers 0-100"
+   ]
+  ],
+  [
+   {
+    "kind": "skill",
+    "tag": "perceive",
+    "rank": 2,
+    "who": "@protagonist"
+   },
+   [],
+   [
+    {
+     "kind": "skill",
+     "tag": "perceive",
+     "rank": 2,
+     "who": "@protagonist"
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "beat": "x-y"
+   },
+   [
+    "x-y"
+   ],
+   [
+    {
+     "kind": "beat",
+     "beat": "x-y"
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "quest": "quest:a",
+    "state": "accepted"
+   },
+   [],
+   [
+    {
+     "kind": "quest",
+     "quest": "quest:a",
+     "state": [
+      "accepted"
+     ]
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "place": "Fenwick",
+    "ruler": "npc:bo"
+   },
+   [],
+   [
+    {
+     "kind": "place",
+     "place": "village:fenwick",
+     "ruler": "npc:bo",
+     "state": ""
+    },
+    ""
+   ]
+  ],
+  [
+   {
+    "bogus": 1
+   },
+   [],
+   [
+    null,
+    "one of npc / item / faction / place / quest / beat / skill / price / relation"
+   ]
+  ],
+  [
+   "nope",
+   [],
+   [
+    null,
+    "an object"
+   ]
+  ]
+ ],
+ "broken": [
+  [
+   {
+    "kind": "skill",
+    "tag": "perceive",
+    "rank": 2,
+    "who": "@protagonist"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "@protagonist no longer has perceive at rank 2 (has 1)"
+  ],
+  [
+   {
+    "kind": "skill",
+    "tag": "melee",
+    "rank": 3,
+    "who": "npc:hale"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   ""
+  ],
+  [
+   {
+    "kind": "price",
+    "ware": "Rope",
+    "merchant": "npc:mara",
+    "min": 5,
+    "max": 10
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "Rope at npc:mara costs 12, outside 5-10"
+  ],
+  [
+   {
+    "kind": "price",
+    "ware": "rope",
+    "merchant": "npc:mara",
+    "min": 10,
+    "max": 20
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   ""
+  ],
+  [
+   {
+    "kind": "price",
+    "ware": "Lamp",
+    "merchant": "npc:mara",
+    "min": 0,
+    "max": 9
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "npc:mara no longer sells Lamp"
+  ],
+  [
+   {
+    "kind": "relation",
+    "a": "npc:hale",
+    "b": "npc:bo",
+    "min": 50,
+    "max": 100
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "trust npc:hale -> npc:bo is 35, outside 50-100"
+  ],
+  [
+   {
+    "kind": "relation",
+    "a": "npc:bo",
+    "b": "npc:hale",
+    "min": 50,
+    "max": 100
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   ""
+  ],
+  [
+   {
+    "kind": "alive",
+    "npc": "npc:bo",
+    "alive": true
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "npc:bo is dead"
+  ],
+  [
+   {
+    "kind": "at",
+    "npc": "npc:hale",
+    "at": "village:fenwick"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "npc:hale is no longer at village:fenwick"
+  ],
+  [
+   {
+    "kind": "faction",
+    "faction": "house:renn",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "standing with house:renn is -20 (needs 0..100)"
+  ],
+  [
+   {
+    "kind": "quest",
+    "quest": "quest:a",
+    "state": [
+     "offered",
+     "accepted"
+    ]
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "quest quest:a is failed"
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "g-x"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {},
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   "beat g-x was dropped"
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "g-y"
+   },
+   {
+    "items": [
+     "rope"
+    ],
+    "dead": [
+     "npc:bo"
+    ],
+    "where": {
+     "npc:hale": [
+      "city:greyhold"
+     ]
+    },
+    "places": {
+     "village:fenwick": {
+      "ruler": "npc:bo",
+      "state": ""
+     }
+    },
+    "standing": {
+     "house:renn": -20
+    },
+    "quests": {
+     "quest:a": "failed"
+    },
+    "beats": {
+     "g-y": "pending"
+    },
+    "succ": {},
+    "here": [
+     "loc:tankard"
+    ],
+    "skill": {
+     "@protagonist|perceive": 1,
+     "npc:hale|melee": 3
+    },
+    "price": {
+     "npc:mara|rope": 12,
+     "npc:mara|lamp": null
+    },
+    "trust": {
+     "npc:hale|npc:bo": 35
+    }
+   },
+   ""
+  ]
+ ],
+ "subjects": [
+  [
+   {
+    "kind": "skill",
+    "tag": "perceive",
+    "rank": 2,
+    "who": "@protagonist"
+   },
+   [
+    "perceive"
+   ]
+  ],
+  [
+   {
+    "kind": "price",
+    "ware": "Rope",
+    "merchant": "npc:mara",
+    "min": 0,
+    "max": 9
+   },
+   [
+    "rope",
+    "npc:mara"
+   ]
+  ],
+  [
+   {
+    "kind": "relation",
+    "a": "npc:hale",
+    "b": "@protagonist",
+    "min": 0,
+    "max": 9
+   },
+   [
+    "npc:hale",
+    "@protagonist"
+   ]
+  ],
+  [
+   {
+    "kind": "beat",
+    "beat": "g-x"
+   },
+   [
+    "g-x"
+   ]
+  ],
+  [
+   {
+    "kind": "place",
+    "place": "village:fenwick",
+    "ruler": "npc:bo",
+    "state": ""
+   },
+   [
+    "village:fenwick",
+    "npc:bo"
+   ]
+  ],
+  [
+   {
+    "kind": "alive",
+    "npc": "npc:Bo",
+    "alive": true
+   },
+   [
+    "npc:bo"
+   ]
+  ]
+ ],
+ "says": [
+  [
+   {
+    "op": "section",
+    "file": "NPCS.md",
+    "heading": "## npc:bo [T0000]",
+    "text": "| status | dead |\n| x | y |"
+   },
+   "npc:bo [T0000]: status: dead; x: y"
+  ],
+  [
+   {
+    "op": "item",
+    "name": "Rope",
+    "qty": -1
+   },
+   "Rope"
+  ],
+  [
+   {
+    "op": "row",
+    "file": "KNOWLEDGE.md",
+    "values": {
+     "owner": "npc:bo",
+     "content": "a|b",
+     "class": "gm-secret"
+    }
+   },
+   "class=gm-secret; content=a/b; owner=npc:bo"
+  ],
+  [
+   {
+    "op": "quest",
+    "id": "quest:a",
+    "to": "failed"
+   },
+   "quest:a: failed"
+  ],
+  [
+   {
+    "op": "stat",
+    "key": "coins",
+    "delta": -3
+   },
+   "coins"
+  ],
+  [
+   {
+    "op": "party",
+    "act": "leave",
+    "npc": "npc:hale",
+    "by": "hero"
+   },
+   "npc:hale: leave"
+  ]
+ ],
+ "base": [
+  [
+   {
+    "op": "section",
+    "file": "NPCS.md",
+    "heading": "## npc:bo",
+    "text": "status: slain by the hero"
+   },
+   100
+  ],
+  [
+   {
+    "op": "item",
+    "name": "Mira's Blade",
+    "qty": 1
+   },
+   40
+  ],
+  [
+   {
+    "op": "append",
+    "file": "CHRONICLE.md",
+    "text": "The hero insulted the count; the barn burned."
+   },
+   90
+  ],
+  [
+   {
+    "op": "weird"
+   },
+   20
+  ],
+  [
+   {
+    "op": "stat",
+    "key": "coins",
+    "delta": -1,
+    "why": "Stolen purse"
+   },
+   70
+  ]
+ ],
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy"
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   }
+  ]
+ },
+ "scenario": {
+  "t0": 3360,
+  "step": 4320,
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0000 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=15 |\n",
+   "CHARACTER.md": "# CHARACTER — Wren\n\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n",
+   "NPCS.md": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | alive |\n| location | village:fenwick |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| location | The Tankard |\n",
+   "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the mill floods | character-known | T0000 |\n",
+   "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n| source | target | trust | turn |\n|---|---|---|---|\n| npc:hale | npc:bo | 0.35 | T0000 |\n"
+  },
+  "quest": {
+   "id": "quest:reeve-task",
+   "kind": "quest",
+   "title": "The Reeve's errand",
+   "giver": "npc:bo",
+   "rank": 1,
+   "objectives": [
+    "fetch the tithe ledger"
+   ]
+  },
+  "events": [
+   {
+    "id": "market-day",
+    "in": "1 hour",
+    "place": "city:greyhold",
+    "who": "npc:bo",
+    "what": "Bo opens the Greyhold market"
+   }
+  ],
+  "agendas": [
+   [
+    "npc:hale",
+    "win the favour of npc:bo",
+    "dine with npc:bo at the tankard",
+    "patient"
+   ]
+  ],
+  "join": [
+   {
+    "op": "party",
+    "act": "join",
+    "npc": "npc:hale",
+    "quest": "quest:reeve-task"
+   }
+  ],
+  "rumour_needs": [
+   {
+    "npc": "npc:bo"
+   },
+   {
+    "skill": "perceive",
+    "rank": 2
+   },
+   {
+    "relation": [
+     "npc:hale",
+     "npc:bo"
+    ],
+    "min": 30,
+    "max": 100
+   },
+   {
+    "bogus": 1
+   }
+  ],
+  "hero_changes": [
+   {
+    "op": "section",
+    "file": "NPCS.md",
+    "heading": "## npc:bo [T0000]",
+    "text": "| name | Bo Renn |\n| status | dead (slain by the hero) |\n| location | village:fenwick |\n",
+    "why": "Bo fell"
+   },
+   {
+    "op": "item",
+    "name": "Mira's Blade",
+    "qty": 1,
+    "new": true,
+    "kind": "weapon"
+   }
+  ],
+  "budget": 2,
+  "answer": {
+   "changes": [
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "npc:bo",
+      "content": "Bo is dead; the reeve's seat stands empty",
+      "class": "character-known"
+     }
+    },
+    {
+     "op": "append",
+     "file": "CHRONICLE.md",
+     "text": "Lord Hale rides for Fenwick to claim the reeve's seat."
+    },
+    {
+     "op": "field",
+     "file": "STATE.md",
+     "key": "position",
+     "value": "location=nowhere"
+    }
+   ],
+   "agenda": {
+    "goal": "take the reeve's seat",
+    "plan": "ride to Fenwick before the count names another",
+    "mood": "eager"
+   },
+   "needs": [
+    {
+     "place": "village:fenwick",
+     "state": "mourning"
+    },
+    {
+     "npc": "npc:nobody"
+    }
+   ]
+  }
+ },
+ "want": {
+  "offer": "quest:reeve-task",
+  "schedule": [
+   "market-day"
+  ],
+  "join": [],
+  "register": {
+   "stored": 4,
+   "errors": [
+    [
+     "#4",
+     "one of npc / item / faction / place / quest / beat / skill / price / relation"
+    ]
+   ]
+  },
+  "index": 5,
+  "deps": [
+   [
+    "agenda",
+    "npc:hale",
+    "npc:bo",
+    {
+     "alive": true,
+     "kind": "alive",
+     "npc": "npc:bo"
+    },
+    "loc:tankard",
+    "Lord Hale"
+   ],
+   [
+    "event",
+    "market-day",
+    "npc:bo",
+    {
+     "alive": true,
+     "kind": "alive",
+     "npc": "npc:bo"
+    },
+    "city:greyhold",
+    "Bo opens the Greyhold market"
+   ],
+   [
+    "quest",
+    "quest:reeve-task",
+    "npc:bo",
+    {
+     "alive": true,
+     "kind": "alive",
+     "npc": "npc:bo"
+    },
+    "loc:tankard",
+    "The Reeve's errand"
+   ],
+   [
+    "rumour",
+    "rumour:mill",
+    "npc:bo",
+    {
+     "a": "npc:hale",
+     "b": "npc:bo",
+     "kind": "relation",
+     "max": 100,
+     "min": 30
+    },
+    "loc:tankard",
+    "the mill rumour"
+   ],
+   [
+    "rumour",
+    "rumour:mill",
+    "npc:bo",
+    {
+     "alive": true,
+     "kind": "alive",
+     "npc": "npc:bo"
+    },
+    "loc:tankard",
+    "the mill rumour"
+   ],
+   [
+    "companion",
+    "npc:hale",
+    "npc:hale",
+    {
+     "alive": true,
+     "kind": "alive",
+     "npc": "npc:hale"
+    },
+    "loc:tankard",
+    "Lord Hale"
+   ],
+   [
+    "rumour",
+    "rumour:mill",
+    "npc:hale",
+    {
+     "a": "npc:hale",
+     "b": "npc:bo",
+     "kind": "relation",
+     "max": 100,
+     "min": 30
+    },
+    "loc:tankard",
+    "the mill rumour"
+   ],
+   [
+    "rumour",
+    "rumour:mill",
+    "perceive",
+    {
+     "kind": "skill",
+     "rank": 2,
+     "tag": "perceive",
+     "who": "@protagonist"
+    },
+    "loc:tankard",
+    "the mill rumour"
+   ],
+   [
+    "companion",
+    "npc:hale",
+    "quest:reeve-task",
+    {
+     "kind": "quest",
+     "quest": "quest:reeve-task",
+     "state": [
+      "offered",
+      "accepted"
+     ]
+    },
+    "loc:tankard",
+    "Lord Hale"
+   ]
+  ],
+  "commit": {
+   "code_ops": [
+    {
+     "op": "quest",
+     "id": "quest:reeve-task",
+     "to": "failed",
+     "why": "The Reeve's errand failed (npc:bo is dead)"
+    },
+    {
+     "op": "event",
+     "id": "market-day",
+     "state": "cancelled",
+     "why": "Bo opens the Greyhold market called off (npc:bo is dead)"
+    }
+   ],
+   "queued": [
+    {
+     "id": 2,
+     "owner_kind": "agenda",
+     "owner_id": "npc:hale",
+     "why": "Lord Hale must answer: npc:bo is dead",
+     "magnitude": 100,
+     "hop": 1
+    },
+    {
+     "id": 4,
+     "owner_kind": "rumour",
+     "owner_id": "rumour:mill",
+     "why": "the mill rumour must answer: npc:bo is dead",
+     "magnitude": 100,
+     "hop": 1
+    },
+    {
+     "id": 6,
+     "owner_kind": "companion",
+     "owner_id": "npc:hale",
+     "why": "Lord Hale must answer: quest quest:reeve-task is failed",
+     "magnitude": 50,
+     "hop": 2
+    }
+   ],
+   "news": [
+    {
+     "log": 2,
+     "who": "npc:hale",
+     "at": 3360
+    },
+    {
+     "log": 3,
+     "who": "@protagonist",
+     "at": 3360
+    },
+    {
+     "log": 4,
+     "who": "rumour:mill",
+     "at": 3360
+    },
+    {
+     "log": 5,
+     "who": "@protagonist",
+     "at": 7680
+    },
+    {
+     "log": 6,
+     "who": "@protagonist",
+     "at": 3360
+    },
+    {
+     "log": 6,
+     "who": "npc:hale",
+     "at": 3360
+    }
+   ],
+   "rejected": []
+  },
+  "quest_state": "failed",
+  "news_now": [
+   {
+    "file": "KNOWLEDGE.md",
+    "op": "row",
+    "values": {
+     "owner": "npc:hale",
+     "content": "news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick",
+     "class": "character-known"
+    },
+    "why": "ripple news"
+   },
+   {
+    "file": "KNOWLEDGE.md",
+    "op": "row",
+    "values": {
+     "owner": "@protagonist",
+     "content": "The Reeve's errand failed (npc:bo is dead)",
+     "class": "character-known"
+    },
+    "why": "ripple news"
+   },
+   {
+    "file": "KNOWLEDGE.md",
+    "op": "row",
+    "values": {
+     "owner": "@protagonist",
+     "content": "Lord Hale must answer: quest quest:reeve-task is failed",
+     "class": "character-known"
+    },
+    "why": "ripple news"
+   },
+   {
+    "file": "KNOWLEDGE.md",
+    "op": "row",
+    "values": {
+     "owner": "npc:hale",
+     "content": "news reached you: quest:reeve-task: failed",
+     "class": "character-known"
+    },
+    "why": "ripple news"
+   }
+  ],
+  "news_later": [
+   {
+    "file": "KNOWLEDGE.md",
+    "op": "row",
+    "values": {
+     "owner": "@protagonist",
+     "content": "Bo opens the Greyhold market called off (npc:bo is dead)",
+     "class": "character-known"
+    },
+    "why": "ripple news"
+   }
+  ],
+  "wave": [
+   {
+    "id": 2,
+    "owner_kind": "agenda",
+    "owner_id": "npc:hale",
+    "hop": 1,
+    "magnitude": 100,
+    "why": "Lord Hale must answer: npc:bo is dead",
+    "prompt": "ripple/react",
+    "vars": {
+     "owner": "Lord Hale",
+     "id": "npc:hale",
+     "kind": "agenda",
+     "record": "TYPE: ISFJ (polite, attentive, remembers details; protects their own; quietly martyrs themselves under stress). A tendency, not a cage: your card, values and mood still decide.\n## npc:hale [T0000]\n| name | Lord Hale |\n| location | The Tankard |\n| type | ISFJ (code T0000; missing) |\ngoal: win the favour of npc:bo\nplan: dine with npc:bo at the tankard\nmood: patient\n(as of T0000)\nPARTY Lord Hale (npc:hale): with the hero, loyalty 50/100 (steady); skills: none; gear: none; personal quest: quest:reeve-task; can keep watch at rest.",
+     "knows": "| owner | content | class | turn |\n| npc:hale | news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick | character-known | T0001 |\n| npc:hale | news reached you: quest:reeve-task: failed | character-known | T0001 |",
+     "notes": "- news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick\n- news reached you: quest:reeve-task: failed",
+     "why": "Lord Hale must answer: npc:bo is dead",
+     "now": "Year 312 · 1/6 · 08:00",
+     "changes_max": 4,
+     "files": "NPCS.md, KNOWLEDGE.md, RELATIONSHIPS.md, THREADS.md, CHRONICLE.md",
+     "needs_max": 4,
+     "need_kinds": "npc alive / at, item, faction, place ruler / state, quest state, beat, skill (tag + rank), price (ware at a merchant, min-max), relation (trust a -> b, 0-100)",
+     "agenda": "yes"
+    }
+   },
+   {
+    "id": 4,
+    "owner_kind": "rumour",
+    "owner_id": "rumour:mill",
+    "hop": 1,
+    "magnitude": 100,
+    "why": "the mill rumour must answer: npc:bo is dead",
+    "prompt": "ripple/react",
+    "vars": {
+     "owner": "the mill rumour",
+     "id": "rumour:mill",
+     "kind": "rumour",
+     "record": "the mill rumour\n- depends on: {\"a\":\"npc:hale\",\"b\":\"npc:bo\",\"kind\":\"relation\",\"max\":100,\"min\":30}\n- depends on: {\"alive\":true,\"kind\":\"alive\",\"npc\":\"npc:bo\"}\n- depends on: {\"kind\":\"skill\",\"rank\":2,\"tag\":\"perceive\",\"who\":\"@protagonist\"}",
+     "knows": "-",
+     "notes": "- news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick",
+     "why": "the mill rumour must answer: npc:bo is dead",
+     "now": "Year 312 · 1/6 · 08:00",
+     "changes_max": 4,
+     "files": "NPCS.md, KNOWLEDGE.md, RELATIONSHIPS.md, THREADS.md, CHRONICLE.md",
+     "needs_max": 4,
+     "need_kinds": "npc alive / at, item, faction, place ruler / state, quest state, beat, skill (tag + rank), price (ware at a merchant, min-max), relation (trust a -> b, 0-100)",
+     "agenda": "no"
+    }
+   }
+  ],
+  "wave_again": [
+   {
+    "id": 6,
+    "owner_kind": "companion",
+    "owner_id": "npc:hale",
+    "hop": 2,
+    "magnitude": 50,
+    "why": "Lord Hale must answer: quest quest:reeve-task is failed",
+    "prompt": "ripple/react",
+    "vars": {
+     "owner": "Lord Hale",
+     "id": "npc:hale",
+     "kind": "companion",
+     "record": "TYPE: ISFJ (polite, attentive, remembers details; protects their own; quietly martyrs themselves under stress). A tendency, not a cage: your card, values and mood still decide.\n## npc:hale [T0000]\n| name | Lord Hale |\n| location | The Tankard |\n| type | ISFJ (code T0000; missing) |\ngoal: win the favour of npc:bo\nplan: dine with npc:bo at the tankard\nmood: patient\n(as of T0000)\nPARTY Lord Hale (npc:hale): with the hero, loyalty 50/100 (steady); skills: none; gear: none; personal quest: quest:reeve-task; can keep watch at rest.",
+     "knows": "| owner | content | class | turn |\n| npc:hale | news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick | character-known | T0001 |\n| npc:hale | news reached you: quest:reeve-task: failed | character-known | T0001 |",
+     "notes": "- news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick\n- news reached you: quest:reeve-task: failed",
+     "why": "Lord Hale must answer: quest quest:reeve-task is failed",
+     "now": "Year 312 · 1/6 · 08:00",
+     "changes_max": 4,
+     "files": "NPCS.md, KNOWLEDGE.md, RELATIONSHIPS.md, THREADS.md, CHRONICLE.md",
+     "needs_max": 4,
+     "need_kinds": "npc alive / at, item, faction, place ruler / state, quest state, beat, skill (tag + rank), price (ware at a merchant, min-max), relation (trust a -> b, 0-100)",
+     "agenda": "yes"
+    }
+   }
+  ],
+  "react": {
+   "id": 2,
+   "applied": [
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "npc:hale",
+      "content": "Bo is dead; the reeve's seat stands empty",
+      "class": "character-known"
+     },
+     "why": "ripple 2 (npc:hale)"
+    },
+    {
+     "op": "append",
+     "file": "CHRONICLE.md",
+     "text": "Lord Hale rides for Fenwick to claim the reeve's seat.",
+     "why": "ripple 2 (npc:hale)"
+    }
+   ],
+   "rejected": [
+    [
+     "{\"file\":\"STATE.md\",\"key\":\"position\",\"op\":\"field\",\"value\":\"location=nowhere\"}",
+     "op must be one of row, section, append"
+    ]
+   ],
+   "needs": {
+    "stored": 1,
+    "errors": [
+     [
+      "#2",
+      "npc 'npc:nobody' is not an NPC of this world"
+     ]
+    ]
+   },
+   "next": {
+    "code_ops": [],
+    "queued": [],
+    "news": [],
+    "rejected": []
+   }
+  },
+  "react_again": {
+   "error": "2: not an asked ripple job"
+  },
+  "journal": [
+   {
+    "cause": "T0001",
+    "act": "npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick",
+    "chain": [
+     "The Reeve's errand failed (npc:bo is dead)",
+     "Lord Hale must answer: quest quest:reeve-task is failed",
+     "Bo opens the Greyhold market called off (npc:bo is dead)"
+    ],
+    "text": "your act at T0001 (npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick) -> The Reeve's errand failed (npc:bo is dead) -> Lord Hale must answer: quest quest:reeve-task is failed -> Bo opens the Greyhold market called off (npc:bo is dead)"
+   }
+  ],
+  "facts": "Ripples the hero knows of (code):\n- your act at T0001 (npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick) -> The Reeve's errand failed (npc:bo is dead) -> Lord Hale must answer: quest quest:reeve-task is failed -> Bo opens the Greyhold market called off (npc:bo is dead)",
+  "unregister": 4,
+  "doc": "# Ripple — kept by the app (the dependency web, the ripple log, news on the road; the .md copy for export / import; do not edit)\n\n## Dependencies\n| owner_kind | owner_id | subject | need | place | label | src |\n|---|---|---|---|---|---|---|\n| agenda | npc:hale | village:fenwick | {\"kind\":\"place\",\"place\":\"village:fenwick\",\"ruler\":\"\",\"state\":\"mourning\"} | loc:tankard |  | reg |\n| companion | npc:hale | npc:hale | {\"alive\":true,\"kind\":\"alive\",\"npc\":\"npc:hale\"} | loc:tankard | Lord Hale | world |\n| companion | npc:hale | quest:reeve-task | {\"kind\":\"quest\",\"quest\":\"quest:reeve-task\",\"state\":[\"offered\",\"accepted\"]} | loc:tankard | Lord Hale | world |\n\n## Ripples\n| id | turn | at | hop | parent | subject | owner_kind | owner_id | magnitude | kind | state | why | cause | place | public |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 3360 | 0 | 0 |  | act | @protagonist | 100 | act | done | npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick | T0001 | loc:tankard | 1 |\n| 2 | 1 | 3360 | 1 | 1 | npc:bo | agenda | npc:hale | 100 | ai | answered | Lord Hale must answer: npc:bo is dead | T0001 | loc:tankard | 0 |\n| 3 | 1 | 3360 | 1 | 1 | npc:bo | quest | quest:reeve-task | 100 | code | done | The Reeve's errand failed (npc:bo is dead) | T0001 | loc:tankard | 1 |\n| 4 | 1 | 3360 | 1 | 1 | npc:bo | rumour | rumour:mill | 100 | ai | asked | the mill rumour must answer: npc:bo is dead | T0001 | loc:tankard | 0 |\n| 5 | 1 | 3360 | 1 | 1 | npc:bo | event | market-day | 34 | code | done | Bo opens the Greyhold market called off (npc:bo is dead) | T0001 | city:greyhold | 1 |\n| 6 | 1 | 3360 | 2 | 3 | quest:reeve-task | companion | npc:hale | 50 | ai | asked | Lord Hale must answer: quest quest:reeve-task is failed | T0001 | loc:tankard | 1 |\n\n## News\n| id | log | who | at | state | content |\n|---|---|---|---|---|---|\n| 1 | 2 | npc:hale | 3360 | known | news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick |\n| 2 | 3 | @protagonist | 3360 | known | The Reeve's errand failed (npc:bo is dead) |\n| 3 | 4 | rumour:mill | 3360 | known | news reached you: npc:bo [T0000]: name: Bo Renn; status: dead (slain by the hero); location: village:fenwick |\n| 4 | 5 | @protagonist | 7680 | known | Bo opens the Greyhold market called off (npc:bo is dead) |\n| 5 | 6 | @protagonist | 3360 | known | Lord Hale must answer: quest quest:reeve-task is failed |\n| 6 | 6 | npc:hale | 3360 | known | news reached you: quest:reeve-task: failed |\n",
+  "reimport": true
+ }
+}

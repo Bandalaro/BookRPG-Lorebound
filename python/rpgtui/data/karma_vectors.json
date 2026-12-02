@@ -1,0 +1,521 @@
+{
+ "cases": [
+  {
+   "fn": "word_for",
+   "args": [
+    "wuxia",
+    ""
+   ],
+   "want": "karma"
+  },
+  {
+   "fn": "word_for",
+   "args": [
+    "noir",
+    ""
+   ],
+   "want": "heat"
+  },
+  {
+   "fn": "word_for",
+   "args": [
+    "cozy",
+    ""
+   ],
+   "want": ""
+  },
+  {
+   "fn": "word_for",
+   "args": [
+    "",
+    "a samurai drama"
+   ],
+   "want": "honor"
+  },
+  {
+   "fn": "word_for",
+   "args": [
+    "",
+    "space trucker"
+   ],
+   "want": ""
+  },
+  {
+   "fn": "word_for",
+   "args": [
+    "",
+    "Xianxia sect"
+   ],
+   "want": "karma"
+  },
+  {
+   "fn": "weight",
+   "args": [
+    5,
+    ""
+   ],
+   "want": 2
+  },
+  {
+   "fn": "weight",
+   "args": [
+    5,
+    "minor"
+   ],
+   "want": 2
+  },
+  {
+   "fn": "weight",
+   "args": [
+    5,
+    "major"
+   ],
+   "want": 3
+  },
+  {
+   "fn": "weight",
+   "args": [
+    5,
+    "epic"
+   ],
+   "want": 4
+  },
+  {
+   "fn": "weight",
+   "args": [
+    5,
+    "legendary"
+   ],
+   "want": 5
+  },
+  {
+   "fn": "weight",
+   "args": [
+    9,
+    "legendary"
+   ],
+   "want": 5
+  },
+  {
+   "fn": "weight",
+   "args": [
+    0,
+    "epic"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "weight",
+   "args": [
+    true,
+    "epic"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "weight",
+   "args": [
+    "3",
+    "major"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "score",
+   "args": [
+    [],
+    10
+   ],
+   "want": 0
+  },
+  {
+   "fn": "score",
+   "args": [
+    [
+     {
+      "kind": "sin",
+      "weight": "4",
+      "turn": "T0001"
+     },
+     {
+      "kind": "sin",
+      "weight": "5",
+      "turn": "T0002"
+     }
+    ],
+    2
+   ],
+   "want": -9
+  },
+  {
+   "fn": "score",
+   "args": [
+    [
+     {
+      "kind": "sin",
+      "weight": "4",
+      "turn": "T0001"
+     },
+     {
+      "kind": "sin",
+      "weight": "5",
+      "turn": "T0002"
+     }
+    ],
+    31
+   ],
+   "want": -9
+  },
+  {
+   "fn": "score",
+   "args": [
+    [
+     {
+      "kind": "sin",
+      "weight": "4",
+      "turn": "T0001"
+     },
+     {
+      "kind": "sin",
+      "weight": "5",
+      "turn": "T0002"
+     }
+    ],
+    92
+   ],
+   "want": -6
+  },
+  {
+   "fn": "score",
+   "args": [
+    [
+     {
+      "kind": "sin",
+      "weight": "4",
+      "turn": "T0001"
+     },
+     {
+      "kind": "sin",
+      "weight": "5",
+      "turn": "T0002"
+     },
+     {
+      "kind": "merit",
+      "weight": "2",
+      "turn": "T0040"
+     }
+    ],
+    40
+   ],
+   "want": -6
+  },
+  {
+   "fn": "score",
+   "args": [
+    [
+     {
+      "kind": "sin",
+      "weight": "4",
+      "turn": "T0001"
+     },
+     {
+      "kind": "sin",
+      "weight": "5",
+      "turn": "T0002"
+     },
+     {
+      "kind": "merit",
+      "weight": "2",
+      "turn": "T0040"
+     }
+    ],
+    400
+   ],
+   "want": 0
+  },
+  {
+   "fn": "score",
+   "args": [
+    [
+     {
+      "kind": "x",
+      "weight": "3",
+      "turn": "1"
+     }
+    ],
+    1
+   ],
+   "want": 0
+  },
+  {
+   "fn": "band",
+   "args": [
+    0
+   ],
+   "want": 0
+  },
+  {
+   "fn": "band",
+   "args": [
+    2
+   ],
+   "want": 0
+  },
+  {
+   "fn": "band",
+   "args": [
+    3
+   ],
+   "want": 1
+  },
+  {
+   "fn": "band",
+   "args": [
+    -3
+   ],
+   "want": -1
+  },
+  {
+   "fn": "band",
+   "args": [
+    7
+   ],
+   "want": 1
+  },
+  {
+   "fn": "band",
+   "args": [
+    8
+   ],
+   "want": 2
+  },
+  {
+   "fn": "band",
+   "args": [
+    -14
+   ],
+   "want": -2
+  },
+  {
+   "fn": "band",
+   "args": [
+    15
+   ],
+   "want": 3
+  },
+  {
+   "fn": "band",
+   "args": [
+    99
+   ],
+   "want": 3
+  },
+  {
+   "fn": "band",
+   "args": [
+    -99
+   ],
+   "want": -3
+  },
+  {
+   "fn": "felt",
+   "args": [
+    "karma",
+    -2
+   ],
+   "want": "your karma feels heavy"
+  },
+  {
+   "fn": "felt",
+   "args": [
+    "heat",
+    3
+   ],
+   "want": "the law has forgotten your face"
+  },
+  {
+   "fn": "felt",
+   "args": [
+    "honor",
+    0
+   ],
+   "want": "your honor stands unproven"
+  },
+  {
+   "fn": "felt",
+   "args": [
+    "",
+    1
+   ],
+   "want": ""
+  },
+  {
+   "fn": "gate",
+   "args": [
+    0,
+    "holy"
+   ],
+   "want": false
+  },
+  {
+   "fn": "gate",
+   "args": [
+    1,
+    "holy"
+   ],
+   "want": true
+  },
+  {
+   "fn": "gate",
+   "args": [
+    1,
+    "pure"
+   ],
+   "want": false
+  },
+  {
+   "fn": "gate",
+   "args": [
+    -1,
+    "dark"
+   ],
+   "want": true
+  },
+  {
+   "fn": "gate",
+   "args": [
+    -1,
+    "demonic"
+   ],
+   "want": false
+  },
+  {
+   "fn": "gate",
+   "args": [
+    -3,
+    "Abyssal"
+   ],
+   "want": true
+  },
+  {
+   "fn": "gate",
+   "args": [
+    2,
+    "dark"
+   ],
+   "want": false
+  },
+  {
+   "fn": "gate",
+   "args": [
+    0,
+    "mithril"
+   ],
+   "want": true
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    1,
+    "luck"
+   ],
+   "want": 0
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    2,
+    "luck"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    -3,
+    "luck"
+   ],
+   "want": -1
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    1,
+    "tribulation"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    -1,
+    "tribulation"
+   ],
+   "want": -1
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    2,
+    "other"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "tilt_of",
+   "args": [
+    0,
+    "luck"
+   ],
+   "want": 0
+  },
+  {
+   "fn": "impression_of",
+   "args": [
+    1,
+    "INFP"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "impression_of",
+   "args": [
+    1,
+    "ISTJ"
+   ],
+   "want": 0
+  },
+  {
+   "fn": "impression_of",
+   "args": [
+    -2,
+    "enfj"
+   ],
+   "want": -1
+  },
+  {
+   "fn": "impression_of",
+   "args": [
+    -2,
+    "ESTP"
+   ],
+   "want": 0
+  },
+  {
+   "fn": "impression_of",
+   "args": [
+    3,
+    "ISTJ (code T0012; missing)"
+   ],
+   "want": 1
+  },
+  {
+   "fn": "impression_of",
+   "args": [
+    -1,
+    ""
+   ],
+   "want": 0
+  }
+ ]
+}

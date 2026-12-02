@@ -1,0 +1,1 @@
+[engine] This turn was not saved. Reply with ONLY the @@SAVE block (no prose): the changed STATE rows via @@ROW (last_turn, world_date, position, present, tracks, resources), the TURNS log entry, JOURNAL and any WORLD/NPC changes, closed by @@END. Keep the campaign and hero names the player chose in the setup message.

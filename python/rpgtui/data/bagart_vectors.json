@@ -1,0 +1,444 @@
+{
+ "cases": [
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 0,
+   "digest": "d95da11d97e12093"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 7,
+   "digest": "795d4e2b352f7e58"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 12,
+   "digest": "795d4e2b352f7e58"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 24,
+   "digest": "d95da11d97e12093"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 31,
+   "digest": "f945a1b9b0c227f2"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 36,
+   "digest": "ed2dfcf94f93e581"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 42,
+   "digest": "ed2dfcf94f93e581"
+  },
+  {
+   "fn": "bag",
+   "style": "sling",
+   "tick": 47,
+   "digest": "d95da11d97e12093"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 0,
+   "digest": "d95da11d97e12093"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 1,
+   "digest": "b2c1f590a2962e5f"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 2,
+   "digest": "6e0bee100c516753"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 3,
+   "digest": "527e227f61371616"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 4,
+   "digest": "4f75e40effa1450b"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 5,
+   "digest": "27af956925fea34d"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 6,
+   "digest": "b6f164e05bd46e66"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 7,
+   "digest": "84b8bf7588613988"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 8,
+   "digest": "40fe665a71028b4c"
+  },
+  {
+   "fn": "bag_open",
+   "style": "sling",
+   "tick": 9,
+   "digest": "e09e14f0d09fe3ca"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 0,
+   "digest": "b0dfdb3353dd822d"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 7,
+   "digest": "b0dfdb3353dd822d"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 12,
+   "digest": "a7b6b300de07b487"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 24,
+   "digest": "a7b6b300de07b487"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 31,
+   "digest": "a7b6b300de07b487"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 36,
+   "digest": "b0dfdb3353dd822d"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 42,
+   "digest": "84dd17be6c801e51"
+  },
+  {
+   "fn": "bag",
+   "style": "messenger",
+   "tick": 47,
+   "digest": "b0dfdb3353dd822d"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 0,
+   "digest": "b0dfdb3353dd822d"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 1,
+   "digest": "12ecf47fc1e96ece"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 2,
+   "digest": "3fd4e39564197f79"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 3,
+   "digest": "b2d6e327deb810d7"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 4,
+   "digest": "1af96f1c20fee6a4"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 5,
+   "digest": "dc9e648ea47f1080"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 6,
+   "digest": "90534422d469c984"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 7,
+   "digest": "c5f824171b603f5f"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 8,
+   "digest": "cbe0799946b13369"
+  },
+  {
+   "fn": "bag_open",
+   "style": "messenger",
+   "tick": 9,
+   "digest": "d3bb353948ea2dc7"
+  },
+  {
+   "fn": "icon",
+   "kind": "weapon",
+   "digest": "e6c1c01e99cd9046"
+  },
+  {
+   "fn": "icon",
+   "kind": "armor",
+   "digest": "6506687dbef53663"
+  },
+  {
+   "fn": "icon",
+   "kind": "shield",
+   "digest": "ae0ca43e7fd93903"
+  },
+  {
+   "fn": "icon",
+   "kind": "tool",
+   "digest": "b9e7efd297f7dd82"
+  },
+  {
+   "fn": "icon",
+   "kind": "consumable",
+   "digest": "8fe2a3f695e28b0c"
+  },
+  {
+   "fn": "icon",
+   "kind": "trinket",
+   "digest": "b065b4057dfa5ab7"
+  },
+  {
+   "fn": "icon",
+   "kind": "key",
+   "digest": "92d48ee1cf64bc47"
+  },
+  {
+   "fn": "icon",
+   "kind": "misc",
+   "digest": "80d011c4623e58f1"
+  },
+  {
+   "fn": "icon",
+   "kind": "outfit",
+   "digest": "854f69813c2716e9"
+  },
+  {
+   "fn": "icon",
+   "kind": "sword",
+   "digest": "e6c1c01e99cd9046"
+  },
+  {
+   "fn": "icon",
+   "kind": "blade",
+   "digest": "d13fc4846bb8d957"
+  },
+  {
+   "fn": "icon",
+   "kind": "spear",
+   "digest": "07b46d795ab9fe75"
+  },
+  {
+   "fn": "icon",
+   "kind": "bow",
+   "digest": "0e130563d6ade006"
+  },
+  {
+   "fn": "icon",
+   "kind": "gun",
+   "digest": "63187730c5398302"
+  },
+  {
+   "fn": "icon",
+   "kind": "staff",
+   "digest": "b00cf95276b50344"
+  },
+  {
+   "fn": "icon",
+   "kind": "tool",
+   "digest": "b9e7efd297f7dd82"
+  },
+  {
+   "fn": "icon",
+   "kind": "dress",
+   "digest": "854f69813c2716e9"
+  },
+  {
+   "fn": "icon",
+   "kind": "nope",
+   "digest": "80d011c4623e58f1"
+  },
+  {
+   "fn": "icon",
+   "kind": "gem",
+   "digest": "93ace2cffae8ee2e"
+  },
+  {
+   "fn": "icon",
+   "kind": "food",
+   "digest": "1eecf189503ed13d"
+  },
+  {
+   "fn": "icon",
+   "kind": "consumable",
+   "item": "low-grade spirit stone",
+   "digest": "93ace2cffae8ee2e"
+  },
+  {
+   "fn": "icon",
+   "kind": "consumable",
+   "item": "travel rations",
+   "digest": "1eecf189503ed13d"
+  },
+  {
+   "fn": "icon",
+   "kind": "misc",
+   "item": "iron ore",
+   "digest": "93ace2cffae8ee2e"
+  },
+  {
+   "fn": "icon",
+   "kind": "trinket",
+   "item": "jade pendant",
+   "digest": "b065b4057dfa5ab7"
+  },
+  {
+   "fn": "icon",
+   "kind": "consumable",
+   "item": "healing draught",
+   "digest": "8fe2a3f695e28b0c"
+  },
+  {
+   "fn": "icon",
+   "kind": "supplies",
+   "item": "rice cakes",
+   "digest": "1eecf189503ed13d"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "main-hand",
+   "digest": "f1207446d0b4b5a8"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "off-hand",
+   "digest": "5464794d8fa72682"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "both-hands",
+   "digest": "ad014d33157622fb"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "body",
+   "digest": "ef237abf59e4a6a6"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "head",
+   "digest": "33c9a1d3e33e1504"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "accessory",
+   "digest": "237087e8513d160e"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "armor",
+   "digest": "8ea68fee0ad3710b"
+  },
+  {
+   "fn": "slot_glyph",
+   "kind": "outfit",
+   "digest": "ef237abf59e4a6a6"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "skill",
+   "tick": 0,
+   "digest": "646d053737ef673e"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "skill",
+   "tick": 1,
+   "digest": "cec46be604bd2262"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "ability",
+   "tick": 0,
+   "digest": "f90b5801c34001bb"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "ability",
+   "tick": 1,
+   "digest": "19711cda996b0699"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "specialization",
+   "tick": 0,
+   "digest": "62b7d90a381c1db0"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "specialization",
+   "tick": 1,
+   "digest": "de95bb782c1c87ef"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "attribute",
+   "tick": 0,
+   "digest": "1a82ea4d8a6cf9bd"
+  },
+  {
+   "fn": "skill_icon",
+   "kind": "attribute",
+   "tick": 1,
+   "digest": "a53c534d5f36218d"
+  }
+ ]
+}

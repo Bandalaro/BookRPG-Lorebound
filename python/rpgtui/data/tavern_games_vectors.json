@@ -1,0 +1,4943 @@
+{
+ "_doc": "Parity vectors for tavern_games.py / tavern_games.rs. Inputs: card_text, bj_value, bacc_value, games (scripted: new_game then actions until done / an error), world + scenario (a save). want = what both must produce (python -m rpgtui.tavern_games --regen).",
+ "card_text": [
+  [
+   0,
+   "AC"
+  ],
+  [
+   9,
+   "10C"
+  ],
+  [
+   12,
+   "KC"
+  ],
+  [
+   13,
+   "AD"
+  ],
+  [
+   38,
+   "KH"
+  ],
+  [
+   51,
+   "KS"
+  ]
+ ],
+ "bj_value": [
+  [
+   [
+    0,
+    12
+   ],
+   21
+  ],
+  [
+   [
+    0,
+    0
+   ],
+   12
+  ],
+  [
+   [
+    0,
+    0,
+    9
+   ],
+   12
+  ],
+  [
+   [
+    5,
+    8,
+    9
+   ],
+   25
+  ],
+  [
+   [
+    0,
+    5
+   ],
+   17
+  ],
+  [
+   [
+    0,
+    5,
+    8
+   ],
+   16
+  ]
+ ],
+ "bacc_value": [
+  [
+   [
+    0,
+    8
+   ],
+   0
+  ],
+  [
+   [
+    7,
+    8
+   ],
+   7
+  ],
+  [
+   [
+    12,
+    11
+   ],
+   0
+  ],
+  [
+   [
+    3,
+    4,
+    1
+   ],
+   1
+  ],
+  [
+   [
+    22,
+    3
+   ],
+   4
+  ]
+ ],
+ "games": [
+  {
+   "game": "dice",
+   "seed": 7,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "hold",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "hold"
+   ],
+   "opponent": "npc:grub",
+   "nerve": "bold"
+  },
+  {
+   "game": "dice",
+   "seed": 1,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "roll",
+    "roll",
+    "roll",
+    "hold",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll"
+   ],
+   "opponent": "npc:grub",
+   "nerve": "bold"
+  },
+  {
+   "game": "dice",
+   "seed": 8,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "hold",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "hold",
+    "roll"
+   ],
+   "opponent": "npc:grub",
+   "nerve": "bold"
+  },
+  {
+   "game": "dice",
+   "seed": 13,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "roll",
+    "hold",
+    "roll",
+    "roll",
+    "roll"
+   ],
+   "opponent": "npc:grub",
+   "nerve": "cautious",
+   "title": "Swine"
+  },
+  {
+   "game": "cards",
+   "seed": 1,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "fold"
+   ]
+  },
+  {
+   "game": "cards",
+   "seed": 16,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": []
+  },
+  {
+   "game": "cards",
+   "seed": 3,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "play"
+   ]
+  },
+  {
+   "game": "cards",
+   "seed": 13,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "raise"
+   ]
+  },
+  {
+   "game": "cards",
+   "seed": 1,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "play"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 7,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": []
+  },
+  {
+   "game": "blackjack",
+   "seed": 1,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": []
+  },
+  {
+   "game": "blackjack",
+   "seed": 115,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": []
+  },
+  {
+   "game": "blackjack",
+   "seed": 2,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "hit",
+    "stand"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 4,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "stand"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 18,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "hit",
+    "hit",
+    "hit"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 12,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "hit",
+    "hit",
+    "stand"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 4,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "double"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 2,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "double"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 9,
+   "cursor": 3,
+   "bet": 7,
+   "have": 1000,
+   "actions": []
+  },
+  {
+   "game": "baccarat",
+   "seed": 1,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "player"
+   ]
+  },
+  {
+   "game": "baccarat",
+   "seed": 3,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "banker"
+   ]
+  },
+  {
+   "game": "baccarat",
+   "seed": 7,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "tie"
+   ]
+  },
+  {
+   "game": "baccarat",
+   "seed": 7,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "banker"
+   ]
+  },
+  {
+   "game": "baccarat",
+   "seed": 1,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "banker"
+   ]
+  },
+  {
+   "game": "baccarat",
+   "seed": 5,
+   "cursor": 11,
+   "bet": 1,
+   "have": 1000,
+   "actions": [
+    "banker"
+   ]
+  },
+  {
+   "game": "dice",
+   "seed": 8,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "hold"
+   ],
+   "opponent": "",
+   "nerve": ""
+  },
+  {
+   "game": "blackjack",
+   "seed": 2,
+   "cursor": 0,
+   "bet": 10,
+   "have": 1000,
+   "actions": [
+    "hit",
+    "double"
+   ]
+  },
+  {
+   "game": "cards",
+   "seed": 3,
+   "cursor": 0,
+   "bet": 10,
+   "have": 39,
+   "actions": [
+    "raise"
+   ]
+  },
+  {
+   "game": "blackjack",
+   "seed": 2,
+   "cursor": 0,
+   "bet": 10,
+   "have": 19,
+   "actions": [
+    "double"
+   ]
+  }
+ ],
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy",
+    "relations": {
+     "country:ostmark": "rival"
+    }
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "relations": {
+     "country:valdmark": "rival"
+    },
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   },
+   {
+    "id": "city:ostburg",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "country:ostmark",
+    "name": "Ostburg",
+    "stub": true
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   },
+   {
+    "place": "loc:tankard",
+    "title": "Innkeeper",
+    "npc": "npc:nella"
+   }
+  ]
+ },
+ "scenario": {
+  "seed": 2,
+  "cursor": 0,
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| character_id | Mara |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=40, arrows=6 |\n| rng_cursor | 0 |\n",
+   "CHARACTER.md": "# Character\n\n## Skills\n| skill | rating | desc |\n|---|---|---|\n| Persuasion | 2/5 | silver tongue |\n| Haggling | 1/5 | market brat |\n\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n",
+   "RELATIONSHIPS.md": "# Relationships\n\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| npc:hilda | @protagonist | 0.60 | 0.50 | T0003 |\n"
+  },
+  "actions": [
+   "hit",
+   "stand",
+   "stand"
+  ]
+ },
+ "want": {
+  "games": [
+   [
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 1,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice deal: 1",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 7,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,6,5,4,3,3",
+       "dice": [
+        1,
+        6,
+        5,
+        4,
+        3,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 22,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 21,
+     "turn_pts": 0,
+     "hero_rolls": [
+      1
+     ],
+     "opp_rolls": [
+      6,
+      5,
+      4,
+      3,
+      3
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 8,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 2",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 21,
+     "turn_pts": 2,
+     "hero_rolls": [
+      2
+     ],
+     "opp_rolls": [
+      6,
+      5,
+      4,
+      3,
+      3
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 9,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 21,
+     "turn_pts": 6,
+     "hero_rolls": [
+      2,
+      4
+     ],
+     "opp_rolls": [
+      6,
+      5,
+      4,
+      3,
+      3
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 10,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 5",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 21,
+     "turn_pts": 11,
+     "hero_rolls": [
+      2,
+      4,
+      5
+     ],
+     "opp_rolls": [
+      6,
+      5,
+      4,
+      3,
+      3
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 11,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 2",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 21,
+     "turn_pts": 13,
+     "hero_rolls": [
+      2,
+      4,
+      5,
+      2
+     ],
+     "opp_rolls": [
+      6,
+      5,
+      4,
+      3,
+      3
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 12,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice hold: 1",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 13,
+     "opp_score": 21,
+     "turn_pts": 0,
+     "hero_rolls": [
+      2,
+      4,
+      5,
+      2
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 13,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 5",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 13,
+     "opp_score": 21,
+     "turn_pts": 5,
+     "hero_rolls": [
+      5
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 14,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 13,
+     "opp_score": 21,
+     "turn_pts": 9,
+     "hero_rolls": [
+      5,
+      4
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 15,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 2",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 13,
+     "opp_score": 21,
+     "turn_pts": 11,
+     "hero_rolls": [
+      5,
+      4,
+      2
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 16,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 13,
+     "opp_score": 21,
+     "turn_pts": 14,
+     "hero_rolls": [
+      5,
+      4,
+      2,
+      3
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 20,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice hold: 2,4,2,6",
+       "dice": [
+        2,
+        4,
+        2,
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 14,
+       "degree": "lose"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 27,
+     "opp_score": 35,
+     "turn_pts": 0,
+     "hero_rolls": [
+      5,
+      4,
+      2,
+      3
+     ],
+     "opp_rolls": [
+      2,
+      4,
+      2,
+      6
+     ],
+     "first": "hero"
+    }
+   ],
+   [
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice deal: 4,1",
+       "dice": [
+        4,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 3,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 4,
+     "hero_rolls": [
+      4
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 6",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 10,
+     "hero_rolls": [
+      4,
+      6
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 6",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 16,
+     "hero_rolls": [
+      4,
+      6,
+      6
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 10,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice hold: 2,4,5,3,6",
+       "dice": [
+        2,
+        4,
+        5,
+        3,
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 20,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 16,
+     "opp_score": 20,
+     "turn_pts": 0,
+     "hero_rolls": [
+      4,
+      6,
+      6
+     ],
+     "opp_rolls": [
+      2,
+      4,
+      5,
+      3,
+      6
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 11,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 16,
+     "opp_score": 20,
+     "turn_pts": 3,
+     "hero_rolls": [
+      3
+     ],
+     "opp_rolls": [
+      2,
+      4,
+      5,
+      3,
+      6
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 12,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 16,
+     "opp_score": 20,
+     "turn_pts": 6,
+     "hero_rolls": [
+      3,
+      3
+     ],
+     "opp_rolls": [
+      2,
+      4,
+      5,
+      3,
+      6
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 16,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,3,2,1",
+       "dice": [
+        1,
+        3,
+        2,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 7,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 16,
+     "opp_score": 20,
+     "turn_pts": 0,
+     "hero_rolls": [
+      3,
+      3,
+      1
+     ],
+     "opp_rolls": [
+      3,
+      2,
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 17,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 16,
+     "opp_score": 20,
+     "turn_pts": 3,
+     "hero_rolls": [
+      3
+     ],
+     "opp_rolls": [
+      3,
+      2,
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 21,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,3,5,2",
+       "dice": [
+        1,
+        3,
+        5,
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 11,
+       "degree": "lose"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 16,
+     "opp_score": 30,
+     "turn_pts": 0,
+     "hero_rolls": [
+      3,
+      1
+     ],
+     "opp_rolls": [
+      3,
+      5,
+      2
+     ],
+     "first": "opp"
+    }
+   ],
+   [
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 1,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice deal: 1",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 4,
+     "hero_rolls": [
+      4
+     ],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 3,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 2",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 6,
+     "hero_rolls": [
+      4,
+      2
+     ],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 5",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 11,
+     "hero_rolls": [
+      4,
+      2,
+      5
+     ],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 15,
+     "hero_rolls": [
+      4,
+      2,
+      5,
+      4
+     ],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 10,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice hold: 3,5,2,4,1",
+       "dice": [
+        3,
+        5,
+        2,
+        4,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 15,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      4,
+      2,
+      5,
+      4
+     ],
+     "opp_rolls": [
+      3,
+      5,
+      2,
+      4,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 11,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 4,
+     "hero_rolls": [
+      4
+     ],
+     "opp_rolls": [
+      3,
+      5,
+      2,
+      4,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 15,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,4,2,1",
+       "dice": [
+        1,
+        4,
+        2,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 8,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      4,
+      1
+     ],
+     "opp_rolls": [
+      4,
+      2,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 16,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 6",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 6,
+     "hero_rolls": [
+      6
+     ],
+     "opp_rolls": [
+      4,
+      2,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 17,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 5",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 11,
+     "hero_rolls": [
+      6,
+      5
+     ],
+     "opp_rolls": [
+      4,
+      2,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 19,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,1",
+       "dice": [
+        1,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      6,
+      5,
+      1
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 25,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,4,3,5,5,1",
+       "dice": [
+        1,
+        4,
+        3,
+        5,
+        5,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 19,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      1
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      5,
+      5,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 26,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 3,
+     "hero_rolls": [
+      3
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      5,
+      5,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 27,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 6,
+     "hero_rolls": [
+      3,
+      3
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      5,
+      5,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 28,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 10,
+     "hero_rolls": [
+      3,
+      3,
+      4
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      5,
+      5,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 29,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 2",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 15,
+     "opp_score": 0,
+     "turn_pts": 12,
+     "hero_rolls": [
+      3,
+      3,
+      4,
+      2
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      5,
+      5,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 31,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice hold: 4,1",
+       "dice": [
+        4,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "play"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 27,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      3,
+      3,
+      4,
+      2
+     ],
+     "opp_rolls": [
+      4,
+      1
+     ],
+     "first": "hero"
+    },
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 32,
+     "phase": "done",
+     "result": "win",
+     "net": 10,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 6",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "win"
+      }
+     ],
+     "nerve": "bold",
+     "hero_score": 33,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      6
+     ],
+     "opp_rolls": [
+      4,
+      1
+     ],
+     "first": "hero"
+    }
+   ],
+   [
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 3,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice deal: 4,3,1",
+       "dice": [
+        4,
+        3,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 8,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [],
+     "opp_rolls": [
+      3,
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,1",
+       "dice": [
+        1,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      1
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 7,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,1",
+       "dice": [
+        1,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [
+      1
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 8,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 3",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 3,
+     "hero_rolls": [
+      3
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 9,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 7,
+     "hero_rolls": [
+      3,
+      4
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 10,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 6",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 13,
+     "hero_rolls": [
+      3,
+      4,
+      6
+     ],
+     "opp_rolls": [
+      1
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 13,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice hold: 4,5,2",
+       "dice": [
+        4,
+        5,
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 11,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 13,
+     "opp_score": 11,
+     "turn_pts": 0,
+     "hero_rolls": [
+      3,
+      4,
+      6
+     ],
+     "opp_rolls": [
+      4,
+      5,
+      2
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 17,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,4,3,4",
+       "dice": [
+        1,
+        4,
+        3,
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 12,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 13,
+     "opp_score": 22,
+     "turn_pts": 0,
+     "hero_rolls": [
+      1
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      4
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 18,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 4",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 13,
+     "opp_score": 22,
+     "turn_pts": 4,
+     "hero_rolls": [
+      4
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      4
+     ],
+     "first": "opp"
+    },
+    {
+     "game": "dice",
+     "title": "Swine",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 22,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice roll: 1,4,3,4",
+       "dice": [
+        1,
+        4,
+        3,
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 12,
+       "degree": "lose"
+      }
+     ],
+     "nerve": "cautious",
+     "hero_score": 13,
+     "opp_score": 33,
+     "turn_pts": 0,
+     "hero_rolls": [
+      4,
+      1
+     ],
+     "opp_rolls": [
+      4,
+      3,
+      4
+     ],
+     "first": "opp"
+    }
+   ],
+   [
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      32,
+      0
+     ],
+     "rolls": [
+      {
+       "expr": "cards deal: 7H AC",
+       "dice": [
+        4,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "posts": [
+      32,
+      0
+     ],
+     "third": []
+    },
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "done",
+     "result": "fold",
+     "net": -5,
+     "dealt": [
+      32,
+      0
+     ],
+     "rolls": [],
+     "posts": [
+      32,
+      0
+     ],
+     "third": []
+    }
+   ],
+   [
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "done",
+     "result": "push",
+     "net": 0,
+     "dealt": [
+      32,
+      7
+     ],
+     "rolls": [
+      {
+       "expr": "cards deal: 7H 8C",
+       "dice": [
+        4,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "push"
+      }
+     ],
+     "posts": [
+      32,
+      7
+     ],
+     "third": []
+    }
+   ],
+   [
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      37,
+      1
+     ],
+     "rolls": [
+      {
+       "expr": "cards deal: QH 2C",
+       "dice": [
+        5,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "posts": [
+      37,
+      1
+     ],
+     "third": []
+    },
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 3,
+     "phase": "done",
+     "result": "win",
+     "net": 10,
+     "dealt": [
+      37,
+      1,
+      23
+     ],
+     "rolls": [
+      {
+       "expr": "cards play: JD",
+       "dice": [
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "win"
+      }
+     ],
+     "posts": [
+      37,
+      1
+     ],
+     "third": [
+      23
+     ]
+    }
+   ],
+   [
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      29,
+      18
+     ],
+     "rolls": [
+      {
+       "expr": "cards deal: 4H 6D",
+       "dice": [
+        4,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "posts": [
+      29,
+      18
+     ],
+     "third": []
+    },
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 20,
+     "cursor": 3,
+     "phase": "done",
+     "result": "lose",
+     "net": -40,
+     "dealt": [
+      29,
+      18,
+      3
+     ],
+     "rolls": [
+      {
+       "expr": "cards raise: 4C",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "lose"
+      }
+     ],
+     "posts": [
+      29,
+      18
+     ],
+     "third": [
+      3
+     ]
+    }
+   ],
+   [
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      32,
+      0
+     ],
+     "rolls": [
+      {
+       "expr": "cards deal: 7H AC",
+       "dice": [
+        4,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "posts": [
+      32,
+      0
+     ],
+     "third": []
+    },
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 3,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [
+      32,
+      0,
+      27
+     ],
+     "rolls": [
+      {
+       "expr": "cards play: 2H",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "lose"
+      }
+     ],
+     "posts": [
+      32,
+      0
+     ],
+     "third": [
+      27
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "done",
+     "result": "natural",
+     "net": 15,
+     "dealt": [
+      0,
+      3,
+      50,
+      36
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: AC 4C QS JH",
+       "dice": [
+        1,
+        1,
+        6,
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "natural"
+      }
+     ],
+     "hero": [
+      0,
+      50
+     ],
+     "dealer": [
+      3,
+      36
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [
+      32,
+      0,
+      27,
+      51
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: 7H AC 2H KS",
+       "dice": [
+        4,
+        1,
+        4,
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "lose"
+      }
+     ],
+     "hero": [
+      32,
+      27
+     ],
+     "dealer": [
+      0,
+      51
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "done",
+     "result": "push",
+     "net": 0,
+     "dealt": [
+      13,
+      50,
+      48,
+      13
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: AD QS 10S AD",
+       "dice": [
+        2,
+        6,
+        6,
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "push"
+      }
+     ],
+     "hero": [
+      13,
+      48
+     ],
+     "dealer": [
+      50,
+      13
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: KH 4D 2D 3H",
+       "dice": [
+        5,
+        2,
+        2,
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28,
+      45
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: 7S",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14,
+      45
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 7,
+     "phase": "done",
+     "result": "win",
+     "net": 10,
+     "dealt": [
+      38,
+      16,
+      14,
+      28,
+      45,
+      32,
+      25
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack stand: 7H KD",
+       "dice": [
+        4,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "win"
+      }
+     ],
+     "hero": [
+      38,
+      14,
+      45
+     ],
+     "dealer": [
+      16,
+      28,
+      32,
+      25
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      48,
+      17,
+      11,
+      4
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: 10S 5D QC 5C",
+       "dice": [
+        6,
+        2,
+        2,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      48,
+      11
+     ],
+     "dealer": [
+      17,
+      4
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "done",
+     "result": "push",
+     "net": 0,
+     "dealt": [
+      48,
+      17,
+      11,
+      4,
+      12
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack stand: KC",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "push"
+      }
+     ],
+     "hero": [
+      48,
+      11
+     ],
+     "dealer": [
+      17,
+      4,
+      12
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      20,
+      31,
+      27,
+      10
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: 8D 6H 2H JC",
+       "dice": [
+        3,
+        4,
+        4,
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      20,
+      27
+     ],
+     "dealer": [
+      31,
+      10
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      20,
+      31,
+      27,
+      10,
+      41
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: 3S",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      20,
+      27,
+      41
+     ],
+     "dealer": [
+      31,
+      10
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 6,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      20,
+      31,
+      27,
+      10,
+      41,
+      27
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: 2H",
+       "dice": [
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      20,
+      27,
+      41,
+      27
+     ],
+     "dealer": [
+      31,
+      10
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 7,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [
+      20,
+      31,
+      27,
+      10,
+      41,
+      27,
+      37
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: QH",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "lose"
+      }
+     ],
+     "hero": [
+      20,
+      27,
+      41,
+      27,
+      37
+     ],
+     "dealer": [
+      31,
+      10
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      14,
+      3,
+      30,
+      48
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: 2D 4C 5H 10S",
+       "dice": [
+        2,
+        1,
+        4,
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      14,
+      30
+     ],
+     "dealer": [
+      3,
+      48
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      14,
+      3,
+      30,
+      48,
+      8
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: 9C",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      14,
+      30,
+      8
+     ],
+     "dealer": [
+      3,
+      48
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 6,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      14,
+      3,
+      30,
+      48,
+      8,
+      0
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: AC",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      14,
+      30,
+      8,
+      0
+     ],
+     "dealer": [
+      3,
+      48
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 7,
+     "phase": "done",
+     "result": "win",
+     "net": 10,
+     "dealt": [
+      14,
+      3,
+      30,
+      48,
+      8,
+      0,
+      36
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack stand: JH",
+       "dice": [
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "win"
+      }
+     ],
+     "hero": [
+      14,
+      30,
+      8,
+      0
+     ],
+     "dealer": [
+      3,
+      48,
+      36
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      48,
+      17,
+      11,
+      4
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: 10S 5D QC 5C",
+       "dice": [
+        6,
+        2,
+        2,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      48,
+      11
+     ],
+     "dealer": [
+      17,
+      4
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 20,
+     "cursor": 5,
+     "phase": "done",
+     "result": "lose",
+     "net": -20,
+     "dealt": [
+      48,
+      17,
+      11,
+      4,
+      12
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack double: KC",
+       "dice": [
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "lose"
+      }
+     ],
+     "hero": [
+      48,
+      11,
+      12
+     ],
+     "dealer": [
+      17,
+      4
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: KH 4D 2D 3H",
+       "dice": [
+        5,
+        2,
+        2,
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 20,
+     "cursor": 7,
+     "phase": "done",
+     "result": "win",
+     "net": 20,
+     "dealt": [
+      38,
+      16,
+      14,
+      28,
+      45,
+      32,
+      25
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack double: 7S 7H KD",
+       "dice": [
+        6,
+        4,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 3,
+       "degree": "win"
+      }
+     ],
+     "hero": [
+      38,
+      14,
+      45
+     ],
+     "dealer": [
+      16,
+      28,
+      32,
+      25
+     ]
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 7,
+     "stake": 7,
+     "cursor": 7,
+     "phase": "done",
+     "result": "lose",
+     "net": -7,
+     "dealt": [
+      42,
+      37,
+      35,
+      13
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: 4S QH 10H AD",
+       "dice": [
+        5,
+        5,
+        5,
+        2
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "lose"
+      }
+     ],
+     "hero": [
+      42,
+      35
+     ],
+     "dealer": [
+      37,
+      13
+     ]
+    }
+   ],
+   [
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 0,
+     "phase": "bet",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [],
+     "side": "",
+     "player": [],
+     "banker": []
+    },
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "done",
+     "result": "win",
+     "net": 10,
+     "dealt": [
+      32,
+      0,
+      27,
+      51
+     ],
+     "rolls": [
+      {
+       "expr": "baccarat player: 7H AC 2H KS",
+       "dice": [
+        4,
+        1,
+        4,
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "win"
+      }
+     ],
+     "side": "player",
+     "player": [
+      32,
+      27
+     ],
+     "banker": [
+      0,
+      51
+     ]
+    }
+   ],
+   [
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 0,
+     "phase": "bet",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [],
+     "side": "",
+     "player": [],
+     "banker": []
+    },
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "done",
+     "result": "win",
+     "net": 9,
+     "dealt": [
+      37,
+      2,
+      23,
+      3,
+      39
+     ],
+     "rolls": [
+      {
+       "expr": "baccarat banker: QH 3C JD 4C AS",
+       "dice": [
+        5,
+        1,
+        3,
+        1,
+        5
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 5,
+       "degree": "win"
+      }
+     ],
+     "side": "banker",
+     "player": [
+      37,
+      23,
+      39
+     ],
+     "banker": [
+      2,
+      3
+     ]
+    }
+   ],
+   [
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 0,
+     "phase": "bet",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [],
+     "side": "",
+     "player": [],
+     "banker": []
+    },
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 6,
+     "phase": "done",
+     "result": "win",
+     "net": 80,
+     "dealt": [
+      0,
+      3,
+      50,
+      36,
+      27,
+      21
+     ],
+     "rolls": [
+      {
+       "expr": "baccarat tie: AC 4C QS JH 2H 9D",
+       "dice": [
+        1,
+        1,
+        6,
+        5,
+        4,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "win"
+      }
+     ],
+     "side": "tie",
+     "player": [
+      0,
+      50,
+      27
+     ],
+     "banker": [
+      3,
+      36,
+      21
+     ]
+    }
+   ],
+   [
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 0,
+     "phase": "bet",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [],
+     "side": "",
+     "player": [],
+     "banker": []
+    },
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 6,
+     "phase": "done",
+     "result": "push",
+     "net": 0,
+     "dealt": [
+      0,
+      3,
+      50,
+      36,
+      27,
+      21
+     ],
+     "rolls": [
+      {
+       "expr": "baccarat banker: AC 4C QS JH 2H 9D",
+       "dice": [
+        1,
+        1,
+        6,
+        5,
+        4,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 6,
+       "degree": "push"
+      }
+     ],
+     "side": "banker",
+     "player": [
+      0,
+      50,
+      27
+     ],
+     "banker": [
+      3,
+      36,
+      21
+     ]
+    }
+   ],
+   [
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 0,
+     "phase": "bet",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [],
+     "side": "",
+     "player": [],
+     "banker": []
+    },
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "done",
+     "result": "lose",
+     "net": -10,
+     "dealt": [
+      32,
+      0,
+      27,
+      51
+     ],
+     "rolls": [
+      {
+       "expr": "baccarat banker: 7H AC 2H KS",
+       "dice": [
+        4,
+        1,
+        4,
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "lose"
+      }
+     ],
+     "side": "banker",
+     "player": [
+      32,
+      27
+     ],
+     "banker": [
+      0,
+      51
+     ]
+    }
+   ],
+   [
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 1,
+     "stake": 1,
+     "cursor": 11,
+     "phase": "bet",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [],
+     "side": "",
+     "player": [],
+     "banker": []
+    },
+    {
+     "game": "baccarat",
+     "title": "Baccarat",
+     "opponent": "",
+     "bet": 1,
+     "stake": 1,
+     "cursor": 15,
+     "phase": "done",
+     "result": "win",
+     "net": 0,
+     "dealt": [
+      38,
+      34,
+      0,
+      24
+     ],
+     "rolls": [
+      {
+       "expr": "baccarat banker: KH 9H AC QD",
+       "dice": [
+        5,
+        4,
+        1,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "win"
+      }
+     ],
+     "side": "banker",
+     "player": [
+      38,
+      0
+     ],
+     "banker": [
+      34,
+      24
+     ]
+    }
+   ],
+   [
+    {
+     "game": "dice",
+     "title": "Pig",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 1,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [],
+     "rolls": [
+      {
+       "expr": "dice deal: 1",
+       "dice": [
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "nerve": "steady",
+     "hero_score": 0,
+     "opp_score": 0,
+     "turn_pts": 0,
+     "hero_rolls": [],
+     "opp_rolls": [],
+     "first": "hero"
+    },
+    {
+     "error": "'hold' is not legal now (legal: roll)"
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: KH 4D 2D 3H",
+       "dice": [
+        5,
+        2,
+        2,
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28,
+      45
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: 7S",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14,
+      45
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    {
+     "error": "'double' is not legal now (legal: hit, stand)"
+    }
+   ],
+   [
+    {
+     "game": "cards",
+     "title": "In-Between",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 2,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      37,
+      1
+     ],
+     "rolls": [
+      {
+       "expr": "cards deal: QH 2C",
+       "dice": [
+        5,
+        1
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "play"
+      }
+     ],
+     "posts": [
+      37,
+      1
+     ],
+     "third": []
+    },
+    {
+     "error": "'raise' is not legal now (legal: play, fold)"
+    }
+   ],
+   [
+    {
+     "game": "blackjack",
+     "title": "Blackjack",
+     "opponent": "",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 4,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack deal: KH 4D 2D 3H",
+       "dice": [
+        5,
+        2,
+        2,
+        4
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 4,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    {
+     "error": "'double' is not legal now (legal: hit, stand)"
+    }
+   ]
+  ],
+  "views": [
+   [
+    "you 0 (this turn 0: ), them 0 (last turn ), goal 30",
+    "you 0 (this turn 0: 1), them 21 (last turn 6,5,4,3,3), goal 30",
+    "you 0 (this turn 2: 2), them 21 (last turn 6,5,4,3,3), goal 30",
+    "you 0 (this turn 6: 2,4), them 21 (last turn 6,5,4,3,3), goal 30",
+    "you 0 (this turn 11: 2,4,5), them 21 (last turn 6,5,4,3,3), goal 30",
+    "you 0 (this turn 13: 2,4,5,2), them 21 (last turn 6,5,4,3,3), goal 30",
+    "you 13 (this turn 0: 2,4,5,2), them 21 (last turn 1), goal 30",
+    "you 13 (this turn 5: 5), them 21 (last turn 1), goal 30",
+    "you 13 (this turn 9: 5,4), them 21 (last turn 1), goal 30",
+    "you 13 (this turn 11: 5,4,2), them 21 (last turn 1), goal 30",
+    "you 13 (this turn 14: 5,4,2,3), them 21 (last turn 1), goal 30",
+    "you 27 (this turn 0: 5,4,2,3), them 35 (last turn 2,4,2,6), goal 30"
+   ],
+   [
+    "you 0 (this turn 0: ), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 4: 4), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 10: 4,6), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 16: 4,6,6), them 0 (last turn 1), goal 30",
+    "you 16 (this turn 0: 4,6,6), them 20 (last turn 2,4,5,3,6), goal 30",
+    "you 16 (this turn 3: 3), them 20 (last turn 2,4,5,3,6), goal 30",
+    "you 16 (this turn 6: 3,3), them 20 (last turn 2,4,5,3,6), goal 30",
+    "you 16 (this turn 0: 3,3,1), them 20 (last turn 3,2,1), goal 30",
+    "you 16 (this turn 3: 3), them 20 (last turn 3,2,1), goal 30",
+    "you 16 (this turn 0: 3,1), them 30 (last turn 3,5,2), goal 30"
+   ],
+   [
+    "you 0 (this turn 0: ), them 0 (last turn ), goal 30",
+    "you 0 (this turn 4: 4), them 0 (last turn ), goal 30",
+    "you 0 (this turn 6: 4,2), them 0 (last turn ), goal 30",
+    "you 0 (this turn 11: 4,2,5), them 0 (last turn ), goal 30",
+    "you 0 (this turn 15: 4,2,5,4), them 0 (last turn ), goal 30",
+    "you 15 (this turn 0: 4,2,5,4), them 0 (last turn 3,5,2,4,1), goal 30",
+    "you 15 (this turn 4: 4), them 0 (last turn 3,5,2,4,1), goal 30",
+    "you 15 (this turn 0: 4,1), them 0 (last turn 4,2,1), goal 30",
+    "you 15 (this turn 6: 6), them 0 (last turn 4,2,1), goal 30",
+    "you 15 (this turn 11: 6,5), them 0 (last turn 4,2,1), goal 30",
+    "you 15 (this turn 0: 6,5,1), them 0 (last turn 1), goal 30",
+    "you 15 (this turn 0: 1), them 0 (last turn 4,3,5,5,1), goal 30",
+    "you 15 (this turn 3: 3), them 0 (last turn 4,3,5,5,1), goal 30",
+    "you 15 (this turn 6: 3,3), them 0 (last turn 4,3,5,5,1), goal 30",
+    "you 15 (this turn 10: 3,3,4), them 0 (last turn 4,3,5,5,1), goal 30",
+    "you 15 (this turn 12: 3,3,4,2), them 0 (last turn 4,3,5,5,1), goal 30",
+    "you 27 (this turn 0: 3,3,4,2), them 0 (last turn 4,1), goal 30",
+    "you 33 (this turn 0: 6), them 0 (last turn 4,1), goal 30"
+   ],
+   [
+    "you 0 (this turn 0: ), them 0 (last turn 3,1), goal 30",
+    "you 0 (this turn 0: 1), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 0: 1), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 3: 3), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 7: 3,4), them 0 (last turn 1), goal 30",
+    "you 0 (this turn 13: 3,4,6), them 0 (last turn 1), goal 30",
+    "you 13 (this turn 0: 3,4,6), them 11 (last turn 4,5,2), goal 30",
+    "you 13 (this turn 0: 1), them 22 (last turn 4,3,4), goal 30",
+    "you 13 (this turn 4: 4), them 22 (last turn 4,3,4), goal 30",
+    "you 13 (this turn 0: 4,1), them 33 (last turn 4,3,4), goal 30"
+   ],
+   [
+    "posts 7H AC",
+    "posts 7H AC"
+   ],
+   [
+    "posts 7H 8C"
+   ],
+   [
+    "posts QH 2C",
+    "posts QH 2C, third JD"
+   ],
+   [
+    "posts 4H 6D",
+    "posts 4H 6D, third 4C"
+   ],
+   [
+    "posts 7H AC",
+    "posts 7H AC, third 2H"
+   ],
+   [
+    "you AC QS (21), dealer 4C JH (14)"
+   ],
+   [
+    "you 7H 2H (9), dealer AC KS (21)"
+   ],
+   [
+    "you AD 10S (21), dealer QS AD (21)"
+   ],
+   [
+    "you KH 2D (12), dealer 4D + hidden (4)",
+    "you KH 2D 7S (19), dealer 4D + hidden (4)",
+    "you KH 2D 7S (19), dealer 4D 3H 7H KD (24)"
+   ],
+   [
+    "you 10S QC (20), dealer 5D + hidden (5)",
+    "you 10S QC (20), dealer 5D 5C KC (20)"
+   ],
+   [
+    "you 8D 2H (10), dealer 6H + hidden (6)",
+    "you 8D 2H 3S (13), dealer 6H + hidden (6)",
+    "you 8D 2H 3S 2H (15), dealer 6H + hidden (6)",
+    "you 8D 2H 3S 2H QH (25), dealer 6H JC (16)"
+   ],
+   [
+    "you 2D 5H (7), dealer 4C + hidden (4)",
+    "you 2D 5H 9C (16), dealer 4C + hidden (4)",
+    "you 2D 5H 9C AC (17), dealer 4C + hidden (4)",
+    "you 2D 5H 9C AC (17), dealer 4C 10S JH (24)"
+   ],
+   [
+    "you 10S QC (20), dealer 5D + hidden (5)",
+    "you 10S QC KC (30), dealer 5D 5C (10)"
+   ],
+   [
+    "you KH 2D (12), dealer 4D + hidden (4)",
+    "you KH 2D 7S (19), dealer 4D 3H 7H KD (24)"
+   ],
+   [
+    "you 4S 10H (14), dealer QH AD (21)"
+   ],
+   [
+    "bets open: player, banker or tie",
+    "bet player; player 7H 2H (9), banker AC KS (1)"
+   ],
+   [
+    "bets open: player, banker or tie",
+    "bet banker; player QH JD AS (1), banker 3C 4C (7)"
+   ],
+   [
+    "bets open: player, banker or tie",
+    "bet tie; player AC QS 2H (3), banker 4C JH 9D (3)"
+   ],
+   [
+    "bets open: player, banker or tie",
+    "bet banker; player AC QS 2H (3), banker 4C JH 9D (3)"
+   ],
+   [
+    "bets open: player, banker or tie",
+    "bet banker; player 7H 2H (9), banker AC KS (1)"
+   ],
+   [
+    "bets open: player, banker or tie",
+    "bet banker; player KH AC (1), banker 9H QD (9)"
+   ],
+   [
+    "you 0 (this turn 0: ), them 0 (last turn ), goal 30"
+   ],
+   [
+    "you KH 2D (12), dealer 4D + hidden (4)",
+    "you KH 2D 7S (19), dealer 4D + hidden (4)"
+   ],
+   [
+    "posts QH 2C"
+   ],
+   [
+    "you KH 2D (12), dealer 4D + hidden (4)"
+   ]
+  ],
+  "rules": {
+   "dice": "Pig, a dice duel: on your turn roll a die as often as you dare; a 1 loses the turn's points, hold to bank them. First to 30 wins the stakes. The opponent banks once a turn reaches its nerve: 10/15/20 (cautious / steady / bold).",
+   "cards": "In-Between: two posts are dealt; play and the third card strictly between them wins the bet, outside loses it, on a post loses double. Raise doubles the bet; fold forfeits half (rounded up). Posts that are a pair or touching: a push.",
+   "blackjack": "Blackjack, 6 decks: hit, stand or double on two cards; the dealer stands on all 17s; a natural pays 3:2; no split or insurance.",
+   "baccarat": "Baccarat (punto banco), 8 decks: bet player (1:1), banker (pays 95% of the bet) or tie (8:1, player / banker bets push on a tie); the third-card rules are fixed."
+  },
+  "limits": {
+   "limit": 16,
+   "have": 40,
+   "key": "coins",
+   "coin": "coins",
+   "era": "medieval / feudal",
+   "high": false
+  },
+  "bad_game": {
+   "error": "no such game 'poker' (one of dice, cards, blackjack, baccarat)"
+  },
+  "bad_bet": {
+   "error": "the bet must be 1..16 coins here (table limit 16; you hold 40, and In-Between can cost 2x the bet)"
+  },
+  "start": {
+   "state": {
+    "game": "blackjack",
+    "title": "Twenty-One",
+    "opponent": "npc:grub",
+    "bet": 10,
+    "stake": 10,
+    "cursor": 4,
+    "phase": "play",
+    "result": "",
+    "net": 0,
+    "dealt": [
+     38,
+     16,
+     14,
+     28
+    ],
+    "rolls": [
+     {
+      "expr": "blackjack deal: KH 4D 2D 3H",
+      "dice": [
+       5,
+       2,
+       2,
+       4
+      ],
+      "opp_dice": [],
+      "capability": 0,
+      "situational": 0,
+      "opposed_by": "",
+      "target": 0,
+      "total": 4,
+      "degree": "play"
+     }
+    ],
+    "hero": [
+     38,
+     14
+    ],
+    "dealer": [
+     16,
+     28
+    ]
+   },
+   "legal": [
+    "hit",
+    "stand",
+    "double"
+   ],
+   "view": "you KH 2D (12), dealer 4D + hidden (4)",
+   "rolls": [
+    {
+     "expr": "blackjack deal: KH 4D 2D 3H",
+     "dice": [
+      5,
+      2,
+      2,
+      4
+     ],
+     "opp_dice": [],
+     "capability": 0,
+     "situational": 0,
+     "opposed_by": "",
+     "target": 0,
+     "total": 4,
+     "degree": "play"
+    }
+   ],
+   "drawn": 4,
+   "cursor": 4,
+   "done": false,
+   "ops": [],
+   "practice": [],
+   "note": ""
+  },
+  "start_again": {
+   "error": "a game of Twenty-One is still open: finish it first"
+  },
+  "facts_open": "TAVERN GAMES (code rules; medieval / feudal; table limit 16 coins, you hold 40): dice = Pig; cards = In-Between; blackjack = Blackjack; baccarat = Baccarat. You may rename a game for the era; never change its rules or any number.\nOPEN GAME: Twenty-One (Blackjack) vs npc:grub, bet 10, at stake 10; you KH 2D (12), dealer 4D + hidden (4); legal: hit, stand, double.",
+  "bad_action": {
+   "error": "'roll' is not legal now (legal: hit, stand, double)"
+  },
+  "acts": [
+   {
+    "state": {
+     "game": "blackjack",
+     "title": "Twenty-One",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 5,
+     "phase": "play",
+     "result": "",
+     "net": 0,
+     "dealt": [
+      38,
+      16,
+      14,
+      28,
+      45
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack hit: 7S",
+       "dice": [
+        6
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 1,
+       "degree": "play"
+      }
+     ],
+     "hero": [
+      38,
+      14,
+      45
+     ],
+     "dealer": [
+      16,
+      28
+     ]
+    },
+    "legal": [
+     "hit",
+     "stand"
+    ],
+    "view": "you KH 2D 7S (19), dealer 4D + hidden (4)",
+    "rolls": [
+     {
+      "expr": "blackjack hit: 7S",
+      "dice": [
+       6
+      ],
+      "opp_dice": [],
+      "capability": 0,
+      "situational": 0,
+      "opposed_by": "",
+      "target": 0,
+      "total": 1,
+      "degree": "play"
+     }
+    ],
+    "drawn": 1,
+    "cursor": 5,
+    "done": false,
+    "ops": [],
+    "practice": [],
+    "note": ""
+   },
+   {
+    "state": {
+     "game": "blackjack",
+     "title": "Twenty-One",
+     "opponent": "npc:grub",
+     "bet": 10,
+     "stake": 10,
+     "cursor": 7,
+     "phase": "done",
+     "result": "win",
+     "net": 10,
+     "dealt": [
+      38,
+      16,
+      14,
+      28,
+      45,
+      32,
+      25
+     ],
+     "rolls": [
+      {
+       "expr": "blackjack stand: 7H KD",
+       "dice": [
+        4,
+        3
+       ],
+       "opp_dice": [],
+       "capability": 0,
+       "situational": 0,
+       "opposed_by": "",
+       "target": 0,
+       "total": 2,
+       "degree": "win"
+      }
+     ],
+     "hero": [
+      38,
+      14,
+      45
+     ],
+     "dealer": [
+      16,
+      28,
+      32,
+      25
+     ]
+    },
+    "legal": [],
+    "view": "you KH 2D 7S (19), dealer 4D 3H 7H KD (24)",
+    "rolls": [
+     {
+      "expr": "blackjack stand: 7H KD",
+      "dice": [
+       4,
+       3
+      ],
+      "opp_dice": [],
+      "capability": 0,
+      "situational": 0,
+      "opposed_by": "",
+      "target": 0,
+      "total": 2,
+      "degree": "win"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 7,
+    "done": true,
+    "ops": [
+     {
+      "op": "stat",
+      "key": "coins",
+      "delta": 10,
+      "why": "Twenty-One (tavern game, code)"
+     }
+    ],
+    "practice": [
+     {
+      "actor": "Mara",
+      "skill": "gambling",
+      "minutes": 20,
+      "kind": "use"
+     }
+    ],
+    "note": "Twenty-One (Blackjack) vs npc:grub: won, +10 coins."
+   }
+  ],
+  "after": null,
+  "facts": "TAVERN GAMES (code rules; medieval / feudal; table limit 16 coins, you hold 40): dice = Pig; cards = In-Between; blackjack = Blackjack; baccarat = Baccarat. You may rename a game for the era; never change its rules or any number."
+ }
+}

@@ -1,0 +1,2 @@
+At character creation (or when the hero first settles into a calling), name the hero's class: a free-form archetype that fits this world's era and the hero's story (a "Marsh Warden", a "Street Physician", a "Void Courier"), plus the 2-4 skills that feed it. One change request: {"op": "class", "archetype": "...", "skills": ["...", "..."]}.
+- Pick skills the hero actually uses; the app ranks the class up from the practice ledger as those skills are practised and grants small perks per rank. Never write CLASS.md yourself and never announce a class rank: CODE FACTS shows it.

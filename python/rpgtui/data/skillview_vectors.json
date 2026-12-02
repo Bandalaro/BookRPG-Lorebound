@@ -1,0 +1,235 @@
+[
+ {
+  "atoms": [
+   "form:blade",
+   "verb:harm",
+   "element:storm",
+   "+swift"
+  ],
+  "want": {
+   "row": "backslash",
+   "dir": "right",
+   "frames": 6,
+   "fx": "lightning/chain-lightning"
+  }
+ },
+ {
+  "atoms": [
+   "form:sword"
+  ],
+  "want": {
+   "row": "slash",
+   "dir": "right",
+   "frames": 6,
+   "fx": "moves/sword-combo"
+  }
+ },
+ {
+  "atoms": [
+   "verb:cut",
+   "element:fire"
+  ],
+  "want": {
+   "row": "slash",
+   "dir": "right",
+   "frames": 6,
+   "fx": "fire/fireball"
+  }
+ },
+ {
+  "atoms": [
+   "form:lance"
+  ],
+  "want": {
+   "row": "thrust",
+   "dir": "right",
+   "frames": 8,
+   "fx": "moves/dash-strike"
+  }
+ },
+ {
+  "atoms": [
+   "verb:pierce",
+   "element:frost"
+  ],
+  "want": {
+   "row": "thrust",
+   "dir": "right",
+   "frames": 8,
+   "fx": "moves/dash-strike"
+  }
+ },
+ {
+  "atoms": [
+   "form:bow"
+  ],
+  "want": {
+   "row": "shoot",
+   "dir": "right",
+   "frames": 13,
+   "fx": ""
+  }
+ },
+ {
+  "atoms": [
+   "form:bow",
+   "element:lightning"
+  ],
+  "want": {
+   "row": "shoot",
+   "dir": "right",
+   "frames": 13,
+   "fx": "lightning/chain-lightning"
+  }
+ },
+ {
+  "atoms": [
+   "element:qi",
+   "verb:sense"
+  ],
+  "want": {
+   "row": "spellcast",
+   "dir": "down",
+   "frames": 7,
+   "fx": "cultivation/qi-charge"
+  }
+ },
+ {
+  "atoms": [
+   "verb:heal"
+  ],
+  "want": {
+   "row": "spellcast",
+   "dir": "down",
+   "frames": 7,
+   "fx": "holy/heal"
+  }
+ },
+ {
+  "atoms": [
+   "element:shadow",
+   "verb:harm"
+  ],
+  "want": {
+   "row": "spellcast",
+   "dir": "down",
+   "frames": 7,
+   "fx": "shadow/void-orb"
+  }
+ },
+ {
+  "atoms": [
+   "element:earth"
+  ],
+  "want": {
+   "row": "spellcast",
+   "dir": "down",
+   "frames": 7,
+   "fx": "nature/earth-spike"
+  }
+ },
+ {
+  "atoms": [
+   "element:water",
+   "delivery:touch"
+  ],
+  "want": {
+   "row": "spellcast",
+   "dir": "down",
+   "frames": 7,
+   "fx": "water/water-jet"
+  }
+ },
+ {
+  "atoms": [
+   "element:mind",
+   "verb:reveal"
+  ],
+  "want": {
+   "row": "spellcast",
+   "dir": "down",
+   "frames": 7,
+   "fx": "arcane/spell-charge"
+  }
+ },
+ {
+  "atoms": [
+   "~stepped",
+   "verb:move"
+  ],
+  "want": {
+   "row": "run",
+   "dir": "right",
+   "frames": 8,
+   "fx": "moves/dash-strike"
+  }
+ },
+ {
+  "atoms": [
+   "verb:dash"
+  ],
+  "want": {
+   "row": "run",
+   "dir": "right",
+   "frames": 8,
+   "fx": "moves/dash-strike"
+  }
+ },
+ {
+  "atoms": [
+   "element:lore",
+   "verb:reveal",
+   "delivery:item"
+  ],
+  "want": {
+   "row": "idle",
+   "dir": "down",
+   "frames": 2,
+   "fx": ""
+  }
+ },
+ {
+  "atoms": [
+   "verb:forage"
+  ],
+  "want": {
+   "row": "idle",
+   "dir": "down",
+   "frames": 2,
+   "fx": ""
+  }
+ },
+ {
+  "atoms": [],
+  "want": {
+   "row": "idle",
+   "dir": "down",
+   "frames": 2,
+   "fx": ""
+  }
+ },
+ {
+  "atoms": [
+   "form:blade",
+   "~stepped"
+  ],
+  "want": {
+   "row": "slash",
+   "dir": "right",
+   "frames": 6,
+   "fx": "moves/sword-combo"
+  }
+ },
+ {
+  "atoms": [
+   "element:rune",
+   "form:spear"
+  ],
+  "want": {
+   "row": "thrust",
+   "dir": "right",
+   "frames": 8,
+   "fx": "moves/dash-strike"
+  }
+ }
+]

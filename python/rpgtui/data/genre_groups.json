@@ -1,0 +1,594 @@
+{
+ "_doc": "New Game genre list (test-issues round 1): every genre lens + mythology pack, grouped as in skill/rpg-engine/references/genre-lenses/README.md (Educational has its own tile). Picking one types `text` into Own genre (lens_of(text) == lens); `world` = the nearest of the 10 art worlds (hud.world_from_fields) for the forge's art and theme. Read by python ui/screens.py and rust ui/screens.rs.",
+ "groups": [
+  {
+   "name": "Investigative",
+   "lenses": [
+    {
+     "lens": "mystery",
+     "name": "Mystery",
+     "text": "Mystery",
+     "world": "mystery"
+    },
+    {
+     "lens": "detective-fiction",
+     "name": "Detective Fiction",
+     "text": "Detective Fiction",
+     "world": "detective"
+    },
+    {
+     "lens": "police-procedural",
+     "name": "Police Procedural",
+     "text": "Police Procedural",
+     "world": "crime"
+    },
+    {
+     "lens": "legal-drama",
+     "name": "Legal Drama",
+     "text": "Legal Drama",
+     "world": "detective"
+    },
+    {
+     "lens": "medical-drama",
+     "name": "Medical Drama",
+     "text": "Medical Drama",
+     "world": "romance"
+    }
+   ]
+  },
+  {
+   "name": "Interior & Relational",
+   "lenses": [
+    {
+     "lens": "romance",
+     "name": "Romance",
+     "text": "Romance",
+     "world": "romance"
+    },
+    {
+     "lens": "shojo",
+     "name": "Emotional-Interior",
+     "text": "Emotional-Interior (shojo)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "josei",
+     "name": "Adult-Realist",
+     "text": "Adult-Realist (josei)",
+     "world": "crime"
+    },
+    {
+     "lens": "slice-of-life",
+     "name": "Slice of Life",
+     "text": "Slice of Life",
+     "world": "detective"
+    },
+    {
+     "lens": "psychological",
+     "name": "Psychological",
+     "text": "Psychological",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "cozy",
+     "name": "Cozy",
+     "text": "Cozy",
+     "world": "romance"
+    },
+    {
+     "lens": "palace-drama",
+     "name": "Palace Drama (gongdou)",
+     "text": "Palace Drama (gongdou)",
+     "world": "romance"
+    },
+    {
+     "lens": "idol",
+     "name": "Idol / Entertainment",
+     "text": "Idol / Entertainment",
+     "world": "romance"
+    }
+   ]
+  },
+  {
+   "name": "Kinetic & Competitive",
+   "lenses": [
+    {
+     "lens": "action",
+     "name": "Action",
+     "text": "Action",
+     "world": "regression"
+    },
+    {
+     "lens": "adventure",
+     "name": "Adventure",
+     "text": "Adventure",
+     "world": "mafia"
+    },
+    {
+     "lens": "pulp-adventure",
+     "name": "Pulp Adventure",
+     "text": "Pulp Adventure",
+     "world": "mystery"
+    },
+    {
+     "lens": "sports",
+     "name": "Sports",
+     "text": "Sports",
+     "world": "mystery"
+    },
+    {
+     "lens": "shonen",
+     "name": "Heroic-Growth",
+     "text": "Heroic-Growth (shonen)",
+     "world": "romance"
+    },
+    {
+     "lens": "mecha",
+     "name": "Mecha",
+     "text": "Mecha",
+     "world": "detective"
+    },
+    {
+     "lens": "military",
+     "name": "Military",
+     "text": "Military",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "survival",
+     "name": "Survival",
+     "text": "Survival",
+     "world": "romance"
+    },
+    {
+     "lens": "superhero",
+     "name": "Superhero",
+     "text": "Superhero",
+     "world": "cyber_world"
+    },
+    {
+     "lens": "kaiju",
+     "name": "Kaiju",
+     "text": "Kaiju",
+     "world": "cyber_world"
+    },
+    {
+     "lens": "magical-girl",
+     "name": "Magical Girl",
+     "text": "Magical Girl",
+     "world": "romance"
+    }
+   ]
+  },
+  {
+   "name": "Progression & Structure",
+   "lenses": [
+    {
+     "lens": "litrpg",
+     "name": "LitRPG / GameLit",
+     "text": "LitRPG / GameLit",
+     "world": "regression"
+    },
+    {
+     "lens": "system-apocalypse",
+     "name": "System Apocalypse",
+     "text": "System Apocalypse",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "tower",
+     "name": "Tower Climb",
+     "text": "Tower Climb",
+     "world": "regression"
+    },
+    {
+     "lens": "gate-hunter",
+     "name": "Hunters & Gates",
+     "text": "Hunters & Gates",
+     "world": "regression"
+    },
+    {
+     "lens": "academy",
+     "name": "Magic / Hero Academy",
+     "text": "Magic / Hero Academy",
+     "world": "romance"
+    },
+    {
+     "lens": "dungeon-core",
+     "name": "Dungeon Core",
+     "text": "Dungeon Core",
+     "world": "regression"
+    }
+   ]
+  },
+  {
+   "name": "Genre-World",
+   "lenses": [
+    {
+     "lens": "fantasy",
+     "name": "Fantasy",
+     "text": "Fantasy",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "sword-and-sorcery",
+     "name": "Sword & Sorcery",
+     "text": "Sword & Sorcery (sword and sorcery)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "urban-fantasy",
+     "name": "Urban Fantasy",
+     "text": "Urban Fantasy",
+     "world": "mystery"
+    },
+    {
+     "lens": "science-fiction",
+     "name": "Science Fiction",
+     "text": "Science Fiction",
+     "world": "cyber_world"
+    },
+    {
+     "lens": "space-opera",
+     "name": "Space Opera",
+     "text": "Space Opera",
+     "world": "cyber_world"
+    },
+    {
+     "lens": "cyberpunk",
+     "name": "Cyberpunk",
+     "text": "Cyberpunk",
+     "world": "cyber_world"
+    },
+    {
+     "lens": "steampunk",
+     "name": "Steampunk",
+     "text": "Steampunk",
+     "world": "detective"
+    },
+    {
+     "lens": "dystopian",
+     "name": "Dystopian",
+     "text": "Dystopian",
+     "world": "cyber_world"
+    },
+    {
+     "lens": "post-apocalyptic",
+     "name": "Post-apocalyptic",
+     "text": "Post-apocalyptic",
+     "world": "horror"
+    },
+    {
+     "lens": "western",
+     "name": "Western",
+     "text": "Western",
+     "world": "crime"
+    },
+    {
+     "lens": "pirate",
+     "name": "Pirate",
+     "text": "Pirate",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "supernatural",
+     "name": "Supernatural",
+     "text": "Supernatural",
+     "world": "crime"
+    },
+    {
+     "lens": "horror",
+     "name": "Horror",
+     "text": "Horror",
+     "world": "horror"
+    },
+    {
+     "lens": "gothic",
+     "name": "Gothic",
+     "text": "Gothic",
+     "world": "horror"
+    },
+    {
+     "lens": "wuxia",
+     "name": "Wuxia / Xianxia / Murim",
+     "text": "Wuxia / Xianxia / Murim",
+     "world": "wuxia"
+    },
+    {
+     "lens": "xuanhuan",
+     "name": "Spirit Master",
+     "text": "Spirit Master (xuanhuan)",
+     "world": "wuxia"
+    },
+    {
+     "lens": "time-travel",
+     "name": "Time Travel",
+     "text": "Time Travel",
+     "world": "regression"
+    },
+    {
+     "lens": "alt-history",
+     "name": "Alternate History",
+     "text": "Alternate History",
+     "world": "detective"
+    }
+   ]
+  },
+  {
+   "name": "Myth & Folklore",
+   "lenses": [
+    {
+     "lens": "mythic",
+     "name": "Mythic / Divine",
+     "text": "Mythic / Divine",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "fairy-tale",
+     "name": "Fairy Tale & Folklore",
+     "text": "Fairy Tale & Folklore",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "arthurian",
+     "name": "Arthurian",
+     "text": "Arthurian",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "yokai",
+     "name": "Yokai / Japanese Folklore",
+     "text": "Yokai / Japanese Folklore",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "afterlife-office",
+     "name": "Afterlife Office",
+     "text": "Afterlife Office",
+     "world": "action_fantasy"
+    }
+   ]
+  },
+  {
+   "name": "Second-Chance & Otherworld",
+   "lenses": [
+    {
+     "lens": "isekai",
+     "name": "Otherworld",
+     "text": "Otherworld (isekai)",
+     "world": "regression"
+    },
+    {
+     "lens": "reverse-isekai",
+     "name": "Reverse Isekai",
+     "text": "Reverse Isekai",
+     "world": "regression"
+    },
+    {
+     "lens": "regression",
+     "name": "Regression",
+     "text": "Regression",
+     "world": "regression"
+    },
+    {
+     "lens": "reincarnation",
+     "name": "Reincarnation",
+     "text": "Reincarnation",
+     "world": "regression"
+    },
+    {
+     "lens": "transmigration",
+     "name": "Transmigration",
+     "text": "Transmigration",
+     "world": "regression"
+    },
+    {
+     "lens": "villainess",
+     "name": "Reborn as the Villainess",
+     "text": "Reborn as the Villainess",
+     "world": "romance"
+    },
+    {
+     "lens": "npc-hero",
+     "name": "NPC Hero",
+     "text": "NPC Hero",
+     "world": "regression"
+    },
+    {
+     "lens": "monster-rebirth",
+     "name": "Monster Rebirth",
+     "text": "Monster Rebirth",
+     "world": "regression"
+    }
+   ]
+  },
+  {
+   "name": "Unique Job & Cozy-Power",
+   "lenses": [
+    {
+     "lens": "divine-kitchen",
+     "name": "Cooking for Gods",
+     "text": "Cooking for Gods",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "shopkeeper",
+     "name": "Shopkeeper / Innkeeper",
+     "text": "Shopkeeper / Innkeeper",
+     "world": "romance"
+    },
+    {
+     "lens": "crafter",
+     "name": "Crafter / Artisan",
+     "text": "Crafter / Artisan",
+     "world": "romance"
+    },
+    {
+     "lens": "tamer",
+     "name": "Beast / Monster Tamer",
+     "text": "Beast / Monster Tamer",
+     "world": "regression"
+    },
+    {
+     "lens": "healer",
+     "name": "Healer / Doctor",
+     "text": "Healer / Doctor",
+     "world": "romance"
+    },
+    {
+     "lens": "kingdom-builder",
+     "name": "Kingdom Builder",
+     "text": "Kingdom Builder",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "dark-lord",
+     "name": "Dark Lord / Villain Protagonist",
+     "text": "Dark Lord / Villain Protagonist",
+     "world": "action_fantasy"
+    }
+   ]
+  },
+  {
+   "name": "Grounded & Mature",
+   "lenses": [
+    {
+     "lens": "seinen",
+     "name": "Grounded-Mature",
+     "text": "Grounded-Mature (seinen)",
+     "world": "regression"
+    },
+    {
+     "lens": "grimdark",
+     "name": "Grimdark",
+     "text": "Grimdark",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mafia",
+     "name": "Mafia",
+     "text": "Mafia",
+     "world": "mafia"
+    },
+    {
+     "lens": "crime-heist",
+     "name": "Crime / Heist",
+     "text": "Crime / Heist",
+     "world": "crime"
+    },
+    {
+     "lens": "noir",
+     "name": "Noir",
+     "text": "Noir",
+     "world": "detective"
+    },
+    {
+     "lens": "espionage",
+     "name": "Espionage",
+     "text": "Espionage",
+     "world": "detective"
+    },
+    {
+     "lens": "political-intrigue",
+     "name": "Political Intrigue",
+     "text": "Political Intrigue",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "death-game",
+     "name": "Death Game",
+     "text": "Death Game",
+     "world": "horror"
+    }
+   ]
+  },
+  {
+   "name": "Comedic",
+   "lenses": [
+    {
+     "lens": "comedy",
+     "name": "Comedy",
+     "text": "Comedy",
+     "world": "romance"
+    }
+   ]
+  },
+  {
+   "name": "Mythology packs",
+   "lenses": [
+    {
+     "lens": "mythic",
+     "name": "Celtic pantheon",
+     "text": "Celtic mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Chinese Heavenly Court pantheon",
+     "text": "Chinese Heavenly Court mythology (mythic)",
+     "world": "wuxia"
+    },
+    {
+     "lens": "mythic",
+     "name": "Egyptian pantheon",
+     "text": "Egyptian mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Greek pantheon",
+     "text": "Greek mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Indian Epic pantheon",
+     "text": "Indian Epic mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Japanese pantheon",
+     "text": "Japanese mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Mesoamerican pantheon",
+     "text": "Mesoamerican mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Mesopotamian pantheon",
+     "text": "Mesopotamian mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Norse pantheon",
+     "text": "Norse mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Polynesian pantheon",
+     "text": "Polynesian mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "Slavic pantheon",
+     "text": "Slavic mythology (mythic)",
+     "world": "action_fantasy"
+    },
+    {
+     "lens": "mythic",
+     "name": "West African pantheon",
+     "text": "West African mythology (mythic)",
+     "world": "action_fantasy"
+    }
+   ]
+  }
+ ]
+}

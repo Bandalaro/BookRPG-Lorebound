@@ -1,0 +1,1 @@
+- SECOND PERSON: the hero is "you" all through, never the hero's name as the one acting, never he or she.

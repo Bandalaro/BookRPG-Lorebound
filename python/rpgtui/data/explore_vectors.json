@@ -1,0 +1,1295 @@
+{
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy"
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   },
+   {
+    "id": "loc:old-barrow",
+    "level": "place",
+    "kind": "ruins",
+    "parent": "county:renn",
+    "name": "Old Barrow"
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   }
+  ]
+ },
+ "scenario": {
+  "seed": 424242,
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| absolute_day | 2 |\n| position | location=village:fenwick |\n| tracks | health=8/10, hunger=30/100, fatigue=10/100 |\n| resources | coins=15 |\n| rng_cursor | 0 |\n",
+   "CHARACTER.md": "# Character\n\n## Equipment\n\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Iron Rations | 3 | food | pack |  |\n| Jerky | 1 | food | pack |  |\n| Rope | 1 | tool | pack |  |\n"
+  },
+  "routes": [
+   {
+    "from": "Fenwick",
+    "to": "Greyhold",
+    "time": "1 day",
+    "danger": "low",
+    "name": "the north road"
+   },
+   {
+    "from": "city:greyhold",
+    "to": "Old Barrow",
+    "time": "6 hours",
+    "danger": 2
+   },
+   {
+    "from": "village:fenwick",
+    "to": "loc:old-barrow",
+    "time": "2 days",
+    "danger": "deadly",
+    "name": "the moor path"
+   },
+   {
+    "to": "The Tankard",
+    "time": 10,
+    "danger": 9
+   },
+   {
+    "from": "Greyhold",
+    "to": "Fenwick",
+    "time": "3 hours",
+    "danger": 0
+   },
+   {
+    "from": "Fenwick",
+    "to": "Atlantis",
+    "time": "1 day"
+   },
+   {
+    "from": "Fenwick",
+    "to": "village:fenwick",
+    "time": "soonish",
+    "danger": true
+   },
+   "not a route"
+  ],
+  "trips": [
+   [
+    "Old Barrow",
+    100
+   ],
+   [
+    "Greyhold",
+    100
+   ],
+   [
+    "Greyhold",
+    100
+   ],
+   [
+    "Old Barrow",
+    200
+   ],
+   [
+    "Fenwick",
+    100
+   ],
+   [
+    "Nowhere",
+    100
+   ],
+   [
+    "Fenwick",
+    100
+   ]
+  ],
+  "stirs": [
+   {
+    "what": "A crow follows the hero",
+    "harm": false
+   },
+   {
+    "what": "A rotten bridge plank",
+    "harm": true
+   },
+   {
+    "what": "Falling rocks",
+    "harm": true
+   },
+   {
+    "harm": true
+   }
+  ],
+  "dungeons": [
+   {
+    "id": "dungeon:old-barrow",
+    "name": "The Old Barrow",
+    "place": "Old Barrow",
+    "theme": "a barrow-king's tomb, damp and cold",
+    "boss": "the Barrow-King",
+    "floors": [
+     {
+      "name": "The Upper Halls",
+      "rooms": [
+       "Collapsed Gate",
+       {
+        "name": "Bone Hall"
+       },
+       {
+        "name": "Sealed Crypt",
+        "key": "Iron Key"
+       }
+      ]
+     },
+     {
+      "name": "The Deep",
+      "rooms": [
+       "Black Pool",
+       "Barrow-King's Tomb"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "  ",
+    "place": "Atlantis",
+    "floors": [
+     {
+      "rooms": [
+       {
+        "name": "Door",
+        "key": "x"
+       }
+      ]
+     },
+     {
+      "rooms": [
+       "a"
+      ]
+     },
+     {
+      "rooms": [
+       "a"
+      ]
+     },
+     {
+      "rooms": [
+       "a"
+      ]
+     },
+     {
+      "rooms": [
+       "a"
+      ]
+     },
+     {
+      "rooms": [
+       "a"
+      ]
+     },
+     {
+      "rooms": [
+       "a"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "The Old Barrow",
+    "place": "Old Barrow",
+    "theme": "again",
+    "boss": "a rat",
+    "floors": [
+     {
+      "rooms": []
+     }
+    ]
+   },
+   {
+    "name": "The Old Barrow",
+    "place": "Old Barrow",
+    "theme": "a second barrow",
+    "boss": "a rat king",
+    "floors": [
+     {
+      "rooms": [
+       "Hole"
+      ]
+     }
+    ]
+   }
+  ],
+  "steps": [
+   [
+    "facts",
+    "",
+    null
+   ],
+   [
+    "enter",
+    "room:old-barrow-1-1",
+    null
+   ],
+   [
+    "facts",
+    "",
+    null
+   ],
+   [
+    "fill",
+    "room:old-barrow-1-1",
+    {
+     "desc": "A gate of fallen lintels, bones in the dust.",
+     "foes": [
+      "Skeleton guard"
+     ],
+     "traps": [
+      "Falling stones"
+     ],
+     "items": [
+      "Rusty Sword"
+     ],
+     "keys": []
+    }
+   ],
+   [
+    "fill",
+    "room:old-barrow-1-1",
+    {
+     "desc": "A gate of fallen lintels, bones in the dust.",
+     "foes": [
+      "Skeleton guard"
+     ],
+     "traps": [
+      "Falling stones"
+     ],
+     "items": [
+      "Rusty Sword"
+     ],
+     "keys": []
+    }
+   ],
+   [
+    "facts",
+    "",
+    null
+   ],
+   [
+    "clear",
+    "room:old-barrow-1-1",
+    null
+   ],
+   [
+    "clear",
+    "room:old-barrow-1-1",
+    null
+   ],
+   [
+    "enter",
+    "room:old-barrow-1-3",
+    null
+   ],
+   [
+    "enter",
+    "room:old-barrow-1-2",
+    null
+   ],
+   [
+    "clear",
+    "room:old-barrow-1-2",
+    null
+   ],
+   [
+    "fill",
+    "room:old-barrow-1-2",
+    {
+     "desc": "",
+     "foes": "many"
+    }
+   ],
+   [
+    "fill",
+    "room:old-barrow-1-2",
+    {
+     "desc": "Niches of  stacked | skulls.",
+     "foes": [
+      "Ghoul",
+      "Ghoul"
+     ],
+     "traps": [],
+     "items": [
+      "Silver cup",
+      "Amber bead",
+      "Old coin",
+      "Bone dice",
+      "Torn map"
+     ],
+     "keys": [
+      "Iron Key"
+     ]
+    }
+   ],
+   [
+    "clear",
+    "room:old-barrow-1-2",
+    null
+   ],
+   [
+    "files",
+    "",
+    {
+     "CHARACTER.md": "# Character\n\n## Equipment\n\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Iron Rations | 3 | food | pack |  |\n| Jerky | 1 | food | pack |  |\n| Rope | 1 | tool | pack |  |\n| Iron Key | 1 | key | pack |  |\n"
+    }
+   ],
+   [
+    "enter",
+    "room:old-barrow-1-3",
+    null
+   ],
+   [
+    "facts",
+    "",
+    null
+   ],
+   [
+    "enter",
+    "room:old-barrow-2-2",
+    null
+   ],
+   [
+    "fill",
+    "room:old-barrow-2-2",
+    {
+     "desc": "A throne of black stone.",
+     "foes": [
+      "Two barrow-wights"
+     ],
+     "items": [
+      "Crown of the Barrow-King"
+     ]
+    }
+   ],
+   [
+    "facts",
+    "",
+    null
+   ],
+   [
+    "clear",
+    "room:old-barrow-2-2",
+    null
+   ],
+   [
+    "facts",
+    "",
+    null
+   ],
+   [
+    "clear",
+    "room:nope",
+    null
+   ],
+   [
+    "enter",
+    "room:nope",
+    null
+   ]
+  ]
+ },
+ "want": {
+  "routes": [
+   {
+    "route": {
+     "a": "city:greyhold",
+     "b": "village:fenwick",
+     "name": "the north road",
+     "minutes": 1440,
+     "danger": 1,
+     "walked": 0,
+     "since": 3360
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "route": {
+     "a": "city:greyhold",
+     "b": "loc:old-barrow",
+     "name": "",
+     "minutes": 360,
+     "danger": 2,
+     "walked": 0,
+     "since": 3360
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "route": {
+     "a": "loc:old-barrow",
+     "b": "village:fenwick",
+     "name": "the moor path",
+     "minutes": 2880,
+     "danger": 3,
+     "walked": 0,
+     "since": 3360
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "route": {
+     "a": "loc:tankard",
+     "b": "village:fenwick",
+     "name": "",
+     "minutes": 10,
+     "danger": 3,
+     "walked": 0,
+     "since": 3360
+    },
+    "errors": [],
+    "notes": [
+     "danger 9 -> 3"
+    ]
+   },
+   {
+    "route": null,
+    "errors": [
+     "route city:greyhold - village:fenwick: already known (locked)"
+    ],
+    "notes": []
+   },
+   {
+    "route": null,
+    "errors": [
+     "to: 'Atlantis' is not a world place"
+    ],
+    "notes": [
+     "danger set to 1"
+    ]
+   },
+   {
+    "route": null,
+    "errors": [
+     "from and to are the same place",
+     "time: can't read 'soonish' (try: 3 hours, 2 days)"
+    ],
+    "notes": [
+     "danger set to 1"
+    ]
+   },
+   {
+    "route": null,
+    "errors": [
+     "route: needs a JSON object"
+    ],
+    "notes": []
+   }
+  ],
+  "facts0": "- Roads from Fenwick (code clock + rations + encounter rolls; travel = a route; fast travel only to known places): Greyhold (1 day, low); Old Barrow (2 days, deadly); The Tankard (10 minutes, deadly)",
+  "trips": [
+   {
+    "error": "fast travel goes only to places the hero has been; Old Barrow is not one yet"
+   },
+   {
+    "from": "village:fenwick",
+    "to": "city:greyhold",
+    "legs": [
+     {
+      "from": "village:fenwick",
+      "to": "city:greyhold",
+      "minutes": 1440,
+      "danger": 1,
+      "result": "encounter"
+     }
+    ],
+    "planned": 720,
+    "minutes": 720,
+    "arrived": false,
+    "at": "village:fenwick",
+    "road": "city:greyhold",
+    "encounter": "encounter",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Greyhold",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       1,
+       2
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 5,
+      "total": 3,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": -2,
+      "degree": "partial success"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 2,
+    "rations": 1,
+    "short": 0,
+    "hunger": 15,
+    "fatigue": 40,
+    "note": "[travel] Fenwick -> Greyhold: 12 hours on the road. Stopped on the road from Fenwick to Greyhold. ENCOUNTER on the road to Greyhold (road roll 3 vs 5): someone or something blocks the way; the hero can act first. 1 ration(s) eaten. Hunger 15, fatigue 40. Narrate the journey from this; the numbers are kept by code.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/3 · 20:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=village:fenwick, road=city:greyhold"
+     },
+     {
+      "op": "item",
+      "name": "Iron Rations",
+      "qty": -1,
+      "why": "rations on the road (explore, code)"
+     }
+    ]
+   },
+   {
+    "from": "village:fenwick",
+    "to": "city:greyhold",
+    "legs": [
+     {
+      "from": "village:fenwick",
+      "to": "city:greyhold",
+      "minutes": 720,
+      "danger": 1,
+      "result": "quiet"
+     }
+    ],
+    "planned": 720,
+    "minutes": 720,
+    "arrived": true,
+    "at": "city:greyhold",
+    "road": "",
+    "encounter": "",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Greyhold",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       2,
+       4
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 5,
+      "total": 6,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": 1,
+      "degree": "full success"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 4,
+    "rations": 1,
+    "short": 0,
+    "hunger": 0,
+    "fatigue": 70,
+    "note": "[travel] Fenwick -> Greyhold: 12 hours on the road. Arrived at Greyhold. 1 ration(s) eaten. Hunger 0, fatigue 70. Narrate the journey from this; the numbers are kept by code.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/4 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=city:greyhold"
+     },
+     {
+      "op": "item",
+      "name": "Iron Rations",
+      "qty": -1,
+      "why": "rations on the road (explore, code)"
+     }
+    ]
+   },
+   {
+    "from": "city:greyhold",
+    "to": "loc:old-barrow",
+    "legs": [
+     {
+      "from": "city:greyhold",
+      "to": "loc:old-barrow",
+      "minutes": 180,
+      "danger": 2,
+      "result": "quiet"
+     }
+    ],
+    "planned": 180,
+    "minutes": 180,
+    "arrived": true,
+    "at": "loc:old-barrow",
+    "road": "",
+    "encounter": "",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Old Barrow",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       3,
+       4
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 7,
+      "total": 7,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": 0,
+      "degree": "full success"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 6,
+    "rations": 0,
+    "short": 0,
+    "hunger": 5,
+    "fatigue": 77,
+    "note": "[travel] Greyhold -> Old Barrow: 3 hours on the road (speed 200%). Arrived at Old Barrow. Hunger 5, fatigue 77. Narrate the journey from this; the numbers are kept by code.\n[clock] 3 hours passed (kept by code). Now: Year 312 · 1/4 · 11:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=loc:old-barrow"
+     }
+    ]
+   },
+   {
+    "from": "loc:old-barrow",
+    "to": "village:fenwick",
+    "legs": [
+     {
+      "from": "loc:old-barrow",
+      "to": "city:greyhold",
+      "minutes": 360,
+      "danger": 2,
+      "result": "encounter"
+     }
+    ],
+    "planned": 180,
+    "minutes": 180,
+    "arrived": false,
+    "at": "loc:old-barrow",
+    "road": "city:greyhold",
+    "encounter": "encounter",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Greyhold",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       1,
+       4
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 7,
+      "total": 5,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": -2,
+      "degree": "partial success"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 8,
+    "rations": 0,
+    "short": 0,
+    "hunger": 10,
+    "fatigue": 85,
+    "note": "[travel] Old Barrow -> Fenwick via Greyhold: 3 hours on the road. Stopped on the road from Old Barrow to Greyhold. ENCOUNTER on the road to Greyhold (road roll 5 vs 7): someone or something blocks the way; the hero can act first. Hunger 10, fatigue 85. Narrate the journey from this; the numbers are kept by code.\n[clock] 3 hours passed (kept by code). Now: Year 312 · 1/4 · 14:00 (afternoon). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=loc:old-barrow, road=city:greyhold"
+     }
+    ]
+   },
+   {
+    "error": "'Nowhere' is not another world place"
+   },
+   {
+    "from": "loc:old-barrow",
+    "to": "village:fenwick",
+    "legs": [
+     {
+      "from": "loc:old-barrow",
+      "to": "city:greyhold",
+      "minutes": 180,
+      "danger": 2,
+      "result": "quiet"
+     },
+     {
+      "from": "city:greyhold",
+      "to": "village:fenwick",
+      "minutes": 1440,
+      "danger": 1,
+      "result": "quiet"
+     }
+    ],
+    "planned": 1620,
+    "minutes": 1620,
+    "arrived": true,
+    "at": "village:fenwick",
+    "road": "",
+    "encounter": "",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Greyhold",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       6,
+       6
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 7,
+      "total": 12,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": 5,
+      "degree": "exceptional success"
+     },
+     {
+      "actor": "road",
+      "action": "the road to Fenwick",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       4,
+       5
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 5,
+      "total": 9,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": 4,
+      "degree": "full success"
+     }
+    ],
+    "drawn": 4,
+    "cursor": 12,
+    "rations": 3,
+    "short": 0,
+    "hunger": 0,
+    "fatigue": 100,
+    "note": "[travel] Old Barrow -> Fenwick via Greyhold: 1 day 3 hours on the road. Arrived at Fenwick. 3 ration(s) eaten. Hunger 0, fatigue 100. Narrate the journey from this; the numbers are kept by code.\n[clock] 1 day 3 hours passed (kept by code). Now: Year 312 · 1/5 · 17:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=village:fenwick"
+     },
+     {
+      "op": "item",
+      "name": "Iron Rations",
+      "qty": -3,
+      "why": "rations on the road (explore, code)"
+     }
+    ]
+   }
+  ],
+  "known": [
+   "city:greyhold",
+   "loc:old-barrow",
+   "village:fenwick"
+  ],
+  "facts1": "- Roads from Fenwick (code clock + rations + encounter rolls; travel = a route; fast travel only to known places): Greyhold (1 day, low, walked); Old Barrow (2 days, deadly); The Tankard (10 minutes, deadly)",
+  "stirs": [
+   {
+    "what": "A crow follows the hero",
+    "harm": false,
+    "roll": null,
+    "drawn": 0,
+    "cursor": 12,
+    "result": "none",
+    "note": "[stir] The road stirs: A crow follows the hero (no harm; logged)."
+   },
+   {
+    "what": "A rotten bridge plank",
+    "harm": true,
+    "roll": {
+     "actor": "road",
+     "action": "stirred: A rotten bridge plank",
+     "stakes": "harm or none",
+     "dice": [
+      1,
+      5
+     ],
+     "capability": 0,
+     "situational": 0,
+     "target": 9,
+     "total": 6,
+     "opposed_by": "",
+     "opp_dice": [],
+     "opp_total": 0,
+     "margin": -3,
+     "degree": "partial success"
+    },
+    "drawn": 2,
+    "cursor": 14,
+    "result": "grazed",
+    "note": "[stir] The road stirs: A rotten bridge plank (stir roll 6 vs 9: grazed). Harm only as the roll allows: hurt = real harm, grazed = a small cost, avoided = none."
+   },
+   {
+    "error": "a harmful stir needs 1 day more on the clock (one per day); make this one harmless or wait"
+   },
+   {
+    "error": "stir: needs {what, harm}"
+   }
+  ],
+  "discover": [
+   {
+    "dungeon": {
+     "id": "dungeon:old-barrow",
+     "place": "loc:old-barrow",
+     "name": "The Old Barrow",
+     "theme": "a barrow-king's tomb, damp and cold",
+     "boss": "the Barrow-King",
+     "floors": [
+      "The Upper Halls",
+      "The Deep"
+     ],
+     "state": "open",
+     "since": 6780,
+     "rooms": [
+      {
+       "id": "room:old-barrow-1-1",
+       "dungeon": "dungeon:old-barrow",
+       "floor": 1,
+       "num": 1,
+       "name": "Collapsed Gate",
+       "key": "",
+       "final": 0,
+       "state": "stub",
+       "cleared": 0,
+       "contents": {},
+       "since": 6780
+      },
+      {
+       "id": "room:old-barrow-1-2",
+       "dungeon": "dungeon:old-barrow",
+       "floor": 1,
+       "num": 2,
+       "name": "Bone Hall",
+       "key": "",
+       "final": 0,
+       "state": "stub",
+       "cleared": 0,
+       "contents": {},
+       "since": 6780
+      },
+      {
+       "id": "room:old-barrow-1-3",
+       "dungeon": "dungeon:old-barrow",
+       "floor": 1,
+       "num": 3,
+       "name": "Sealed Crypt",
+       "key": "Iron Key",
+       "final": 0,
+       "state": "stub",
+       "cleared": 0,
+       "contents": {},
+       "since": 6780
+      },
+      {
+       "id": "room:old-barrow-2-1",
+       "dungeon": "dungeon:old-barrow",
+       "floor": 2,
+       "num": 1,
+       "name": "Black Pool",
+       "key": "",
+       "final": 0,
+       "state": "stub",
+       "cleared": 0,
+       "contents": {},
+       "since": 6780
+      },
+      {
+       "id": "room:old-barrow-2-2",
+       "dungeon": "dungeon:old-barrow",
+       "floor": 2,
+       "num": 2,
+       "name": "Barrow-King's Tomb",
+       "key": "",
+       "final": 1,
+       "state": "stub",
+       "cleared": 0,
+       "contents": {},
+       "since": 6780
+      }
+     ]
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "dungeon": null,
+    "errors": [
+     "name: required",
+     "theme: required",
+     "boss: required",
+     "place: 'Atlantis' is not a world place (the entrance must be in the world tree)",
+     "floors: a list of 1-5 floors"
+    ],
+    "notes": []
+   },
+   {
+    "dungeon": null,
+    "errors": [
+     "floor 1: rooms = a list of 1-8 rooms"
+    ],
+    "notes": []
+   },
+   {
+    "dungeon": {
+     "id": "dungeon:the-old-barrow",
+     "place": "loc:old-barrow",
+     "name": "The Old Barrow",
+     "theme": "a second barrow",
+     "boss": "a rat king",
+     "floors": [
+      "Floor 1"
+     ],
+     "state": "open",
+     "since": 6780,
+     "rooms": [
+      {
+       "id": "room:the-old-barrow-1-1",
+       "dungeon": "dungeon:the-old-barrow",
+       "floor": 1,
+       "num": 1,
+       "name": "Hole",
+       "key": "",
+       "final": 1,
+       "state": "stub",
+       "cleared": 0,
+       "contents": {},
+       "since": 6780
+      }
+     ]
+    },
+    "errors": [],
+    "notes": []
+   }
+  ],
+  "steps": [
+   "- Roads from Fenwick (code clock + rations + encounter rolls; travel = a route; fast travel only to known places): Greyhold (1 day, low, walked); Old Barrow (2 days, deadly); The Tankard (10 minutes, deadly)",
+   {
+    "id": "room:old-barrow-1-1",
+    "fill": true,
+    "note": "[dungeon] The hero enters Collapsed Gate (The Old Barrow, floor 1). It is unfilled: fill it (room prompt) before describing it; once filled it is locked.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=room:old-barrow-1-1"
+     }
+    ]
+   },
+   "- In The Old Barrow (a barrow-king's tomb, damp and cold; boss the Barrow-King; open), floor 1/2 \"The Upper Halls\": room 1 \"Collapsed Gate\" (unfilled: fill it before describing). Rooms cleared 0/5. Ways on: room 2 \"Bone Hall\"; room 3 \"Sealed Crypt\" [locked: Iron Key]; floor 2 room 1 \"Black Pool\"",
+   {
+    "id": "room:old-barrow-1-1",
+    "contents": {
+     "desc": "A gate of fallen lintels, bones in the dust.",
+     "foes": [
+      "Skeleton guard"
+     ],
+     "traps": [
+      "Falling stones"
+     ],
+     "items": [
+      "Rusty Sword"
+     ],
+     "keys": []
+    },
+    "errors": [],
+    "notes": []
+   },
+   {
+    "id": "room:old-barrow-1-1",
+    "contents": null,
+    "errors": [
+     "room:old-barrow-1-1: locked (already filled)"
+    ],
+    "notes": []
+   },
+   "- In The Old Barrow (a barrow-king's tomb, damp and cold; boss the Barrow-King; open), floor 1/2 \"The Upper Halls\": room 1 \"Collapsed Gate\" (not cleared). Rooms cleared 0/5. Ways on: room 2 \"Bone Hall\"; room 3 \"Sealed Crypt\" [locked: Iron Key]; floor 2 room 1 \"Black Pool\"\n  Here: A gate of fallen lintels, bones in the dust.; foes: Skeleton guard; traps: Falling stones; loot: Rusty Sword; keys: -",
+   {
+    "id": "room:old-barrow-1-1",
+    "ops": [
+     {
+      "op": "item",
+      "name": "Rusty Sword",
+      "qty": 1,
+      "new": true,
+      "kind": "loot",
+      "why": "found in Collapsed Gate (The Old Barrow; explore, code)"
+     }
+    ],
+    "dungeon_cleared": false,
+    "note": "[dungeon] Collapsed Gate cleared. Found: Rusty Sword. Records adds the loot."
+   },
+   {
+    "error": "room:old-barrow-1-1: already cleared"
+   },
+   {
+    "error": "room:old-barrow-1-3: locked, needs the key 'Iron Key' carried"
+   },
+   {
+    "id": "room:old-barrow-1-2",
+    "fill": true,
+    "note": "[dungeon] The hero enters Bone Hall (The Old Barrow, floor 1). It is unfilled: fill it (room prompt) before describing it; once filled it is locked.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=room:old-barrow-1-2"
+     }
+    ]
+   },
+   {
+    "error": "room:old-barrow-1-2: not filled yet"
+   },
+   {
+    "id": "room:old-barrow-1-2",
+    "contents": null,
+    "errors": [
+     "desc: required",
+     "foes: a list of short texts"
+    ],
+    "notes": []
+   },
+   {
+    "id": "room:old-barrow-1-2",
+    "contents": {
+     "desc": "Niches of stacked / skulls.",
+     "foes": [
+      "Ghoul",
+      "Ghoul"
+     ],
+     "traps": [],
+     "items": [
+      "Silver cup",
+      "Amber bead",
+      "Old coin"
+     ],
+     "keys": [
+      "Iron Key"
+     ]
+    },
+    "errors": [],
+    "notes": [
+     "items cut to 3"
+    ]
+   },
+   {
+    "id": "room:old-barrow-1-2",
+    "ops": [
+     {
+      "op": "item",
+      "name": "Silver cup",
+      "qty": 1,
+      "new": true,
+      "kind": "loot",
+      "why": "found in Bone Hall (The Old Barrow; explore, code)"
+     },
+     {
+      "op": "item",
+      "name": "Amber bead",
+      "qty": 1,
+      "new": true,
+      "kind": "loot",
+      "why": "found in Bone Hall (The Old Barrow; explore, code)"
+     },
+     {
+      "op": "item",
+      "name": "Old coin",
+      "qty": 1,
+      "new": true,
+      "kind": "loot",
+      "why": "found in Bone Hall (The Old Barrow; explore, code)"
+     },
+     {
+      "op": "item",
+      "name": "Iron Key",
+      "qty": 1,
+      "new": true,
+      "kind": "key",
+      "why": "found in Bone Hall (The Old Barrow; explore, code)"
+     }
+    ],
+    "dungeon_cleared": false,
+    "note": "[dungeon] Bone Hall cleared. Found: Silver cup, Amber bead, Old coin, Iron Key. Records adds the loot."
+   },
+   {
+    "id": "room:old-barrow-1-3",
+    "fill": true,
+    "note": "[dungeon] The hero enters Sealed Crypt (The Old Barrow, floor 1). It is unfilled: fill it (room prompt) before describing it; once filled it is locked.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=room:old-barrow-1-3"
+     }
+    ]
+   },
+   "- In The Old Barrow (a barrow-king's tomb, damp and cold; boss the Barrow-King; open), floor 1/2 \"The Upper Halls\": room 3 \"Sealed Crypt\" (unfilled: fill it before describing). Rooms cleared 2/5. Ways on: room 1 \"Collapsed Gate\" [cleared]; room 2 \"Bone Hall\" [cleared]; floor 2 room 1 \"Black Pool\"",
+   {
+    "id": "room:old-barrow-2-2",
+    "fill": true,
+    "note": "[dungeon] The hero enters Barrow-King's Tomb (The Old Barrow, floor 2). It is unfilled: fill it (room prompt) before describing it; once filled it is locked.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=room:old-barrow-2-2"
+     }
+    ]
+   },
+   {
+    "id": "room:old-barrow-2-2",
+    "contents": {
+     "desc": "A throne of black stone.",
+     "foes": [
+      "the Barrow-King",
+      "Two barrow-wights"
+     ],
+     "traps": [],
+     "items": [
+      "Crown of the Barrow-King"
+     ],
+     "keys": []
+    },
+    "errors": [],
+    "notes": [
+     "the boss the Barrow-King waits here"
+    ]
+   },
+   "- In The Old Barrow (a barrow-king's tomb, damp and cold; boss the Barrow-King; open), floor 2/2 \"The Deep\": room 2 \"Barrow-King's Tomb\" (not cleared). Rooms cleared 2/5. Ways on: room 1 \"Black Pool\"\n  Here: A throne of black stone.; foes: the Barrow-King, Two barrow-wights; traps: -; loot: Crown of the Barrow-King; keys: -",
+   {
+    "id": "room:old-barrow-2-2",
+    "ops": [
+     {
+      "op": "item",
+      "name": "Crown of the Barrow-King",
+      "qty": 1,
+      "new": true,
+      "kind": "loot",
+      "why": "found in Barrow-King's Tomb (The Old Barrow; explore, code)"
+     }
+    ],
+    "dungeon_cleared": true,
+    "note": "[dungeon] Barrow-King's Tomb cleared. Found: Crown of the Barrow-King. Records adds the loot. The boss the Barrow-King is beaten: The Old Barrow is cleared."
+   },
+   "- In The Old Barrow (a barrow-king's tomb, damp and cold; boss the Barrow-King; cleared), floor 2/2 \"The Deep\": room 2 \"Barrow-King's Tomb\" (cleared). Rooms cleared 3/5. Ways on: room 1 \"Black Pool\"\n  Here: A throne of black stone.; foes: the Barrow-King, Two barrow-wights; traps: -; loot: Crown of the Barrow-King; keys: -",
+   {
+    "error": "room:nope: no such room"
+   },
+   {
+    "error": "room:nope: no such room"
+   }
+  ],
+  "doc": "# Explore — dungeons, rooms and known routes, kept by the app (code-owned; floors / contents = JSON; minutes on the code clock; do not edit)\n\n## dungeon\n\n| id | place | name | theme | boss | floors | state | since |\n|---|---|---|---|---|---|---|---|\n| dungeon:old-barrow | loc:old-barrow | The Old Barrow | a barrow-king's tomb, damp and cold | the Barrow-King | [\"The Upper Halls\",\"The Deep\"] | cleared | 6780 |\n| dungeon:the-old-barrow | loc:old-barrow | The Old Barrow | a second barrow | a rat king | [\"Floor 1\"] | open | 6780 |\n\n## room\n\n| id | dungeon | floor | num | name | key | final | state | cleared | contents | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n| room:old-barrow-1-1 | dungeon:old-barrow | 1 | 1 | Collapsed Gate |  | 0 | filled | 1 | {\"desc\":\"A gate of fallen lintels, bones in the dust.\",\"foes\":[\"Skeleton guard\"],\"items\":[\"Rusty Sword\"],\"keys\":[],\"traps\":[\"Falling stones\"]} | 6780 |\n| room:old-barrow-1-2 | dungeon:old-barrow | 1 | 2 | Bone Hall |  | 0 | filled | 1 | {\"desc\":\"Niches of stacked / skulls.\",\"foes\":[\"Ghoul\",\"Ghoul\"],\"items\":[\"Silver cup\",\"Amber bead\",\"Old coin\"],\"keys\":[\"Iron Key\"],\"traps\":[]} | 6780 |\n| room:old-barrow-1-3 | dungeon:old-barrow | 1 | 3 | Sealed Crypt | Iron Key | 0 | stub | 0 | {} | 6780 |\n| room:old-barrow-2-1 | dungeon:old-barrow | 2 | 1 | Black Pool |  | 0 | stub | 0 | {} | 6780 |\n| room:old-barrow-2-2 | dungeon:old-barrow | 2 | 2 | Barrow-King's Tomb |  | 1 | filled | 1 | {\"desc\":\"A throne of black stone.\",\"foes\":[\"the Barrow-King\",\"Two barrow-wights\"],\"items\":[\"Crown of the Barrow-King\"],\"keys\":[],\"traps\":[]} | 6780 |\n| room:the-old-barrow-1-1 | dungeon:the-old-barrow | 1 | 1 | Hole |  | 1 | stub | 0 | {} | 6780 |\n\n## route\n\n| a | b | name | minutes | danger | walked | since |\n|---|---|---|---|---|---|---|\n| city:greyhold | village:fenwick | the north road | 1440 | 1 | 2 | 3360 |\n| city:greyhold | loc:old-barrow |  | 360 | 2 | 2 | 3360 |\n| loc:old-barrow | village:fenwick | the moor path | 2880 | 3 | 0 | 3360 |\n| loc:tankard | village:fenwick |  | 10 | 3 | 0 | 3360 |\n",
+  "reimport": true
+ }
+}

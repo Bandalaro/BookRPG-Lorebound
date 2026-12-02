@@ -1,0 +1,191 @@
+{
+ "frames": [
+  {
+   "filename": "Lamp Flare 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 1",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 2",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 3",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 4",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 5",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 6",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 7",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 8",
+   "frame": {
+    "x": 0,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 9",
+   "frame": {
+    "x": 48,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 10",
+   "frame": {
+    "x": 96,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 11",
+   "frame": {
+    "x": 144,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 12",
+   "frame": {
+    "x": 192,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 13",
+   "frame": {
+    "x": 240,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 14",
+   "frame": {
+    "x": 288,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Lamp Flare 15",
+   "frame": {
+    "x": 336,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "rpgtui/tools/pixelkit.py",
+  "version": "1",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 80
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "fire/lamp-flare",
+   "name": "Lamp Flare",
+   "fps": 14,
+   "loop": false,
+   "frames": 16,
+   "frameSize": [
+    48,
+    40
+   ],
+   "pivot": [
+    24,
+    33
+   ],
+   "columns": 8
+  }
+ }
+}

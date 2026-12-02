@@ -1,0 +1,15 @@
+{
+  "_doc": "Codex: bestiary + lore (docs/features/calendar-codex.md). Read by python codex.py and rust codex.rs (include_str!). The AI writes entries as sections, each with key phrases; code stores them and shows a section ONLY when a hero-visible KNOWLEDGE.md row (class player-visible, or owner @protagonist + character-known; status not dropped / false, per knows.json) contains one of its key phrases as whole words. Suspect statuses (knows.json) unlock a section as a rumour. An entry with no unlocked section does not exist for the hero. Same id again = the entry grows (new sections appended, keys of a known section merged).",
+  "hero": "@protagonist",
+  "kinds": ["beast", "lore"],
+  "max_sections": 8,
+  "max_keys": 6,
+  "text_max": 240,
+  "anachronisms": {"eras": ["tribal", "ancient", "medieval", "wuxia"], "words": ["orbital", "orbit", "orbiting", "virtual", "cyber", "cybernetic", "robot", "android", "drone", "laser", "hologram", "holographic", "neon", "satellite", "nano", "plasma", "mech", "power armor", "power armour", "digital", "computer", "internet", "electric", "electricity", "radio"]},
+  "max_facts": 8,
+  "max_unmatched": 12,
+  "fact_head": "- Codex (what the hero has learned; never reveal more than this): ",
+  "fact_entry": "{title} ({kind}, {known} known{rumours})",
+  "fact_rumours": ", {n} rumour(s)",
+  "doc_head": "# Codex — kept by the app's codex (code-owned; sections = [text, [key phrases]]; a section stays gm-secret until a hero KNOWLEDGE row matches a key; do not edit)\n\n| id | kind | title | sections | since |\n|---|---|---|---|---|\n"
+}

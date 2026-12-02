@@ -1,0 +1,1862 @@
+{
+ "cases": [
+  {
+   "name": "clean",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "parry",
+      "degree": "full success"
+     }
+    ],
+    "changes": [
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "values": {
+       "id": "thread:x"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "values": {
+       "id": "thread:x"
+      }
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "-",
+       "effort": "1",
+       "fix": "-",
+       "gain": "0",
+       "moved": "1"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [],
+    "nudges": [],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "-",
+     "effort": "1",
+     "fix": "-",
+     "gain": "0",
+     "moved": "1"
+    }
+   }
+  },
+  {
+   "name": "too-nice-owed-cost",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "climb the wall",
+      "degree": "failure"
+     }
+    ],
+    "changes": [
+     {
+      "op": "append",
+      "file": "JOURNAL.md",
+      "text": "climbed"
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "append",
+      "file": "JOURNAL.md",
+      "text": "climbed"
+     },
+     {
+      "op": "stat",
+      "key": "stress",
+      "delta": 2,
+      "why": "referee: owed cost"
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "too-nice",
+       "effort": "1",
+       "fix": "stress +2 (the failure carries its cost)",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "too-nice",
+      "detail": "failure at 'climb the wall' cost nothing"
+     }
+    ],
+    "nudges": [],
+    "say": "",
+    "note": "Referee: stress +2 (the failure carries its cost).",
+    "row": {
+     "catches": "too-nice",
+     "effort": "1",
+     "fix": "stress +2 (the failure carries its cost)",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "too-nice-brutal-npc-win",
+   "level": "brutal",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "npc:ann-vey",
+      "action": "shove",
+      "degree": "exceptional success"
+     }
+    ],
+    "changes": []
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -3,
+      "why": "referee: owed cost"
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "too-nice",
+       "effort": "0",
+       "fix": "health -3 (the exceptional success carries its cost)",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "too-nice",
+      "detail": "exceptional success at 'shove' cost nothing"
+     }
+    ],
+    "nudges": [],
+    "say": "",
+    "note": "Referee: health -3 (the exceptional success carries its cost).",
+    "row": {
+     "catches": "too-nice",
+     "effort": "0",
+     "fix": "health -3 (the exceptional success carries its cost)",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "too-nice-no-track",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {},
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "climb the wall",
+      "degree": "failure"
+     }
+    ],
+    "changes": []
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "too-nice",
+       "effort": "1",
+       "fix": "-",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "too-nice",
+      "detail": "failure at 'climb the wall' cost nothing"
+     }
+    ],
+    "nudges": [
+     "SETBACK OWED: the hero's failure at 'climb the wall' cost nothing on the page; let the consequence land this turn (a loss, a debt, a worse position)."
+    ],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "too-nice",
+     "effort": "1",
+     "fix": "-",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "failure-with-cost-ok",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "climb the wall",
+      "degree": "failure"
+     }
+    ],
+    "changes": [
+     {
+      "op": "item",
+      "name": "Rope",
+      "qty": -1
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "item",
+      "name": "Rope",
+      "qty": -1
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "-",
+       "effort": "1",
+       "fix": "-",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [],
+    "nudges": [],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "-",
+     "effort": "1",
+     "fix": "-",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "harm-on-success",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "parry",
+      "degree": "full success"
+     }
+    ],
+    "changes": [
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -2
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "too-harsh",
+       "effort": "1",
+       "fix": "harm capped at 0",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [
+     [
+      "{\"delta\": -2, \"key\": \"health\", \"op\": \"stat\"}",
+      "referee: harm 2 on health over the cap of 0 (the rolls succeeded)"
+     ]
+    ],
+    "findings": [
+     {
+      "kind": "too-harsh",
+      "detail": "harm 2 on health over the cap of 0 (the rolls succeeded)"
+     }
+    ],
+    "nudges": [],
+    "say": "",
+    "note": "Referee: harm capped at 0.",
+    "row": {
+     "catches": "too-harsh",
+     "effort": "1",
+     "fix": "harm capped at 0",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "harm-over-cap",
+   "level": "gentle",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "climb the wall",
+      "degree": "failure"
+     }
+    ],
+    "changes": [
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -1
+     },
+     {
+      "op": "stat",
+      "key": "stress",
+      "set": 4
+     },
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -2
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "stat",
+      "key": "health",
+      "delta": -1
+     },
+     {
+      "op": "stat",
+      "key": "stress",
+      "set": 2
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "too-harsh",
+       "effort": "1",
+       "fix": "harm capped at 2",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [
+     [
+      "{\"delta\": -2, \"key\": \"health\", \"op\": \"stat\"}",
+      "referee: harm 2 on health over the cap of 2"
+     ]
+    ],
+    "findings": [
+     {
+      "kind": "too-harsh",
+      "detail": "harm 3 on stress cut to 1 (cap 2)"
+     },
+     {
+      "kind": "too-harsh",
+      "detail": "harm 2 on health over the cap of 2"
+     }
+    ],
+    "nudges": [],
+    "say": "",
+    "note": "Referee: harm capped at 2.",
+    "row": {
+     "catches": "too-harsh",
+     "effort": "1",
+     "fix": "harm capped at 2",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "famine-floor",
+   "level": "brutal",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [
+     {
+      "turn": 1,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 2,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 3,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 4,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     }
+    ],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 5,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "parry",
+      "degree": "full success"
+     }
+    ],
+    "changes": [
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "values": {
+       "id": "t"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "THREADS.md",
+      "values": {
+       "id": "t"
+      }
+     },
+     {
+      "op": "stat",
+      "key": "dp",
+      "delta": 1,
+      "new": true,
+      "why": "referee: fairness floor"
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "famine",
+       "effort": "1",
+       "fix": "+1 DP (fairness floor: 5 efforts, no gain in 5 turns)",
+       "gain": "1",
+       "moved": "1"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "famine",
+      "detail": "5 efforts, gain 0 in 5 turns"
+     }
+    ],
+    "nudges": [
+     "REWARD OWED: the hero has worked 5 turns without a banked gain; the next success should pay clearly (DP, an item, an ally, a secret)."
+    ],
+    "say": "",
+    "note": "Referee: +1 DP (fairness floor: 5 efforts, no gain in 5 turns).",
+    "row": {
+     "catches": "famine",
+     "effort": "1",
+     "fix": "+1 DP (fairness floor: 5 efforts, no gain in 5 turns)",
+     "gain": "1",
+     "moved": "1"
+    }
+   }
+  },
+  {
+   "name": "famine-code-gain-ok",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [
+     {
+      "turn": 1,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 2,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 3,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 4,
+      "effort": 1,
+      "gain": 0,
+      "moved": 0,
+      "catches": "-"
+     }
+    ],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 5,
+    "rolls": [
+     {
+      "actor": "@protagonist",
+      "action": "parry",
+      "degree": "full success"
+     }
+    ],
+    "code_gain": 2,
+    "changes": []
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "-",
+       "effort": "1",
+       "fix": "-",
+       "gain": "2",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [],
+    "nudges": [],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "-",
+     "effort": "1",
+     "fix": "-",
+     "gain": "2",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "stall",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [
+     {
+      "turn": 1,
+      "effort": 0,
+      "gain": 1,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 2,
+      "effort": 0,
+      "gain": 1,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 3,
+      "effort": 0,
+      "gain": 1,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 4,
+      "effort": 0,
+      "gain": 1,
+      "moved": 0,
+      "catches": "-"
+     },
+     {
+      "turn": 5,
+      "effort": 0,
+      "gain": 1,
+      "moved": 0,
+      "catches": "-"
+     }
+    ],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "present": [
+     "npc:ann-vey"
+    ],
+    "changes": [
+     {
+      "op": "append",
+      "file": "JOURNAL.md",
+      "text": "x"
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "append",
+      "file": "JOURNAL.md",
+      "text": "x"
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "stall",
+       "effort": "0",
+       "fix": "-",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "stall",
+      "detail": "6 turns without a clock, thread or new fact"
+     }
+    ],
+    "nudges": [
+     "A CLOCK TICKS: 6 turns without movement; advance the most pressing front or thread one visible step.",
+     "AN NPC ACTS: Mira Sol makes a move that reaches the hero this turn.",
+     "AN EVENT COMES DUE: something threatened or scheduled arrives now."
+    ],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "stall",
+     "effort": "0",
+     "fix": "-",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "arc-stall",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": 3,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 20,
+    "code_moved": true,
+    "changes": []
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "arc-stall",
+       "effort": "0",
+       "fix": "-",
+       "gain": "0",
+       "moved": "1"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "arc-stall",
+      "detail": "hero arc stage frozen since T0003"
+     }
+    ],
+    "nudges": [
+     "ARC-02: the hero's arc stage has not moved since T0003; this beat must pressure the hero's Lie (the world pushes, the player still chooses)."
+    ],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "arc-stall",
+     "effort": "0",
+     "fix": "-",
+     "gain": "0",
+     "moved": "1"
+    }
+   }
+  },
+  {
+   "name": "wrong-info-ops",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "changes": [
+     {
+      "op": "party",
+      "act": "join",
+      "npc": "npc:marcen"
+     },
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "npc:ann-vy@loc:inn",
+       "content": "x",
+       "class": "actor-known"
+      }
+     },
+     {
+      "op": "item",
+      "name": "Sword",
+      "slot": "main-hand"
+     },
+     {
+      "op": "item",
+      "name": "Torch",
+      "qty": 1,
+      "new": true
+     },
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "absolute_day",
+      "value": "9"
+     },
+     {
+      "op": "row",
+      "file": "RELATIONSHIPS.md",
+      "values": {
+       "source": "npc:marcen",
+       "target": "@protagonist"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "npc:ann-vey@loc:inn",
+       "content": "x",
+       "class": "actor-known"
+      }
+     },
+     {
+      "op": "item",
+      "name": "Torch",
+      "qty": 1,
+      "new": true
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "wrong-info",
+       "effort": "0",
+       "fix": "-",
+       "gain": "1",
+       "moved": "1"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [
+     [
+      "{\"act\": \"join\", \"npc\": \"npc:marcen\", \"op\": \"party\"}",
+      "referee: npc:marcen is dead"
+     ],
+     [
+      "{\"name\": \"Sword\", \"op\": \"item\", \"slot\": \"main-hand\"}",
+      "referee: item Sword is not carried"
+     ],
+     [
+      "{\"file\": \"STATE.md\", \"key\": \"absolute_day\", \"op\": \"field\", \"value\": \"9\"}",
+      "referee: absolute_day goes backwards (12 -> 9)"
+     ],
+     [
+      "{\"file\": \"RELATIONSHIPS.md\", \"op\": \"row\", \"values\": {\"source\": \"npc:marcen\", \"target\": \"@protagonist\"}}",
+      "referee: npc:marcen is dead"
+     ]
+    ],
+    "findings": [
+     {
+      "kind": "wrong-info",
+      "detail": "npc:marcen is dead"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "name drift npc:ann-vy -> npc:ann-vey"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "item Sword is not carried"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "absolute_day goes backwards (12 -> 9)"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "npc:marcen is dead"
+     }
+    ],
+    "nudges": [],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "wrong-info",
+     "effort": "0",
+     "fix": "-",
+     "gain": "1",
+     "moved": "1"
+    }
+   }
+  },
+  {
+   "name": "wrong-info-page",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "present": [
+     "npc:ann-vey",
+     "npc:marcen"
+    ],
+    "player": "I ask Ann about the harbour.",
+    "scene": "Ann Vey laughs. She says that Mira knows. Later Anne Vey and Kaal walk to Vale. Then rain.",
+    "intents": [
+     {
+      "npc": "npc:marcen",
+      "says": "hello",
+      "does": "waves"
+     },
+     {
+      "npc": "npc:ann-vey",
+      "says": "The ledger lies buried in the cellar vault.",
+      "does": ""
+     }
+    ],
+    "agency": [
+     "decided the hero's feelings"
+    ],
+    "changes": []
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "agency,wrong-info",
+       "effort": "0",
+       "fix": "-",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "wrong-info",
+      "detail": "npc:marcen is dead but acted"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "narration names npc:mira-sol, whom the hero never met"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "narration spells Kael as Kaal"
+     },
+     {
+      "kind": "wrong-info",
+      "detail": "npc:ann-vey used a fact it never learned (@protagonist, gm-secret)"
+     },
+     {
+      "kind": "agency",
+      "detail": "decided the hero's feelings"
+     }
+    ],
+    "nudges": [
+     "Marcen is dead: keep them off the stage (only memories, bodies, rumours)."
+    ],
+    "say": "A correction to the last scene: Marcen is dead — what moved there was not Marcen.",
+    "note": "",
+    "row": {
+     "catches": "agency,wrong-info",
+     "effort": "0",
+     "fix": "-",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  }
+ ],
+ "speed": {
+  "lines": [
+   "{\"secs\": 24.5, \"first_secs\": 3.25, \"mode\": \"pipeline\", \"crew\": \"full\", \"campaign\": \"a\"}",
+   "{\"secs\": 36.1, \"mode\": \"pipeline\", \"crew\": \"full\", \"campaign\": \"a\"}",
+   "{\"secs\": 12, \"first_secs\": 2.0, \"mode\": \"app\", \"campaign\": \"b\"}",
+   "not json"
+  ],
+  "expect": {
+   "gate": 30,
+   "full": {
+    "n": 3,
+    "mean": 24.2,
+    "worst": 36.1
+   },
+   "first": {
+    "n": 2,
+    "mean": 2.63,
+    "worst": 3.25
+   },
+   "over": 1,
+   "by_mode": {
+    "app": {
+     "n": 1,
+     "mean": 12.0,
+     "worst": 12.0
+    },
+    "pipeline/full": {
+     "n": 2,
+     "mean": 30.3,
+     "worst": 36.1
+    }
+   }
+  },
+  "expect_a": {
+   "gate": 30,
+   "full": {
+    "n": 2,
+    "mean": 30.3,
+    "worst": 36.1
+   },
+   "first": {
+    "n": 1,
+    "mean": 3.25,
+    "worst": 3.25
+   },
+   "over": 1,
+   "by_mode": {
+    "pipeline/full": {
+     "n": 2,
+     "mean": 30.3,
+     "worst": 36.1
+    }
+   }
+  }
+ }
+}

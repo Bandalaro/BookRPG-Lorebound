@@ -1,0 +1,1 @@
+- SHOW THE PLAYER'S MOVE FIRST: open on the hero doing exactly what the player wrote, with the people, things and action it names, then its outcome as the dice locked it.

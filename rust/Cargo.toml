@@ -1,0 +1,36 @@
+[package]
+name = "rpg-tui"
+version = "0.1.0"
+edition = "2021"
+description = "Dedicated terminal RPG player (Rust) — wraps the rpg-engine skill, BYOK"
+license = "MIT"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+# native-tls -> Windows SChannel: no C compiler / OpenSSL / ring needed
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+# image decode: PNG for fx sprite sheets; jpeg/webp/gif for player-imported art (pixelate.rs) — all pure Rust
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+# AWS SigV4 for Bedrock, hand-rolled — pure Rust, no aws-sdk / ring / openssl
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+# zlib for the packed art (.bin, pxb/1) — already in the lock via image/png
+flate2 = "1"
+# derived FTS5 full-text index (static SQLite -> single zero-install exe; FTS5 is on by default)
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+
+[build-dependencies]
+# embeds the .exe icon (../assets/icons/app-icon.ico) on Windows; works for msvc + gnu
+winresource = "0.1"
+
+[profile.release]
+strip = true        # drop symbols: harder to read, smaller
+lto = true
+opt-level = "z"
+codegen-units = 1
+panic = "abort"     # no unwind tables / panic strings in the binary

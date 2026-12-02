@@ -1,0 +1,4343 @@
+{
+ "_doc": "lineage.py <-> rust lineage.rs parity: pure cases [inputs..., expected] + a save scenario (python -m rpgtui.lineage --regen rewrites the expected values; pack_hex = a sealed pack of another branch).",
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy"
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   }
+  ]
+ },
+ "cell": [
+  [
+   "a | b\nc \"q\" \\ é",
+   [
+    "a \\u007c b\\nc \\\"q\\\" \\\\ é",
+    "a | b\nc \"q\" \\ é"
+   ]
+  ],
+  [
+   42,
+   [
+    "42",
+    42
+   ]
+  ],
+  [
+   "",
+   [
+    "",
+    ""
+   ]
+  ]
+ ],
+ "section_diff": [
+  [
+   "# X\n## a\n1\n## b\n2\n",
+   "# X\n## a\n1\n## b\n3\n## c\nnew\n",
+   [
+    [
+     "## b",
+     "2",
+     "3"
+    ],
+    [
+     "## c",
+     "",
+     "new"
+    ]
+   ]
+  ],
+  [
+   "",
+   "## z\nonly\n",
+   [
+    [
+     "## z",
+     "",
+     "only"
+    ]
+   ]
+  ],
+  [
+   "## a\nx\n",
+   "## a\nx\n",
+   []
+  ]
+ ],
+ "split": [
+  [
+   0,
+   {
+    "settled": [],
+    "mid": [
+     "run-1"
+    ],
+    "future": [
+     "run-2",
+     "run-4"
+    ]
+   }
+  ],
+  [
+   2880,
+   {
+    "settled": [
+     "run-1"
+    ],
+    "mid": [
+     "run-2"
+    ],
+    "future": [
+     "run-4"
+    ]
+   }
+  ],
+  [
+   4320,
+   {
+    "settled": [
+     "run-1"
+    ],
+    "mid": [
+     "run-2"
+    ],
+    "future": [
+     "run-4"
+    ]
+   }
+  ],
+  [
+   10080,
+   {
+    "settled": [
+     "run-1",
+     "run-2"
+    ],
+    "mid": [
+     "run-4"
+    ],
+    "future": []
+   }
+  ],
+  [
+   99999,
+   {
+    "settled": [
+     "run-1",
+     "run-2",
+     "run-4"
+    ],
+    "mid": [],
+    "future": []
+   }
+  ]
+ ],
+ "head": [
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   [
+    "run-4",
+    [
+     "run-1",
+     "run-2",
+     "run-4"
+    ]
+   ]
+  ],
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-b",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Cass",
+      "start": 2880,
+      "end": 6000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Cass's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     }
+    ],
+    "fact_beat": [],
+    "fact_death": [
+     {
+      "run": "run-b",
+      "who": "npc:tove",
+      "at": 5000,
+      "place": "county:renn",
+      "cause": "plague"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-b",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:bo [T0000]",
+      "before": "",
+      "after": "| name | Bo Renn |\n| status | exiled by Cass |\n| location | county:renn |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-b",
+      "name": "Cass",
+      "alias": "a friend",
+      "card": "# CHARACTER — Cass\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Cass of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   [
+    "run-b",
+    [
+     "run-1",
+     "run-b"
+    ]
+   ]
+  ],
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     },
+     {
+      "id": "current",
+      "ord": 9,
+      "parent": "run-1",
+      "hero": "",
+      "start": 4320,
+      "end": 4320,
+      "fate": "open",
+      "era": "medieval",
+      "summary": "'s tale",
+      "story": "",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   [
+    "current",
+    [
+     "run-1",
+     "current"
+    ]
+   ]
+  ],
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     },
+     {
+      "id": "run-x",
+      "ord": 7,
+      "parent": "run-1",
+      "hero": "X",
+      "start": 0,
+      "end": 1,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "X's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 0,
+      "via": "Other vale"
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   [
+    "run-4",
+    [
+     "run-1",
+     "run-2",
+     "run-4"
+    ]
+   ]
+  ]
+ ],
+ "compact": [
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   2,
+   [
+    [
+     "run-1"
+    ],
+    {
+     "fact_run": [
+      {
+       "id": "run-1",
+       "ord": 1,
+       "parent": "",
+       "hero": "Ash",
+       "start": 0,
+       "end": 2880,
+       "fate": "retired",
+       "era": "medieval",
+       "summary": "Ash's tale",
+       "story": "",
+       "compact": 1,
+       "baked": 0,
+       "via": ""
+      },
+      {
+       "id": "run-2",
+       "ord": 2,
+       "parent": "run-1",
+       "hero": "Bryn",
+       "start": 2880,
+       "end": 10080,
+       "fate": "dead",
+       "era": "medieval",
+       "summary": "Bryn's tale",
+       "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+       "compact": 0,
+       "baked": 0,
+       "via": ""
+      },
+      {
+       "id": "run-4",
+       "ord": 3,
+       "parent": "run-2",
+       "hero": "Fourth",
+       "start": 10080,
+       "end": 12000,
+       "fate": "alive",
+       "era": "medieval",
+       "summary": "Fourth's tale",
+       "story": "",
+       "compact": 0,
+       "baked": 1,
+       "via": ""
+      }
+     ],
+     "fact_beat": [
+      {
+       "run": "run-2",
+       "id": "legend-run-2-arrive",
+       "at": 3000,
+       "place": "village:fenwick",
+       "who": "[]",
+       "what": "rides into Fenwick",
+       "public": 1,
+       "needs": "[]",
+       "effects": "[]"
+      },
+      {
+       "run": "run-2",
+       "id": "legend-run-2-duel",
+       "at": 5000,
+       "place": "loc:tankard",
+       "who": "[\"npc:bo\"]",
+       "what": "duels Bo at the Tankard",
+       "public": 1,
+       "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+       "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+      },
+      {
+       "run": "run-2",
+       "id": "legend-run-2-fate-death",
+       "at": 9000,
+       "place": "city:greyhold",
+       "who": "[\"npc:hale\"]",
+       "what": "dies at Lord Hale's hand",
+       "public": 1,
+       "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+       "effects": "[]"
+      }
+     ],
+     "fact_death": [
+      {
+       "run": "run-2",
+       "who": "Bryn",
+       "at": 10080,
+       "place": "city:greyhold",
+       "cause": "Lord Hale"
+      }
+     ],
+     "fact_deed": [
+      {
+       "run": "run-2",
+       "ord": 0,
+       "text": "fought Bo"
+      },
+      {
+       "run": "run-1",
+       "ord": 0,
+       "text": "held the ford"
+      },
+      {
+       "run": "run-1",
+       "ord": 1,
+       "text": "freed the mill"
+      },
+      {
+       "run": "run-1",
+       "ord": 2,
+       "text": "named the bridge"
+      }
+     ],
+     "fact_change": [
+      {
+       "run": "run-1",
+       "ord": 0,
+       "file": "NPCS.md",
+       "heading": "## npc:ash",
+       "before": "",
+       "after": "| name | Ash |\n| status | retired, keeps the ford |"
+      },
+      {
+       "run": "run-4",
+       "ord": 0,
+       "file": "NPCS.md",
+       "heading": "## npc:fourth",
+       "before": "",
+       "after": "| name | Fourth's squire |\n| status | alive |"
+      }
+     ],
+     "fact_whatif": [],
+     "dim_hero": [
+      {
+       "id": "run-1",
+       "name": "Ash",
+       "alias": "first player",
+       "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+       "goal": "keep the vale",
+       "legend": "Ash of the vale"
+      },
+      {
+       "id": "run-2",
+       "name": "Bryn",
+       "alias": "second player",
+       "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+       "goal": "keep the vale",
+       "legend": "Bryn of the vale"
+      },
+      {
+       "id": "run-4",
+       "name": "Fourth",
+       "alias": "fourth player",
+       "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+       "goal": "keep the vale",
+       "legend": "Fourth of the vale"
+      }
+     ],
+     "dim_place": [
+      {
+       "id": "village:fenwick",
+       "name": "Fenwick",
+       "parent": "county:renn"
+      }
+     ],
+     "dim_faction": [],
+     "dim_era": [
+      {
+       "id": "medieval",
+       "start": 0,
+       "end": 12000
+      }
+     ]
+    }
+   ]
+  ],
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   1,
+   [
+    [
+     "run-1",
+     "run-2"
+    ],
+    {
+     "fact_run": [
+      {
+       "id": "run-1",
+       "ord": 1,
+       "parent": "",
+       "hero": "Ash",
+       "start": 0,
+       "end": 2880,
+       "fate": "retired",
+       "era": "medieval",
+       "summary": "Ash's tale",
+       "story": "",
+       "compact": 1,
+       "baked": 0,
+       "via": ""
+      },
+      {
+       "id": "run-2",
+       "ord": 2,
+       "parent": "run-1",
+       "hero": "Bryn",
+       "start": 2880,
+       "end": 10080,
+       "fate": "dead",
+       "era": "medieval",
+       "summary": "Bryn's tale",
+       "story": "",
+       "compact": 1,
+       "baked": 0,
+       "via": ""
+      },
+      {
+       "id": "run-4",
+       "ord": 3,
+       "parent": "run-2",
+       "hero": "Fourth",
+       "start": 10080,
+       "end": 12000,
+       "fate": "alive",
+       "era": "medieval",
+       "summary": "Fourth's tale",
+       "story": "",
+       "compact": 0,
+       "baked": 1,
+       "via": ""
+      }
+     ],
+     "fact_beat": [
+      {
+       "run": "run-2",
+       "id": "legend-run-2-arrive",
+       "at": 3000,
+       "place": "village:fenwick",
+       "who": "[]",
+       "what": "rides into Fenwick",
+       "public": 1,
+       "needs": "[]",
+       "effects": "[]"
+      },
+      {
+       "run": "run-2",
+       "id": "legend-run-2-duel",
+       "at": 5000,
+       "place": "loc:tankard",
+       "who": "[\"npc:bo\"]",
+       "what": "duels Bo at the Tankard",
+       "public": 1,
+       "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+       "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+      },
+      {
+       "run": "run-2",
+       "id": "legend-run-2-fate-death",
+       "at": 9000,
+       "place": "city:greyhold",
+       "who": "[\"npc:hale\"]",
+       "what": "dies at Lord Hale's hand",
+       "public": 1,
+       "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+       "effects": "[]"
+      }
+     ],
+     "fact_death": [
+      {
+       "run": "run-2",
+       "who": "Bryn",
+       "at": 10080,
+       "place": "city:greyhold",
+       "cause": "Lord Hale"
+      }
+     ],
+     "fact_deed": [
+      {
+       "run": "run-1",
+       "ord": 0,
+       "text": "held the ford"
+      },
+      {
+       "run": "run-1",
+       "ord": 1,
+       "text": "freed the mill"
+      },
+      {
+       "run": "run-1",
+       "ord": 2,
+       "text": "named the bridge"
+      },
+      {
+       "run": "run-2",
+       "ord": 0,
+       "text": "fought Bo"
+      }
+     ],
+     "fact_change": [
+      {
+       "run": "run-1",
+       "ord": 0,
+       "file": "NPCS.md",
+       "heading": "## npc:ash",
+       "before": "",
+       "after": "| name | Ash |\n| status | retired, keeps the ford |"
+      },
+      {
+       "run": "run-4",
+       "ord": 0,
+       "file": "NPCS.md",
+       "heading": "## npc:fourth",
+       "before": "",
+       "after": "| name | Fourth's squire |\n| status | alive |"
+      }
+     ],
+     "fact_whatif": [],
+     "dim_hero": [
+      {
+       "id": "run-1",
+       "name": "Ash",
+       "alias": "first player",
+       "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+       "goal": "keep the vale",
+       "legend": "Ash of the vale"
+      },
+      {
+       "id": "run-2",
+       "name": "Bryn",
+       "alias": "second player",
+       "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+       "goal": "keep the vale",
+       "legend": "Bryn of the vale"
+      },
+      {
+       "id": "run-4",
+       "name": "Fourth",
+       "alias": "fourth player",
+       "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+       "goal": "keep the vale",
+       "legend": "Fourth of the vale"
+      }
+     ],
+     "dim_place": [
+      {
+       "id": "village:fenwick",
+       "name": "Fenwick",
+       "parent": "county:renn"
+      }
+     ],
+     "dim_faction": [],
+     "dim_era": [
+      {
+       "id": "medieval",
+       "start": 0,
+       "end": 12000
+      }
+     ]
+    }
+   ]
+  ]
+ ],
+ "branch_diff": [
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "current",
+      "ord": 9,
+      "parent": "run-1",
+      "hero": "",
+      "start": 4320,
+      "end": 4320,
+      "fate": "open",
+      "era": "medieval",
+      "summary": "'s tale",
+      "story": "",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-b",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Cass",
+      "start": 2880,
+      "end": 6000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Cass's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     }
+    ],
+    "fact_beat": [],
+    "fact_death": [
+     {
+      "run": "run-b",
+      "who": "npc:tove",
+      "at": 5000,
+      "place": "county:renn",
+      "cause": "plague"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-b",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:bo [T0000]",
+      "before": "",
+      "after": "| name | Bo Renn |\n| status | exiled by Cass |\n| location | county:renn |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-b",
+      "name": "Cass",
+      "alias": "a friend",
+      "card": "# CHARACTER — Cass\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Cass of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   {
+    "ancestor": "run-1",
+    "theirs": [
+     "run-b"
+    ],
+    "events": [
+     {
+      "op": "section",
+      "file": "NPCS.md",
+      "heading": "## npc:bo [T0000]",
+      "text": "| name | Bo Renn |\n| status | exiled by Cass |\n| location | county:renn |",
+      "why": "news from another branch of this world (Cass's run): ## npc:bo [T0000] changed"
+     },
+     {
+      "op": "death",
+      "npc": "npc:tove",
+      "place": "county:renn",
+      "why": "news from another branch of this world (Cass's run): npc:tove died"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   {
+    "ancestor": "run-4",
+    "theirs": [],
+    "events": []
+   }
+  ]
+ ],
+ "ai_beats": [
+  [
+   [
+    {
+     "run": "run-2",
+     "id": "legend-run-2-arrive",
+     "at": 3000,
+     "place": "village:fenwick",
+     "who": "[]",
+     "what": "rides into Fenwick",
+     "public": 1,
+     "needs": "[]",
+     "effects": "[]"
+    },
+    {
+     "run": "run-2",
+     "id": "legend-run-2-duel",
+     "at": 5000,
+     "place": "loc:tankard",
+     "who": "[\"npc:bo\"]",
+     "what": "duels Bo at the Tankard",
+     "public": 1,
+     "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+     "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+    },
+    {
+     "run": "run-2",
+     "id": "legend-run-2-fate-death",
+     "at": 9000,
+     "place": "city:greyhold",
+     "who": "[\"npc:hale\"]",
+     "what": "dies at Lord Hale's hand",
+     "public": 1,
+     "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+     "effects": "[]"
+    }
+   ],
+   "npc:legend-run-2",
+   4320,
+   1440,
+   [
+    {
+     "id": "duel",
+     "day": 0,
+     "hour": 11,
+     "where": "loc:tankard",
+     "who": [
+      "npc:bo"
+     ],
+     "what": "duels Bo at the Tankard",
+     "public": true,
+     "needs": [
+      {
+       "kind": "alive",
+       "npc": "npc:bo",
+       "alive": true
+      }
+     ],
+     "effects": [
+      {
+       "op": "append",
+       "file": "CHRONICLE.md",
+       "text": "Bryn fought Bo at the Tankard."
+      }
+     ]
+    },
+    {
+     "id": "fate-death",
+     "day": 3,
+     "hour": 6,
+     "where": "city:greyhold",
+     "who": [
+      "npc:hale"
+     ],
+     "what": "dies at Lord Hale's hand",
+     "public": true,
+     "needs": [
+      {
+       "beat": "duel"
+      },
+      {
+       "kind": "alive",
+       "npc": "npc:hale",
+       "alive": true
+      }
+     ],
+     "effects": []
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "run": "run-2",
+     "id": "legend-run-2-arrive",
+     "at": 3000,
+     "place": "village:fenwick",
+     "who": "[]",
+     "what": "rides into Fenwick",
+     "public": 1,
+     "needs": "[]",
+     "effects": "[]"
+    },
+    {
+     "run": "run-2",
+     "id": "legend-run-2-duel",
+     "at": 5000,
+     "place": "loc:tankard",
+     "who": "[\"npc:bo\"]",
+     "what": "duels Bo at the Tankard",
+     "public": 1,
+     "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+     "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+    },
+    {
+     "run": "run-2",
+     "id": "legend-run-2-fate-death",
+     "at": 9000,
+     "place": "city:greyhold",
+     "who": "[\"npc:hale\"]",
+     "what": "dies at Lord Hale's hand",
+     "public": 1,
+     "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+     "effects": "[]"
+    }
+   ],
+   "npc:legend-run-2",
+   0,
+   1440,
+   [
+    {
+     "id": "arrive",
+     "day": 2,
+     "hour": 2,
+     "where": "village:fenwick",
+     "who": [],
+     "what": "rides into Fenwick",
+     "public": true,
+     "needs": [],
+     "effects": []
+    },
+    {
+     "id": "duel",
+     "day": 3,
+     "hour": 11,
+     "where": "loc:tankard",
+     "who": [
+      "npc:bo"
+     ],
+     "what": "duels Bo at the Tankard",
+     "public": true,
+     "needs": [
+      {
+       "beat": "arrive"
+      },
+      {
+       "kind": "alive",
+       "npc": "npc:bo",
+       "alive": true
+      }
+     ],
+     "effects": [
+      {
+       "op": "append",
+       "file": "CHRONICLE.md",
+       "text": "Bryn fought Bo at the Tankard."
+      }
+     ]
+    },
+    {
+     "id": "fate-death",
+     "day": 6,
+     "hour": 6,
+     "where": "city:greyhold",
+     "who": [
+      "npc:hale"
+     ],
+     "what": "dies at Lord Hale's hand",
+     "public": true,
+     "needs": [
+      {
+       "beat": "duel"
+      },
+      {
+       "kind": "alive",
+       "npc": "npc:hale",
+       "alive": true
+      }
+     ],
+     "effects": []
+    }
+   ]
+  ]
+ ],
+ "plan": [
+  [
+   [
+    {
+     "ghost": "npc:legend-a",
+     "order": 1,
+     "diverged": [
+      "legend-a-x"
+     ],
+     "public": 1,
+     "hidden": 0,
+     "pending": 2,
+     "present": false,
+     "dist": 1,
+     "wait": 0
+    },
+    {
+     "ghost": "npc:legend-b",
+     "order": 2,
+     "diverged": [
+      "legend-b-y",
+      "legend-b-z"
+     ],
+     "public": 0,
+     "hidden": 2,
+     "pending": 0,
+     "present": true,
+     "dist": 0,
+     "wait": 3
+    },
+    {
+     "ghost": "npc:legend-c",
+     "order": 3,
+     "diverged": [],
+     "public": 0,
+     "hidden": 0,
+     "pending": 4,
+     "present": false,
+     "dist": 6,
+     "wait": 9
+    },
+    {
+     "ghost": "npc:legend-d",
+     "order": 0,
+     "diverged": [
+      "legend-d-q"
+     ],
+     "public": 1,
+     "hidden": 1,
+     "pending": 1,
+     "present": false,
+     "dist": 9,
+     "wait": 20
+    }
+   ],
+   2,
+   {
+    "cast": [
+     "npc:legend-b"
+    ],
+    "jobs": [
+     {
+      "ghost": "npc:legend-b",
+      "beats": [
+       "legend-b-y",
+       "legend-b-z"
+      ],
+      "priority": 4,
+      "magnitude": 6,
+      "closeness": 100,
+      "recency": 70,
+      "waited": 0,
+      "order": 2,
+      "prompt": "ghost/rewrite"
+     },
+     {
+      "ghost": "npc:legend-a",
+      "beats": [
+       "legend-a-x"
+      ],
+      "priority": 2,
+      "magnitude": 3,
+      "closeness": 85,
+      "recency": 100,
+      "waited": 0,
+      "order": 1,
+      "prompt": "ghost/rewrite"
+     }
+    ],
+    "queued": [
+     {
+      "ghost": "npc:legend-d",
+      "beats": [
+       "legend-d-q"
+      ],
+      "priority": 0,
+      "magnitude": 4,
+      "closeness": 10,
+      "recency": 10,
+      "waited": 0,
+      "order": 0,
+      "prompt": "ghost/rewrite"
+     }
+    ],
+    "replay": [
+     "npc:legend-c"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "ghost": "npc:legend-a",
+     "order": 1,
+     "diverged": [
+      "legend-a-x"
+     ],
+     "public": 1,
+     "hidden": 0,
+     "pending": 2,
+     "present": false,
+     "dist": 1,
+     "wait": 0
+    },
+    {
+     "ghost": "npc:legend-b",
+     "order": 2,
+     "diverged": [
+      "legend-b-y",
+      "legend-b-z"
+     ],
+     "public": 0,
+     "hidden": 2,
+     "pending": 0,
+     "present": true,
+     "dist": 0,
+     "wait": 3
+    },
+    {
+     "ghost": "npc:legend-c",
+     "order": 3,
+     "diverged": [],
+     "public": 0,
+     "hidden": 0,
+     "pending": 4,
+     "present": false,
+     "dist": 6,
+     "wait": 9
+    },
+    {
+     "ghost": "npc:legend-d",
+     "order": 0,
+     "diverged": [
+      "legend-d-q"
+     ],
+     "public": 1,
+     "hidden": 1,
+     "pending": 1,
+     "present": false,
+     "dist": 9,
+     "wait": 20
+    }
+   ],
+   0,
+   {
+    "cast": [
+     "npc:legend-b"
+    ],
+    "jobs": [],
+    "queued": [
+     {
+      "ghost": "npc:legend-b",
+      "beats": [
+       "legend-b-y",
+       "legend-b-z"
+      ],
+      "priority": 4,
+      "magnitude": 6,
+      "closeness": 100,
+      "recency": 70,
+      "waited": 0,
+      "order": 2,
+      "prompt": "ghost/rewrite"
+     },
+     {
+      "ghost": "npc:legend-a",
+      "beats": [
+       "legend-a-x"
+      ],
+      "priority": 2,
+      "magnitude": 3,
+      "closeness": 85,
+      "recency": 100,
+      "waited": 0,
+      "order": 1,
+      "prompt": "ghost/rewrite"
+     },
+     {
+      "ghost": "npc:legend-d",
+      "beats": [
+       "legend-d-q"
+      ],
+      "priority": 0,
+      "magnitude": 4,
+      "closeness": 10,
+      "recency": 10,
+      "waited": 0,
+      "order": 0,
+      "prompt": "ghost/rewrite"
+     }
+    ],
+    "replay": [
+     "npc:legend-c"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "ghost": "npc:legend-a",
+     "order": 1,
+     "diverged": [
+      "legend-a-x"
+     ],
+     "public": 1,
+     "hidden": 0,
+     "pending": 2,
+     "present": false,
+     "dist": 1,
+     "wait": 0
+    },
+    {
+     "ghost": "npc:legend-b",
+     "order": 2,
+     "diverged": [
+      "legend-b-y",
+      "legend-b-z"
+     ],
+     "public": 0,
+     "hidden": 2,
+     "pending": 0,
+     "present": true,
+     "dist": 0,
+     "wait": 3
+    },
+    {
+     "ghost": "npc:legend-c",
+     "order": 3,
+     "diverged": [],
+     "public": 0,
+     "hidden": 0,
+     "pending": 4,
+     "present": false,
+     "dist": 6,
+     "wait": 9
+    },
+    {
+     "ghost": "npc:legend-d",
+     "order": 0,
+     "diverged": [
+      "legend-d-q"
+     ],
+     "public": 1,
+     "hidden": 1,
+     "pending": 1,
+     "present": false,
+     "dist": 9,
+     "wait": 20
+    }
+   ],
+   9,
+   {
+    "cast": [
+     "npc:legend-b"
+    ],
+    "jobs": [
+     {
+      "ghost": "npc:legend-b",
+      "beats": [
+       "legend-b-y",
+       "legend-b-z"
+      ],
+      "priority": 4,
+      "magnitude": 6,
+      "closeness": 100,
+      "recency": 70,
+      "waited": 0,
+      "order": 2,
+      "prompt": "ghost/rewrite"
+     },
+     {
+      "ghost": "npc:legend-a",
+      "beats": [
+       "legend-a-x"
+      ],
+      "priority": 2,
+      "magnitude": 3,
+      "closeness": 85,
+      "recency": 100,
+      "waited": 0,
+      "order": 1,
+      "prompt": "ghost/rewrite"
+     },
+     {
+      "ghost": "npc:legend-d",
+      "beats": [
+       "legend-d-q"
+      ],
+      "priority": 0,
+      "magnitude": 4,
+      "closeness": 10,
+      "recency": 10,
+      "waited": 0,
+      "order": 0,
+      "prompt": "ghost/rewrite"
+     }
+    ],
+    "queued": [],
+    "replay": [
+     "npc:legend-c"
+    ]
+   }
+  ],
+  [
+   [
+    {
+     "ghost": "npc:legend-a",
+     "order": 1,
+     "diverged": [
+      "legend-a-x"
+     ],
+     "public": 1,
+     "hidden": 0,
+     "pending": 2,
+     "present": false,
+     "dist": 1,
+     "wait": 0,
+     "waited": 1
+    },
+    {
+     "ghost": "npc:legend-b",
+     "order": 2,
+     "diverged": [
+      "legend-b-y",
+      "legend-b-z"
+     ],
+     "public": 0,
+     "hidden": 2,
+     "pending": 0,
+     "present": true,
+     "dist": 0,
+     "wait": 3
+    },
+    {
+     "ghost": "npc:legend-c",
+     "order": 3,
+     "diverged": [],
+     "public": 0,
+     "hidden": 0,
+     "pending": 4,
+     "present": false,
+     "dist": 6,
+     "wait": 9
+    },
+    {
+     "ghost": "npc:legend-d",
+     "order": 0,
+     "diverged": [
+      "legend-d-q"
+     ],
+     "public": 1,
+     "hidden": 1,
+     "pending": 1,
+     "present": false,
+     "dist": 9,
+     "wait": 20,
+     "waited": 5
+    }
+   ],
+   2,
+   {
+    "cast": [
+     "npc:legend-b"
+    ],
+    "jobs": [
+     {
+      "ghost": "npc:legend-d",
+      "beats": [
+       "legend-d-q"
+      ],
+      "priority": 5,
+      "magnitude": 4,
+      "closeness": 10,
+      "recency": 10,
+      "waited": 5,
+      "order": 0,
+      "prompt": "ghost/rewrite"
+     },
+     {
+      "ghost": "npc:legend-b",
+      "beats": [
+       "legend-b-y",
+       "legend-b-z"
+      ],
+      "priority": 4,
+      "magnitude": 6,
+      "closeness": 100,
+      "recency": 70,
+      "waited": 0,
+      "order": 2,
+      "prompt": "ghost/rewrite"
+     }
+    ],
+    "queued": [
+     {
+      "ghost": "npc:legend-a",
+      "beats": [
+       "legend-a-x"
+      ],
+      "priority": 3,
+      "magnitude": 3,
+      "closeness": 85,
+      "recency": 100,
+      "waited": 1,
+      "order": 1,
+      "prompt": "ghost/rewrite"
+     }
+    ],
+    "replay": [
+     "npc:legend-c"
+    ]
+   }
+  ]
+ ],
+ "conflicts": [
+  [
+   [
+    {
+     "id": "legend-a-kill",
+     "ghost": "npc:legend-a",
+     "at": 100,
+     "state": "pending",
+     "needs": [],
+     "effects": [
+      {
+       "op": "npc",
+       "npc": "npc:bo",
+       "set": {
+        "status": "dead"
+       }
+      }
+     ],
+     "who": []
+    },
+    {
+     "id": "legend-b-wed",
+     "ghost": "npc:legend-b",
+     "at": 90,
+     "state": "pending",
+     "needs": [
+      {
+       "kind": "alive",
+       "npc": "npc:bo",
+       "alive": true
+      }
+     ],
+     "effects": [],
+     "who": []
+    },
+    {
+     "id": "legend-c-rob",
+     "ghost": "npc:legend-c",
+     "at": 50,
+     "state": "pending",
+     "needs": [
+      {
+       "kind": "item",
+       "item": "Crown",
+       "owner": "world"
+      }
+     ],
+     "effects": [],
+     "who": [
+      "npc:bo"
+     ]
+    },
+    {
+     "id": "legend-a-crown",
+     "ghost": "npc:legend-a",
+     "at": 120,
+     "state": "pending",
+     "needs": [],
+     "effects": [
+      {
+       "op": "append",
+       "file": "CHRONICLE.md",
+       "text": "Ash took the Crown."
+      }
+     ],
+     "who": []
+    }
+   ],
+   {
+    "npc:legend-a": 2,
+    "npc:legend-b": 1,
+    "npc:legend-c": 3
+   },
+   [
+    {
+     "beat": "legend-a-kill",
+     "ghost": "npc:legend-a",
+     "first": "legend-b-wed",
+     "first_ghost": "npc:legend-b"
+    },
+    {
+     "beat": "legend-c-rob",
+     "ghost": "npc:legend-c",
+     "first": "legend-a-crown",
+     "first_ghost": "npc:legend-a"
+    },
+    {
+     "beat": "legend-c-rob",
+     "ghost": "npc:legend-c",
+     "first": "legend-b-wed",
+     "first_ghost": "npc:legend-b"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "legend-a-kill",
+     "ghost": "npc:legend-a",
+     "at": 100,
+     "state": "pending",
+     "needs": [],
+     "effects": [
+      {
+       "op": "npc",
+       "npc": "npc:bo",
+       "set": {
+        "status": "dead"
+       }
+      }
+     ],
+     "who": []
+    },
+    {
+     "id": "legend-b-wed",
+     "ghost": "npc:legend-b",
+     "at": 90,
+     "state": "pending",
+     "needs": [
+      {
+       "kind": "alive",
+       "npc": "npc:bo",
+       "alive": true
+      }
+     ],
+     "effects": [],
+     "who": []
+    },
+    {
+     "id": "legend-c-rob",
+     "ghost": "npc:legend-c",
+     "at": 50,
+     "state": "pending",
+     "needs": [
+      {
+       "kind": "item",
+       "item": "Crown",
+       "owner": "world"
+      }
+     ],
+     "effects": [],
+     "who": [
+      "npc:bo"
+     ]
+    },
+    {
+     "id": "legend-a-crown",
+     "ghost": "npc:legend-a",
+     "at": 120,
+     "state": "pending",
+     "needs": [],
+     "effects": [
+      {
+       "op": "append",
+       "file": "CHRONICLE.md",
+       "text": "Ash took the Crown."
+      }
+     ],
+     "who": []
+    }
+   ],
+   {},
+   [
+    {
+     "beat": "legend-b-wed",
+     "ghost": "npc:legend-b",
+     "first": "legend-a-kill",
+     "first_ghost": "npc:legend-a"
+    },
+    {
+     "beat": "legend-c-rob",
+     "ghost": "npc:legend-c",
+     "first": "legend-a-crown",
+     "first_ghost": "npc:legend-a"
+    },
+    {
+     "beat": "legend-c-rob",
+     "ghost": "npc:legend-c",
+     "first": "legend-b-wed",
+     "first_ghost": "npc:legend-b"
+    }
+   ]
+  ]
+ ],
+ "doc": [
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-2",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Bryn",
+      "start": 2880,
+      "end": 10080,
+      "fate": "dead",
+      "era": "medieval",
+      "summary": "Bryn's tale",
+      "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-4",
+      "ord": 3,
+      "parent": "run-2",
+      "hero": "Fourth",
+      "start": 10080,
+      "end": 12000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Fourth's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 1,
+      "via": ""
+     }
+    ],
+    "fact_beat": [
+     {
+      "run": "run-2",
+      "id": "legend-run-2-arrive",
+      "at": 3000,
+      "place": "village:fenwick",
+      "who": "[]",
+      "what": "rides into Fenwick",
+      "public": 1,
+      "needs": "[]",
+      "effects": "[]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-duel",
+      "at": 5000,
+      "place": "loc:tankard",
+      "who": "[\"npc:bo\"]",
+      "what": "duels Bo at the Tankard",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+      "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+     },
+     {
+      "run": "run-2",
+      "id": "legend-run-2-fate-death",
+      "at": 9000,
+      "place": "city:greyhold",
+      "who": "[\"npc:hale\"]",
+      "what": "dies at Lord Hale's hand",
+      "public": 1,
+      "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+      "effects": "[]"
+     }
+    ],
+    "fact_death": [
+     {
+      "run": "run-2",
+      "who": "Bryn",
+      "at": 10080,
+      "place": "city:greyhold",
+      "cause": "Lord Hale"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     },
+     {
+      "run": "run-2",
+      "ord": 0,
+      "text": "fought Bo"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-4",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:fourth",
+      "before": "",
+      "after": "| name | Fourth's squire |\n| status | alive |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-2",
+      "name": "Bryn",
+      "alias": "second player",
+      "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Bryn of the vale"
+     },
+     {
+      "id": "run-4",
+      "name": "Fourth",
+      "alias": "fourth player",
+      "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Fourth of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   [
+    "# LINEAGE — the world's runs, kept by the app (world-lineage.md; code-owned, do not edit)\n\n## fact_run\n| id | ord | parent | hero | start | end | fate | era | summary | story | compact | baked | via |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| run-1 | 1 |  | Ash | 0 | 2880 | retired | medieval | Ash's tale | # Ghost story — Ash\\nAsh kept the ford. | 0 | 0 |  |\n| run-2 | 2 | run-1 | Bryn | 2880 | 10080 | dead | medieval | Bryn's tale | # Ghost story — Bryn\\n\\u007c hero \\u007c Bryn \\u007c\\nBryn duels at the Tankard. | 0 | 0 |  |\n| run-4 | 3 | run-2 | Fourth | 10080 | 12000 | alive | medieval | Fourth's tale |  | 0 | 1 |  |\n\n## fact_beat\n| run | id | at | place | who | what | public | needs | effects |\n|---|---|---|---|---|---|---|---|---|\n| run-2 | legend-run-2-arrive | 3000 | village:fenwick | [] | rides into Fenwick | 1 | [] | [] |\n| run-2 | legend-run-2-duel | 5000 | loc:tankard | [\\\"npc:bo\\\"] | duels Bo at the Tankard | 1 | [{\\\"kind\\\": \\\"beat\\\", \\\"beat\\\": \\\"legend-run-2-arrive\\\"}, {\\\"kind\\\": \\\"alive\\\", \\\"npc\\\": \\\"npc:bo\\\", \\\"alive\\\": true}] | [{\\\"op\\\": \\\"append\\\", \\\"file\\\": \\\"CHRONICLE.md\\\", \\\"text\\\": \\\"Bryn fought Bo at the Tankard.\\\"}] |\n| run-2 | legend-run-2-fate-death | 9000 | city:greyhold | [\\\"npc:hale\\\"] | dies at Lord Hale's hand | 1 | [{\\\"kind\\\": \\\"beat\\\", \\\"beat\\\": \\\"legend-run-2-duel\\\"}, {\\\"kind\\\": \\\"alive\\\", \\\"npc\\\": \\\"npc:hale\\\", \\\"alive\\\": true}] | [] |\n\n## fact_death\n| run | who | at | place | cause |\n|---|---|---|---|---|\n| run-2 | Bryn | 10080 | city:greyhold | Lord Hale |\n\n## fact_deed\n| run | ord | text |\n|---|---|---|\n| run-1 | 0 | held the ford |\n| run-1 | 1 | freed the mill |\n| run-1 | 2 | named the bridge |\n| run-1 | 3 | lost a bet |\n| run-2 | 0 | fought Bo |\n\n## fact_change\n| run | ord | file | heading | before | after |\n|---|---|---|---|---|---|\n| run-1 | 0 | NPCS.md | ## npc:ash |  | \\u007c name \\u007c Ash \\u007c\\n\\u007c status \\u007c retired, keeps the ford \\u007c |\n| run-4 | 0 | NPCS.md | ## npc:fourth |  | \\u007c name \\u007c Fourth's squire \\u007c\\n\\u007c status \\u007c alive \\u007c |\n\n## fact_whatif\n| run | ghost | hero | fate | was | now | changes |\n|---|---|---|---|---|---|---|\n\n## dim_hero\n| id | name | alias | card | goal | legend |\n|---|---|---|---|---|---|\n| run-1 | Ash | first player | # CHARACTER — Ash\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Ash of the vale |\n| run-2 | Bryn | second player | # CHARACTER — Bryn\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Bryn of the vale |\n| run-4 | Fourth | fourth player | # CHARACTER — Fourth\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Fourth of the vale |\n\n## dim_place\n| id | name | parent |\n|---|---|---|\n| village:fenwick | Fenwick | county:renn |\n\n## dim_faction\n| id | name |\n|---|---|\n\n## dim_era\n| id | start | end |\n|---|---|---|\n| medieval | 0 | 12000 |\n",
+    true
+   ]
+  ],
+  [
+   {
+    "fact_run": [
+     {
+      "id": "run-1",
+      "ord": 1,
+      "parent": "",
+      "hero": "Ash",
+      "start": 0,
+      "end": 2880,
+      "fate": "retired",
+      "era": "medieval",
+      "summary": "Ash's tale",
+      "story": "# Ghost story — Ash\nAsh kept the ford.",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     },
+     {
+      "id": "run-b",
+      "ord": 2,
+      "parent": "run-1",
+      "hero": "Cass",
+      "start": 2880,
+      "end": 6000,
+      "fate": "alive",
+      "era": "medieval",
+      "summary": "Cass's tale",
+      "story": "",
+      "compact": 0,
+      "baked": 0,
+      "via": ""
+     }
+    ],
+    "fact_beat": [],
+    "fact_death": [
+     {
+      "run": "run-b",
+      "who": "npc:tove",
+      "at": 5000,
+      "place": "county:renn",
+      "cause": "plague"
+     }
+    ],
+    "fact_deed": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "text": "held the ford"
+     },
+     {
+      "run": "run-1",
+      "ord": 1,
+      "text": "freed the mill"
+     },
+     {
+      "run": "run-1",
+      "ord": 2,
+      "text": "named the bridge"
+     },
+     {
+      "run": "run-1",
+      "ord": 3,
+      "text": "lost a bet"
+     }
+    ],
+    "fact_change": [
+     {
+      "run": "run-1",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:ash",
+      "before": "",
+      "after": "| name | Ash |\n| status | retired, keeps the ford |"
+     },
+     {
+      "run": "run-b",
+      "ord": 0,
+      "file": "NPCS.md",
+      "heading": "## npc:bo [T0000]",
+      "before": "",
+      "after": "| name | Bo Renn |\n| status | exiled by Cass |\n| location | county:renn |"
+     }
+    ],
+    "fact_whatif": [],
+    "dim_hero": [
+     {
+      "id": "run-1",
+      "name": "Ash",
+      "alias": "first player",
+      "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Ash of the vale"
+     },
+     {
+      "id": "run-b",
+      "name": "Cass",
+      "alias": "a friend",
+      "card": "# CHARACTER — Cass\n| item | qty |\n|---|---|\n| Rope | 1 |",
+      "goal": "keep the vale",
+      "legend": "Cass of the vale"
+     }
+    ],
+    "dim_place": [
+     {
+      "id": "village:fenwick",
+      "name": "Fenwick",
+      "parent": "county:renn"
+     }
+    ],
+    "dim_faction": [],
+    "dim_era": [
+     {
+      "id": "medieval",
+      "start": 0,
+      "end": 12000
+     }
+    ]
+   },
+   [
+    "# LINEAGE — the world's runs, kept by the app (world-lineage.md; code-owned, do not edit)\n\n## fact_run\n| id | ord | parent | hero | start | end | fate | era | summary | story | compact | baked | via |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| run-1 | 1 |  | Ash | 0 | 2880 | retired | medieval | Ash's tale | # Ghost story — Ash\\nAsh kept the ford. | 0 | 0 |  |\n| run-b | 2 | run-1 | Cass | 2880 | 6000 | alive | medieval | Cass's tale |  | 0 | 0 |  |\n\n## fact_beat\n| run | id | at | place | who | what | public | needs | effects |\n|---|---|---|---|---|---|---|---|---|\n\n## fact_death\n| run | who | at | place | cause |\n|---|---|---|---|---|\n| run-b | npc:tove | 5000 | county:renn | plague |\n\n## fact_deed\n| run | ord | text |\n|---|---|---|\n| run-1 | 0 | held the ford |\n| run-1 | 1 | freed the mill |\n| run-1 | 2 | named the bridge |\n| run-1 | 3 | lost a bet |\n\n## fact_change\n| run | ord | file | heading | before | after |\n|---|---|---|---|---|---|\n| run-1 | 0 | NPCS.md | ## npc:ash |  | \\u007c name \\u007c Ash \\u007c\\n\\u007c status \\u007c retired, keeps the ford \\u007c |\n| run-b | 0 | NPCS.md | ## npc:bo [T0000] |  | \\u007c name \\u007c Bo Renn \\u007c\\n\\u007c status \\u007c exiled by Cass \\u007c\\n\\u007c location \\u007c county:renn \\u007c |\n\n## fact_whatif\n| run | ghost | hero | fate | was | now | changes |\n|---|---|---|---|---|---|---|\n\n## dim_hero\n| id | name | alias | card | goal | legend |\n|---|---|---|---|---|---|\n| run-1 | Ash | first player | # CHARACTER — Ash\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Ash of the vale |\n| run-b | Cass | a friend | # CHARACTER — Cass\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Cass of the vale |\n\n## dim_place\n| id | name | parent |\n|---|---|---|\n| village:fenwick | Fenwick | county:renn |\n\n## dim_faction\n| id | name |\n|---|---|\n\n## dim_era\n| id | start | end |\n|---|---|---|\n| medieval | 0 | 12000 |\n",
+    true
+   ]
+  ]
+ ],
+ "scenario": {
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0000 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=15 |\n",
+   "CHARACTER.md": "# CHARACTER — Wren\n\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n",
+   "NPCS.md": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | alive |\n| location | village:fenwick |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| status | alive |\n| location | Greyhold |\n\n## npc:fourth\n| name | Fourth's squire |\n| status | alive |\n",
+   "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the mill floods | character-known | T0000 |\n",
+   "CHRONICLE.md": "# CHRONICLE\n- Wren arrived in Fenwick.\n"
+  },
+  "ledger": {
+   "fact_run": [
+    {
+     "id": "run-1",
+     "ord": 1,
+     "parent": "",
+     "hero": "Ash",
+     "start": 0,
+     "end": 2880,
+     "fate": "retired",
+     "era": "medieval",
+     "summary": "Ash's tale",
+     "story": "# Ghost story — Ash\nAsh kept the ford.",
+     "compact": 0,
+     "baked": 0,
+     "via": ""
+    },
+    {
+     "id": "run-2",
+     "ord": 2,
+     "parent": "run-1",
+     "hero": "Bryn",
+     "start": 2880,
+     "end": 10080,
+     "fate": "dead",
+     "era": "medieval",
+     "summary": "Bryn's tale",
+     "story": "# Ghost story — Bryn\n| hero | Bryn |\nBryn duels at the Tankard.",
+     "compact": 0,
+     "baked": 0,
+     "via": ""
+    },
+    {
+     "id": "run-4",
+     "ord": 3,
+     "parent": "run-2",
+     "hero": "Fourth",
+     "start": 10080,
+     "end": 12000,
+     "fate": "alive",
+     "era": "medieval",
+     "summary": "Fourth's tale",
+     "story": "",
+     "compact": 0,
+     "baked": 1,
+     "via": ""
+    }
+   ],
+   "fact_beat": [
+    {
+     "run": "run-2",
+     "id": "legend-run-2-arrive",
+     "at": 3000,
+     "place": "village:fenwick",
+     "who": "[]",
+     "what": "rides into Fenwick",
+     "public": 1,
+     "needs": "[]",
+     "effects": "[]"
+    },
+    {
+     "run": "run-2",
+     "id": "legend-run-2-duel",
+     "at": 5000,
+     "place": "loc:tankard",
+     "who": "[\"npc:bo\"]",
+     "what": "duels Bo at the Tankard",
+     "public": 1,
+     "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-arrive\"}, {\"kind\": \"alive\", \"npc\": \"npc:bo\", \"alive\": true}]",
+     "effects": "[{\"op\": \"append\", \"file\": \"CHRONICLE.md\", \"text\": \"Bryn fought Bo at the Tankard.\"}]"
+    },
+    {
+     "run": "run-2",
+     "id": "legend-run-2-fate-death",
+     "at": 9000,
+     "place": "city:greyhold",
+     "who": "[\"npc:hale\"]",
+     "what": "dies at Lord Hale's hand",
+     "public": 1,
+     "needs": "[{\"kind\": \"beat\", \"beat\": \"legend-run-2-duel\"}, {\"kind\": \"alive\", \"npc\": \"npc:hale\", \"alive\": true}]",
+     "effects": "[]"
+    }
+   ],
+   "fact_death": [
+    {
+     "run": "run-2",
+     "who": "Bryn",
+     "at": 10080,
+     "place": "city:greyhold",
+     "cause": "Lord Hale"
+    }
+   ],
+   "fact_deed": [
+    {
+     "run": "run-1",
+     "ord": 0,
+     "text": "held the ford"
+    },
+    {
+     "run": "run-1",
+     "ord": 1,
+     "text": "freed the mill"
+    },
+    {
+     "run": "run-1",
+     "ord": 2,
+     "text": "named the bridge"
+    },
+    {
+     "run": "run-1",
+     "ord": 3,
+     "text": "lost a bet"
+    },
+    {
+     "run": "run-2",
+     "ord": 0,
+     "text": "fought Bo"
+    }
+   ],
+   "fact_change": [
+    {
+     "run": "run-1",
+     "ord": 0,
+     "file": "NPCS.md",
+     "heading": "## npc:ash",
+     "before": "",
+     "after": "| name | Ash |\n| status | retired, keeps the ford |"
+    },
+    {
+     "run": "run-4",
+     "ord": 0,
+     "file": "NPCS.md",
+     "heading": "## npc:fourth",
+     "before": "",
+     "after": "| name | Fourth's squire |\n| status | alive |"
+    }
+   ],
+   "fact_whatif": [],
+   "dim_hero": [
+    {
+     "id": "run-1",
+     "name": "Ash",
+     "alias": "first player",
+     "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+     "goal": "keep the vale",
+     "legend": "Ash of the vale"
+    },
+    {
+     "id": "run-2",
+     "name": "Bryn",
+     "alias": "second player",
+     "card": "# CHARACTER — Bryn\n| item | qty |\n|---|---|\n| Rope | 1 |",
+     "goal": "keep the vale",
+     "legend": "Bryn of the vale"
+    },
+    {
+     "id": "run-4",
+     "name": "Fourth",
+     "alias": "fourth player",
+     "card": "# CHARACTER — Fourth\n| item | qty |\n|---|---|\n| Rope | 1 |",
+     "goal": "keep the vale",
+     "legend": "Fourth of the vale"
+    }
+   ],
+   "dim_place": [
+    {
+     "id": "village:fenwick",
+     "name": "Fenwick",
+     "parent": "county:renn"
+    }
+   ],
+   "dim_faction": [],
+   "dim_era": [
+    {
+     "id": "medieval",
+     "start": 0,
+     "end": 12000
+    }
+   ]
+  },
+  "date": 4320,
+  "step": 1440,
+  "hero_changes": [
+   {
+    "op": "section",
+    "file": "NPCS.md",
+    "heading": "## npc:hale [T0000]",
+    "text": "| name | Lord Hale |\n| status | dead (slain by Wren) |\n| location | Greyhold |\n",
+    "why": "Hale fell"
+   }
+  ],
+  "genesis_npcs": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | alive |\n| location | village:fenwick |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| status | alive |\n| location | Greyhold |\n\n## npc:fourth\n| name | Fourth's squire |\n| status | alive |\n"
+ },
+ "branch_ledger": {
+  "fact_run": [
+   {
+    "id": "run-1",
+    "ord": 1,
+    "parent": "",
+    "hero": "Ash",
+    "start": 0,
+    "end": 2880,
+    "fate": "retired",
+    "era": "medieval",
+    "summary": "Ash's tale",
+    "story": "# Ghost story — Ash\nAsh kept the ford.",
+    "compact": 0,
+    "baked": 0,
+    "via": ""
+   },
+   {
+    "id": "run-b",
+    "ord": 2,
+    "parent": "run-1",
+    "hero": "Cass",
+    "start": 2880,
+    "end": 6000,
+    "fate": "alive",
+    "era": "medieval",
+    "summary": "Cass's tale",
+    "story": "",
+    "compact": 0,
+    "baked": 0,
+    "via": ""
+   }
+  ],
+  "fact_beat": [],
+  "fact_death": [
+   {
+    "run": "run-b",
+    "who": "npc:tove",
+    "at": 5000,
+    "place": "county:renn",
+    "cause": "plague"
+   }
+  ],
+  "fact_deed": [
+   {
+    "run": "run-1",
+    "ord": 0,
+    "text": "held the ford"
+   },
+   {
+    "run": "run-1",
+    "ord": 1,
+    "text": "freed the mill"
+   },
+   {
+    "run": "run-1",
+    "ord": 2,
+    "text": "named the bridge"
+   },
+   {
+    "run": "run-1",
+    "ord": 3,
+    "text": "lost a bet"
+   }
+  ],
+  "fact_change": [
+   {
+    "run": "run-1",
+    "ord": 0,
+    "file": "NPCS.md",
+    "heading": "## npc:ash",
+    "before": "",
+    "after": "| name | Ash |\n| status | retired, keeps the ford |"
+   },
+   {
+    "run": "run-b",
+    "ord": 0,
+    "file": "NPCS.md",
+    "heading": "## npc:bo [T0000]",
+    "before": "",
+    "after": "| name | Bo Renn |\n| status | exiled by Cass |\n| location | county:renn |"
+   }
+  ],
+  "fact_whatif": [],
+  "dim_hero": [
+   {
+    "id": "run-1",
+    "name": "Ash",
+    "alias": "first player",
+    "card": "# CHARACTER — Ash\n| item | qty |\n|---|---|\n| Rope | 1 |",
+    "goal": "keep the vale",
+    "legend": "Ash of the vale"
+   },
+   {
+    "id": "run-b",
+    "name": "Cass",
+    "alias": "a friend",
+    "card": "# CHARACTER — Cass\n| item | qty |\n|---|---|\n| Rope | 1 |",
+    "goal": "keep the vale",
+    "legend": "Cass of the vale"
+   }
+  ],
+  "dim_place": [
+   {
+    "id": "village:fenwick",
+    "name": "Fenwick",
+    "parent": "county:renn"
+   }
+  ],
+  "dim_faction": [],
+  "dim_era": [
+   {
+    "id": "medieval",
+    "start": 0,
+    "end": 12000
+   }
+  ]
+ },
+ "pack_hex": "525053321839c5255ae57bf4daef2c4a5e0f6a584c0364c095877ddac18c046402d0d79e30f98cc335a7046ff6acd57d6d42cb1f6995c2a2f0dae72135425693322fde6437a12e9aa29b6d417cfe0b864b0950ef5491890c5b477f88e172dd382b6d893ff9d6c54e3d1c0bdea55f7cde4a3404ee759bacb386b37185c6fbf898daf597b07560c8c55f93a2f10314c8602ba1cd1230ce2278cc6591f3fc20d16b7c136b61c7f1b296628174faf0988a281f72694267892f5a770570dc315bb5112669a88dbbf27322108ac97c5b85a866179617c006fb8a820ea4a0aad7b1fa7db27468e2277ff3e34a998c895ba9fb68796f18f239574b6746a7b4194f471e79829af4d14363567b4c04d46e01164d779a76b76f24a96cfa44e390cf727520009461cc04957311ae7b259f2e576373281ec588ab16e5fa04e7f2924c113c2871004747fbabf972fd6ee09c5f5580bad0d408833764b8c9ee54f4a6d26ba281373cde0e83538edeb6a6dd85851da13b3d36b2608695d894f775ab9b515e639f164ab17a9f3c061d36fb06e041695f367691fb2151b77360e42aad58af824431ddbd748bb9503cab2387fabe5dbc0e51d4f8dbc04e909ba3d6d9c43c09dea24b061ce4a1d42d7d36132c8cf976ab0ee425923abcc0f30a82bf5d4e3458b2013ae5293984a318d99281271a95fd1ce84959222a3077bc0f4684407e2aa694150014e907c2377fb4e0abdaa2c363e3ea6923e12ea1badc9f0c96b7c613fda48b7c27550a3b77c33d2bdafadac3ae96ccde07d179ba11b1636a385ed23a26f3107fdb8e13e814d8122d18f52d76295504eb7d55b5e1974f506ce972615ae1cba1409d249c020f20520d8702614cef891c4ef53b87bd17e5a362c0cecccd7bfd419b292031f6b039420b54a452a139b0079608aea17f4269627067684f8bd7f250aae85bcb656e370574168bbf2898617016376ce781c89ef83df87105c90d02089d53adcfa6e9c1eefae6bceb77a198553e8cf18c140f503fc54d268001fc31e7a7a74347722a9ac958f0bd3a3cb235b99c0f9038302a260ba2b13643482a660c700244771296cc81ccbb2f0bd369807faf0a7c98a471977450127bf36ae222e4cf9bbf4dcb228f90d844d722535397d34bdcbbc421f6343a2eba53f1cb8d71a99181b2257e0e3eca8999ee03b1ab5fe563d49cb0ceef63dcc07f854b4f7b05cfbb5cae0ced226294afc120e7f7220bf3b220e2a8fd941011d81aeef636309a1cd50213ae82b49063733faa5f818d9f216e0ed7e68bbcf5e6650f6e31a02d8335e8f84bfa02a5e737aab52e1b22ba3f5b532fe6328d7049fa527c0dbcfede4fe3e60812c49b7d4296b4206fee21894e56a029d35c92a42d1391598c6a664cf5563db32c33a58517435af291821d1f2c2966340c83519ec8cbd916e63ebec7a3d7b4cbd6f6eb0dc1bfc9a5f84b7fab28b56c216a0a05b161df9b610e049a745ac5397f8bce293a4ea4c6fdfcda63a8175d54ff4078dee91878f11d38babbe78ca45b17065640453decb8accb1effe34c2231895283d5af2e723a8e3d25621d60d6011d4e5037d1fffb0f378709489957a08b507980ca9684ff7318cc258ac52097a2dfe6c1f6e88ae7ea5a157dd70c97d6a243b6ffa7ee064d2633399b329dbe7a8a59cb6127586aed8ef5a30268237ae6b8a8de8579c1b20c0e22644f25ec2841e2143f55d6df022ac8efe318eb6e9149ab33273d5a6dda53e90eaee29413ae70403d4a99fa0a343048a68999f31ae86cc2cbe7950cab94a536ff36f23058866ead948d0b6317ac6aae0da8044b9b35ebbdbf940717240feb7996d78c9ee688bedc2956d1ef41f0f7aefced7ab034e840e1584fcd8e125d8e1ae39837165f1ec21fd650d55097877bac0a83b4d39caaac20ed8d3e430a2871eaa1c5b485f6ddc1ab917847ec7e77d2fc2e28527f83d16ea5e71ca1f1d042d9f0c99660145614992a051013d836017dfe1f8992d2901c66d18e4ca41675ea637fbdcb946002e33bb67d640053b31a66b2f707480ed18b67937823940c20d65e36c50c9b4989a0dce9a386f359c3ee2cb595ade8dff049adb2e211d2b5aa2a0f0902701c991a4e145d245cc5cd7c7fbb481e0dd119b10c4af3305fa00136889bd594f5c413a33a1bf1cf0b46cc1e4ed32ef23fa0dc114e79cf36bd5de2c21b572169bdc81e5a57c915f160385c01b58333d0a5b305d4e303dea6a6ea39de2526fffd3be61ae0cbffb9553cd41cf1e49c1c6ade8080e0c529f2a55484c69eb642a2e7ee12dfdc53886412931ce19e5e4db1e558aac1157ac93e4aaa7642f205aede43a1f49895489a9e03ee45a3d83e1e3ef448438b2079c877637f81b1adaf1539d2848a9e9b6af422819c39bbf580e95a11b3bf583c356f73435daf2bfdfc0d0fcb5a2d967c7ea5ebb10f7deb466288a05b6a57cddb44ff0d739ae8cc7ad5fdaecbd094827c9e62a6e796e85dc0c6e25c8a5cd91bf4f1673a91be305bd500455e29798ce2946e86d1d432da3993c9e2622fc6e32b5aef1842d9e426e1748bb2728fc563103356e6f5f8c803bd1793e8590fa6b58b782d86e40136fe2458c32aa72eb2c0ef2bbc581793b56d367b58591a789fac67a415636d5f1406112a06de12657dbae8d75a214bd6c1df26a3a5b39d961f265fb5df3452bcf344f82457d76359f20224a9ca3428ea7db77222c7d969afa7a59b4b451c161fc997dda4bb70cbbaed43e755bd3fc27746c6b390c91a1e22eb4f012a221f4e3a8bed8c36a95a3e62b98741d52bcc081ffe38b6965316b7c39c2e684126297fa309c11859c07310b23ffc5a47475a76f15d9e0ba942c17cec54b49795c2909a64abe4b4341ad126e315acef73ef117de201f1185467135adc5db8ee23f63c9d7c38ab0fbcb0766c2b5f4718fa9e9f1054b2c864a6d980bd74d24a83a3f7890bc21612d82b2450d88b60c230d409505e58f2f4d07bb3c4fd6fb6b33da11d51f3e21d653ad1103078b01c7a0e14ac9ce0b66892586a60a52191364fe133d8a3e22581b36d6027ebf280f953676cfe99937a0e533256710e7bb0b03ef146c97c03aab4cb750974cbdbed45f2e935a2f26d33c9b89da63b43843cb9ebf61e0f5d6dc7d7df74c9e8cf5265db4288fd3d94270ae11d5800fcf4eb974692286b647a2f86b0a8d8cd27af8a5ef77196292349ac7a6161ff6e24bbbb6219ff31076e3b94c9e43a0c41f26ba52ab34ae5728c01af254428d308c17a316d477f74963a8c39a6ab9b2fb81c55eddd75339e7d474eccb4ac0aa93cacc8ef4c14035bdccf375b8f4518e36fee9387295a13e2c3f10b8865f7f2571d65214be75d7ae51134018eb3a964ea4ba381949d3217bc840335f30014654d217edf62be3a54d379dcb468d6f99ab1a8b0ff251d4ebe36cd562b339da09e59a8dec8a4d20106fba350395538031228bf4358bd5edc7f3cf27f9b19ed6587455927a331a75e3e2c85a210ae7907bbca8961ab32ca4dee3256e2a9ac1b19fb2c610b27a6a53672d3fcdccc22c059afe23eeb2f9fb76c1c00e29be26d2594c58337fd71e92bc0e2a785bedd1469fccbec9c55a210a0b7c0acc8a062a21cf959dec08d80a829f263aaf1f6744e3db6ea165afbb77f6ab81f07093ade35ee8ae5f7741a06d87346ff420855b6aa9de01636ca576d6f557de639176e7ab37960b1f090b528cf2e140d16e33a299073fba0a3a70ef226abacca94153868d5b01f4df745240cfb0c8b5c6f13dec0326a18d511309cde701d68ef46472a4284fdf6b0ff5fbb2fad323443118ac33498a8c1274b6fe38ca58579fb1b11fe729db92e25e229f68f888d0d611322bf550e36d287f15de5f7769df204839239bce85064ac1d7deb86ce5930f8debf4040fd5a69da51fc6449b8166f8dfdd1b905c246d68921c34e2f435670942acead738aa420a20878fbc8ded288307df22a262dbfce6ab241053fc9c274715038a93b00e8c498f6aafdbf411d2024d2fb295cdfc6cf81e5a73304eef5a8cc52a7231d4cc98cb5f4e4bfbdffe73a7431adee3beeb863f9d9bc5acd5f2d20ade58de3a55ad2f339b50e1a2a3f55f679552bb3ebcae1a76e6c6d35184ad0282d1539a987981f496fa57fa73bc56e4d5696971866c8b33149e1106bc1b2dd54fa3bca3e8f93517082bb2c3c7f2e068a7270583eb04d918e3f5d6768cca7c3cc68feccf58f1907340e98ada0d248385583ad92d14613aa79684dbde9dcec75bd117d00e1dbcb18f2b80ac1696a8476de123cbc7ef2c1ee0c6eb11e495ad7423954d45c08ef0551941d17a78b76da4724674c75af6d981ab625294ffe4431726fd91a2b97d343c0c26c6b29ad1545b5a294b318b5ccf5165ca72fcba3e4540a2f7bc6a1f7813e1365e0bc53819600c2fde64eb78092d1c260a5d077817a3e4da83f623e798c431fda0f52049703de25cab50bbed93772d85443349f037170da64de1d7d22ac79a56c7e08a13d9653bd444032ecc7780cfc9629b28dea5c2bc89734195df705c8c45150c1a3dfad902026046f4607ac67a27cc451b377ed453bf8949bbed3074520d948f2acee",
+ "want": {
+  "timeline": [
+   {
+    "id": "run-1",
+    "hero": "Ash",
+    "alias": "first player",
+    "parent": "",
+    "start": 0,
+    "end": 2880,
+    "fate": "retired",
+    "summary": "Ash's tale",
+    "line": true,
+    "via": "",
+    "compact": false,
+    "start_text": "Year 312 · 1/1 · 00:00",
+    "end_text": "Year 312 · 1/3 · 00:00",
+    "whatif": []
+   },
+   {
+    "id": "run-2",
+    "hero": "Bryn",
+    "alias": "second player",
+    "parent": "run-1",
+    "start": 2880,
+    "end": 10080,
+    "fate": "dead",
+    "summary": "Bryn's tale",
+    "line": true,
+    "via": "",
+    "compact": false,
+    "start_text": "Year 312 · 1/3 · 00:00",
+    "end_text": "Year 312 · 1/8 · 00:00",
+    "whatif": []
+   },
+   {
+    "id": "run-4",
+    "hero": "Fourth",
+    "alias": "fourth player",
+    "parent": "run-2",
+    "start": 10080,
+    "end": 12000,
+    "fate": "alive",
+    "summary": "Fourth's tale",
+    "line": true,
+    "via": "",
+    "compact": false,
+    "start_text": "Year 312 · 1/8 · 00:00",
+    "end_text": "Year 312 · 1/9 · 08:00",
+    "whatif": []
+   }
+  ],
+  "split": {
+   "settled": [
+    "run-1"
+   ],
+   "mid": [
+    "run-2"
+   ],
+   "future": [
+    "run-4"
+   ]
+  },
+  "start": {
+   "settled": [
+    "run-1"
+   ],
+   "mid": [
+    "run-2"
+   ],
+   "future": [
+    "run-4"
+   ],
+   "ghosts": [
+    "npc:legend-run-2",
+    "npc:legend-run-1"
+   ],
+   "extract": [],
+   "applied": [
+    "run-1"
+   ],
+   "reverted": [
+    "run-4"
+   ],
+   "rejected": []
+  },
+  "start_again": {
+   "error": "this world already has a start date (the run is under way)"
+  },
+  "npcs": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | alive |\n| location | village:fenwick |\n| type | ISTP (code T0000; missing) |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| status | alive |\n| location | Greyhold |\n| type | ISFJ (code T0000; missing) |\n\n## npc:fourth\ntype: ESTP (code T0000; missing)\n## npc:ash\n| name | Ash |\n| status | retired, keeps the ford |\n| type | INFJ (code T0000; missing) |\n",
+  "ghosts": [
+   {
+    "id": "npc:legend-run-1",
+    "name": "Ash",
+    "goal": "keep the vale",
+    "legend": "Ash of the vale",
+    "t0": 4320,
+    "source": "lineage"
+   },
+   {
+    "id": "npc:legend-run-2",
+    "name": "Bryn",
+    "goal": "keep the vale",
+    "legend": "Bryn of the vale",
+    "t0": 4320,
+    "source": "lineage"
+   }
+  ],
+  "beats": [
+   {
+    "id": "legend-run-2-duel",
+    "ord": 0,
+    "ghost": "npc:legend-run-2",
+    "at": 4980,
+    "place": "loc:tankard",
+    "who": [
+     "npc:bo"
+    ],
+    "what": "duels Bo at the Tankard",
+    "public": true,
+    "needs": [
+     {
+      "alive": true,
+      "kind": "alive",
+      "npc": "npc:bo"
+     }
+    ],
+    "effects": [
+     {
+      "file": "CHRONICLE.md",
+      "op": "append",
+      "text": "Bryn fought Bo at the Tankard."
+     }
+    ],
+    "state": "pending",
+    "reason": "",
+    "cause": "",
+    "src": "",
+    "fired": null,
+    "seen": false
+   },
+   {
+    "id": "legend-run-2-fate-death",
+    "ord": 1,
+    "ghost": "npc:legend-run-2",
+    "at": 9000,
+    "place": "city:greyhold",
+    "who": [
+     "npc:hale"
+    ],
+    "what": "dies at Lord Hale's hand",
+    "public": true,
+    "needs": [
+     {
+      "beat": "legend-run-2-duel",
+      "kind": "beat"
+     },
+     {
+      "alive": true,
+      "kind": "alive",
+      "npc": "npc:hale"
+     }
+    ],
+    "effects": [],
+    "state": "pending",
+    "reason": "",
+    "cause": "",
+    "src": "",
+    "fired": null,
+    "seen": false
+   }
+  ],
+  "tick": {
+   "fired": [
+    {
+     "id": "legend-run-2-duel",
+     "ghost": "npc:legend-run-2",
+     "seen": true,
+     "what": "duels Bo at the Tankard",
+     "place": "loc:tankard"
+    }
+   ],
+   "diverged": [],
+   "cast": [
+    "npc:legend-run-2"
+   ],
+   "rejected": []
+  },
+  "schedule": {
+   "cast": [
+    "npc:legend-run-2"
+   ],
+   "jobs": [],
+   "queued": [],
+   "replay": [
+    "npc:legend-run-2"
+   ],
+   "conflicts": []
+  },
+  "tick2": {
+   "fired": [],
+   "diverged": [
+    {
+     "id": "legend-run-2-fate-death",
+     "ghost": "npc:legend-run-2",
+     "reason": "npc:hale is dead",
+     "cause": "T0001: NPCS ## npc:hale [T0000] (written)"
+    }
+   ],
+   "cast": [],
+   "rejected": []
+  },
+  "schedule2": {
+   "cast": [
+    "npc:legend-run-2"
+   ],
+   "jobs": [
+    {
+     "ghost": "npc:legend-run-2",
+     "beats": [
+      "legend-run-2-fate-death"
+     ],
+     "priority": 3,
+     "magnitude": 7,
+     "closeness": 55,
+     "recency": 80,
+     "waited": 0,
+     "order": 2,
+     "prompt": "ghost/rewrite"
+    }
+   ],
+   "queued": [],
+   "replay": [],
+   "conflicts": []
+  },
+  "branch": {
+   "ancestor": "run-1",
+   "theirs": [
+    "run-b"
+   ],
+   "events": [
+    {
+     "op": "section",
+     "file": "NPCS.md",
+     "heading": "## npc:bo [T0000]",
+     "text": "| name | Bo Renn |\n| status | exiled by Cass |\n| location | county:renn |",
+     "why": "news from another branch of this world (Cass's run): ## npc:bo [T0000] changed"
+    },
+    {
+     "op": "death",
+     "npc": "npc:tove",
+     "place": "county:renn",
+     "why": "news from another branch of this world (Cass's run): npc:tove died"
+    }
+   ],
+   "ripple": {
+    "code_ops": [],
+    "queued": [],
+    "news": [],
+    "rejected": []
+   }
+  },
+  "chapter": {
+   "run": "run-3",
+   "parent": "run-1",
+   "changes": 1,
+   "deaths": 1,
+   "whatif": 1,
+   "compacted": [
+    "run-1",
+    "run-2",
+    "run-4"
+   ]
+  },
+  "record_beats": 0,
+  "record_again": 0,
+  "view": "Lineage — the runs of this world\n* Ash (first player) · Year 312 · 1/1 · 00:00 -> Year 312 · 1/3 · 00:00 · retired · (compacted)\n    Ash's tale\n~ Bryn (second player) · Year 312 · 1/3 · 00:00 -> Year 312 · 1/8 · 00:00 · dead · (compacted)\n    Bryn's tale\n~ Cass (a friend) · Year 312 · 1/3 · 00:00 -> Year 312 · 1/5 · 04:00 · alive\n    Cass's tale\n* Wren (Wren's player) · Year 312 · 1/4 · 00:00 -> Year 312 · 1/5 · 00:00 · alive\n    Wren kept the bridge.\n    what if: Bryn in this run — dies at Lord Hale's hand -> unsure: the world changed under it\n~ Fourth (fourth player) · Year 312 · 1/8 · 00:00 -> Year 312 · 1/9 · 08:00 · alive · (compacted)\n    Fourth's tale",
+  "doc": "# LINEAGE — the world's runs, kept by the app (world-lineage.md; code-owned, do not edit)\n\n## fact_run\n| id | ord | parent | hero | start | end | fate | era | summary | story | compact | baked | via |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| run-1 | 1 |  | Ash | 0 | 2880 | retired | medieval | Ash's tale |  | 1 | 1 |  |\n| run-2 | 2 | run-1 | Bryn | 2880 | 10080 | dead | medieval | Bryn's tale |  | 1 | 0 |  |\n| run-3 | 4 | run-1 | Wren | 4320 | 5760 | alive | medieval | Wren kept the bridge. | # Ghost story — Wren (built by code from a finished or exported run; ghost-hero.md)\\n\\n\\u007c field \\u007c value \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c hero \\u007c Wren \\u007c\\n\\u007c goal \\u007c - \\u007c\\n\\u007c legend \\u007c - \\u007c\\n\\u007c days \\u007c 1 \\u007c\\n\\n## Chronicle\\n# CHRONICLE\\n- Wren arrived in Fenwick.\\nBryn fought Bo at the Tankard.\\n\\n## Quests\\n\\n## Moves\\n- T0001: I settle it.\\n | 0 | 0 |  |\n| run-4 | 3 | run-2 | Fourth | 10080 | 12000 | alive | medieval | Fourth's tale |  | 1 | 0 |  |\n| run-b | 5 | run-1 | Cass | 2880 | 6000 | alive | medieval | Cass's tale |  | 0 | 0 | Other vale |\n\n## fact_beat\n| run | id | at | place | who | what | public | needs | effects |\n|---|---|---|---|---|---|---|---|---|\n| run-2 | legend-run-2-arrive | 3000 | village:fenwick | [] | rides into Fenwick | 1 | [] | [] |\n| run-2 | legend-run-2-duel | 5000 | loc:tankard | [\\\"npc:bo\\\"] | duels Bo at the Tankard | 1 | [{\\\"kind\\\": \\\"beat\\\", \\\"beat\\\": \\\"legend-run-2-arrive\\\"}, {\\\"kind\\\": \\\"alive\\\", \\\"npc\\\": \\\"npc:bo\\\", \\\"alive\\\": true}] | [{\\\"op\\\": \\\"append\\\", \\\"file\\\": \\\"CHRONICLE.md\\\", \\\"text\\\": \\\"Bryn fought Bo at the Tankard.\\\"}] |\n| run-2 | legend-run-2-fate-death | 9000 | city:greyhold | [\\\"npc:hale\\\"] | dies at Lord Hale's hand | 1 | [{\\\"kind\\\": \\\"beat\\\", \\\"beat\\\": \\\"legend-run-2-duel\\\"}, {\\\"kind\\\": \\\"alive\\\", \\\"npc\\\": \\\"npc:hale\\\", \\\"alive\\\": true}] | [] |\n\n## fact_death\n| run | who | at | place | cause |\n|---|---|---|---|---|\n| run-2 | Bryn | 10080 | city:greyhold | Lord Hale |\n| run-3 | npc:hale | 5760 |  |  |\n| run-b | npc:tove | 5000 | county:renn | plague |\n\n## fact_deed\n| run | ord | text |\n|---|---|---|\n| run-1 | 0 | held the ford |\n| run-1 | 1 | freed the mill |\n| run-1 | 2 | named the bridge |\n| run-2 | 0 | fought Bo |\n\n## fact_change\n| run | ord | file | heading | before | after |\n|---|---|---|---|---|---|\n| run-1 | 0 | NPCS.md | ## npc:ash |  | \\u007c name \\u007c Ash \\u007c\\n\\u007c status \\u007c retired, keeps the ford \\u007c |\n| run-3 | 0 | NPCS.md | ## npc:hale [T0000] | \\u007c name \\u007c Lord Hale \\u007c\\n\\u007c status \\u007c alive \\u007c\\n\\u007c location \\u007c Greyhold \\u007c\\n\\u007c type \\u007c ISFJ (code T0000; missing) \\u007c | \\u007c name \\u007c Lord Hale \\u007c\\n\\u007c status \\u007c dead (slain by Wren) \\u007c\\n\\u007c location \\u007c Greyhold \\u007c\\n\\u007c type \\u007c ISFJ (code T0001; missing) \\u007c |\n| run-4 | 0 | NPCS.md | ## npc:fourth |  | \\u007c name \\u007c Fourth's squire \\u007c\\n\\u007c status \\u007c alive \\u007c |\n| run-b | 0 | NPCS.md | ## npc:bo [T0000] |  | \\u007c name \\u007c Bo Renn \\u007c\\n\\u007c status \\u007c exiled by Cass \\u007c\\n\\u007c location \\u007c county:renn \\u007c |\n\n## fact_whatif\n| run | ghost | hero | fate | was | now | changes |\n|---|---|---|---|---|---|---|\n| run-3 | npc:legend-run-2 | Bryn | diverged | dies at Lord Hale's hand | unsure: the world changed under it | [{\\\"cause\\\":\\\"T0001: NPCS ## npc:hale [T0000] (written)\\\",\\\"now\\\":\\\"unsure: the world changed under it\\\",\\\"was\\\":\\\"dies at Lord Hale's hand\\\"}] |\n\n## dim_hero\n| id | name | alias | card | goal | legend |\n|---|---|---|---|---|---|\n| run-1 | Ash | first player | # CHARACTER — Ash\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Ash of the vale |\n| run-2 | Bryn | second player | # CHARACTER — Bryn\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Bryn of the vale |\n| run-3 | Wren | Wren's player | # CHARACTER — Wren\\n\\n\\u007c item \\u007c qty \\u007c kind \\u007c slot \\u007c note \\u007c\\n\\u007c---\\u007c---\\u007c---\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c tool \\u007c pack \\u007c  \\u007c |  |  |\n| run-4 | Fourth | fourth player | # CHARACTER — Fourth\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Fourth of the vale |\n| run-b | Cass | a friend | # CHARACTER — Cass\\n\\u007c item \\u007c qty \\u007c\\n\\u007c---\\u007c---\\u007c\\n\\u007c Rope \\u007c 1 \\u007c | keep the vale | Cass of the vale |\n\n## dim_place\n| id | name | parent |\n|---|---|---|\n| city:greyhold | Greyhold | county:renn |\n| continent:aster | Aster |  |\n| country:ostmark | Ostmark | continent:aster |\n| country:valdmark | Valdmark | continent:aster |\n| county:renn | Renn | country:valdmark |\n| loc:tankard | The Tankard | village:fenwick |\n| village:fenwick | Fenwick | county:renn |\n\n## dim_faction\n| id | name |\n|---|---|\n\n## dim_era\n| id | start | end |\n|---|---|---|\n| medieval | 0 | 12000 |\n",
+  "reimport": true
+ },
+ "start_choices": [
+  [
+   [
+    {
+     "id": "run-1",
+     "hero": "Ash",
+     "alias": "first player",
+     "parent": "",
+     "start": 0,
+     "end": 2880,
+     "fate": "retired",
+     "summary": "Ash's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/1 · 00:00",
+     "end_text": "Year 312 · 1/3 · 00:00",
+     "whatif": []
+    },
+    {
+     "id": "run-2",
+     "hero": "Bryn",
+     "alias": "second player",
+     "parent": "run-1",
+     "start": 2880,
+     "end": 10080,
+     "fate": "dead",
+     "summary": "Bryn's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/3 · 00:00",
+     "end_text": "Year 312 · 1/8 · 00:00",
+     "whatif": []
+    },
+    {
+     "id": "run-4",
+     "hero": "Fourth",
+     "alias": "fourth player",
+     "parent": "run-2",
+     "start": 10080,
+     "end": 12000,
+     "fate": "alive",
+     "summary": "Fourth's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/8 · 00:00",
+     "end_text": "Year 312 · 1/9 · 08:00",
+     "whatif": []
+    }
+   ],
+   "",
+   [
+    {
+     "label": "As Ash's story begins (Year 312 · 1/1 · 00:00) — Ash walks again beside you",
+     "date": 0
+    },
+    {
+     "label": "Midway through Ash's run — their story replays around you",
+     "date": 1440
+    },
+    {
+     "label": "As Bryn's story begins (Year 312 · 1/3 · 00:00) — Bryn walks again beside you",
+     "date": 2880
+    },
+    {
+     "label": "Midway through Bryn's run — their story replays around you",
+     "date": 6480
+    },
+    {
+     "label": "As Fourth's story begins (Year 312 · 1/8 · 00:00) — Fourth walks again beside you",
+     "date": 10080
+    },
+    {
+     "label": "Midway through Fourth's run — their story replays around you",
+     "date": 11040
+    },
+    {
+     "label": "After the last run (Year 312 · 1/9 · 08:00) — all of it is history",
+     "date": 12000
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "run-1",
+     "hero": "Ash",
+     "alias": "first player",
+     "parent": "",
+     "start": 0,
+     "end": 2880,
+     "fate": "retired",
+     "summary": "Ash's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/1 · 00:00",
+     "end_text": "Year 312 · 1/3 · 00:00",
+     "whatif": []
+    },
+    {
+     "id": "run-2",
+     "hero": "Bryn",
+     "alias": "second player",
+     "parent": "run-1",
+     "start": 2880,
+     "end": 10080,
+     "fate": "dead",
+     "summary": "Bryn's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/3 · 00:00",
+     "end_text": "Year 312 · 1/8 · 00:00",
+     "whatif": []
+    },
+    {
+     "id": "run-4",
+     "hero": "Fourth",
+     "alias": "fourth player",
+     "parent": "run-2",
+     "start": 10080,
+     "end": 12000,
+     "fate": "alive",
+     "summary": "Fourth's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/8 · 00:00",
+     "end_text": "Year 312 · 1/9 · 08:00",
+     "whatif": []
+    }
+   ],
+   "second player",
+   [
+    {
+     "label": "As Ash's story begins (Year 312 · 1/1 · 00:00) — Ash walks again beside you",
+     "date": 0
+    },
+    {
+     "label": "Midway through Ash's run — their story replays around you",
+     "date": 1440
+    },
+    {
+     "label": "As Bryn's story begins (Year 312 · 1/3 · 00:00) — Bryn walks again beside you",
+     "date": 2880
+    },
+    {
+     "label": "Midway through Bryn's run — their story replays around you",
+     "date": 6480
+    },
+    {
+     "label": "As Fourth's story begins (Year 312 · 1/8 · 00:00) — Fourth walks again beside you",
+     "date": 10080
+    },
+    {
+     "label": "Midway through Fourth's run — their story replays around you",
+     "date": 11040
+    },
+    {
+     "label": "After the last run (Year 312 · 1/9 · 08:00) — all of it is history",
+     "date": 12000
+    }
+   ]
+  ],
+  [
+   [],
+   "",
+   []
+  ],
+  [
+   [
+    {
+     "id": "run-1",
+     "hero": "Ash",
+     "alias": "first player",
+     "parent": "",
+     "start": 0,
+     "end": 2880,
+     "fate": "retired",
+     "summary": "Ash's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/1 · 00:00",
+     "end_text": "Year 312 · 1/3 · 00:00",
+     "whatif": []
+    },
+    {
+     "id": "run-2",
+     "hero": "Bryn",
+     "alias": "second player",
+     "parent": "run-1",
+     "start": 2880,
+     "end": 10080,
+     "fate": "dead",
+     "summary": "Bryn's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/3 · 00:00",
+     "end_text": "Year 312 · 1/8 · 00:00",
+     "whatif": []
+    },
+    {
+     "id": "run-4",
+     "hero": "Fourth",
+     "alias": "fourth player",
+     "parent": "run-2",
+     "start": 10080,
+     "end": 12000,
+     "fate": "alive",
+     "summary": "Fourth's tale",
+     "line": true,
+     "via": "",
+     "compact": false,
+     "start_text": "Year 312 · 1/8 · 00:00",
+     "end_text": "Year 312 · 1/9 · 08:00",
+     "whatif": [
+      {
+       "ghost": "npc:legend-run-2",
+       "hero": "Bryn",
+       "fate": "rewritten",
+       "was": "dies at Lord Hale's hand",
+       "now": "lives"
+      }
+     ]
+    }
+   ],
+   "second player",
+   [
+    {
+     "label": "As Ash's story begins (Year 312 · 1/1 · 00:00) — Ash walks again beside you",
+     "date": 0
+    },
+    {
+     "label": "Midway through Ash's run — their story replays around you",
+     "date": 1440
+    },
+    {
+     "label": "As Bryn's story begins (Year 312 · 1/3 · 00:00) — Bryn walks again beside you",
+     "date": 2880
+    },
+    {
+     "label": "Midway through Bryn's run — their story replays around you",
+     "date": 6480
+    },
+    {
+     "label": "As Fourth's story begins (Year 312 · 1/8 · 00:00) — Fourth walks again beside you",
+     "date": 10080
+    },
+    {
+     "label": "Midway through Fourth's run — their story replays around you",
+     "date": 11040
+    },
+    {
+     "label": "Start from the what-if: Bryn after Fourth's run (Year 312 · 1/9 · 08:00)",
+     "date": 12000
+    },
+    {
+     "label": "After the last run (Year 312 · 1/9 · 08:00) — all of it is history",
+     "date": 12000
+    }
+   ]
+  ]
+ ]
+}

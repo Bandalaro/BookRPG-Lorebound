@@ -1,0 +1,19 @@
+{
+  "_doc": "Calendar life (docs/features/calendar-codex.md). Read by python almanac.py and rust almanac.rs (include_str!). The AI invents festivals, market days and holy days per era / place as JSON; code stores them as recurring events on the code clock (weekly: day = weekday 1..week; monthly: day = day of the month, past the month's end = its last day; yearly: month + day), says what is on today / soon in CODE FACTS and shifts NPC routines (the routine table) on those days. place '' = everywhere; else the event holds in that place and everything under it in the world tree. Gregorian calendars: weekday 1 = Monday, 12 months.",
+  "kinds": ["festival", "market", "holy", "other"],
+  "recurs": ["weekly", "monthly", "yearly"],
+  "max_days": 7,
+  "max_shifts": 8,
+  "soon_days": 7,
+  "max_facts": 6,
+  "text_max": 160,
+  "fact_today": "- Today: {title} ({kind}{span}) {where}: {about}{shifts}",
+  "fact_span": ", day {n} of {days}",
+  "fact_where_all": "everywhere",
+  "fact_where": "at {name}",
+  "fact_shifts": "; NPCs today: {list}",
+  "fact_shift": "{npc} at {place} {from}-{to}",
+  "fact_soon": "- Soon: {title} ({kind}) {where} in {n} day(s), {date}",
+  "fact_none": "- Calendar: no festivals, market days or holy days known yet (propose some as almanac events; code keeps them on the clock)",
+  "doc_head": "# Almanac — kept by the app's calendar (code-owned; recurring events; shifts = NPC routines on those days; do not edit)\n\n| id | kind | title | place | recur | month | day | days | about | shifts | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
+}

@@ -1,0 +1,401 @@
+{
+ "_doc": "Agent crew (docs/features/agent-crew.md Part 2). Shared by python/rpgtui/crew.py and rust/src/crew.rs (include_str!). The Director is pipeline.json's `plan` role unchanged (stages 0-4, same schema). Cast agents (one per NPC in the scene on the full crew, one for all of them on medium) and the Scene Writer are defined here. Templates use {name} placeholders filled in ONE pass (pipeline.fill). Records (records.py) applies the Scene Writer's @@CHANGES list: no agent writes files.",
+ "sizes": {
+  "small": {
+   "cast": "none",
+   "_why": "Director + Scene Writer: 2 calls; NPC angles come from the Director's npc_reactions"
+  },
+  "medium": {
+   "cast": "group",
+   "_why": "Director and ONE cast call for every NPC in the scene, in parallel"
+  },
+  "full": {
+   "cast": "each",
+   "_why": "Director and one agent PER NPC in the scene, all in parallel: each thinks only from what it knows"
+  }
+ },
+ "default_size": "full",
+ "npc_max": 6,
+ "card_cap": 2500,
+ "rows_cap": 14,
+ "last_scene_cap": 1500,
+ "idle_last_scene_cap": 2000,
+ "_token_cuts": "token-cuts.md: last_scene_cap = the NPC / cast agents' last scene (cut 10), idle_last_scene_cap = the World Runner's / Director prep's. roles.npc = actor-lite (cut 2): a part with '#' is ONE rules section id (skipped when this session's map does not carry it). world_prep = the World Runner + Director prep merged into one idle call where both run (cut 8, full crew).",
+ "roles": {
+  "npc": {
+   "parts": [
+    "rpg-engine/SKILL#authority-ladder-absolute-no-lower-layer-overrides-a-higher-",
+    "rpg-engine/references/integrity#2-knowledge-classification-enforced-on-every-read-write",
+    "rpg-engine/references/integrity#7-content-rating-mature-play",
+    "rpg-engine/references/world-and-characters#d4-dialogue-voice-cutaways",
+    "s3"
+   ]
+  },
+  "world_prep": {
+   "parts": [
+    "begin",
+    "s1",
+    "s6",
+    "s7"
+   ]
+  },
+  "scene": {
+   "parts": [
+    "begin",
+    "s0",
+    "s3",
+    "s5"
+   ]
+  },
+  "world": {
+   "parts": [
+    "begin",
+    "s6",
+    "s7"
+   ]
+  },
+  "prep": {
+   "parts": [
+    "begin",
+    "s1",
+    "s7"
+   ]
+  }
+ },
+ "npc_schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "npc",
+   "wants",
+   "does",
+   "says",
+   "feels",
+   "toward_hero",
+   "hides",
+   "pronouns"
+  ],
+  "properties": {
+   "npc": {
+    "type": "string"
+   },
+   "wants": {
+    "type": "string"
+   },
+   "does": {
+    "type": "string"
+   },
+   "says": {
+    "type": "string"
+   },
+   "feels": {
+    "type": "string"
+   },
+   "toward_hero": {
+    "type": "string"
+   },
+   "hides": {
+    "type": "string"
+   },
+   "pronouns": {
+    "type": "string",
+    "enum": [
+     "she/her",
+     "he/him",
+     "they/them",
+     ""
+    ]
+   }
+  }
+ },
+ "templates": {
+  "npc": {
+   "system": "@prompt:crew/npc-system",
+   "user": "@prompt:crew/npc-user"
+  },
+  "cast": {
+   "system": "@prompt:crew/cast-system",
+   "user": "@prompt:crew/cast-user"
+  },
+  "scene": {
+   "system": "@prompt:crew/scene-system",
+   "user": "@prompt:crew/scene-user"
+  },
+  "world": {
+   "system": "@prompt:crew/world-system",
+   "user": "@prompt:crew/world-user"
+  },
+  "heart": {
+   "system": "@prompt:crew/heart-system",
+   "user": "@prompt:crew/heart-user"
+  },
+  "prep": {
+   "system": "@prompt:crew/prep-system",
+   "user": "@prompt:crew/prep-user"
+  },
+  "smith": {
+   "system": "@prompt:crew/smith-system",
+   "user": "@prompt:crew/smith-user"
+  },
+  "institution": {
+   "system": "@prompt:crew/institution-system",
+   "user": "@prompt:crew/institution-user"
+  }
+ },
+ "ops": "@prompt:crew/ops",
+ "world_pushes": "@prompt:crew/world-pushes",
+ "npc_dramatic": "@prompt:crew/npc-dramatic",
+ "world_prep_schema": {"type":"object","additionalProperties":false,"required":["world","offscreen","events","pushes"],"properties":{"world":{"type":"string"},"offscreen":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["npc","where","does"],"properties":{"npc":{"type":"string"},"where":{"type":"string"},"does":{"type":"string"}}}},"events":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","in_turns","place","who","what"],"properties":{"id":{"type":"string"},"in_turns":{"type":"integer"},"place":{"type":"string"},"who":{"type":"string"},"what":{"type":"string"}}}},"pushes":{"type":"array","items":{"type":"string"}}}},
+ "changes_missing": "@prompt:crew/changes-missing",
+ "changes_repair": "@prompt:crew/changes-repair",
+ "scene_check": {
+  "_doc": "test 1b: app-side checks on the Scene Writer's draft (crew.scene_faults); a bad draft gets ONE repair ask (scene_fix + the fix_lines of its faults), the better draft is kept. stop = words a move check never requires.",
+  "short_words": 6,
+  "short_max": 6,
+  "paragraphs_min": 2,
+  "move_words_min": 2,
+  "menu_tail_words": 12,
+  "stop": ["what", "when", "where", "which", "while", "with", "without", "that", "this", "these", "those", "there", "their", "them", "they", "then", "than", "from", "into", "onto", "about", "around", "over", "under", "after", "before", "again", "just", "very", "some", "have", "will", "would", "could", "should", "your", "mine", "myself", "keep", "keeping", "try", "tries", "trying", "look", "looks", "know", "knows", "does", "ask", "asks", "tell", "remember", "history", "region", "here", "also"]
+ },
+ "scene_fix": "@prompt:crew/scene-fix",
+ "fix_lines": {
+  "fragments": "@prompt:crew/fix-fragments",
+  "move": "@prompt:crew/fix-move",
+  "person": "@prompt:crew/fix-person",
+  "menu": "@prompt:crew/fix-menu"
+ },
+ "scene_fix_status": "Polishing the scene…",
+ "recall_ask": ["what do i remember", "do i remember", "what do i know", "do i know", "what did i learn", "what have i learned", "history of", "who was", "who were", "what happened to", "what happened in", "remind me"],
+ "recall_answer": "@prompt:crew/recall-answer",
+ "recall_max": 8,
+ "no_cast": "@prompt:crew/no-cast",
+ "no_intents": "@prompt:crew/no-intents",
+ "saved": "[saved: turn {turn}; {n} changes{rejected}]",
+ "rejected": ", {n} refused",
+ "idle": {
+  "_doc": "agent-crew.md 2.4 IDLE WAVE: runs in the background after Records while the player reads; results are prep rows for the NEXT turn (stale ones dropped). small: Heart scoring only (code). medium: + World Runner after a place change, + Heart beats for the hero's pairs. full: World Runner every turn, Heart beats NPC<->NPC too, Director prepares pushes.",
+  "small": {
+   "world": "never",
+   "heart": "score",
+   "prep": false
+  },
+  "medium": {
+   "world": "on_move",
+   "heart": "hero",
+   "prep": false
+  },
+  "full": {
+   "world": "always",
+   "heart": "all",
+   "prep": true
+  },
+  "offscreen_max": 6,
+  "heart_every": 3,
+  "event_horizon": 20
+ },
+ "world_schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "world",
+   "offscreen",
+   "events"
+  ],
+  "properties": {
+   "world": {
+    "type": "string"
+   },
+   "offscreen": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "npc",
+      "where",
+      "does"
+     ],
+     "properties": {
+      "npc": {
+       "type": "string"
+      },
+      "where": {
+       "type": "string"
+      },
+      "does": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "events": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "in_turns",
+      "place",
+      "who",
+      "what"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "in_turns": {
+       "type": "integer"
+      },
+      "place": {
+       "type": "string"
+      },
+      "who": {
+       "type": "string"
+      },
+      "what": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "heart_schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "kind",
+   "beat",
+   "shift"
+  ],
+  "properties": {
+   "kind": {
+    "type": "string",
+    "enum": [
+     "spark",
+     "warmth",
+     "trust",
+     "tension",
+     "rift",
+     "confession",
+     "none"
+    ]
+   },
+   "beat": {
+    "type": "string"
+   },
+   "shift": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "trust",
+     "affection",
+     "tension"
+    ],
+    "properties": {
+     "trust": {
+      "type": "number"
+     },
+     "affection": {
+      "type": "number"
+     },
+     "tension": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ },
+ "prep_schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "pushes"
+  ],
+  "properties": {
+   "pushes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ "prep_block": "@prompt:crew/prep-block",
+ "scene_length": {
+  "standard": "",
+  "short": "@prompt:crew/scene-length-short",
+  "long": "@prompt:crew/scene-length-long"
+ },
+ "types": [
+  [
+   "INTJ",
+   "few words, long-range plans; cool and certain; withdraws to scheme when cornered"
+  ],
+  [
+   "INTP",
+   "thinks aloud in qualifiers; questions every premise; turns cold and pedantic under stress"
+  ],
+  [
+   "ENTJ",
+   "direct, brisk orders; decides fast for the goal; bulldozes when thwarted"
+  ],
+  [
+   "ENTP",
+   "quips and devil's advocate; tests ideas by arguing; scatters into schemes under stress"
+  ],
+  [
+   "INFJ",
+   "quiet, careful, reads people; decides by conviction; turns obsessive when hurt"
+  ],
+  [
+   "INFP",
+   "soft, earnest, image-rich; follows inner values; sulks or rebels when those are crossed"
+  ],
+  [
+   "ENFJ",
+   "warm, persuasive, rallies others; decides for the group; guilt-trips or smothers under stress"
+  ],
+  [
+   "ENFP",
+   "bright, rambling, eager; chases possibilities; overpromises and scatters under stress"
+  ],
+  [
+   "ISTJ",
+   "plain, exact, by the book; trusts precedent and duty; clings to rules under stress"
+  ],
+  [
+   "ISFJ",
+   "polite, attentive, remembers details; protects their own; quietly martyrs themselves under stress"
+  ],
+  [
+   "ESTJ",
+   "blunt, organised, gives instructions; enforces order; gets rigid and loud when defied"
+  ],
+  [
+   "ESFJ",
+   "chatty, courteous, status-aware; seeks harmony and approval; gossips and takes hurt under stress"
+  ],
+  [
+   "ISTP",
+   "terse, practical, hands busy; fixes what is in front of them; goes silent then acts alone under stress"
+  ],
+  [
+   "ISFP",
+   "gentle, few words, sensory; acts on personal taste; bolts or lashes out when pushed"
+  ],
+  [
+   "ESTP",
+   "loud, bold, physical; acts first, thinks after; takes reckless risks under stress"
+  ],
+  [
+   "ESFP",
+   "playful, expressive, of the moment; chases fun and company; dodges hard truths under stress"
+  ]
+ ],
+ "types_doc": "distinct-npcs.md: the 16 types in canonical order + each one's one-line voice cue (talk; decide; under stress). Code assigns a free type to an NPC card with none / a taken one (crew.type_fixes, run by records.apply).",
+ "type_line": "TYPE: {type} ({cue}). A tendency, not a cage: your card, values and mood still decide.",
+ "smith": {"_doc": "skill-smith.md: the Skill-smith, a background role in the idle wave (never in the player's wait). ONE call per wave, at most max_items jobs, kinds per tier (single = none: the single call names a reached node itself). Names are words only; code owns every number. Pre-names stay hidden in game.db smith_name until evolution-map reveal.", "max_items": 3, "name_max": 40, "about_max": 160, "template_words": 3, "template_none": "Nameless Form", "tiers": {"single": [], "small": ["rename", "tag"], "medium": ["rename", "tag", "node"], "full": ["rename", "tag", "node", "enemy", "learn"]}, "lines": {"rename": "{id} · RENAME: the hero already uses the form \"{old}\" ({line}), {edge} of their skill: give its true name", "tag": "{id} · TAG: the hero's skill \"{name}\": give {want}", "node": "{id} · NAME A FORM: {edge} of {parent} ({parent_line}) -> {line}; it opens with: {unlock}", "enemy": "{id} · NAME A WITNESSED SKILL: {owner}'s technique \"{skill}\" ({line})", "learn": "{id} · LEARNING ITEM: {line}"}, "tag_list": "TAG LIST (for \"tags\": 1 primary + at most 2 secondary, or [] if none fits):", "renamed": "SKILL NAMED: the form the hero has been calling \"{old}\" is truly \"{new}\" ({about}). From now on use \"{new}\"; let the story give it the name (a master, a book, the hero's own word).", "schema": {"type": "object", "additionalProperties": false, "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "name", "about", "atoms", "tags"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "about": {"type": "string"}, "atoms": {"type": "array", "items": {"type": "string"}}, "tags": {"type": "array", "items": {"type": "string"}}}}}}}},
+ "institution": {"_doc": "skill-smith.md: the Institution writer, an event-only one-shot (like the quest giver): a trial names an institution not on record -> institution.institution() stores a code template now; the idle wave's writer invents it (name kept, creed, examiners with distinct MBTI types, rivalry hooks) once, while no later turn has been committed. single tier: the template stays.", "examiners": 2, "examiners_max": 3, "rivals_max": 2, "text_max": 200, "roles": {"sect": ["Elder", "Senior Disciple"], "academy": ["Master", "Proctor"], "guild": ["Guildmaster", "Journeyman"], "order": ["Commander", "Sergeant"], "class": ["Master", "Proctor"], "": ["Examiner", "Second Examiner"]}, "creed": "{name} tests all who would join it, and takes only what it can measure.", "rival": "a rival {kind} that wants {name}'s best candidates", "facts": "- Institution {name} ({kind}): {creed} Examiners: {examiners}.", "schema": {"type": "object", "additionalProperties": false, "required": ["creed", "examiners", "rivals"], "properties": {"creed": {"type": "string"}, "examiners": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "role", "type", "voice"], "properties": {"name": {"type": "string"}, "role": {"type": "string"}, "type": {"type": "string"}, "voice": {"type": "string"}}}}, "rivals": {"type": "array", "items": {"type": "string"}}}}}
+}

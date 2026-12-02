@@ -1,0 +1,9 @@
+USING A SKILL. When the hero uses a skill that has an effect (CODE FACTS), rule what happens as ordinary change requests, wrapped as:
+`{"op": "skill_use", "skill": "<name>", "situation": "<one line: what is attempted, where, on whom>", "changes": [<change requests>]}`
+- When the use helps a roll, put it in the plan's `skill_acts` instead (resolved with the dice); here it comes after the scene.
+- changes are the same requests you already use (stat with delta, item, row, section, field, party) plus the other systems' ops (game, clock, event, relationship...) and three of this skill's own: `{"op": "roll", "tag": "<tag>", "n": <bonus>}`, `{"op": "reroll", "tag": "<tag>"}`, `{"op": "res", "name": "<the skill's counter>", "delta": <n>}`.
+- Numbers move by delta, never by set. Do not touch DP, XP or the skill files.
+- If CODE FACTS give a precedent for a similar situation, follow it: same kind of outcome, same size, unless the situation clearly differs. Follow the precedent, then add one twist that fits this scene; the first ruling becomes the precedent.
+- Something that only feeds a counter (feeding the crows) is not a use: send it with `"use": false`.
+- The app scales every number to the skill's envelope and charges the use (fatigue, uses per day); narrate what the app kept, never more.
+- Code-run systems take these ops (sizes go through the envelope; any other op stays story): `{"op": "game", "act": "peek|swap|extra_die", "n": <n>}` (the open tavern table), `{"op": "board", "act": "hint", "n": <plies>}`, `{"op": "price", "ware": "<ware>", "merchant": "<npc id or empty>", "pct": <+cheaper / -dearer>}`, `{"op": "travel", "minutes": <+/- on the next trip>, "distance": <hops of roads to name>}`, `{"op": "home", "delta": <+/- what the home owes>}`, `{"op": "dish", "name": "<carried fish or dish>", "delta": <quality +/->}`, `{"op": "arena", "delta": <+ hero points / - foe points>}`.

@@ -1,0 +1,1679 @@
+{
+ "format": "lpc_words/1",
+ "note": "spec(**in) must equal out (rpgtui/lpc_words.py; the Rust twin reads the same file). in.equip = STATE equipped row.",
+ "cases": [
+  {
+   "note": "test save: Aster Veyr-9 (suit, long black hair, amber eyes)",
+   "in": {
+    "world_key": "reborn-prince-of-astrelia",
+    "npc_id": "npc:aster-veyr-9",
+    "npc_text": [
+     "tall, lean, early thirties; bronze-olive skin; long black hair with silver at temples; amber eyes with faint blue rings; eyebrow scar; callused precision-worker hands; graphite/deep-teal artificer suit; concealed signet and emergency-return key",
+     "identity: Aster Vaelor Veyr; Store designation Aster Veyr-9; exiled royal prince; advanced artisan-world origin"
+    ],
+    "faction_id": "house:veyr",
+    "faction_text": [
+     "scholarly administrators connected to the Royal Academy; leader Chancellor Ilyan Veyr; standing with Caelan: observant"
+    ],
+    "world_text": [
+     "A sword-and-sorcery world of feudal kingdoms, knightly orders, magic academies, monster-infested dungeons, adventurer guilds, and a looming Demon King. The protagonist is a modern Earth polymath and engineer who dies because of a god's clerical mistake, receives a requested power, and is reborn as a prince in a kingdom preparing a hero summoning. Royal succession, sibling rivalry, romance, political intrigue, dungeon exploration, and the collision between modern science and magic drive the campaign.",
+     "reincarnation fantasy / royal succession adventure"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "bronze"
+     },
+     {
+      "item": "heads_human_male_gaunt",
+      "color": "bronze",
+      "colors": {
+       "eyes": "orange"
+      }
+     },
+     {
+      "item": "hair_long_center_part",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_sara",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_formal",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_vest",
+      "variant": "walnut"
+     },
+     {
+      "item": "cape_solid",
+      "color": "sky"
+     },
+     {
+      "item": "hat_formal_crown",
+      "variant": "crown_gold"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "seed",
+     "legs": "role",
+     "torso": "npc",
+     "outer": "seed",
+     "cape": "role",
+     "hat": "role"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 3907083952
+   }
+  },
+  {
+   "note": "test save: Rian, hero (long black hair, 19)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "@protagonist",
+    "npc_text": [
+     "Rian has long black hair, usually caught in a loose tie at the nape, with uneven strands falling across his forehead. His eyes are amber-brown; straight brows and a sharply drawn nose give him a striking face, and a quick, uneven grin changes his expression considerably. He stands 176 cm tall with a lean, fully conditioned nineteen-year-old fighter's build. Years of controlled training and Serene River Body integration have brought his reach, timing, recovery, and force transfer into line with his professional fighting habits; they have not made him visibly superhuman. His current wardrobe is a practical refresh of durable shirts, pants, base layers, weatherproof clothing, everyday shoes, and maintained formalwear .",
+     "pronouns: he/him"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "heads_human_male_gaunt",
+      "color": "lpcr.coffee",
+      "colors": {
+       "eyes": "orange"
+      }
+     },
+     {
+      "item": "hair_long_messy",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "walnut"
+     },
+     {
+      "item": "legs_pants",
+      "color": "walnut"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "brown"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "leather"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "npc",
+     "legs": "npc",
+     "torso": "npc",
+     "belt": "role",
+     "outer": "seed"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 2604199701
+   }
+  },
+  {
+   "note": "test save: Nella Saye (16, chestnut hair, olive coat, boots)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:nella-saye",
+    "npc_text": [
+     "chestnut hair cut just below her chin, brown eyes, expressive eyebrows, and small work burns on two fingertips. This morning she wears an olive coat over ordinary work clothes and scuffed boots; a pencil is tucked into the coat pocket. These details are not visible to Rian while the door is closed.",
+     "identity: Nella Saye; age 16; Genius artifactor; F energy control; unaffiliated;",
+     "expression: Runs ahead of her sentences, loses a word then laughs; lunch boxes, silly shop displays, warm fingers, her unruly circuit"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_female_small",
+      "color": "taupe",
+      "colors": {
+       "eyes": "brown"
+      }
+     },
+     {
+      "item": "hair_bunches",
+      "color": "chestnut"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "walnut"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "forest"
+     },
+     {
+      "item": "belt_sash",
+      "variant": "walnut"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "npc",
+     "legs": "seed",
+     "torso": "npc",
+     "belt": "seed"
+    },
+    "g": "f",
+    "age": "teen",
+    "species": "human",
+    "seed": 2473858911
+   }
+  },
+  {
+   "note": "test save: Edda Lark (73, no pronoun: name rule)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:edda-lark",
+    "npc_text": [
+     "73, Tea seller; civilian; alive",
+     "identity: Edda Lark, 73, Tea seller; civilian; alive",
+     "expression: Deflates pomp with jokes; tea and pigeons"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "heads_human_female_elderly",
+      "color": "lpcr.coffee",
+      "colors": {
+       "eyes": "green"
+      }
+     },
+     {
+      "item": "hair_bangs_bun",
+      "color": "gray"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "lavender"
+     },
+     {
+      "item": "legs_pants",
+      "color": "lavender"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "purple"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed"
+    },
+    "g": "f",
+    "age": "elder",
+    "species": "human",
+    "seed": 1205566695,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: Rosa Dain (8, daughter: child)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:rosa-dain",
+    "npc_text": [
+     "8, Rafael's daughter; child; alive",
+     "identity: Rosa Dain, 8, Rafael's daughter; child; alive",
+     "expression: Excited digressions; paper moons and sweets"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "child",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_child",
+      "color": "olive",
+      "colors": {
+       "eyes": "lpcr.black"
+      }
+     },
+     {
+      "item": "hair_topknot_short",
+      "color": "black"
+     },
+     {
+      "item": "legs_childskirts",
+      "variant": "maroon"
+     },
+     {
+      "item": "torso_clothes_child_shirt",
+      "variant": "blue"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "legs": "seed",
+     "torso": "seed"
+    },
+    "g": "f",
+    "age": "child",
+    "species": "human",
+    "seed": 884278036
+   }
+  },
+  {
+   "note": "test save: Vera Kells (guild commander, blade)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:vera-kells",
+    "npc_text": [
+     "age 39; Guild commander; A aura blade;",
+     "identity: Vera Kells; age 39; Guild commander; A aura blade;",
+     "expression: Few words, warm when unobserved; budgets only when needed, climbing injuries, badly grown roses"
+    ],
+    "faction_id": "guild:afterlight",
+    "faction_text": [
+     "Afterlight",
+     "Rescue-led clears and paid training; recruits share published salvage rules"
+    ],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach",
+      "colors": {
+       "eyes": "lpcr.brown"
+      }
+     },
+     {
+      "item": "hair_curly_long",
+      "color": "light_brown"
+     },
+     {
+      "item": "feet_shoes_sara",
+      "color": "white"
+     },
+     {
+      "item": "legs_pants",
+      "color": "walnut"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "lavender"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "steel"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "weapon": "role"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 3377941866,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: Sorin Hal (61, high priest)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:sorin-hal",
+    "npc_text": [
+     "age 61; High priest; B resonance;",
+     "identity: Sorin Hal; age 61; High priest; B resonance;",
+     "expression: Soft pauses, remembers birthdays; soup kitchens, old hymns, the price of medicine"
+    ],
+    "faction_id": "temple:saint-vell",
+    "faction_text": [
+     "Saint Vell Fellowship",
+     "Food, resonance training, warding, funerals"
+    ],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_male_elderly",
+      "color": "lpcr.tawny",
+      "colors": {
+       "eyes": "gray"
+      }
+     },
+     {
+      "item": "hair_messy1",
+      "color": "dark_gray"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "white"
+     },
+     {
+      "item": "legs_formal",
+      "color": "teal"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "pink"
+     },
+     {
+      "item": "belt_robe",
+      "variant": "white"
+     },
+     {
+      "item": "neck_necklace_simple",
+      "variant": "gold"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "role",
+     "belt": "role",
+     "neck": "role"
+    },
+    "g": "m",
+    "age": "elder",
+    "species": "human",
+    "seed": 1499545945
+   }
+  },
+  {
+   "note": "test save: Hana Rill (archer: bow + quiver)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:hana-rill",
+    "npc_text": [
+     "age 35; Archer mentor; A archer;",
+     "identity: Hana Rill; age 35; Archer mentor; A archer;",
+     "expression: Slow teasing, practical demonstrations; weather, cheap sweets, bent arrows"
+    ],
+    "faction_id": "guild:afterlight",
+    "faction_text": [
+     "Afterlight",
+     "Rescue-led clears and paid training; recruits share published salvage rules"
+    ],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "taupe",
+      "colors": {
+       "eyes": "lpcr.brown"
+      }
+     },
+     {
+      "item": "hair_half_up",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "slate"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "walnut"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "slate"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "lavender"
+     },
+     {
+      "item": "hat_hood_cloth",
+      "color": "white"
+     },
+     {
+      "item": "quiver",
+      "variant": "quiver"
+     },
+     {
+      "item": "weapon_ranged_bow_normal",
+      "variant": "iron"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "outer": "role",
+     "hat": "role",
+     "back": "role",
+     "weapon": "role"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 746050414,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: ashes hero (Hair/Eyes/Skin lines)",
+   "in": {
+    "world_key": "ashes-of-regression",
+    "npc_id": "@protagonist",
+    "npc_text": [
+     "- Hair: black - Eyes: black - Skin: brown - Build: athletic - Distinctive marks: none - Clothing: determined by the story and current station - First-life remnant: a hidden tattoo beneath the wrist"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "original multi-species world inspired by the requested species-list reference",
+     "dark reincarnation regression fantasy RPG"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "black"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "black",
+      "colors": {
+       "eyes": "lpcr.black"
+      }
+     },
+     {
+      "item": "hair_flat_top_fade",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "tan"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "brown"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 3470888577,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: Ada Merrow (clan heiress)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:ada-merrow",
+    "npc_text": [
+     "age 19; Clan heiress and rival heroine; E mana duelist;",
+     "identity: Ada Merrow; age 19; Clan heiress and rival heroine; E mana duelist;",
+     "expression: Overformal when nervous, startlingly silly with friends; novels, ribbons, her own bad cooking"
+    ],
+    "faction_id": "clan:merrow",
+    "faction_text": [
+     "Merrow",
+     "Mana institutes, scholarships, inherited property and social prestige"
+    ],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "olive",
+      "colors": {
+       "eyes": "lpcr.blue"
+      }
+     },
+     {
+      "item": "hair_sara",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "yellow"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "maroon"
+     },
+     {
+      "item": "dress_bodice",
+      "variant": "navy"
+     },
+     {
+      "item": "cape_solid",
+      "color": "sky"
+     },
+     {
+      "item": "weapon_sword_saber",
+      "variant": "saber"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "role",
+     "legs": "role",
+     "torso": "role",
+     "outer": "role",
+     "cape": "role",
+     "weapon": "role"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 232960097
+   }
+  },
+  {
+   "note": "test save: Oren Pike (weaponsmith: apron)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:oren-pike",
+    "npc_text": [
+     "age 51; Weaponsmith; D aura;",
+     "identity: Oren Pike; age 51; Weaponsmith; D aura;",
+     "expression: Grand declarations followed by embarrassed coughing; steel, old recipes, apprentice mistakes"
+    ],
+    "faction_id": "shop:forge-pike",
+    "faction_text": [
+     "Pike Forge",
+     "Weapons, repair, affordable apprenticeships"
+    ],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "bronze"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "bronze",
+      "colors": {
+       "eyes": "lpcr.black"
+      }
+     },
+     {
+      "item": "hair_curtains",
+      "color": "ginger"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_formal",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_sleeveless2",
+      "color": "brown"
+     },
+     {
+      "item": "torso_aprons_apron",
+      "variant": "yellow"
+     },
+     {
+      "item": "weapon_polearm_longspear",
+      "variant": "iron"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "role",
+     "outer": "role",
+     "weapon": "faction"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 689899700,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: Maeve Dusk (58, retired tank)",
+   "in": {
+    "world_key": "the-hundredth-wish",
+    "npc_id": "npc:maeve-dusk",
+    "npc_text": [
+     "age 58; Retired S tank;",
+     "identity: Maeve Dusk; age 58; Retired S tank;",
+     "expression: Rich laugh, rude jokes, sudden frankness; tea, sea weather, ridiculous hats"
+    ],
+    "faction_id": "guild:breakwater",
+    "faction_text": [
+     "Breakwater",
+     "Maritime rescue and strategic defense; Maeve chairs while retired from routine field duty"
+    ],
+    "world_text": [
+     "A reader from a modern world is reincarnated into another modern world: the setting of a novel they read. One hundred separate, numbered towers form a sequential challenge; completing a tower unlocks the next, and unlocked towers remain reusable. Clans, guilds, businesses, public institutions, and ordinary households live around the tower economy. Completing Tower 100 grants a wish.",
+     "Modern-world reincarnation; novel transmigration; tower progression fantasy; ensemble action drama"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "black"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "black",
+      "colors": {
+       "eyes": "green"
+      }
+     },
+     {
+      "item": "hair_parted",
+      "color": "light_brown"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_formal",
+      "color": "yellow"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "blue"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 1221185216,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: no card, name only (captain)",
+   "in": {
+    "world_key": "reborn-prince-of-astrelia",
+    "npc_id": "npc:captain-elias-crowe",
+    "npc_text": [
+     "Captain Elias Crowe"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "A sword-and-sorcery world of feudal kingdoms, knightly orders, magic academies, monster-infested dungeons, adventurer guilds, and a looming Demon King. The protagonist is a modern Earth polymath and engineer who dies because of a god's clerical mistake, receives a requested power, and is reborn as a prince in a kingdom preparing a hero summoning. Royal succession, sibling rivalry, romance, political intrigue, dungeon exploration, and the collision between modern science and magic drive the campaign.",
+     "reincarnation fantasy / royal succession adventure"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.coffee",
+      "colors": {
+       "eyes": "gray"
+      }
+     },
+     {
+      "item": "hair_long_tied",
+      "color": "sandy"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve_formal",
+      "variant": "white"
+     },
+     {
+      "item": "torso_clothes_vest",
+      "variant": "maroon"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "iron"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "outer": "role",
+     "weapon": "role"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 3552774652,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "test save: no card, queen (crown)",
+   "in": {
+    "world_key": "reborn-prince-of-astrelia",
+    "npc_id": "npc:queen-seraphine",
+    "npc_text": [
+     "Queen Seraphine"
+    ],
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [
+     "A sword-and-sorcery world of feudal kingdoms, knightly orders, magic academies, monster-infested dungeons, adventurer guilds, and a looming Demon King. The protagonist is a modern Earth polymath and engineer who dies because of a god's clerical mistake, receives a requested power, and is reborn as a prince in a kingdom preparing a hero summoning. Royal succession, sibling rivalry, romance, political intrigue, dungeon exploration, and the collision between modern science and magic drive the campaign.",
+     "reincarnation fantasy / royal succession adventure"
+    ],
+    "lens": null,
+    "rating": "mature"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "light",
+      "colors": {
+       "eyes": "lpcr.hazel"
+      }
+     },
+     {
+      "item": "hair_curly_long",
+      "color": "ginger"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "brown"
+     },
+     {
+      "item": "dress_sash",
+      "variant": "black"
+     },
+     {
+      "item": "torso_clothes_corset",
+      "variant": "gray"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "hat_formal_crown",
+      "variant": "crown_gold"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "role",
+     "torso": "role",
+     "outer": "seed",
+     "cape": "role",
+     "hat": "role"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 1079263528
+   }
+  },
+  {
+   "note": "hero equipment wins (iron longsword, kite shield, helmet)",
+   "in": {
+    "world_key": "w",
+    "npc_id": "@protagonist",
+    "npc_text": [
+     "a young woman with a red ponytail"
+    ],
+    "equip": {
+     "main-hand": "Iron longsword",
+     "off-hand": "kite shield",
+     "armor": "",
+     "head": "steel helmet",
+     "body": "",
+     "accessory": ""
+    }
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny",
+      "colors": {
+       "eyes": "lpcr.hazel"
+      }
+     },
+     {
+      "item": "hair_high_ponytail",
+      "color": "red"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "slate"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "slate"
+     },
+     {
+      "item": "torso_clothes_tunic",
+      "variant": "slate"
+     },
+     {
+      "item": "hat_helmet_armet_simple",
+      "color": "steel"
+     },
+     {
+      "item": "shield_kite",
+      "variant": "kite gray"
+     },
+     {
+      "item": "weapon_sword_longsword",
+      "variant": "longsword"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "hat": "equip",
+     "shield": "equip",
+     "weapon": "equip"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 2031690614
+   }
+  },
+  {
+   "note": "all-ages: no slit skirt, no muscular body",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:m",
+    "npc_text": [
+     "a muscular man in a slit skirt and a tank top"
+    ],
+    "rating": "modest"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "amber"
+     },
+     {
+      "item": "heads_human_male_elderly",
+      "color": "amber",
+      "colors": {
+       "eyes": "gray"
+      }
+     },
+     {
+      "item": "hair_balding",
+      "color": "gray"
+     },
+     {
+      "item": "feet_boots_revised",
+      "color": "navy"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "blue"
+     },
+     {
+      "item": "belt_double",
+      "variant": "brown"
+     },
+     {
+      "item": "hat_hood_cloth",
+      "color": "blue"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "npc",
+     "torso": "seed",
+     "belt": "seed",
+     "hat": "seed"
+    },
+    "g": "m",
+    "age": "elder",
+    "species": "human",
+    "seed": 2019956764
+   }
+  },
+  {
+   "note": "species LPC cannot draw -> npckit fallback",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:d",
+    "npc_text": [
+     "an ancient red dragon"
+    ]
+   },
+   "out": {
+    "lpc": false,
+    "species": "dragon",
+    "seed": 2170955335
+   }
+  },
+  {
+   "note": "elf ranger with faction livery",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:e",
+    "npc_text": [
+     "she is an elf ranger with braided silver hair"
+    ],
+    "faction_id": "guild:wardens",
+    "faction_text": [
+     "green cloaks, a silver leaf badge"
+    ]
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.porcelain",
+      "colors": {
+       "eyes": "green"
+      }
+     },
+     {
+      "item": "head_ears_elven",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_braid2",
+      "color": "white"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "navy"
+     },
+     {
+      "item": "dress_sash",
+      "variant": "charcoal"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "leather"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "bluegray"
+     },
+     {
+      "item": "cape_solid",
+      "color": "green"
+     },
+     {
+      "item": "quiver",
+      "variant": "quiver"
+     },
+     {
+      "item": "weapon_ranged_bow_normal",
+      "variant": "silver"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "npc",
+     "ears": "npc",
+     "hair": "npc",
+     "feet": "seed",
+     "torso": "seed",
+     "belt": "seed",
+     "outer": "role",
+     "cape": "faction",
+     "back": "role",
+     "weapon": "role"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "elf",
+    "seed": 2154177716
+   }
+  },
+  {
+   "note": "orc smith, no hat",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:o",
+    "npc_text": [
+     "an old orc blacksmith with a leather apron, no hat"
+    ]
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "pale_green"
+     },
+     {
+      "item": "heads_orc_male",
+      "color": "pale_green"
+     },
+     {
+      "item": "hair_plain",
+      "color": "platinum"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_sleeveless2",
+      "color": "brown"
+     },
+     {
+      "item": "torso_aprons_apron",
+      "variant": "leather"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "npc",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "role",
+     "outer": "npc"
+    },
+    "g": "m",
+    "age": "elder",
+    "species": "orc",
+    "seed": 2053512002,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "nothing known: all seeded",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:z",
+    "npc_text": []
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light",
+      "colors": {
+       "eyes": "brown"
+      }
+     },
+     {
+      "item": "hair_curtains",
+      "color": "strawberry"
+     },
+     {
+      "item": "feet_boots_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "navy"
+     },
+     {
+      "item": "belt_sash",
+      "variant": "slate"
+     },
+     {
+      "item": "hat_headband_tied",
+      "color": "navy"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "belt": "seed",
+     "hat": "seed"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 1734737241,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "explicit line beats the name guess: Maeve, pronouns: she/her",
+   "in": {
+    "world_key": "w",
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [],
+    "lens": null,
+    "rating": "teen",
+    "npc_id": "npc:maeve",
+    "npc_text": [
+     "short dark hair, grey coat",
+     "pronouns: she/her"
+    ]
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "light",
+      "colors": {
+       "eyes": "lpcr.brown"
+      }
+     },
+     {
+      "item": "hair_bangsshort",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "slate"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "gray"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "walnut"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "npc",
+     "belt": "seed"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 4009295471
+   }
+  },
+  {
+   "note": "no line, no gendered word: Maeve falls to the name guess (g_guess)",
+   "in": {
+    "world_key": "w",
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [],
+    "lens": null,
+    "rating": "teen",
+    "npc_id": "npc:maeve",
+    "npc_text": [
+     "short dark hair, grey coat"
+    ]
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light",
+      "colors": {
+       "eyes": "lpcr.brown"
+      }
+     },
+     {
+      "item": "hair_bangsshort",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "slate"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "charcoal"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "walnut"
+     },
+     {
+      "item": "torso_jacket_frock",
+      "variant": "gray"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "belt": "seed",
+     "outer": "npc"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 4009295471,
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "explicit line beats the name guess: Ruth, pronouns: she/her",
+   "in": {
+    "world_key": "w",
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [],
+    "lens": null,
+    "rating": "teen",
+    "npc_id": "npc:ruth",
+    "npc_text": [
+     "short dark hair, grey coat",
+     "pronouns: she/her"
+    ]
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.coffee",
+      "colors": {
+       "eyes": "blue"
+      }
+     },
+     {
+      "item": "hair_cowlick_tall",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "gray"
+     },
+     {
+      "item": "belt_sash",
+      "variant": "charcoal"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "npc",
+     "belt": "seed"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 2683480896
+   }
+  },
+  {
+   "note": "they/them: body by the seed, never by the name",
+   "in": {
+    "world_key": "w",
+    "faction_id": null,
+    "faction_text": [],
+    "world_text": [],
+    "lens": null,
+    "rating": "teen",
+    "npc_id": "npc:maeve",
+    "npc_text": [
+     "short dark hair, grey coat",
+     "pronouns: they/them"
+    ]
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "light",
+      "colors": {
+       "eyes": "lpcr.brown"
+      }
+     },
+     {
+      "item": "hair_bangsshort",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "slate"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "gray"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "walnut"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "npc",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "npc",
+     "belt": "seed"
+    },
+    "g": "f",
+    "age": "adult",
+    "species": "human",
+    "seed": 4009295471
+   }
+  }
+ ]
+}

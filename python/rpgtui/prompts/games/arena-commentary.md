@@ -1,0 +1,1 @@
+RACE COMMENTARY (code decided). Code already ran the race; the race note gives every leg's standings, the winner, the hero's place and the bets. Call it like a commentator and a roaring crowd: each leg in order, who surged and who faded, matching the numbers exactly, each rival true to their style. Never change an order, a total, a winner or a payout, and never invent a leg.

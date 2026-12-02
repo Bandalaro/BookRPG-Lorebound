@@ -1,0 +1,1121 @@
+{
+ "_doc": "Parity vectors for housing.py / housing.rs (docs/features/housing-mounts.md). scenario.steps run in order on a fresh save holding `world`; each non-'state' step's result is want['NN fn']. 'state' rewrites STATE.md from scenario.state (coins, position): the step results' Records ops are not applied. Regenerate: python -m rpgtui.housing --regen.",
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy",
+    "relations": {
+     "country:ostmark": "rival"
+    }
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "relations": {
+     "country:valdmark": "rival"
+    },
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   },
+   {
+    "id": "city:ostburg",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "country:ostmark",
+    "name": "Ostburg",
+    "stub": true
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   },
+   {
+    "place": "loc:tankard",
+    "title": "Innkeeper",
+    "npc": "npc:nella"
+   }
+  ]
+ },
+ "scenario": {
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "CHARACTER.md": "# Character\n\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n| Lantern | 2 | tool | pack |  |\n",
+   "RELATIONSHIPS.md": "# Relationships\n\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| npc:hilda | @protagonist | 0.60 | 0.50 | T0003 |\n"
+  },
+  "state": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| character_id | Mara |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | {position} |\n| tracks | health=8/10 |\n| resources | coins={coins}, arrows=6 |\n| rng_cursor | 0 |\n",
+  "steps": [
+   [
+    "state",
+    3000,
+    "location=loc:tankard"
+   ],
+   [
+    "quote",
+    {
+     "name": "Hearth Cottage",
+     "place": "village:fenwick",
+     "kind": "house",
+     "tenure": "own"
+    }
+   ],
+   [
+    "quote",
+    {
+     "name": "Low Field",
+     "place": "Fenwick",
+     "kind": "land",
+     "use": "farm",
+     "acres": 5
+    }
+   ],
+   [
+    "acquire",
+    {
+     "name": "",
+     "place": "Nowhere",
+     "kind": "castle"
+    },
+    1000
+   ],
+   [
+    "acquire",
+    {
+     "name": "Gull Loft",
+     "place": "city:greyhold",
+     "kind": "room",
+     "tenure": "own"
+    },
+    1000
+   ],
+   [
+    "acquire",
+    {
+     "name": "Low Field",
+     "place": "village:fenwick",
+     "kind": "land",
+     "use": "farm",
+     "acres": 99,
+     "tenure": "rent"
+    },
+    1000
+   ],
+   [
+    "acquire",
+    {
+     "name": "Hearth Cottage",
+     "place": "village:fenwick",
+     "kind": "house",
+     "tenure": "own",
+     "note": "a crooked cottage by the mill"
+    },
+    1000
+   ],
+   [
+    "state",
+    1800,
+    "location=loc:tankard"
+   ],
+   [
+    "acquire",
+    {
+     "name": "Gull Loft",
+     "place": "city:greyhold",
+     "kind": "room",
+     "tenure": "rent"
+    },
+    1000
+   ],
+   [
+    "acquire",
+    {
+     "name": "Low Field",
+     "place": "village:fenwick",
+     "kind": "land",
+     "use": "orchard",
+     "acres": 5
+    },
+    1000
+   ],
+   [
+    "state",
+    500,
+    "location=loc:tankard"
+   ],
+   [
+    "acquire",
+    {
+     "name": "Hilltop Manor",
+     "place": "city:greyhold",
+     "kind": "manor",
+     "tenure": "own"
+    },
+    1000
+   ],
+   [
+    "hire",
+    "home:hearth-cottage",
+    {
+     "npc": "npc:old-meg",
+     "name": "Old Meg",
+     "role": "housekeeper",
+     "tier": "skilled"
+    }
+   ],
+   [
+    "hire",
+    "home:hearth-cottage",
+    {
+     "npc": "meg",
+     "tier": "skilled"
+    }
+   ],
+   [
+    "hire",
+    "home:hearth-cottage",
+    {
+     "npc": "npc:tam",
+     "tier": "lord"
+    }
+   ],
+   [
+    "hire",
+    "home:gull-loft",
+    {
+     "npc": "npc:pip",
+     "name": "Pip",
+     "role": "porter",
+     "tier": "menial"
+    }
+   ],
+   [
+    "hire",
+    "home:gull-loft",
+    {
+     "npc": "npc:sal",
+     "name": "Sal",
+     "role": "cook"
+    }
+   ],
+   [
+    "upgrade",
+    "home:gull-loft",
+    {
+     "name": "New Shutters",
+     "kind": "rest"
+    }
+   ],
+   [
+    "upgrade",
+    "home:hearth-cottage",
+    {
+     "name": "Feather Beds",
+     "kind": "rest"
+    }
+   ],
+   [
+    "upgrade",
+    "home:hearth-cottage",
+    {
+     "name": "Down Quilts",
+     "kind": "rest"
+    }
+   ],
+   [
+    "upgrade",
+    "home:hearth-cottage",
+    {
+     "name": "Cellar",
+     "kind": "storage"
+    }
+   ],
+   [
+    "upgrade",
+    "home:hearth-cottage",
+    {
+     "name": "Cellar",
+     "kind": "craft"
+    }
+   ],
+   [
+    "upgrade",
+    "home:low-field",
+    {
+     "name": "Cider Press",
+     "kind": "income"
+    }
+   ],
+   [
+    "upgrade",
+    "home:low-field",
+    {
+     "name": "Gold Statue",
+     "kind": "vanity"
+    }
+   ],
+   [
+    "stash_put",
+    "home:hearth-cottage",
+    "rope",
+    1
+   ],
+   [
+    "stash_put",
+    "home:hearth-cottage",
+    "Lantern",
+    5
+   ],
+   [
+    "stash_put",
+    "home:gull-loft",
+    "Lantern",
+    1
+   ],
+   [
+    "stash_take",
+    "home:hearth-cottage",
+    "Rope",
+    2
+   ],
+   [
+    "stash_put",
+    "home:hearth-cottage",
+    "Lantern",
+    0
+   ],
+   [
+    "stash",
+    "home:hearth-cottage"
+   ],
+   [
+    "home"
+   ],
+   [
+    "state",
+    100,
+    "location=loc:tankard"
+   ],
+   [
+    "settle",
+    5320
+   ],
+   [
+    "release",
+    "home:low-field"
+   ],
+   [
+    "state",
+    0,
+    "location=loc:tankard"
+   ],
+   [
+    "settle",
+    11080
+   ],
+   [
+    "facts",
+    11080
+   ],
+   [
+    "settle",
+    13960
+   ],
+   [
+    "settle",
+    15400
+   ],
+   [
+    "state",
+    10,
+    "location=city:greyhold"
+   ],
+   [
+    "stash_put",
+    "home:gull-loft",
+    "Lantern",
+    1
+   ],
+   [
+    "settle",
+    16840
+   ],
+   [
+    "state",
+    50,
+    "location=city:greyhold"
+   ],
+   [
+    "settle",
+    18280
+   ],
+   [
+    "stash_put",
+    "home:gull-loft",
+    "Lantern",
+    1
+   ],
+   [
+    "home"
+   ],
+   [
+    "facts",
+    18280
+   ],
+   [
+    "state",
+    2000,
+    "location=loc:tankard"
+   ],
+   [
+    "limit",
+    {
+     "kind": "familiar",
+     "max": 1,
+     "why": "the coven allows one bond"
+    }
+   ],
+   [
+    "limit",
+    {
+     "kind": "mount",
+     "species": "horse",
+     "place": "city:greyhold",
+     "max": 0,
+     "why": "horses are banned inside the walls"
+    }
+   ],
+   [
+    "limit",
+    {
+     "kind": "dragon"
+    }
+   ],
+   [
+    "limit",
+    {
+     "kind": "pet",
+     "place": "Atlantis"
+    }
+   ],
+   [
+    "add_animal",
+    {
+     "name": "Brisk",
+     "kind": "mount",
+     "class": "horse",
+     "species": "horse",
+     "personality": "proud, bites strangers"
+    },
+    true,
+    18280
+   ],
+   [
+    "add_animal",
+    {
+     "name": "Clover",
+     "kind": "mount",
+     "class": "pony"
+    },
+    false,
+    18280
+   ],
+   [
+    "add_animal",
+    {
+     "name": "Soot",
+     "kind": "familiar",
+     "class": "arcane",
+     "species": "cat",
+     "personality": "sly, hates rain"
+    },
+    false,
+    18280
+   ],
+   [
+    "add_animal",
+    {
+     "name": "Ember",
+     "kind": "familiar",
+     "class": "arcane"
+    },
+    false,
+    18280
+   ],
+   [
+    "add_animal",
+    {
+     "name": "Rex",
+     "kind": "pet",
+     "class": "guard",
+     "species": "dog"
+    },
+    false,
+    18280
+   ],
+   [
+    "add_animal",
+    {
+     "name": "Wing",
+     "kind": "mount",
+     "class": "dragon"
+    },
+    false,
+    18280
+   ],
+   [
+    "travel"
+   ],
+   [
+    "pet",
+    [
+     "Arcana"
+    ]
+   ],
+   [
+    "pet",
+    [
+     "stealth"
+    ]
+   ],
+   [
+    "activate",
+    "animal:rex",
+    18280
+   ],
+   [
+    "pet",
+    []
+   ],
+   [
+    "activate",
+    "animal:rex",
+    18280
+   ],
+   [
+    "state",
+    2000,
+    "location=city:greyhold"
+   ],
+   [
+    "travel"
+   ],
+   [
+    "activate",
+    "animal:clover",
+    18280
+   ],
+   [
+    "keep",
+    "animal:brisk",
+    "",
+    18280
+   ],
+   [
+    "keep",
+    "animal:brisk",
+    "",
+    18280
+   ],
+   [
+    "settle",
+    22600
+   ],
+   [
+    "state",
+    0,
+    "location=city:greyhold"
+   ],
+   [
+    "settle",
+    25480
+   ],
+   [
+    "activate",
+    "animal:brisk",
+    25480
+   ],
+   [
+    "settle",
+    29800
+   ],
+   [
+    "remove_animal",
+    "animal:soot"
+   ],
+   [
+    "remove_animal",
+    "animal:nobody"
+   ],
+   [
+    "limit",
+    {
+     "kind": "familiar",
+     "max": 1,
+     "lift": true
+    }
+   ],
+   [
+    "facts",
+    29800
+   ],
+   [
+    "home"
+   ],
+   [
+    "release",
+    "home:hearth-cottage"
+   ],
+   [
+    "state",
+    0,
+    "location=loc:tankard"
+   ],
+   [
+    "keep",
+    "animal:rex",
+    "home:hearth-cottage",
+    29800
+   ],
+   [
+    "quote",
+    {
+     "name": "Gull Loft",
+     "place": "city:greyhold",
+     "kind": "room",
+     "tenure": "rent"
+    }
+   ]
+  ]
+ },
+ "want": {
+  "01 quote": {
+   "rent": 0,
+   "upfront": 1200,
+   "yield": 0,
+   "coin": "coins"
+  },
+  "02 quote": {
+   "rent": 0,
+   "upfront": 600,
+   "yield": 4,
+   "coin": "coins"
+  },
+  "03 acquire": {
+   "error": "holding: no name; holding: unknown place 'Nowhere'; holding: kind 'castle' must be one of house, land, manor, room"
+  },
+  "04 acquire": {
+   "error": "a room can't be bought"
+  },
+  "05 acquire": {
+   "error": "land: acres must be 1..50; land: deeds are bought, not rented"
+  },
+  "06 acquire": {
+   "id": "home:hearth-cottage",
+   "upfront": 1200,
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -1200,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Hearth Cottage (home:hearth-cottage): owned house at Fenwick. Bought for 1200 coins."
+  },
+  "08 acquire": {
+   "id": "home:gull-loft",
+   "upfront": 28,
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -28,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Gull Loft (home:gull-loft): rented room at Greyhold. Paid 28 coins up front (7 days at 4 coins a day)."
+  },
+  "09 acquire": {
+   "id": "home:low-field",
+   "upfront": 1200,
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -1200,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Low Field (home:low-field): owned land at Fenwick (5 acres of orchard). Bought for 1200 coins."
+  },
+  "11 acquire": {
+   "error": "not enough coins: 11700 needed, 500 carried"
+  },
+  "12 hire": {
+   "wage": 2,
+   "note": "Old Meg (npc:old-meg) hired at Hearth Cottage as housekeeper (skilled, 2 coins a day)."
+  },
+  "13 hire": {
+   "error": "staff id 'meg' must look like npc:name"
+  },
+  "14 hire": {
+   "error": "staff tier 'lord' must be one of expert, menial, skilled"
+  },
+  "15 hire": {
+   "wage": 1,
+   "note": "Pip (npc:pip) hired at Gull Loft as porter (menial, 1 coins a day)."
+  },
+  "16 hire": {
+   "error": "Gull Loft has room for 1 staff"
+  },
+  "17 upgrade": {
+   "error": "Gull Loft is rented: only owned property takes upgrades"
+  },
+  "18 upgrade": {
+   "cost": 240,
+   "bonus": 1,
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -240,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Hearth Cottage: Feather Beds built (rest +1, now +1) for 240 coins."
+  },
+  "19 upgrade": {
+   "error": "Hearth Cottage already has the most rest bonus it can (+1)"
+  },
+  "20 upgrade": {
+   "cost": 80,
+   "bonus": 20,
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -80,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Hearth Cottage: Cellar built (storage +20, now +20) for 80 coins."
+  },
+  "21 upgrade": {
+   "error": "Hearth Cottage already has Cellar"
+  },
+  "22 upgrade": {
+   "cost": 320,
+   "bonus": 1,
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -320,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Low Field: Cider Press built (income +1, now +1) for 320 coins."
+  },
+  "23 upgrade": {
+   "error": "upgrade kind 'vanity' must be one of craft, income, rest, storage"
+  },
+  "24 stash_put": {
+   "ops": [
+    {
+     "op": "item",
+     "name": "Rope",
+     "qty": -1,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Stored 1 x Rope at Hearth Cottage (1/60)."
+  },
+  "25 stash_put": {
+   "error": "the hero carries no 5 x Lantern"
+  },
+  "26 stash_put": {
+   "error": "the hero is not at Gull Loft"
+  },
+  "27 stash_take": {
+   "error": "Hearth Cottage holds no 2 x Rope"
+  },
+  "28 stash_put": {
+   "error": "quantity must be a whole number >= 1"
+  },
+  "29 stash": [
+   {
+    "item": "Rope",
+    "kind": "tool",
+    "qty": 1
+   }
+  ],
+  "30 home": [
+   "home:hearth-cottage",
+   1,
+   0
+  ],
+  "32 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [
+    "Hearth Cottage: 3 day(s), rent 0, wages 2, income 0 coins a day -> -6 coins",
+    "Gull Loft: 3 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins",
+    "Low Field: 3 day(s), rent 0, wages 0, income 9 coins a day -> +27 coins"
+   ],
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": 21,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Hearth Cottage: 3 day(s), rent 0, wages 2, income 0 coins a day -> -6 coins\nGull Loft: 3 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins\nLow Field: 3 day(s), rent 0, wages 0, income 9 coins a day -> +27 coins"
+  },
+  "33 release": {
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": 840,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Low Field (home:low-field) given up: sold back for 840 coins."
+  },
+  "35 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [
+    "Hearth Cottage: 4 day(s), rent 0, wages 2, income 0 coins a day -> +0 coins; owes 8",
+    "Hearth Cottage is owed 8 coins: pay within 3 days or the staff leave.",
+    "Gull Loft: 4 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins; owes 7",
+    "Gull Loft is owed 7 coins: pay within 3 days or the hero is evicted (the stash + stabled animals held until paid)."
+   ],
+   "ops": [],
+   "note": "Hearth Cottage: 4 day(s), rent 0, wages 2, income 0 coins a day -> +0 coins; owes 8\nHearth Cottage is owed 8 coins: pay within 3 days or the staff leave.\nGull Loft: 4 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins; owes 7\nGull Loft is owed 7 coins: pay within 3 days or the hero is evicted (the stash + stabled animals held until paid)."
+  },
+  "36 facts": "Holding Hearth Cottage (home:hearth-cottage): owned house at Fenwick; stash 1/60; staff Old Meg (npc:old-meg, housekeeper, skilled); upgrades Feather Beds (rest +1), Cellar (storage +20); per day rent 0, wages 2, income 0 coins; OWES 8 coins (warned day 7: the staff leave on day 10 unless paid)\nHolding Gull Loft (home:gull-loft): rented room at Greyhold; stash 0/10; staff Pip (npc:pip, porter, menial); upgrades none; per day rent 4, wages 1, income 0 coins; OWES 7 coins (warned day 7: the hero is evicted (the stash + stabled animals held until paid) on day 10 unless paid)\nThe hero is at home (Hearth Cottage): rest quality +1, crafting +0 (code).",
+  "37 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [
+    "Hearth Cottage: 2 day(s), rent 0, wages 2, income 0 coins a day -> +0 coins; owes 12",
+    "Gull Loft: 2 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins; owes 17"
+   ],
+   "ops": [],
+   "note": "Hearth Cottage: 2 day(s), rent 0, wages 2, income 0 coins a day -> +0 coins; owes 12\nGull Loft: 2 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins; owes 17"
+  },
+  "38 settle": {
+   "evicted": [
+    "home:gull-loft"
+   ],
+   "left": [
+    "npc:old-meg",
+    "npc:pip"
+   ],
+   "sold": [],
+   "notes": [
+    "Hearth Cottage: 1 day(s), rent 0, wages 2, income 0 coins a day -> +0 coins; owes 14",
+    "Hearth Cottage: wages unpaid past the warning: Old Meg left.",
+    "Gull Loft: 1 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins; owes 22",
+    "Gull Loft: rent unpaid past the warning: the hero is EVICTED; the stash and animals there are held until 22 coins is paid."
+   ],
+   "ops": [],
+   "note": "Hearth Cottage: 1 day(s), rent 0, wages 2, income 0 coins a day -> +0 coins; owes 14\nHearth Cottage: wages unpaid past the warning: Old Meg left.\nGull Loft: 1 day(s), rent 4, wages 1, income 0 coins a day -> +0 coins; owes 22\nGull Loft: rent unpaid past the warning: the hero is EVICTED; the stash and animals there are held until 22 coins is paid."
+  },
+  "40 stash_put": {
+   "error": "Gull Loft is not usable: 22 coins owed first"
+  },
+  "41 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [],
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -10,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": ""
+  },
+  "43 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [],
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -12,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": ""
+  },
+  "44 stash_put": {
+   "ops": [
+    {
+     "op": "item",
+     "name": "Lantern",
+     "qty": -1,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Stored 1 x Lantern at Gull Loft (1/10)."
+  },
+  "45 home": [
+   "",
+   0,
+   0
+  ],
+  "46 facts": "Holding Hearth Cottage (home:hearth-cottage): owned house at Fenwick; stash 1/60; staff none; upgrades Feather Beds (rest +1), Cellar (storage +20); per day rent 0, wages 0, income 0 coins\nHolding Gull Loft (home:gull-loft): rented room at Greyhold EVICTED (debt paid: collect the stash + animals, then release it); stash 1/10; staff none; upgrades none; per day rent 0, wages 0, income 0 coins",
+  "48 limit": {
+   "note": "Limit stored: familiar max 1."
+  },
+  "49 limit": {
+   "note": "Limit stored: mount horse max 0 in Greyhold."
+  },
+  "50 limit": {
+   "error": "limit kind 'dragon' must be one of mount, pet, familiar, any"
+  },
+  "51 limit": {
+   "error": "limit: unknown place 'Atlantis'"
+  },
+  "52 add_animal": {
+   "id": "animal:brisk",
+   "active": true,
+   "kept": "",
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -200,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": "Brisk (animal:brisk, mount, horse) now travels with the hero; bought for 200 coins."
+  },
+  "53 add_animal": {
+   "id": "animal:clover",
+   "active": false,
+   "kept": "home:hearth-cottage",
+   "ops": [],
+   "note": "Clover (animal:clover, mount, pony) now kept at Hearth Cottage."
+  },
+  "54 add_animal": {
+   "id": "animal:soot",
+   "active": true,
+   "kept": "",
+   "ops": [],
+   "note": "Soot (animal:soot, familiar, arcane) now travels with the hero."
+  },
+  "55 add_animal": {
+   "error": "familiar max 1: the coven allows one bond"
+  },
+  "56 add_animal": {
+   "id": "animal:rex",
+   "active": false,
+   "kept": "home:hearth-cottage",
+   "ops": [],
+   "note": "Rex (animal:rex, pet, guard) now kept at Hearth Cottage."
+  },
+  "57 add_animal": {
+   "error": "mount class 'dragon' must be one of camel, donkey, flyer, great beast, horse, machine, pony, warhorse"
+  },
+  "58 travel": {
+   "mount": "animal:brisk",
+   "name": "Brisk",
+   "speed_pct": 200,
+   "carry": 50,
+   "blocked": ""
+  },
+  "59 pet": {
+   "pet": "animal:soot",
+   "bonus": 1,
+   "watch": false,
+   "blocked": ""
+  },
+  "60 pet": {
+   "pet": "animal:soot",
+   "bonus": 0,
+   "watch": false,
+   "blocked": ""
+  },
+  "61 activate": {
+   "note": "Rex now travels with the hero; Soot kept at Hearth Cottage."
+  },
+  "62 pet": {
+   "pet": "animal:rex",
+   "bonus": 0,
+   "watch": true,
+   "blocked": ""
+  },
+  "63 activate": {
+   "error": "Rex already travels with the hero"
+  },
+  "65 travel": {
+   "mount": "animal:brisk",
+   "name": "Brisk",
+   "speed_pct": 100,
+   "carry": 0,
+   "blocked": "horses are banned inside the walls"
+  },
+  "66 activate": {
+   "error": "Clover is not here (kept at Hearth Cottage)"
+  },
+  "67 keep": {
+   "note": "Brisk boarded at Greyhold (3 coins a day)."
+  },
+  "68 keep": {
+   "error": "Brisk is not here (boarded at Greyhold (3 coins a day))"
+  },
+  "69 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [],
+   "ops": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -9,
+     "why": "(housing, code)"
+    }
+   ],
+   "note": ""
+  },
+  "71 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [],
+   "notes": [
+    "Brisk is owed 6 coins: pay within 3 days or the stable sells Brisk off."
+   ],
+   "ops": [],
+   "note": "Brisk is owed 6 coins: pay within 3 days or the stable sells Brisk off."
+  },
+  "72 activate": {
+   "error": "Brisk is not usable: 6 coins owed first"
+  },
+  "73 settle": {
+   "evicted": [],
+   "left": [],
+   "sold": [
+    "animal:brisk"
+   ],
+   "notes": [
+    "Brisk: board unpaid past the warning: the stable sold the animal off."
+   ],
+   "ops": [],
+   "note": "Brisk: board unpaid past the warning: the stable sold the animal off."
+  },
+  "74 remove_animal": {
+   "note": "Soot (animal:soot) is no longer the hero's."
+  },
+  "75 remove_animal": {
+   "error": "no animal animal:nobody"
+  },
+  "76 limit": {
+   "note": "Limit lifted: familiar max 1."
+  },
+  "77 facts": "Holding Hearth Cottage (home:hearth-cottage): owned house at Fenwick; stash 1/60; staff none; upgrades Feather Beds (rest +1), Cellar (storage +20); per day rent 0, wages 0, income 0 coins\nHolding Gull Loft (home:gull-loft): rented room at Greyhold EVICTED (debt paid: collect the stash + animals, then release it); stash 1/10; staff none; upgrades none; per day rent 0, wages 0, income 0 coins\nAnimals (code; the mount + pet travel outside the party cap): Clover (animal:clover, mount, pony): kept at Hearth Cottage; Rex (animal:rex, pet, dog): active pet: +1 to perception, intimidation, keeps watch at rest\nAnimal limits (AI-declared, code-enforced): mount horse max 0 in Greyhold (horses are banned inside the walls)",
+  "78 home": [
+   "",
+   0,
+   0
+  ],
+  "79 release": {
+   "error": "Hearth Cottage still holds a stash or animals: take them out first"
+  },
+  "81 keep": {
+   "note": "Rex kept at Hearth Cottage."
+  },
+  "82 quote": {
+   "rent": 4,
+   "upfront": 28,
+   "yield": 0,
+   "coin": "coins"
+  }
+ }
+}

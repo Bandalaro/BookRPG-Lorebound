@@ -1,0 +1,784 @@
+{
+ "_doc": "Parity vectors for merchant.py / merchant.rs. personality: [mid, name, card, rank]; situation: the numbers; pick: [seed key, pool size, last index]; steps: [minutes after trade's scenario now, merchant, event, resources row or null] on trade_vectors.json's world. Regenerate: python -m rpgtui.merchant --regen.",
+ "npcs": "# NPCs\n\n## npc:hilda\n| name | Hilda Marr |\n| manner | cheerful, talks too much |\n",
+ "personality": [
+  [
+   [
+    "npc:bram",
+    "Bram the Cheerful",
+    "",
+    2
+   ],
+   "jovial"
+  ],
+  [
+   [
+    "npc:vessa",
+    "Vessa of the Veil",
+    "",
+    1
+   ],
+   "sly"
+  ],
+  [
+   [
+    "npc:hold",
+    "Old Hold",
+    "| manner | merry |",
+    0
+   ],
+   "gruff"
+  ],
+  [
+   [
+    "npc:pip",
+    "Pip",
+    "a jumpy, twitchy clerk",
+    0
+   ],
+   "nervous"
+  ],
+  [
+   [
+    "npc:aur",
+    "Aurelio",
+    "| look | haughty, gold rings |",
+    5
+   ],
+   "pompous"
+  ],
+  [
+   [
+    "npc:x",
+    "X",
+    "",
+    4
+   ],
+   "sly"
+  ],
+  [
+   [
+    "npc:a",
+    "A",
+    "",
+    0
+   ],
+   "jovial"
+  ],
+  [
+   [
+    "npc:b",
+    "B",
+    "",
+    0
+   ],
+   "nervous"
+  ],
+  [
+   [
+    "npc:c",
+    "C",
+    "gold-trimmed coat",
+    0
+   ],
+   "gruff"
+  ]
+ ],
+ "situation": [
+  [
+   {
+    "kind": "greet",
+    "coins": 500,
+    "unit": 2,
+    "remembered": false
+   },
+   "greet_rich"
+  ],
+  [
+   {
+    "kind": "greet",
+    "coins": 399,
+    "unit": 2,
+    "remembered": false
+   },
+   "greet"
+  ],
+  [
+   {
+    "kind": "greet",
+    "coins": 19,
+    "unit": 2,
+    "remembered": false
+   },
+   "greet_poor"
+  ],
+  [
+   {
+    "kind": "greet",
+    "coins": 20,
+    "unit": 2,
+    "remembered": false
+   },
+   "greet"
+  ],
+  [
+   {
+    "kind": "greet",
+    "coins": null,
+    "unit": 2,
+    "remembered": false
+   },
+   "greet"
+  ],
+  [
+   {
+    "kind": "greet",
+    "coins": 500,
+    "unit": 2,
+    "remembered": true
+   },
+   "return_visit"
+  ],
+  [
+   {
+    "kind": "browse",
+    "pricey": true
+   },
+   "browse_expensive"
+  ],
+  [
+   {
+    "kind": "browse",
+    "pricey": false
+   },
+   null
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 5,
+    "total": 5,
+    "grade": "common",
+    "purse": 100,
+    "hope_price": null
+   },
+   "bulk"
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 1,
+    "total": 50,
+    "grade": "common",
+    "purse": 100,
+    "hope_price": null
+   },
+   "big_buy"
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 1,
+    "total": 49,
+    "grade": "common",
+    "purse": 100,
+    "hope_price": null
+   },
+   "buy"
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 1,
+    "total": 1,
+    "grade": "masterwork",
+    "purse": null,
+    "hope_price": null
+   },
+   "big_buy"
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 1,
+    "total": 25,
+    "grade": "common",
+    "purse": 1000,
+    "hope_price": 100
+   },
+   "cheap_after_hope"
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 1,
+    "total": 26,
+    "grade": "common",
+    "purse": 1000,
+    "hope_price": 100
+   },
+   "buy"
+  ],
+  [
+   {
+    "kind": "buy",
+    "qty": 1,
+    "total": 3,
+    "grade": "common",
+    "purse": 0,
+    "hope_price": 0
+   },
+   "buy"
+  ],
+  [
+   {
+    "kind": "haggle",
+    "asking": 100,
+    "old": 100,
+    "new": 88,
+    "soured": false
+   },
+   "haggle_big_win"
+  ],
+  [
+   {
+    "kind": "haggle",
+    "asking": 100,
+    "old": 95,
+    "new": 89,
+    "soured": false
+   },
+   "haggle_win"
+  ],
+  [
+   {
+    "kind": "haggle",
+    "asking": 100,
+    "old": 90,
+    "new": 90,
+    "soured": false
+   },
+   "haggle_hold"
+  ],
+  [
+   {
+    "kind": "haggle",
+    "asking": 100,
+    "old": 90,
+    "new": 90,
+    "soured": true
+   },
+   "haggle_soured"
+  ],
+  [
+   {
+    "kind": "cant_afford"
+   },
+   "cant_afford"
+  ],
+  [
+   {
+    "kind": "nothing"
+   },
+   null
+  ]
+ ],
+ "pick": [
+  [
+   [
+    "npc:hilda|0|buy|0",
+    31,
+    -1
+   ],
+   16
+  ],
+  [
+   [
+    "npc:hilda|0|buy|0",
+    31,
+    16
+   ],
+   17
+  ],
+  [
+   [
+    "npc:hilda|0|buy|0",
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   [
+    "npc:grub|2|greet|3",
+    32,
+    22
+   ],
+   23
+  ]
+ ],
+ "steps": [
+  [
+   0,
+   "npc:hilda",
+   {
+    "kind": "greet"
+   },
+   null
+  ],
+  [
+   1,
+   "npc:hilda",
+   {
+    "kind": "browse",
+    "ware": "Longsword"
+   },
+   null
+  ],
+  [
+   2,
+   "npc:hilda",
+   {
+    "kind": "browse",
+    "ware": "Lantern"
+   },
+   null
+  ],
+  [
+   3,
+   "npc:hilda",
+   {
+    "kind": "buy",
+    "ware": "Bread",
+    "qty": 1,
+    "total": 1
+   },
+   null
+  ],
+  [
+   4,
+   "npc:hilda",
+   {
+    "kind": "buy",
+    "ware": "Bread",
+    "qty": 5,
+    "total": 5
+   },
+   null
+  ],
+  [
+   5,
+   "npc:hilda",
+   {
+    "kind": "buy",
+    "ware": "Silk Scarf",
+    "qty": 1,
+    "total": 480
+   },
+   null
+  ],
+  [
+   6,
+   "npc:hilda",
+   {
+    "kind": "haggle",
+    "ware": "Lantern",
+    "old": 6,
+    "new": 5,
+    "soured": false
+   },
+   null
+  ],
+  [
+   7,
+   "npc:hilda",
+   {
+    "kind": "haggle",
+    "ware": "Longsword",
+    "old": 60,
+    "new": 54,
+    "soured": false
+   },
+   null
+  ],
+  [
+   8,
+   "npc:hilda",
+   {
+    "kind": "haggle",
+    "ware": "Longsword",
+    "old": 54,
+    "new": 54,
+    "soured": false
+   },
+   null
+  ],
+  [
+   9,
+   "npc:hilda",
+   {
+    "kind": "haggle",
+    "ware": "Longsword",
+    "old": 54,
+    "new": 54,
+    "soured": true
+   },
+   null
+  ],
+  [
+   10,
+   "npc:hilda",
+   {
+    "kind": "cant_afford",
+    "ware": "Longsword",
+    "qty": 1,
+    "total": 60
+   },
+   null
+  ],
+  [
+   1440,
+   "npc:hilda",
+   {
+    "kind": "greet"
+   },
+   null
+  ],
+  [
+   1441,
+   "npc:hilda",
+   {
+    "kind": "greet"
+   },
+   "coins=500, arrows=6"
+  ],
+  [
+   1442,
+   "npc:hilda",
+   {
+    "kind": "greet"
+   },
+   "coins=3, arrows=6"
+  ],
+  [
+   1443,
+   "",
+   {
+    "kind": "shift",
+    "faction": "Fenwick Traders",
+    "reaction": "honored"
+   },
+   "coins=40, arrows=6"
+  ],
+  [
+   1444,
+   "npc:hilda",
+   {
+    "kind": "greet"
+   },
+   null
+  ],
+  [
+   1445,
+   "npc:hilda",
+   {
+    "kind": "buy",
+    "ware": "Bread",
+    "qty": 1,
+    "total": 1
+   },
+   null
+  ],
+  [
+   1446,
+   "npc:hilda",
+   {
+    "kind": "buy",
+    "ware": "Bread",
+    "qty": 1,
+    "total": 1
+   },
+   null
+  ],
+  [
+   1447,
+   "npc:grub",
+   {
+    "kind": "greet"
+   },
+   null
+  ],
+  [
+   1448,
+   "npc:nobody",
+   {
+    "kind": "greet"
+   },
+   null
+  ],
+  [
+   2880,
+   "npc:grub",
+   {
+    "kind": "greet"
+   },
+   null
+  ]
+ ],
+ "want": [
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 7,
+   "situation": "greet",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Greetings, greetings! If you don't see it, ask. If I don't have it, I'll pretend I do. Kidding! Mostly!",
+   "speech": "\"Greetings, greetings! If you don't see it, ask. If I don't have it, I'll pretend I do. Kidding! Mostly!\"",
+   "text": "Hilda Marr: \"Greetings, greetings! If you don't see it, ask. If I don't have it, I'll pretend I do. Kidding! Mostly!\"",
+   "note": "[merchant] Hilda Marr: \"Greetings, greetings! If you don't see it, ask. If I don't have it, I'll pretend I do. Kidding! Mostly!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to greet: \"Greetings, greetings! If you don't see it, ask. If I don't have it, I'll pretend I do. Kidding! Mostly!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 3,
+   "situation": "browse_expensive",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Oh, you found my pride and joy! The Longsword has been waiting for someone who truly appreciates it!",
+   "speech": "\"Oh, you found my pride and joy! The Longsword has been waiting for someone who truly appreciates it!\"",
+   "text": "Hilda Marr: \"Oh, you found my pride and joy! The Longsword has been waiting for someone who truly appreciates it!\"",
+   "note": "[merchant] Hilda Marr: \"Oh, you found my pride and joy! The Longsword has been waiting for someone who truly appreciates it!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to browse expensive: \"Oh, you found my pride and joy! The Longsword has been waiting for someone who truly appreciates it!\" Voice the merchant this way; don't contradict it."
+  },
+  null,
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 0,
+   "situation": "cheap_after_hope",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Ha! You were eyeing the Longsword like it owed you a favour, and now it's only the Bread! Fine, fine, I love you anyway!",
+   "speech": "\"Ha! You were eyeing the Longsword like it owed you a favour, and now it's only the Bread! Fine, fine, I love you anyway!\"",
+   "text": "Hilda Marr: \"Ha! You were eyeing the Longsword like it owed you a favour, and now it's only the Bread! Fine, fine, I love you anyway!\"",
+   "note": "[merchant] Hilda Marr: \"Ha! You were eyeing the Longsword like it owed you a favour, and now it's only the Bread! Fine, fine, I love you anyway!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to cheap after hope: \"Ha! You were eyeing the Longsword like it owed you a favour, and now it's only the Bread! Fine, fine, I love you anyway!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 1,
+   "situation": "bulk",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Ha ha! 5 at once! You're either planning a feast, a war, or a very large party. 5 coins, no questions!",
+   "speech": "\"Ha ha! 5 at once! You're either planning a feast, a war, or a very large party. 5 coins, no questions!\"",
+   "text": "Hilda Marr: \"Ha ha! 5 at once! You're either planning a feast, a war, or a very large party. 5 coins, no questions!\"",
+   "note": "[merchant] Hilda Marr: \"Ha ha! 5 at once! You're either planning a feast, a war, or a very large party. 5 coins, no questions!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to bulk: \"Ha ha! 5 at once! You're either planning a feast, a war, or a very large party. 5 coins, no questions!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 17,
+   "situation": "big_buy",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Oh, the Silk Scarf! It shall shine in your hands! 480 coins, and a hundred blessings, dear friend!",
+   "speech": "\"Oh, the Silk Scarf! It shall shine in your hands! 480 coins, and a hundred blessings, dear friend!\"",
+   "text": "Hilda Marr: \"Oh, the Silk Scarf! It shall shine in your hands! 480 coins, and a hundred blessings, dear friend!\"",
+   "note": "[merchant] Hilda Marr: \"Oh, the Silk Scarf! It shall shine in your hands! 480 coins, and a hundred blessings, dear friend!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to big buy: \"Oh, the Silk Scarf! It shall shine in your hands! 480 coins, and a hundred blessings, dear friend!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 20,
+   "situation": "haggle_big_win",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "You know what? I respect it. A haggle like that deserves a reward. The Lantern, your price, and my compliments!",
+   "speech": "\"You know what? I respect it. A haggle like that deserves a reward. The Lantern, your price, and my compliments!\"",
+   "text": "Hilda Marr: \"You know what? I respect it. A haggle like that deserves a reward. The Lantern, your price, and my compliments!\"",
+   "note": "[merchant] Hilda Marr: \"You know what? I respect it. A haggle like that deserves a reward. The Lantern, your price, and my compliments!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to haggle big win: \"You know what? I respect it. A haggle like that deserves a reward. The Lantern, your price, and my compliments!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 16,
+   "situation": "haggle_win",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Ho! You've found my soft spot! A little discount, traveller, and may it bring you luck!",
+   "speech": "\"Ho! You've found my soft spot! A little discount, traveller, and may it bring you luck!\"",
+   "text": "Hilda Marr: \"Ho! You've found my soft spot! A little discount, traveller, and may it bring you luck!\"",
+   "note": "[merchant] Hilda Marr: \"Ho! You've found my soft spot! A little discount, traveller, and may it bring you luck!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to haggle win: \"Ho! You've found my soft spot! A little discount, traveller, and may it bring you luck!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 19,
+   "situation": "haggle_hold",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Oh, how I wish my heart were bigger and my rent were smaller! The price holds, customer!",
+   "speech": "\"Oh, how I wish my heart were bigger and my rent were smaller! The price holds, customer!\"",
+   "text": "Hilda Marr: \"Oh, how I wish my heart were bigger and my rent were smaller! The price holds, customer!\"",
+   "note": "[merchant] Hilda Marr: \"Oh, how I wish my heart were bigger and my rent were smaller! The price holds, customer!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to haggle hold: \"Oh, how I wish my heart were bigger and my rent were smaller! The price holds, customer!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 27,
+   "situation": "haggle_soured",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Whoa-ho, easy there! You've squeezed the juice out of my goodwill. Price as marked, and that's the end!",
+   "speech": "\"Whoa-ho, easy there! You've squeezed the juice out of my goodwill. Price as marked, and that's the end!\"",
+   "text": "Hilda Marr: \"Whoa-ho, easy there! You've squeezed the juice out of my goodwill. Price as marked, and that's the end!\"",
+   "note": "[merchant] Hilda Marr: \"Whoa-ho, easy there! You've squeezed the juice out of my goodwill. Price as marked, and that's the end!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to haggle soured: \"Whoa-ho, easy there! You've squeezed the juice out of my goodwill. Price as marked, and that's the end!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 14,
+   "situation": "cant_afford",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Ah, a near miss! The Longsword needs 60 coins, and you're just under. I'll set it aside while you think!",
+   "speech": "\"Ah, a near miss! The Longsword needs 60 coins, and you're just under. I'll set it aside while you think!\"",
+   "text": "Hilda Marr: \"Ah, a near miss! The Longsword needs 60 coins, and you're just under. I'll set it aside while you think!\"",
+   "note": "[merchant] Hilda Marr: \"Ah, a near miss! The Longsword needs 60 coins, and you're just under. I'll set it aside while you think!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to cant afford: \"Ah, a near miss! The Longsword needs 60 coins, and you're just under. I'll set it aside while you think!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "cant_afford",
+   "index": 1,
+   "situation": "return_visit",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Back with a heavier purse, I hope.",
+   "speech": "\"Back with a heavier purse, I hope.\"",
+   "text": "Hilda Marr: \"Back with a heavier purse, I hope.\"",
+   "note": "[merchant] Hilda Marr: \"Back with a heavier purse, I hope.\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to return visit: \"Back with a heavier purse, I hope.\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 5,
+   "situation": "greet_rich",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Heavy pockets and a bright smile, my favourite combination! Step right up, friend, and tell Hilda Marr what you need!",
+   "speech": "\"Heavy pockets and a bright smile, my favourite combination! Step right up, friend, and tell Hilda Marr what you need!\"",
+   "text": "Hilda Marr: \"Heavy pockets and a bright smile, my favourite combination! Step right up, friend, and tell Hilda Marr what you need!\"",
+   "note": "[merchant] Hilda Marr: \"Heavy pockets and a bright smile, my favourite combination! Step right up, friend, and tell Hilda Marr what you need!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to greet rich: \"Heavy pockets and a bright smile, my favourite combination! Step right up, friend, and tell Hilda Marr what you need!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 30,
+   "situation": "greet_poor",
+   "personality": "jovial",
+   "band": "plain",
+   "line": "Hello, my friend! Things will turn around, they always do, and in the meantime, let me cheer you up!",
+   "speech": "\"Hello, my friend! Things will turn around, they always do, and in the meantime, let me cheer you up!\"",
+   "text": "Hilda Marr: \"Hello, my friend! Things will turn around, they always do, and in the meantime, let me cheer you up!\"",
+   "note": "[merchant] Hilda Marr: \"Hello, my friend! Things will turn around, they always do, and in the meantime, let me cheer you up!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, plain to the hero) just reacted to greet poor: \"Hello, my friend! Things will turn around, they always do, and in the meantime, let me cheer you up!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 5,
+   "situation": "greet",
+   "personality": "jovial",
+   "band": "warm",
+   "line": "In you come! Don't be shy, the wares are friendly and so am I!",
+   "speech": "*smiles* \"In you come! Don't be shy, the wares are friendly and so am I!\"",
+   "text": "Hilda Marr: *smiles* \"In you come! Don't be shy, the wares are friendly and so am I!\"",
+   "note": "[merchant] Hilda Marr: *smiles* \"In you come! Don't be shy, the wares are friendly and so am I!\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, warm to the hero) just reacted to greet: *smiles* \"In you come! Don't be shy, the wares are friendly and so am I!\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 17,
+   "situation": "buy",
+   "personality": "jovial",
+   "band": "warm",
+   "line": "You, friend, are a person of excellent decisions. 1 coins, and the Bread is all yours!",
+   "speech": "\"You, friend, are a person of excellent decisions. 1 coins, and the Bread is all yours! A pleasure, as always.\"",
+   "text": "Hilda Marr: \"You, friend, are a person of excellent decisions. 1 coins, and the Bread is all yours! A pleasure, as always.\"",
+   "note": "[merchant] Hilda Marr: \"You, friend, are a person of excellent decisions. 1 coins, and the Bread is all yours! A pleasure, as always.\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, warm to the hero) just reacted to buy: \"You, friend, are a person of excellent decisions. 1 coins, and the Bread is all yours! A pleasure, as always.\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:hilda",
+   "name": "Hilda Marr",
+   "recall": "",
+   "index": 2,
+   "situation": "buy",
+   "personality": "jovial",
+   "band": "warm",
+   "line": "Sold! The Bread will love its new home, my friend. That's 1 coins, if you please!",
+   "speech": "\"Sold! The Bread will love its new home, my friend. That's 1 coins, if you please! A pleasure, as always.\"",
+   "text": "Hilda Marr: \"Sold! The Bread will love its new home, my friend. That's 1 coins, if you please! A pleasure, as always.\"",
+   "note": "[merchant] Hilda Marr: \"Sold! The Bread will love its new home, my friend. That's 1 coins, if you please! A pleasure, as always.\"",
+   "fact": "MERCHANT REACTION (code): Hilda Marr (jovial, warm to the hero) just reacted to buy: \"Sold! The Bread will love its new home, my friend. That's 1 coins, if you please! A pleasure, as always.\" Voice the merchant this way; don't contradict it."
+  },
+  {
+   "merchant": "npc:grub",
+   "name": "Grub",
+   "recall": "",
+   "index": 2,
+   "situation": "greet",
+   "personality": "sly",
+   "band": "plain",
+   "line": "Ah, a visitor. Take your time, friend. I always do, especially when counting.",
+   "speech": "\"Ah, a visitor. Take your time, friend. I always do, especially when counting.\"",
+   "text": "Grub: \"Ah, a visitor. Take your time, friend. I always do, especially when counting.\"",
+   "note": "[merchant] Grub: \"Ah, a visitor. Take your time, friend. I always do, especially when counting.\"",
+   "fact": "MERCHANT REACTION (code): Grub (sly, plain to the hero) just reacted to greet: \"Ah, a visitor. Take your time, friend. I always do, especially when counting.\" Voice the merchant this way; don't contradict it."
+  },
+  null,
+  {
+   "merchant": "npc:grub",
+   "name": "Grub",
+   "recall": "",
+   "index": 19,
+   "situation": "return_visit",
+   "personality": "sly",
+   "band": "plain",
+   "line": "Another visit! The shop grows fonder with every step you take through that door.",
+   "speech": "\"Another visit! The shop grows fonder with every step you take through that door.\"",
+   "text": "Grub: \"Another visit! The shop grows fonder with every step you take through that door.\"",
+   "note": "[merchant] Grub: \"Another visit! The shop grows fonder with every step you take through that door.\"",
+   "fact": "MERCHANT REACTION (code): Grub (sly, plain to the hero) just reacted to return visit: \"Another visit! The shop grows fonder with every step you take through that door.\" Voice the merchant this way; don't contradict it."
+  }
+ ]
+}

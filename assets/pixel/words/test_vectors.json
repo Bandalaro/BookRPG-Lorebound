@@ -1,0 +1,499 @@
+{
+ "format": "lorebound-words-vectors/1",
+ "cases": [
+  {
+   "text": "Café-fog, the ELECTRIC trams; of ab",
+   "toks": [
+    "cafe",
+    "fog",
+    "the",
+    "electric",
+    "trams",
+    "of",
+    "ab"
+   ],
+   "tokenize": [
+    "cafe",
+    "fog",
+    "electric",
+    "trams"
+   ],
+   "base": [
+    "cafe",
+    "fog",
+    "electric",
+    "trams"
+   ],
+   "terms": [
+    [
+     "cafe"
+    ],
+    [
+     "fog"
+    ],
+    [
+     "electric"
+    ],
+    [
+     "trams"
+    ]
+   ],
+   "plain": [
+    "cafe",
+    "fog",
+    "electric",
+    "trams"
+   ]
+  },
+  {
+   "text": "Straße déjà éa",
+   "toks": [
+    "strasse",
+    "deja",
+    "ea"
+   ],
+   "tokenize": [
+    "strasse",
+    "deja"
+   ],
+   "base": [
+    "strasse",
+    "deja"
+   ],
+   "terms": [
+    [
+     "strasse"
+    ],
+    [
+     "deja"
+    ]
+   ],
+   "plain": [
+    "strasse",
+    "deja"
+   ]
+  },
+  {
+   "text": "a long coat and no hat",
+   "toks": [
+    "a",
+    "long",
+    "coat",
+    "and",
+    "no",
+    "hat"
+   ],
+   "tokenize": [
+    "long",
+    "coat",
+    "hat"
+   ],
+   "base": [
+    "long",
+    "coat",
+    "no",
+    "hat"
+   ],
+   "terms": [
+    [
+     "trenchcoat",
+     "coat"
+    ],
+    null,
+    [
+     "hat"
+    ]
+   ],
+   "plain": [
+    "trenchcoat",
+    "coat",
+    "hat"
+   ]
+  },
+  {
+   "text": "Straw hats, hard-hats; lab coats",
+   "toks": [
+    "straw",
+    "hats",
+    "hard",
+    "hats",
+    "lab",
+    "coats"
+   ],
+   "tokenize": [
+    "straw",
+    "hats",
+    "hard",
+    "hats",
+    "lab",
+    "coats"
+   ],
+   "base": [
+    "straw",
+    "hats",
+    "hard",
+    "hats",
+    "lab",
+    "coats"
+   ],
+   "terms": [
+    [
+     "straw",
+     "hat"
+    ],
+    [
+     "hardhat"
+    ],
+    [
+     "labcoat"
+    ]
+   ],
+   "plain": [
+    "straw",
+    "hat",
+    "hardhat",
+    "labcoat"
+   ]
+  },
+  {
+   "text": "bare-headed, without a red scarf",
+   "toks": [
+    "bare",
+    "headed",
+    "without",
+    "a",
+    "red",
+    "scarf"
+   ],
+   "tokenize": [
+    "bare",
+    "headed",
+    "red",
+    "scarf"
+   ],
+   "base": [
+    "bare",
+    "headed",
+    "without",
+    "red",
+    "scarf"
+   ],
+   "terms": [
+    [
+     "-hat"
+    ],
+    null,
+    [
+     "red"
+    ],
+    [
+     "scarf"
+    ]
+   ],
+   "plain": [
+    "red",
+    "scarf"
+   ]
+  },
+  {
+   "text": "ice canals and a coffin flat near the train station",
+   "toks": [
+    "ice",
+    "canals",
+    "and",
+    "a",
+    "coffin",
+    "flat",
+    "near",
+    "the",
+    "train",
+    "station"
+   ],
+   "tokenize": [
+    "ice",
+    "canals",
+    "coffin",
+    "flat",
+    "train",
+    "station"
+   ],
+   "base": [
+    "ice",
+    "canals",
+    "coffin",
+    "flat",
+    "train",
+    "station"
+   ],
+   "terms": [
+    [
+     "canal",
+     "ice"
+    ],
+    [
+     "apartment",
+     "cheap"
+    ],
+    [
+     "station",
+     "train"
+    ]
+   ],
+   "plain": [
+    "canal",
+    "ice",
+    "apartment",
+    "cheap",
+    "station",
+    "train"
+   ]
+  },
+  {
+   "text": "no fixed abode, hat",
+   "toks": [
+    "no",
+    "fixed",
+    "abode",
+    "hat"
+   ],
+   "tokenize": [
+    "fixed",
+    "abode",
+    "hat"
+   ],
+   "base": [
+    "no",
+    "fixed",
+    "abode",
+    "hat"
+   ],
+   "terms": [
+    null,
+    [
+     "fixed"
+    ],
+    [
+     "abode"
+    ],
+    [
+     "hat"
+    ]
+   ],
+   "plain": [
+    "fixed",
+    "abode",
+    "hat"
+   ]
+  },
+  {
+   "text": "City Council tea house; music room",
+   "toks": [
+    "city",
+    "council",
+    "tea",
+    "house",
+    "music",
+    "room"
+   ],
+   "tokenize": [
+    "city",
+    "council",
+    "tea",
+    "house",
+    "music",
+    "room"
+   ],
+   "base": [
+    "city",
+    "council",
+    "tea",
+    "house",
+    "music",
+    "room"
+   ],
+   "terms": [
+    [
+     "council"
+    ],
+    [
+     "teahouse"
+    ],
+    [
+     "music",
+     "stage"
+    ]
+   ],
+   "plain": [
+    "council",
+    "teahouse",
+    "music",
+    "stage"
+   ]
+  },
+  {
+   "text": "not a guard: clean-shaven",
+   "toks": [
+    "not",
+    "a",
+    "guard",
+    "clean",
+    "shaven"
+   ],
+   "tokenize": [
+    "guard",
+    "clean",
+    "shaven"
+   ],
+   "base": [
+    "not",
+    "guard",
+    "clean",
+    "shaven"
+   ],
+   "terms": [
+    null,
+    [
+     "guard"
+    ],
+    [
+     "-beard",
+     "-moustache"
+    ]
+   ],
+   "plain": [
+    "guard"
+   ]
+  },
+  {
+   "text": "no hat or cloak; without hat and scarf, and a cane",
+   "toks": [
+    "no",
+    "hat",
+    "or",
+    "cloak",
+    "without",
+    "hat",
+    "and",
+    "scarf",
+    "and",
+    "a",
+    "cane"
+   ],
+   "tokenize": [
+    "hat",
+    "cloak",
+    "hat",
+    "scarf",
+    "cane"
+   ],
+   "base": [
+    "no",
+    "hat",
+    "or",
+    "cloak",
+    "without",
+    "hat",
+    "and",
+    "scarf",
+    "cane"
+   ],
+   "terms": [
+    null,
+    [
+     "hat"
+    ],
+    "|",
+    [
+     "cloak"
+    ],
+    null,
+    [
+     "hat"
+    ],
+    "&",
+    [
+     "scarf"
+    ],
+    [
+     "cane"
+    ]
+   ],
+   "plain": [
+    "hat",
+    "cloak",
+    "hat",
+    "scarf",
+    "cane"
+   ]
+  },
+  {
+   "text": "a fighter’s build, the hat's brim; salt and pepper hair",
+   "toks": [
+    "a",
+    "fighter",
+    "s",
+    "build",
+    "the",
+    "hat",
+    "s",
+    "brim",
+    "salt",
+    "and",
+    "pepper",
+    "hair"
+   ],
+   "tokenize": [
+    "fighter",
+    "build",
+    "hat",
+    "brim",
+    "salt",
+    "pepper",
+    "hair"
+   ],
+   "base": [
+    "fighter",
+    "build",
+    "hat",
+    "brim",
+    "salt",
+    "and",
+    "pepper",
+    "hair"
+   ],
+   "terms": [
+    [
+     "fighter"
+    ],
+    [
+     "build"
+    ],
+    [
+     "hat"
+    ],
+    [
+     "brim"
+    ],
+    [
+     "salt"
+    ],
+    "&",
+    [
+     "pepper"
+    ],
+    [
+     "hair"
+    ]
+   ],
+   "plain": [
+    "fighter",
+    "build",
+    "hat",
+    "brim",
+    "salt",
+    "pepper",
+    "hair"
+   ]
+  }
+ ]
+}

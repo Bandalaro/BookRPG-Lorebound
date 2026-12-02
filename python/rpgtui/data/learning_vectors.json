@@ -1,0 +1,2214 @@
+{
+ "_doc": "learning.py <-> learning.rs parity (learning-items.md). python -m rpgtui.learning --regen rewrites want.",
+ "fixtures": {
+  "wuxia": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | wuxia |\n| genre_lens | wuxia |\n| rng_seed | learn-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| lin | jade-sword | delivery:weapon+element:wind+verb:harm | x | x |  | T0002 |\n",
+   "LOOT.md": "# LOOT\n\n| durability | identified | item | lore | rarity | set | stats | upgrade | turn |\n|---|---|---|---|---|---|---|---|---|\n| 40/40 | yes | Wind Saber | | rare | | attack+1 | 0 | T0001 |\n",
+   "REWARDS.md": "# REWARDS\n\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| deed:the-old-master | the old master's last trial | epic | owed | 0 | - | - | no | - | T0011 |\n"
+  },
+  "litrpg": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | litrpg |\n| genre_lens | litrpg |\n| rng_seed | learn-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| lin | jade-sword | delivery:weapon+element:wind+verb:harm | x | x |  | T0002 |\n",
+   "LOOT.md": "# LOOT\n\n| durability | identified | item | lore | rarity | set | stats | upgrade | turn |\n|---|---|---|---|---|---|---|---|---|\n| 40/40 | yes | Wind Saber | | rare | | attack+1 | 0 | T0001 |\n"
+  },
+  "cyber": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | cyberpunk |\n| genre_lens | cyberpunk |\n| rng_seed | learn-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| lin | jade-sword | delivery:weapon+element:wind+verb:harm | x | x |  | T0002 |\n",
+   "LOOT.md": "# LOOT\n\n| durability | identified | item | lore | rarity | set | stats | upgrade | turn |\n|---|---|---|---|---|---|---|---|---|\n| 40/40 | yes | Wind Saber | | rare | | attack+1 | 0 | T0001 |\n"
+  },
+  "noir": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | noir |\n| genre_lens | noir |\n| rng_seed | learn-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n",
+   "SKILLFX.md": "# SKILLFX\n\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n| lin | jade-sword | delivery:weapon+element:wind+verb:harm | x | x |  | T0002 |\n",
+   "LOOT.md": "# LOOT\n\n| durability | identified | item | lore | rarity | set | stats | upgrade | turn |\n|---|---|---|---|---|---|---|---|---|\n| 40/40 | yes | Wind Saber | | rare | | attack+1 | 0 | T0001 |\n"
+  },
+  "unknown": {
+   "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre | bureaucratic dreamscape |\n| genre_lens |  |\n| rng_seed | learn-1 |\n",
+   "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | lin |\n| last_turn | T0012 |\n| absolute_day | 10 |\n| world_date | Day 10, 08:00 |\n| rng_cursor | 0 |\n| tracks | health=10/10, qi=8/8, stamina=6/6 |\n| dp | 3 |\n",
+   "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n"
+  }
+ },
+ "cases": [
+  {
+   "name": "era wuxia",
+   "fn": "era",
+   "fixture": "wuxia",
+   "want": "eastern"
+  },
+  {
+   "name": "era litrpg",
+   "fn": "era",
+   "fixture": "litrpg",
+   "want": "system"
+  },
+  {
+   "name": "era cyber",
+   "fn": "era",
+   "fixture": "cyber",
+   "want": "cyber"
+  },
+  {
+   "name": "era noir",
+   "fn": "era",
+   "fixture": "noir",
+   "want": "modern"
+  },
+  {
+   "name": "era derived",
+   "fn": "era",
+   "fixture": "unknown",
+   "want": "mythic"
+  },
+  {
+   "name": "wuxia manual + inheritance + unlock",
+   "fn": "steps",
+   "fixture": "wuxia",
+   "args": {
+    "steps": [
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Rook",
+       "rarity": "rare",
+       "learn": {
+        "kind": "instant",
+        "teaches": {
+         "atoms": [
+          "fire",
+          "bolt"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Cloud Step Slip",
+       "rarity": "uncommon",
+       "lore": "a jade slip",
+       "learn": {
+        "kind": "manual",
+        "teaches": {
+         "name": "Cloud Step",
+         "atoms": [
+          "move",
+          "wind",
+          "self"
+         ],
+         "effect": "three steps on the wind"
+        }
+       }
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Cloud Step Slip"
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Cloud Step Slip",
+       "duration": "1 day",
+       "cursor": 0
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Cloud Step Slip",
+       "duration": "1 day",
+       "cursor": 12
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Ember Sutra",
+       "rarity": "epic",
+       "learn": {
+        "kind": "manual",
+        "teaches": {
+         "atoms": [
+          "fire",
+          "lance"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Ember Sutra",
+       "duration": "a day"
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Gale Manual",
+       "rarity": "rare",
+       "learn": {
+        "kind": "manual",
+        "teaches": {
+         "atoms": [
+          "delivery:weapon",
+          "element:metal",
+          "verb:harm"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Gale Manual",
+       "duration": "1 day",
+       "cursor": 30
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Gale Manual",
+       "duration": "1 day",
+       "cursor": 60
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Legacy of Elder Mo",
+       "learn": {
+        "kind": "inheritance",
+        "teaches": [
+         {
+          "name": "Sinking Palm",
+          "atoms": [
+           "harm",
+           "earth",
+           "touch"
+          ],
+          "effect": "a palm that drives foes down"
+         },
+         {
+          "atoms": [
+           "ward",
+           "earth",
+           "self"
+          ]
+         },
+         {
+          "name": "Third",
+          "atoms": [
+           "heal",
+           "water"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "evomap"
+     }
+    ]
+   },
+   "want": [
+    {
+     "error": "learning: this world has no instant learning (jade slips are studied over time)"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Cloud Step Slip",
+       "qty": 1,
+       "new": true,
+       "kind": "misc"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Cloud Step Slip",
+        "lore": "a jade slip",
+        "rarity": "uncommon",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Cloud Step Slip",
+        "n": "1",
+        "kind": "manual",
+        "form": "study",
+        "grade": "uncommon",
+        "teaches": "Cloud Step",
+        "atoms": "element:wind+target:self+verb:move",
+        "effect": "three steps on the wind",
+        "rank": "1",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "3",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Cloud Step Slip",
+      "rarity": "uncommon",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "a jade slip",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Cloud Step Slip (uncommon) is now in the bag. jade slip (uncommon): Cloud Step (move · wind · self). Price as a curio ware, grade fine."
+    },
+    {
+     "error": "learning: study needs a duration (e.g. \"a day\", \"8 hours\")"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills (0-5)",
+       "values": {
+        "skill": "Cloud Step",
+        "rating": "1",
+        "desc": "learned from Cloud Step Slip"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "actor": "lin",
+        "skill": "cloud-step",
+        "name": "Cloud Step",
+        "effect": "three steps on the wind",
+        "flaws": "",
+        "uses": "3/day",
+        "rank": "1",
+        "used": ""
+       },
+       "why": "skillfx"
+      },
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "actor": "lin",
+        "skill": "cloud-step",
+        "atoms": "element:wind+target:self+verb:move",
+        "kind": "30a33c7456c6df52",
+        "line": "move · wind · self",
+        "floor": "3"
+       },
+       "create": "\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n",
+       "why": "skillfx"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "sessions": "3",
+        "state": "learned",
+        "teaches": "Cloud Step"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Cloud Step Slip",
+        "n": "1"
+       }
+      }
+     ],
+     "note": "Studied Cloud Step Slip for 1 day (6 session(s)): 9 vs 9 full success; 14 vs 9 exceptional success; 12 vs 9 full success; 13 vs 9 full success; 13 vs 9 full success; 10 vs 9 full success. Progress 3/3. LEARNED: Cloud Step at Novice from Cloud Step Slip. [fx: learn]",
+     "rolls": [
+      [
+       0,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         4,
+         1
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 9,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 0,
+        "degree": "full success"
+       },
+       2
+      ],
+      [
+       2,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         4,
+         6
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 14,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 5,
+        "degree": "exceptional success"
+       },
+       4
+      ],
+      [
+       4,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         6,
+         2
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 12,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 3,
+        "degree": "full success"
+       },
+       6
+      ],
+      [
+       6,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         4,
+         5
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 13,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 4,
+        "degree": "full success"
+       },
+       8
+      ],
+      [
+       8,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         3,
+         6
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 13,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 4,
+        "degree": "full success"
+       },
+       10
+      ],
+      [
+       10,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         3,
+         3
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 10,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 1,
+        "degree": "full success"
+       },
+       12
+      ]
+     ],
+     "cursor": 12,
+     "fx": [
+      {
+       "event": "level_up",
+       "archetype": "Learned",
+       "rank": "Cloud Step"
+      }
+     ]
+    },
+    {
+     "error": "learning: Cloud Step Slip holds nothing left to learn"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Ember Sutra",
+       "qty": 1,
+       "new": true,
+       "kind": "misc"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Ember Sutra",
+        "lore": "",
+        "rarity": "epic",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Ember Sutra",
+        "n": "1",
+        "kind": "manual",
+        "form": "study",
+        "grade": "epic",
+        "teaches": "?",
+        "atoms": "element:fire+form:lance",
+        "effect": "-",
+        "rank": "1",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "6",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Ember Sutra",
+      "rarity": "epic",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Ember Sutra (epic) is now in the bag. jade slip (epic): an unread technique (fire · lance). Price as a rare ware, grade fine."
+    },
+    {
+     "error": "learning: Ember Sutra is beyond the hero (epic: needs realm 1, the hero is at 0)"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Gale Manual",
+       "qty": 1,
+       "new": true,
+       "kind": "misc"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Gale Manual",
+        "lore": "",
+        "rarity": "rare",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Gale Manual",
+        "n": "1",
+        "kind": "manual",
+        "form": "study",
+        "grade": "rare",
+        "teaches": "?",
+        "atoms": "delivery:weapon+element:metal+verb:harm",
+        "effect": "-",
+        "rank": "1",
+        "unlocks": "delivery:weapon+element:metal+verb:harm",
+        "sessions": "0",
+        "need": "4",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Gale Manual",
+      "rarity": "rare",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Gale Manual (rare) is now in the bag. jade slip (rare): opens Jade Sword's form harm · metal · weapon when studied."
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "sessions": "4",
+        "state": "learned"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Gale Manual",
+        "n": "1"
+       }
+      }
+     ],
+     "note": "Studied Gale Manual for 1 day (6 session(s)): 11 vs 10 full success; 12 vs 10 full success; 15 vs 10 exceptional success; 11 vs 10 full success; 7 vs 10 partial success; 9 vs 10 partial success. Progress 4/4. STUDIED: Gale Manual opens Jade Sword's form harm · metal · weapon: at its next rank-up a skill_upgrade with atoms [delivery:weapon, element:metal, verb:harm] takes it. [fx: learn]",
+     "rolls": [
+      [
+       30,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         5,
+         2
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 10,
+        "total": 11,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 1,
+        "degree": "full success"
+       },
+       32
+      ],
+      [
+       32,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         5,
+         3
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 10,
+        "total": 12,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 2,
+        "degree": "full success"
+       },
+       34
+      ],
+      [
+       34,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         5,
+         6
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 10,
+        "total": 15,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 5,
+        "degree": "exceptional success"
+       },
+       36
+      ],
+      [
+       36,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         2,
+         5
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 10,
+        "total": 11,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 1,
+        "degree": "full success"
+       },
+       38
+      ],
+      [
+       38,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         1,
+         2
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 10,
+        "total": 7,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": -3,
+        "degree": "partial success"
+       },
+       40
+      ],
+      [
+       40,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         3,
+         2
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 10,
+        "total": 9,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": -1,
+        "degree": "partial success"
+       },
+       42
+      ]
+     ],
+     "cursor": 42,
+     "fx": [
+      {
+       "event": "level_up",
+       "archetype": "Studied",
+       "rank": "Gale Manual"
+      }
+     ]
+    },
+    {
+     "error": "learning: Gale Manual holds nothing left to learn"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Legacy of Elder Mo",
+       "qty": 1,
+       "new": true,
+       "kind": "misc"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Legacy of Elder Mo",
+        "lore": "",
+        "rarity": "epic",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Legacy of Elder Mo",
+        "n": "1",
+        "kind": "inheritance",
+        "form": "study",
+        "grade": "epic",
+        "teaches": "Sinking Palm",
+        "atoms": "delivery:touch+element:earth+verb:harm",
+        "effect": "a palm that drives foes down",
+        "rank": "4",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "6",
+        "state": "learned"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Legacy of Elder Mo",
+        "n": "2",
+        "kind": "inheritance",
+        "form": "study",
+        "grade": "epic",
+        "teaches": "?",
+        "atoms": "element:earth+target:self+verb:ward",
+        "effect": "-",
+        "rank": "4",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "6",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills (0-5)",
+       "values": {
+        "skill": "Sinking Palm",
+        "rating": "1",
+        "desc": "learned from Legacy of Elder Mo"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "actor": "lin",
+        "skill": "sinking-palm",
+        "name": "Sinking Palm",
+        "effect": "a palm that drives foes down",
+        "flaws": "",
+        "uses": "3/day",
+        "rank": "1",
+        "used": ""
+       },
+       "why": "skillfx"
+      },
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "actor": "lin",
+        "skill": "sinking-palm",
+        "atoms": "delivery:touch+element:earth+verb:harm",
+        "kind": "ea8e2437ec5d355f",
+        "line": "harm · earth · touch",
+        "floor": "3"
+       },
+       "create": "\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n",
+       "why": "skillfx"
+      }
+     ],
+     "item": {
+      "item": "Legacy of Elder Mo",
+      "rarity": "epic",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Legacy of Elder Mo (epic) is now in the bag. inheritance (epic): Sinking Palm (harm · earth · touch), an unread technique (ward · earth · self). Price as a rare ware, grade fine. inheritance sized by the epic deed: 2 technique(s) at epic; the first passes to the hero now. LEARNED: Sinking Palm at Novice from Legacy of Elder Mo. [fx: learn]"
+    },
+    "- LEARNING words here: manual = jade slip; grimoire = sutra collection; inheritance = inheritance; mark = sect mark (also: manuals, pills, inheritances). Propose a learning item as {\"op\":\"loot\",...,\"learn\":{...}}; code sizes it by rarity.\n- Learning Ember Sutra (epic jade slip): an unread technique: 0/6 sessions, comprehension 11 vs mind +4 (op study, 240 min a session); sealed until realm 1.\n- Studied Gale Manual: the form harm · metal · weapon is open (skill_upgrade with atoms [delivery:weapon, element:metal, verb:harm] at its next rank-up).\n- In Legacy of Elder Mo (carried epic inheritance): an unread technique usable at Adept while carried; study to learn it at Novice: 0/6 sessions, comprehension 11 vs mind +4; sealed until realm 1.",
+    {
+     "grimoire": [
+      {
+       "item": "Legacy of Elder Mo",
+       "skill": "an unread technique",
+       "line": "ward · earth · self",
+       "rank": "Adept"
+      }
+     ],
+     "rows": [
+      "",
+      "IN YOUR GRIMOIRE",
+      "◆ an unread technique · ward · earth · self",
+      "    Legacy of Elder Mo · usable at Adept while carried · study to learn"
+     ]
+    },
+    {
+     "LEARNING.md": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Cloud Step Slip | 1 | manual | study | uncommon | Cloud Step | element:wind+target:self+verb:move | three steps on the wind | 1 | - | 3 | 3 | learned |\n| Ember Sutra | 1 | manual | study | epic | ? | element:fire+form:lance | - | 1 | - | 0 | 6 | sealed |\n| Gale Manual | 1 | manual | study | rare | ? | delivery:weapon+element:metal+verb:harm | - | 1 | delivery:weapon+element:metal+verb:harm | 4 | 4 | learned |\n| Legacy of Elder Mo | 1 | inheritance | study | epic | Sinking Palm | delivery:touch+element:earth+verb:harm | a palm that drives foes down | 4 | - | 0 | 6 | learned |\n| Legacy of Elder Mo | 2 | inheritance | study | epic | ? | element:earth+target:self+verb:ward | - | 4 | - | 0 | 6 | sealed |\n",
+     "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n| Cloud Step | 1 | learned from Cloud Step Slip |\n| Sinking Palm | 1 | learned from Legacy of Elder Mo |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n| Cloud Step Slip | misc | pack | 1 |  |\n| Ember Sutra | misc | pack | 1 |  |\n| Gale Manual | misc | pack | 1 |  |\n| Legacy of Elder Mo | misc | pack | 1 |  |\n"
+    }
+   ]
+  },
+  {
+   "name": "litrpg skill book + grimoire + rune",
+   "fn": "steps",
+   "fixture": "litrpg",
+   "args": {
+    "steps": [
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Skill Book: Fireball",
+       "rarity": "rare",
+       "learn": {
+        "kind": "instant",
+        "teaches": {
+         "name": "Fireball",
+         "atoms": [
+          "harm",
+          "fire",
+          "burst",
+          "ranged"
+         ],
+         "effect": "a ball of fire"
+        }
+       }
+      }
+     },
+     {
+      "fn": "use",
+      "args": {
+       "name": "Skill Book: Fireball"
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Black Grimoire",
+       "rarity": "epic",
+       "learn": {
+        "kind": "grimoire",
+        "teaches": [
+         {
+          "name": "Shadow Bolt",
+          "atoms": [
+           "harm",
+           "shadow",
+           "bolt"
+          ]
+         },
+         {
+          "atoms": [
+           "hide",
+           "shadow",
+           "self"
+          ]
+         },
+         {
+          "name": "Fireball",
+          "atoms": [
+           "fire"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Black Grimoire II",
+       "rarity": "epic",
+       "learn": {
+        "kind": "grimoire",
+        "teaches": [
+         {
+          "name": "Shadow Bolt",
+          "atoms": [
+           "harm",
+           "shadow",
+           "bolt"
+          ]
+         },
+         {
+          "atoms": [
+           "hide",
+           "shadow",
+           "self"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fn": "facts"
+     },
+     {
+      "fn": "evomap"
+     },
+     {
+      "fn": "inscribe",
+      "args": {
+       "item": "Wind Saber",
+       "skill": "Jade Sword",
+       "materials": [
+        {
+         "name": "Iron Filings",
+         "qty": 1
+        }
+       ]
+      }
+     },
+     {
+      "fn": "inscribe",
+      "args": {
+       "item": "Wind Saber",
+       "skill": "Jade Sword",
+       "materials": [
+        {
+         "name": "Iron Filings",
+         "qty": 2
+        }
+       ]
+      }
+     },
+     {
+      "fn": "inscribe",
+      "args": {
+       "item": "Wind Saber",
+       "skill": "Jade Sword",
+       "materials": [
+        {
+         "name": "Iron Filings",
+         "qty": 2
+        }
+       ]
+      }
+     },
+     {
+      "fn": "facts"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Skill Book: Fireball",
+       "qty": 1,
+       "new": true,
+       "kind": "consumable"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Skill Book: Fireball",
+        "lore": "",
+        "rarity": "rare",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Skill Book: Fireball",
+        "n": "1",
+        "kind": "instant",
+        "form": "consume",
+        "grade": "rare",
+        "teaches": "Fireball",
+        "atoms": "delivery:ranged+element:fire+form:burst+verb:harm",
+        "effect": "a ball of fire",
+        "rank": "1",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "0",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Skill Book: Fireball",
+      "rarity": "rare",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Skill Book: Fireball (rare) is now in the bag. skill book (rare): Fireball (harm · fire · burst · ranged). Price as a rare ware, grade common."
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Skill Book: Fireball",
+       "qty": -1,
+       "why": "learning (code)"
+      },
+      {
+       "op": "row",
+       "file": "CHARACTER.md",
+       "table": "## Skills (0-5)",
+       "values": {
+        "skill": "Fireball",
+        "rating": "1",
+        "desc": "learned from Skill Book: Fireball"
+       },
+       "why": "practice"
+      },
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "actor": "lin",
+        "skill": "fireball",
+        "name": "Fireball",
+        "effect": "a ball of fire",
+        "flaws": "",
+        "uses": "1/day",
+        "rank": "1",
+        "used": ""
+       },
+       "why": "skillfx"
+      },
+      {
+       "op": "row",
+       "file": "SKILLFX.md",
+       "values": {
+        "actor": "lin",
+        "skill": "fireball",
+        "atoms": "delivery:ranged+element:fire+form:burst+verb:harm",
+        "kind": "c1356a36c1127b80",
+        "line": "harm · fire · burst · ranged",
+        "floor": "2"
+       },
+       "create": "\n## Kinds\n| actor | skill | atoms | kind | line | floor | turn |\n|---|---|---|---|---|---|---|\n",
+       "why": "skillfx"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "teaches": "Fireball",
+        "state": "learned"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Skill Book: Fireball",
+        "n": "1"
+       }
+      }
+     ],
+     "note": "LEARNED: Fireball at Novice from Skill Book: Fireball. [fx: learn] Skill Book: Fireball is spent.",
+     "fx": [
+      {
+       "event": "level_up",
+       "archetype": "Learned",
+       "rank": "Fireball"
+      }
+     ]
+    },
+    {
+     "error": "learning: the hero already knows Fireball"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Black Grimoire II",
+       "qty": 1,
+       "new": true,
+       "kind": "misc"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Black Grimoire II",
+        "lore": "",
+        "rarity": "epic",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Black Grimoire II",
+        "n": "1",
+        "kind": "grimoire",
+        "form": "study",
+        "grade": "epic",
+        "teaches": "Shadow Bolt",
+        "atoms": "element:shadow+form:bolt+verb:harm",
+        "effect": "-",
+        "rank": "4",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "6",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Black Grimoire II",
+        "n": "2",
+        "kind": "grimoire",
+        "form": "study",
+        "grade": "epic",
+        "teaches": "?",
+        "atoms": "element:shadow+target:self+verb:hide",
+        "effect": "-",
+        "rank": "4",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "6",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Black Grimoire II",
+      "rarity": "epic",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Black Grimoire II (epic) is now in the bag. spellbook (epic): Shadow Bolt (harm · shadow · bolt [heightened]), an unread technique (hide · shadow · self [heightened]). Price as a rare ware, grade fine."
+    },
+    "- LEARNING words here: manual = skill manual; instant = skill book; grimoire = spellbook; inheritance = legacy reward; mark = class crest (also: skill books, skill runes, trainers). Propose a learning item as {\"op\":\"loot\",...,\"learn\":{...}}; code sizes it by rarity.\n- In Black Grimoire II (carried epic spellbook): Shadow Bolt usable at Adept while carried; study to learn it at Novice: 0/6 sessions, comprehension 11 vs mind +4; sealed until realm 1.\n- In Black Grimoire II (carried epic spellbook): an unread technique usable at Adept while carried; study to learn it at Novice: 0/6 sessions, comprehension 11 vs mind +4; sealed until realm 1.",
+    {
+     "grimoire": [
+      {
+       "item": "Black Grimoire II",
+       "skill": "Shadow Bolt",
+       "line": "harm · shadow · bolt [heightened]",
+       "rank": "Adept"
+      },
+      {
+       "item": "Black Grimoire II",
+       "skill": "an unread technique",
+       "line": "hide · shadow · self [heightened]",
+       "rank": "Adept"
+      }
+     ],
+     "rows": [
+      "◆ Shadow Bolt · harm · shadow · bolt [heightened]",
+      "    Black Grimoire II · usable at Adept while carried · study to learn",
+      "◆ an unread technique · hide · shadow · self [heightened]",
+      "    Black Grimoire II · usable at Adept while carried · study to learn"
+     ]
+    },
+    {
+     "error": "learning: inscribing needs 2 unit(s) of materials the hero carries (materials: [{name, qty}])"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Iron Filings",
+       "qty": -2,
+       "why": "learning (code)"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "on": "Wind Saber",
+        "kind": "rune",
+        "name": "Jade Sword rune",
+        "skill": "Jade Sword",
+        "atoms": "delivery:weapon+element:wind+verb:harm",
+        "rank": "2",
+        "group": "-",
+        "mark": "-",
+        "curse": "-",
+        "state": "active"
+       },
+       "why": "learning (code)",
+       "create": "\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "note": "Jade Sword rune inscribed on Wind Saber: Jade Sword at Apprentice. [fx: inscribe]",
+     "fx": [
+      {
+       "event": "item_get",
+       "name": "Jade Sword rune",
+       "rarity": "rare"
+      }
+     ]
+    },
+    {
+     "error": "learning: Wind Saber already carries an inscription"
+    },
+    "- LEARNING words here: manual = skill manual; instant = skill book; grimoire = spellbook; inheritance = legacy reward; mark = class crest (also: skill books, skill runes, trainers). Propose a learning item as {\"op\":\"loot\",...,\"learn\":{...}}; code sizes it by rarity.\n- In Black Grimoire II (carried epic spellbook): Shadow Bolt usable at Adept while carried; study to learn it at Novice: 0/6 sessions, comprehension 11 vs mind +4; sealed until realm 1.\n- In Black Grimoire II (carried epic spellbook): an unread technique usable at Adept while carried; study to learn it at Novice: 0/6 sessions, comprehension 11 vs mind +4; sealed until realm 1.\n- Inscribed Wind Saber: Jade Sword at Apprentice while worn (roll bonuses inside the +3 cap).",
+    {
+     "LEARNING.md": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Skill Book: Fireball | 1 | instant | consume | rare | Fireball | delivery:ranged+element:fire+form:burst+verb:harm | a ball of fire | 1 | - | 0 | 0 | learned |\n| Black Grimoire II | 1 | grimoire | study | epic | Shadow Bolt | element:shadow+form:bolt+verb:harm | - | 4 | - | 0 | 6 | sealed |\n| Black Grimoire II | 2 | grimoire | study | epic | ? | element:shadow+target:self+verb:hide | - | 4 | - | 0 | 6 | sealed |\n\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n| Wind Saber | rune | Jade Sword rune | Jade Sword | delivery:weapon+element:wind+verb:harm | 2 | - | - | - | active |\n",
+     "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n| Fireball | 1 | learned from Skill Book: Fireball |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 2 |  |\n| Black Grimoire II | misc | pack | 1 |  |\n"
+    }
+   ]
+  },
+  {
+   "name": "cyber chips + memory + marks",
+   "fn": "steps",
+   "fixture": "cyber",
+   "args": {
+    "steps": [
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Kiroshi Aim Chip",
+       "rarity": "uncommon",
+       "learn": {
+        "kind": "instant",
+        "teaches": {
+         "atoms": [
+          "harm",
+          "piercing",
+          "ranged"
+         ]
+        }
+       },
+       "drawback": {
+        "stats": {
+         "composure": 1
+        },
+        "text": "black-market firmware"
+       }
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Kiroshi Aim Chip",
+       "duration": "1 day"
+      }
+     },
+     {
+      "fn": "install",
+      "args": {
+       "item": "Kiroshi Aim Chip",
+       "cursor": 0
+      }
+     },
+     {
+      "fn": "install",
+      "args": {
+       "item": "Kiroshi Aim Chip",
+       "cursor": 2
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Dead Fixer Memory",
+       "rarity": "rare",
+       "learn": {
+        "kind": "memory",
+        "memory": "the vault code is 4471 and Rook sold us out"
+       }
+      }
+     },
+     {
+      "fn": "install",
+      "args": {
+       "item": "Dead Fixer Memory",
+       "cursor": 4
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Spare Chip",
+       "rarity": "common",
+       "learn": {
+        "kind": "instant",
+        "teaches": {
+         "name": "Lockpick Routine",
+         "atoms": [
+          "reveal",
+          "touch",
+          "object"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "install",
+      "args": {
+       "item": "Spare Chip",
+       "cursor": 6
+      }
+     },
+     {
+      "fn": "remove",
+      "args": {
+       "item": "Kiroshi Aim Chip"
+      }
+     },
+     {
+      "fn": "install",
+      "args": {
+       "item": "Spare Chip",
+       "cursor": 6
+      }
+     },
+     {
+      "fn": "inscribe",
+      "args": {
+       "place": "left forearm",
+       "name": "Tyger ink",
+       "mark": {
+        "kind": "gang",
+        "group": "Tyger Claws"
+       },
+       "materials": [
+        "Spirit Ink"
+       ]
+      }
+     },
+     {
+      "fn": "inscribe",
+      "args": {
+       "place": "neck",
+       "name": "Debt sigil",
+       "mark": {
+        "kind": "gang",
+        "group": "Maelstrom"
+       },
+       "curse": {
+        "breaks": "the debt is paid"
+       },
+       "materials": [
+        "Spirit Ink"
+       ]
+      }
+     },
+     {
+      "fn": "inscribe",
+      "args": {
+       "place": "back",
+       "mark": {
+        "kind": "fanclub",
+        "group": "x"
+       },
+       "materials": [
+        "Spirit Ink"
+       ]
+      }
+     },
+     {
+      "fn": "marks"
+     },
+     {
+      "fn": "remove",
+      "args": {
+       "mark": "neck"
+      }
+     },
+     {
+      "fn": "remove",
+      "args": {
+       "mark": "Tyger ink"
+      }
+     },
+     {
+      "fn": "marks"
+     },
+     {
+      "fn": "facts"
+     }
+    ]
+   },
+   "want": [
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Kiroshi Aim Chip",
+       "qty": 1,
+       "new": true,
+       "kind": "trinket"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Kiroshi Aim Chip",
+        "lore": "",
+        "rarity": "uncommon",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "curse": "",
+        "drawback": "composure-1; black-market firmware",
+        "effect": "",
+        "item": "Kiroshi Aim Chip",
+        "side_effect": ""
+       },
+       "create": "\n## Double-edged\n\n| item | drawback | curse | effect | side_effect | turn |\n|---|---|---|---|---|---|\n"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Kiroshi Aim Chip",
+        "n": "1",
+        "kind": "instant",
+        "form": "install",
+        "grade": "uncommon",
+        "teaches": "?",
+        "atoms": "delivery:ranged+mod:piercing+verb:harm",
+        "effect": "-",
+        "rank": "1",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "0",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Kiroshi Aim Chip",
+      "rarity": "uncommon",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [
+       [
+        "composure",
+        -1
+       ]
+      ],
+      "drawback_text": "black-market firmware",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Kiroshi Aim Chip (uncommon) is now in the bag. skill chip (uncommon): an unread technique (harm · ranged · +piercing). Price as a curio ware, grade fine."
+    },
+    {
+     "error": "learning: Kiroshi Aim Chip is installed, not studied (op install)"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "state": "installed",
+        "sessions": "1",
+        "teaches": "Harm Ranged"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Kiroshi Aim Chip",
+        "n": "1"
+       }
+      }
+     ],
+     "rolls": [
+      [
+       0,
+       {
+        "actor": "hero",
+        "action": "install",
+        "stakes": "learning",
+        "dice": [
+         4,
+         1
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 7,
+        "total": 9,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 2,
+        "degree": "full success"
+       },
+       2
+      ]
+     ],
+     "cursor": 2,
+     "note": "Kiroshi Aim Chip installed (1/2 slots): Harm Ranged at Novice. clean install. [fx: install]",
+     "fx": [
+      {
+       "event": "item_get",
+       "name": "Kiroshi Aim Chip",
+       "rarity": "uncommon"
+      }
+     ]
+    },
+    {
+     "error": "learning: Kiroshi Aim Chip is already installed"
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Dead Fixer Memory",
+       "qty": 1,
+       "new": true,
+       "kind": "trinket"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Dead Fixer Memory",
+        "lore": "",
+        "rarity": "rare",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Dead Fixer Memory",
+        "n": "1",
+        "kind": "memory",
+        "form": "install",
+        "grade": "rare",
+        "teaches": "-",
+        "atoms": "-",
+        "effect": "the vault code is 4471 and Rook sold us out",
+        "rank": "1",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "0",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Dead Fixer Memory",
+      "rarity": "rare",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Dead Fixer Memory (rare) is now in the bag. memory chip (rare): holds a memory; installing it lets the hero recall it."
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "KNOWLEDGE.md",
+       "why": "learning (code)",
+       "values": {
+        "owner": "@protagonist",
+        "status": "known",
+        "class": "character-known",
+        "content": "memory from Dead Fixer Memory: the vault code is 4471 and Rook sold us out",
+        "source": "Dead Fixer Memory"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "state": "installed",
+        "sessions": "1"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Dead Fixer Memory",
+        "n": "1"
+       }
+      }
+     ],
+     "rolls": [
+      [
+       4,
+       {
+        "actor": "hero",
+        "action": "install",
+        "stakes": "learning",
+        "dice": [
+         6,
+         2
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 8,
+        "total": 12,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 4,
+        "degree": "full success"
+       },
+       6
+      ]
+     ],
+     "cursor": 6,
+     "note": "Dead Fixer Memory installed (2/2 slots): a memory. clean install. [fx: install]",
+     "fx": [
+      {
+       "event": "item_get",
+       "name": "Dead Fixer Memory",
+       "rarity": "rare"
+      }
+     ]
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Spare Chip",
+       "qty": 1,
+       "new": true,
+       "kind": "trinket"
+      },
+      {
+       "op": "row",
+       "file": "LOOT.md",
+       "values": {
+        "durability": "-",
+        "identified": "yes",
+        "item": "Spare Chip",
+        "lore": "",
+        "rarity": "common",
+        "set": "",
+        "stats": "",
+        "upgrade": "0"
+       }
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "item": "Spare Chip",
+        "n": "1",
+        "kind": "instant",
+        "form": "install",
+        "grade": "common",
+        "teaches": "Lockpick Routine",
+        "atoms": "delivery:touch+target:object+verb:reveal",
+        "effect": "-",
+        "rank": "1",
+        "unlocks": "-",
+        "sessions": "0",
+        "need": "0",
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "create": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "item": {
+      "item": "Spare Chip",
+      "rarity": "common",
+      "stats": [],
+      "durability": null,
+      "upgrade": 0,
+      "set": "",
+      "identified": true,
+      "lore": "",
+      "drawback": [],
+      "drawback_text": "",
+      "curse": "",
+      "effect": [],
+      "effect_text": "",
+      "side_effect": [],
+      "side_text": "",
+      "addictive": "",
+      "lasts": 0
+     },
+     "note": "[loot] Spare Chip (common) is now in the bag. skill chip (common): Lockpick Routine (reveal · object · touch). Price as a curio ware, grade common."
+    },
+    {
+     "error": "learning: every slot is in use (2/2): remove a chip first"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "state": "sealed"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Kiroshi Aim Chip",
+        "n": "1"
+       }
+      }
+     ],
+     "note": "Kiroshi Aim Chip removed: Harm Ranged at Novice is gone until it is installed again."
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "state": "installed",
+        "sessions": "1"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Spare Chip",
+        "n": "1"
+       }
+      }
+     ],
+     "rolls": [
+      [
+       6,
+       {
+        "actor": "hero",
+        "action": "install",
+        "stakes": "learning",
+        "dice": [
+         4,
+         5
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 6,
+        "total": 13,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 7,
+        "degree": "exceptional success"
+       },
+       8
+      ]
+     ],
+     "cursor": 8,
+     "note": "Spare Chip installed (2/2 slots): Lockpick Routine at Novice. clean install. [fx: install]",
+     "fx": [
+      {
+       "event": "item_get",
+       "name": "Spare Chip",
+       "rarity": "common"
+      }
+     ]
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Spirit Ink",
+       "qty": -1,
+       "why": "learning (code)"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "on": "body:left forearm",
+        "kind": "mark",
+        "name": "Tyger ink",
+        "skill": "-",
+        "atoms": "-",
+        "rank": "-",
+        "group": "Tyger Claws",
+        "mark": "gang",
+        "curse": "-",
+        "state": "active"
+       },
+       "why": "learning (code)",
+       "create": "\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "note": "Tyger ink inscribed on left forearm: gang mark of Tyger Claws. [fx: inscribe]",
+     "fx": [
+      {
+       "event": "item_get",
+       "name": "Tyger ink",
+       "rarity": "uncommon"
+      }
+     ]
+    },
+    {
+     "ops": [
+      {
+       "op": "item",
+       "name": "Spirit Ink",
+       "qty": -1,
+       "why": "learning (code)"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "on": "body:neck",
+        "kind": "mark",
+        "name": "Debt sigil",
+        "skill": "-",
+        "atoms": "-",
+        "rank": "-",
+        "group": "Maelstrom",
+        "mark": "gang",
+        "curse": "the debt is paid",
+        "state": "active"
+       },
+       "why": "learning (code)",
+       "create": "\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n"
+      }
+     ],
+     "note": "Debt sigil inscribed on neck: gang mark of Maelstrom, cursed until the debt is paid. [fx: inscribe]",
+     "fx": [
+      {
+       "event": "item_get",
+       "name": "Debt sigil",
+       "rarity": "uncommon"
+      }
+     ]
+    },
+    {
+     "error": "learning: a mark kind must be one of gang, sect, noble, holy, guild, clan, crew, order, brand"
+    },
+    [
+     {
+      "name": "Tyger ink",
+      "place": "left forearm",
+      "kind": "gang",
+      "group": "Tyger Claws",
+      "skill": "",
+      "rank": 0,
+      "cursed": false
+     },
+     {
+      "name": "Debt sigil",
+      "place": "neck",
+      "kind": "gang",
+      "group": "Maelstrom",
+      "skill": "",
+      "rank": 0,
+      "cursed": true
+     }
+    ],
+    {
+     "error": "learning: Debt sigil will not come off until the debt is paid"
+    },
+    {
+     "ops": [
+      {
+       "op": "stat",
+       "key": "health",
+       "delta": -2,
+       "why": "tribulation (ascend, code)"
+      },
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "state": "removed"
+       },
+       "why": "learning (code)",
+       "match": {
+        "on": "body:left forearm",
+        "state": "active"
+       }
+      }
+     ],
+     "note": "The Tyger ink on left forearm is removed: health -2."
+    },
+    [
+     {
+      "name": "Debt sigil",
+      "place": "neck",
+      "kind": "gang",
+      "group": "Maelstrom",
+      "skill": "",
+      "rank": 0,
+      "cursed": true
+     }
+    ],
+    "- LEARNING words here: manual = datashard course; instant = skill chip; grimoire = neural archive; inheritance = uploaded legacy; memory = memory chip; mark = cyber-tattoo (also: chips, shards, rippers). Propose a learning item as {\"op\":\"loot\",...,\"learn\":{...}}; code sizes it by rarity.\n- Installed Dead Fixer Memory: a memory (2/2 slots).\n- Chip Kiroshi Aim Chip (not installed): Harm Ranged at Novice.\n- Installed Spare Chip: Lockpick Routine at Novice (2/2 slots).\n- Mark: Debt sigil on neck (gang mark of Maelstrom), cursed until the debt is paid.",
+    {
+     "LEARNING.md": "\n## Learning items\n| item | n | kind | form | grade | teaches | atoms | effect | rank | unlocks | sessions | need | state |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Kiroshi Aim Chip | 1 | instant | install | uncommon | Harm Ranged | delivery:ranged+mod:piercing+verb:harm | - | 1 | - | 1 | 0 | sealed |\n| Dead Fixer Memory | 1 | memory | install | rare | - | - | the vault code is 4471 and Rook sold us out | 1 | - | 1 | 0 | installed |\n| Spare Chip | 1 | instant | install | common | Lockpick Routine | delivery:touch+target:object+verb:reveal | - | 1 | - | 1 | 0 | installed |\n\n## Inscriptions\n| on | kind | name | skill | atoms | rank | group | mark | curse | state |\n|---|---|---|---|---|---|---|---|---|---|\n| body:left forearm | mark | Tyger ink | - | - | - | Tyger Claws | gang | - | removed |\n| body:neck | mark | Debt sigil | - | - | - | Maelstrom | gang | the debt is paid | active |\n",
+     "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 1 |  |\n| Iron Filings | misc | pack | 4 | |\n| Kiroshi Aim Chip | trinket | pack | 1 |  |\n| Dead Fixer Memory | trinket | pack | 1 |  |\n| Spare Chip | trinket | pack | 1 |  |\n"
+    }
+   ]
+  },
+  {
+   "name": "noir has no instant",
+   "fn": "steps",
+   "fixture": "noir",
+   "args": {
+    "steps": [
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Skill Chip",
+       "learn": {
+        "kind": "instant",
+        "teaches": {
+         "atoms": [
+          "reveal"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Night Course",
+       "learn": {
+        "kind": "manual",
+        "teaches": {
+         "name": "Jade Sword",
+         "atoms": [
+          "reveal"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Legacy",
+       "learn": {
+        "kind": "inheritance",
+        "teaches": {
+         "atoms": [
+          "reveal"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Blank",
+       "learn": {
+        "kind": "manual",
+        "teaches": {
+         "atoms": []
+        }
+       }
+      }
+     },
+     {
+      "fn": "loot",
+      "args": {
+       "name": "Odd",
+       "learn": {
+        "kind": "scroll"
+       }
+      }
+     },
+     {
+      "fn": "facts"
+     }
+    ]
+   },
+   "want": [
+    {
+     "error": "learning: this world has no instant learning (courses are studied over time)"
+    },
+    {
+     "error": "learning: the hero already knows Jade Sword"
+    },
+    {
+     "error": "learning: an inheritance is granted at a deed: send the deed op first (its tier sizes the legacy)"
+    },
+    {
+     "error": "learning: Blank teaches nothing (teaches: [{name?, atoms, effect}])"
+    },
+    {
+     "error": "learning: kind must be one of manual, instant, grimoire, inheritance, memory"
+    },
+    "- LEARNING words here: manual = course; grimoire = case files; inheritance = mentor's notes; mark = tattoo (also: case files, informants). Propose a learning item as {\"op\":\"loot\",...,\"learn\":{...}}; code sizes it by rarity.",
+    {
+     "CHARACTER.md": "# CHARACTER\n| field | value |\n|---|---|\n| name | Lin |\n\n## Attributes\n| attribute | rating |\n|---|---|\n| Body | 3 |\n| Mind | 3 |\n| Spirit | 2 |\n\n## Skills (0-5)\n| skill | rating | desc |\n|---|---|---|\n| Jade Sword | 3 | the sect's sword art |\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Wind Saber | weapon | main-hand | 1 | |\n| Spirit Ink | misc | pack | 3 | |\n| Iron Filings | misc | pack | 4 | |\n"
+    }
+   ]
+  }
+ ]
+}

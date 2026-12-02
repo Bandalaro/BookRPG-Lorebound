@@ -1,0 +1,23 @@
+{
+  "_doc": "New Game per-field dice (docs/features/new-game-dice.md). Shared by python/rpgtui/suggest.py and rust/src/suggest.rs: same prompts, same cleanup, so both apps ask the model the same thing.",
+  "system": "@prompt:suggest/system",
+  "user": "@prompt:suggest/user",
+  "max_tokens": 80,
+  "max_chars": 160,
+  "fields": {
+    "own-genre":        {"label": "genre / setting premise", "instruction": "@prompt:suggest/own-genre-instruction"},
+    "camp-name":        {"label": "campaign title", "instruction": "@prompt:suggest/camp-name-instruction"},
+    "pitch":            {"label": "story pitch", "instruction": "@prompt:suggest/pitch-instruction"},
+    "hero-name":        {"label": "hero name", "instruction": "@prompt:suggest/hero-name-instruction"},
+    "hero-role":        {"label": "role / archetype", "instruction": "@prompt:suggest/hero-role-instruction"},
+    "hero-age":         {"label": "age", "instruction": "@prompt:suggest/hero-age-instruction"},
+    "hero-look":        {"label": "look", "instruction": "@prompt:suggest/hero-look-instruction"},
+    "hero-personality": {"label": "personality", "instruction": "@prompt:suggest/hero-personality-instruction"},
+    "hero-goal":        {"label": "what the hero wants", "instruction": "@prompt:suggest/hero-goal-instruction"}
+  },
+  "context_labels": {
+    "camp-name": "Campaign", "pitch": "Pitch", "hero-name": "Hero name", "hero-role": "Role", "hero-age": "Age",
+    "hero-look": "Look", "hero-personality": "Personality", "hero-goal": "Wants"
+  },
+  "cleanup": "Take the first non-empty line; strip surrounding whitespace, markdown (* _ # `), a leading 'Label:' that matches the field label (case-insensitive), and wrapping quotes (\" ' “ ” ‘ ’); cut to max_chars at a word boundary. Empty result = an error ('the model returned nothing')."
+}

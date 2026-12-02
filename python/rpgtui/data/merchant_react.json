@@ -1,0 +1,47 @@
+{
+ "_doc": "Merchant reactions (docs/features/merchant-reactions.md): the numbers that pick a situation, the cue words that pick a personality, the standing tones and forms of address, and the remembered-impression lines. Lines themselves: merchant_lines.json. Twin readers: merchant.py / merchant.rs.",
+ "units": {"rich": 200, "poor": 10, "pricey": 50},
+ "cheap_pct": 25,
+ "big_purse_pct": 50,
+ "bulk_qty": 5,
+ "big_grades": ["masterwork", "epic", "legendary", "mythic"],
+ "big_win_pct": 12,
+ "sly_rank": 4,
+ "personalities": ["jovial", "sly", "gruff", "nervous", "pompous"],
+ "cues": {
+  "jovial": ["cheerful", "jolly", "merry", "friendly", "warm", "jovial", "laughing", "smiling", "plump", "beaming", "chatty", "hearty"],
+  "sly": ["sly", "cunning", "shady", "veil", "veiled", "fox", "sharp", "smooth", "slick", "shifty", "schemer", "whisper", "crooked"],
+  "gruff": ["gruff", "grim", "stern", "old", "smith", "surly", "curt", "scarred", "blunt", "grizzled", "dour", "brusque", "taciturn"],
+  "nervous": ["nervous", "timid", "anxious", "jumpy", "twitchy", "shy", "skittish", "fretful", "meek", "stammering", "worried"],
+  "pompous": ["pompous", "grand", "proud", "haughty", "lord", "lady", "noble", "vain", "esteemed", "magnificent", "arrogant", "snob"]
+ },
+ "bands": {"hated": "cold", "hostile": "cold", "unfriendly": "cool", "neutral": "plain", "friendly": "warm", "honored": "warm", "revered": "devoted"},
+ "tones": {
+  "cold": [["*eyes you warily* ", ""], ["*keeps one hand under the counter* ", ""], ["*doesn't smile* ", ""]],
+  "cool": [["*glances up, then back down* ", ""], ["", ""]],
+  "plain": [["", ""]],
+  "warm": [["", " A pleasure, as always."], ["*smiles* ", ""], ["", " Come back soon."]],
+  "devoted": [["*bows* ", " Anything for a friend of the house."], ["*brightens at once* ", " Whatever you need, it's yours first."]]
+ },
+ "no_post": ["haggle_soured", "haggle_hold", "cant_afford"],
+ "address": {
+  "cold": ["stranger", "outsider"],
+  "cool": ["traveller", "stranger"],
+  "plain": ["friend", "traveller", "customer"],
+  "warm": ["friend", "my friend", "good customer"],
+  "devoted": ["my dear friend", "honoured friend", "dearest customer"]
+ },
+ "memory": {
+  "cheap_after_hope": ["Back for another {ware}?", "The {ware} again, or are we finally talking about the good shelf?", "Last time it was the {ware}. Shall we aim higher today?"],
+  "big_buy": ["My best customer returns! How is the {ware} treating you?", "Ah, the one who took the {ware}. Come in, come in.", "I still tell people about the {ware} you bought."],
+  "bulk": ["The bulk buyer! Shall I start counting now?", "You cleared half my {ware} last time. I restocked, just for you.", "Back to buy by the armful, {hero}?"],
+  "haggle_big_win": ["You again. Hold on to your purse; I'm holding on to mine.", "Last time you bled me dry over the {ware}. Not today.", "The haggler returns. My prices remember you, {hero}."],
+  "haggle_soured": ["You. Mind your manners this time.", "After last time? Prices are as marked. No talking.", "I haven't forgotten how you bargain, {hero}."],
+  "cant_afford": ["Did you find the coin for the {ware} this time?", "Back with a heavier purse, I hope.", "The {ware} is still here. Is your money?"]
+ },
+ "impress": ["buy", "bulk", "big_buy", "cheap_after_hope", "haggle_big_win", "haggle_win", "haggle_hold", "haggle_soured", "cant_afford"],
+ "speech": "{pre}\"{line}{post}\"",
+ "text": "{name}: {speech}",
+ "note": "[merchant] {text}",
+ "fact": "MERCHANT REACTION (code): {name} ({personality}, {band} to the hero) just reacted to {situation}: {speech} Voice the merchant this way; don't contradict it."
+}

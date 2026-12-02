@@ -1,0 +1,36 @@
+{
+  "_doc": "Low-end mode phase C (docs/features/low-end-phase-CDE.md, docs/research/low-end-ceiling-2026-11-27.md §3). Shared by python/rpgtui/hw.py and rust/src/hw.rs (include_str!). tier(): hardware -> S | T0 | T1 | T2 | G2..G24; tier_profile: the CEILING profile per tier; pick(): the richest ladder profile at or under the ceiling whose predicted turn fits the gate (GPU tiers: T_turn <= target_secs, else the streaming gate; CPU tiers: streaming gate only), else the ladder floor; adapt(): EWMA of PP/TG from each turn's Ollama calls, one step down after down_after predicted-over turns, one step up (never past the ceiling) after up_after turns under up_frac x gate. Models: models.json defaults[tier] + tiers[tier] quant, stepped down a quant then to a smaller model until it fits the memory budget (never swap).",
+  "order": ["S", "T0", "T1", "T2", "G2", "G4", "G6", "G8", "G12", "G16", "G24"],
+  "rules": {
+    "s_ram_gb": 6,
+    "t1_ram_gb": 7,
+    "t2_ram_gb": 15,
+    "gpu_min_vram_gb": 1.5,
+    "vram_slack_gb": 0.5,
+    "gpu": [[24, "G24"], [16, "G16"], [12, "G12"], [8, "G8"], [6, "G6"], [4, "G4"], [2, "G2"]],
+    "apple_vram_frac": 0.66,
+    "no_avx2": "T0",
+    "s_tg": 5
+  },
+  "tier_profile": {"S": "", "T0": "cpu8", "T1": "cpu8", "T2": "cpu16", "G2": "g4", "G4": "g4", "G6": "g4",
+                   "G8": "g8", "G12": "g8", "G16": "g8", "G24": "g8"},
+  "split_tiers": ["G8", "G12", "G16", "G24"],
+  "hybrid_tiers": ["T1", "T2", "G2", "G4", "G6"],
+  "skill_tiers": ["S", "T0"],
+  "app": "rust",
+  "fit": {"gpu_reserve_gb": 1.0, "gpu_reserve_frac": 0.12, "cpu_frac": 0.6, "cpu_reserve_gb": 3.5},
+  "ladder": ["g8", "g4", "cpu16", "cpu8"],
+  "turn": {"target_secs": 24, "stream_first_secs": 12, "stream_tg": 8, "parallel": 1, "g_json": 150, "start": 20,
+           "overhead": 0.5, "pp_long_factor": 0.8},
+  "profiles": {
+    "_why": "per ladder profile: calls_json = JSON agent calls before the scene, tail = new prompt tokens per JSON call, shared_delta = new tokens of the scene / single call itself (shared prefix cached), g_plan = plan tokens a single call writes before its story, g_scene = scene tokens (low-end-phase-AB.md measured prompt sizes)",
+    "g8": {"calls_json": 3, "tail": 4800, "shared_delta": 4800, "g_plan": 0, "g_scene": 1100},
+    "g4": {"calls_json": 1, "tail": 3100, "shared_delta": 3100, "g_plan": 0, "g_scene": 1100},
+    "cpu16": {"calls_json": 0, "tail": 0, "shared_delta": 1600, "g_plan": 150, "g_scene": 600},
+    "cpu8": {"calls_json": 0, "tail": 0, "shared_delta": 1600, "g_plan": 150, "g_scene": 450}
+  },
+  "adapt": {"alpha": 0.3, "down_after": 2, "up_after": 10, "up_frac": 0.6, "min_prompt_n": 64, "min_eval_n": 16},
+  "calibrate": {"n_short": 256, "n_long": 2048, "long_if_pp": 300, "suffix": 50, "cache_frac": 0.2, "gen": 128,
+                "headroom_gb": 1.0},
+  "low_anim": {"pixels": "halfblock", "feedback_fx": "off"}
+}

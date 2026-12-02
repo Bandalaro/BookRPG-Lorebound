@@ -1,0 +1,170 @@
+{
+ "_doc": "Parity vectors: python difficulty.check() and rust difficulty::tests. Regenerate prompt_lines/brief_line only when data/difficulty.json text changes.",
+ "level_of": [
+  [
+   "fair",
+   "fair"
+  ],
+  [
+   "Brutal",
+   "brutal"
+  ],
+  [
+   "  GENTLE ",
+   "gentle"
+  ],
+  [
+   "**Brutal** (locked)",
+   "brutal"
+  ],
+  [
+   "brutal.",
+   "brutal"
+  ],
+  [
+   "",
+   "fair"
+  ],
+  [
+   null,
+   "fair"
+  ],
+  [
+   "hard",
+   "fair"
+  ],
+  [
+   "gentle-ish",
+   "fair"
+  ]
+ ],
+ "adjust_target": [
+  [
+   10,
+   "gentle",
+   9
+  ],
+  [
+   10,
+   "fair",
+   10
+  ],
+  [
+   10,
+   "brutal",
+   11
+  ],
+  [
+   2,
+   "gentle",
+   2
+  ],
+  [
+   3,
+   "gentle",
+   2
+  ],
+  [
+   12,
+   "brutal",
+   13
+  ],
+  [
+   9,
+   "nonsense",
+   9
+  ]
+ ],
+ "apply": [
+  {
+   "level": "brutal",
+   "plan": {
+    "checks": [
+     {
+      "actor": "hero",
+      "target": 9,
+      "opposed_by": ""
+     },
+     {
+      "actor": "hero",
+      "target": 10,
+      "opposed_by": "npc:bo",
+      "opp_capability": 2
+     }
+    ]
+   },
+   "want": {
+    "checks": [
+     {
+      "actor": "hero",
+      "target": 10,
+      "opposed_by": ""
+     },
+     {
+      "actor": "hero",
+      "target": 10,
+      "opposed_by": "npc:bo",
+      "opp_capability": 3
+     }
+    ]
+   }
+  },
+  {
+   "level": "gentle",
+   "plan": {
+    "checks": [
+     {
+      "actor": "hero",
+      "target": 8,
+      "opposed_by": ""
+     },
+     {
+      "actor": "hero",
+      "target": 10,
+      "opposed_by": "npc:bo",
+      "opp_capability": 0
+     }
+    ]
+   },
+   "want": {
+    "checks": [
+     {
+      "actor": "hero",
+      "target": 7,
+      "opposed_by": ""
+     },
+     {
+      "actor": "hero",
+      "target": 10,
+      "opposed_by": "npc:bo",
+      "opp_capability": -1
+     }
+    ]
+   }
+  },
+  {
+   "level": "fair",
+   "plan": {
+    "checks": []
+   },
+   "want": {
+    "checks": []
+   }
+  },
+  {
+   "level": "brutal",
+   "plan": {},
+   "want": {}
+  }
+ ],
+ "prompt_lines": {
+  "gentle": "DIFFICULTY: Gentle (chosen at New Game, locked for this campaign).\n- Risk is low: foes are weaker than their reputation, harm is light and recoverable, death only by the player's clear, repeated choice after warnings.\n- Set every check target as for a Fair game; the app shifts targets (-1) and foes' strength (-1) for this level by itself. Never shift them again.\n- Fairness floor (every level): the player may fail, but never through reward famine or deliberate obstruction. Effort always pays in proportion. Difficulty never cuts rewards, loot, DP, progress or story payoffs.\n- A steep challenge is always signposted first (a warning the hero can perceive) with at least 3 turn(s) of fair time to prepare, flee or seek help.",
+  "fair": "DIFFICULTY: Fair (chosen at New Game, locked for this campaign).\n- Risk is real: foes fight at their true strength, harm lasts, a bad plan can cost dearly, but nothing is rigged.\n- Set every check target as for a Fair game; the app shifts targets (+0) and foes' strength (+0) for this level by itself. Never shift them again.\n- Fairness floor (every level): the player may fail, but never through reward famine or deliberate obstruction. Effort always pays in proportion. Difficulty never cuts rewards, loot, DP, progress or story payoffs.\n- A steep challenge is always signposted first (a warning the hero can perceive) with at least 2 turn(s) of fair time to prepare, flee or seek help.",
+  "brutal": "DIFFICULTY: Brutal (chosen at New Game, locked for this campaign).\n- Risk is high: foes are strong and smart, harm is heavy and lingers, mistakes compound, death is on the table.\n- Set every check target as for a Fair game; the app shifts targets (+1) and foes' strength (+1) for this level by itself. Never shift them again.\n- Fairness floor (every level): the player may fail, but never through reward famine or deliberate obstruction. Effort always pays in proportion. Difficulty never cuts rewards, loot, DP, progress or story payoffs.\n- A steep challenge is always signposted first (a warning the hero can perceive) with at least 1 turn(s) of fair time to prepare, flee or seek help."
+ },
+ "brief_line": {
+  "gentle": "Difficulty: Gentle (write `| difficulty | gentle |` in CAMPAIGN.md; locked for the campaign)",
+  "fair": "Difficulty: Fair (write `| difficulty | fair |` in CAMPAIGN.md; locked for the campaign)",
+  "brutal": "Difficulty: Brutal (write `| difficulty | brutal |` in CAMPAIGN.md; locked for the campaign)"
+ }
+}

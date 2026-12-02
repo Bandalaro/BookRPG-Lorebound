@@ -1,0 +1,573 @@
+{
+ "cases": {
+  "tier": [
+   {},
+   {
+    "quest_rank": 1
+   },
+   {
+    "quest_rank": 3
+   },
+   {
+    "quest_rank": 5
+   },
+   {
+    "boss": true
+   },
+   {
+    "climax": true
+   },
+   {
+    "depth": 5,
+    "boss": true
+   },
+   {
+    "depth": 100
+   },
+   {
+    "depth": 49
+   },
+   {
+    "days": 30
+   },
+   {
+    "days": 365
+   },
+   {
+    "quest_rank": 2,
+    "days": 8
+   },
+   {
+    "boss": "yes"
+   },
+   {
+    "depth": "100"
+   }
+  ],
+  "floors": [
+   [
+    "minor",
+    "gentle"
+   ],
+   [
+    "minor",
+    "fair"
+   ],
+   [
+    "minor",
+    "brutal"
+   ],
+   [
+    "major",
+    "gentle"
+   ],
+   [
+    "major",
+    "fair"
+   ],
+   [
+    "major",
+    "brutal"
+   ],
+   [
+    "epic",
+    "gentle"
+   ],
+   [
+    "epic",
+    "fair"
+   ],
+   [
+    "epic",
+    "brutal"
+   ],
+   [
+    "legendary",
+    "gentle"
+   ],
+   [
+    "legendary",
+    "fair"
+   ],
+   [
+    "legendary",
+    "brutal"
+   ]
+  ],
+  "review": [
+   {
+    "new": [
+     {
+      "deed": "deed:tower",
+      "what": "the 100-floor Tower",
+      "tier": "legendary"
+     }
+    ],
+    "owed": [],
+    "paid": {
+     "dp": 0,
+     "rarity": "",
+     "item": "",
+     "title": false,
+     "skill": 1
+    },
+    "level": "fair"
+   },
+   {
+    "new": [
+     {
+      "deed": "deed:tower",
+      "what": "the 100-floor Tower",
+      "tier": "legendary"
+     }
+    ],
+    "owed": [],
+    "paid": {
+     "dp": 30,
+     "rarity": "legendary",
+     "item": "Crown",
+     "title": true,
+     "skill": -1
+    },
+    "level": "fair"
+   },
+   {
+    "new": [],
+    "owed": [
+     {
+      "deed": "deed:tower",
+      "what": "the 100-floor Tower",
+      "tier": "legendary",
+      "dp": "5",
+      "rarity": "rare",
+      "item": "Ring",
+      "title": "no",
+      "skill": "1"
+     }
+    ],
+    "paid": {
+     "dp": 2,
+     "rarity": "",
+     "item": "",
+     "title": false,
+     "skill": -1
+    },
+    "level": "brutal"
+   },
+   {
+    "new": [],
+    "owed": [
+     {
+      "deed": "deed:wolf",
+      "what": "the wolf den",
+      "tier": "major",
+      "dp": "0",
+      "rarity": "-",
+      "item": "-",
+      "title": "no",
+      "skill": "-"
+     }
+    ],
+    "paid": {
+     "dp": 1,
+     "rarity": "",
+     "item": "",
+     "title": false,
+     "skill": -1
+    },
+    "level": "fair"
+   },
+   {
+    "new": [],
+    "owed": [
+     {
+      "deed": "deed:wolf",
+      "what": "the wolf den",
+      "tier": "major",
+      "dp": "3",
+      "rarity": "-",
+      "item": "-",
+      "title": "no",
+      "skill": "-"
+     }
+    ],
+    "paid": {
+     "dp": 1,
+     "rarity": "",
+     "item": "",
+     "title": false,
+     "skill": 2
+    },
+    "level": "fair"
+   },
+   {
+    "new": [
+     {
+      "deed": "deed:rats",
+      "what": "rats",
+      "tier": "minor"
+     }
+    ],
+    "owed": [],
+    "paid": {
+     "dp": 1,
+     "rarity": "",
+     "item": "",
+     "title": false,
+     "skill": -1
+    },
+    "level": "gentle"
+   }
+  ],
+  "paid": [
+   [
+    {
+     "rarity": "legendary",
+     "item": "Phoenix Pill",
+     "consumable": true
+    }
+   ],
+   [
+    {
+     "rarity": "rare",
+     "item": "Stim",
+     "consumable": true
+    },
+    {
+     "rarity": "uncommon",
+     "item": "Knife"
+    }
+   ],
+   [
+    {
+     "rarity": "epic",
+     "item": "Elixir",
+     "consumable": true
+    },
+    {
+     "rarity": "uncommon",
+     "item": "Ring"
+    }
+   ],
+   [
+    {
+     "rarity": "uncommon",
+     "item": "Herb",
+     "consumable": true
+    }
+   ],
+   [
+    {
+     "rarity": "epic",
+     "item": "Sword"
+    },
+    {
+     "rarity": "legendary",
+     "item": "Pill",
+     "consumable": true
+    }
+   ]
+  ]
+ },
+ "want": {
+  "tier": [
+   "minor",
+   "minor",
+   "major",
+   "epic",
+   "major",
+   "epic",
+   "major",
+   "legendary",
+   "epic",
+   "epic",
+   "legendary",
+   "major",
+   "minor",
+   "legendary"
+  ],
+  "floors": [
+   {
+    "dp": 0,
+    "rarity": "",
+    "skill": 1,
+    "title": false
+   },
+   {
+    "dp": 0,
+    "rarity": "",
+    "skill": 1,
+    "title": false
+   },
+   {
+    "dp": 0,
+    "rarity": "",
+    "skill": 1,
+    "title": false
+   },
+   {
+    "dp": 4,
+    "rarity": "uncommon",
+    "skill": 2,
+    "title": false
+   },
+   {
+    "dp": 4,
+    "rarity": "uncommon",
+    "skill": 2,
+    "title": false
+   },
+   {
+    "dp": 5,
+    "rarity": "uncommon",
+    "skill": 2,
+    "title": false
+   },
+   {
+    "dp": 10,
+    "rarity": "epic",
+    "skill": 3,
+    "title": true
+   },
+   {
+    "dp": 10,
+    "rarity": "epic",
+    "skill": 3,
+    "title": true
+   },
+   {
+    "dp": 12,
+    "rarity": "epic",
+    "skill": 3,
+    "title": true
+   },
+   {
+    "dp": 25,
+    "rarity": "legendary",
+    "skill": 5,
+    "title": true
+   },
+   {
+    "dp": 25,
+    "rarity": "legendary",
+    "skill": 5,
+    "title": true
+   },
+   {
+    "dp": 31,
+    "rarity": "legendary",
+    "skill": 5,
+    "title": true
+   }
+  ],
+  "skill_floor": {
+   "minor": 1,
+   "major": 2,
+   "epic": 3,
+   "legendary": 5,
+   "": 0
+  },
+  "review": [
+   {
+    "rows": [
+     [
+      {
+       "deed": "deed:tower",
+       "what": "the 100-floor Tower",
+       "tier": "legendary",
+       "state": "owed",
+       "dp": "0",
+       "rarity": "-",
+       "item": "-",
+       "title": "no",
+       "skill": "1"
+      },
+      false
+     ]
+    ],
+    "findings": [
+     {
+      "kind": "underpaid",
+      "detail": "the 100-floor Tower (legendary): under the floor, asked once"
+     }
+    ],
+    "nudges": [
+     "REWARD OWED: the 100-floor Tower was a legendary deed and its reward is under the floor: at least 25 DP, a legendary+ item or a skill at envelope step 5+, a title. Pay it next turn in any flavour (loot / skill_effect / title / dp requests); code lifts the numbers itself after that."
+    ],
+    "lift": []
+   },
+   {
+    "rows": [
+     [
+      {
+       "deed": "deed:tower",
+       "what": "the 100-floor Tower",
+       "tier": "legendary",
+       "state": "paid",
+       "dp": "30",
+       "rarity": "legendary",
+       "item": "Crown",
+       "title": "yes",
+       "skill": "-"
+      },
+      false
+     ]
+    ],
+    "findings": [],
+    "nudges": [],
+    "lift": []
+   },
+   {
+    "rows": [
+     [
+      {
+       "deed": "deed:tower",
+       "what": "the 100-floor Tower",
+       "tier": "legendary",
+       "state": "lifted",
+       "dp": "31",
+       "rarity": "legendary",
+       "item": "Ring",
+       "title": "yes",
+       "skill": "1"
+      },
+      true
+     ]
+    ],
+    "findings": [
+     {
+      "kind": "underpaid",
+      "detail": "the 100-floor Tower (legendary): lifted by code"
+     }
+    ],
+    "nudges": [],
+    "lift": [
+     {
+      "deed": "deed:tower",
+      "what": "the 100-floor Tower",
+      "tier": "legendary",
+      "dp": 24,
+      "item": "Ring",
+      "rarity": "legendary",
+      "title": true
+     }
+    ]
+   },
+   {
+    "rows": [
+     [
+      {
+       "deed": "deed:wolf",
+       "what": "the wolf den",
+       "tier": "major",
+       "state": "lifted",
+       "dp": "8",
+       "rarity": "-",
+       "item": "-",
+       "title": "no",
+       "skill": "-"
+      },
+      true
+     ]
+    ],
+    "findings": [
+     {
+      "kind": "underpaid",
+      "detail": "the wolf den (major): lifted by code"
+     }
+    ],
+    "nudges": [],
+    "lift": [
+     {
+      "deed": "deed:wolf",
+      "what": "the wolf den",
+      "tier": "major",
+      "dp": 7,
+      "item": "",
+      "rarity": "",
+      "title": false
+     }
+    ]
+   },
+   {
+    "rows": [
+     [
+      {
+       "deed": "deed:wolf",
+       "what": "the wolf den",
+       "tier": "major",
+       "state": "paid",
+       "dp": "4",
+       "rarity": "-",
+       "item": "-",
+       "title": "no",
+       "skill": "2"
+      },
+      true
+     ]
+    ],
+    "findings": [],
+    "nudges": [],
+    "lift": []
+   },
+   {
+    "rows": [
+     [
+      {
+       "deed": "deed:rats",
+       "what": "rats",
+       "tier": "minor",
+       "state": "paid",
+       "dp": "1",
+       "rarity": "-",
+       "item": "-",
+       "title": "no",
+       "skill": "-"
+      },
+      false
+     ]
+    ],
+    "findings": [],
+    "nudges": [],
+    "lift": []
+   }
+  ],
+  "paid": [
+   {
+    "dp": 0,
+    "rarity": "rare",
+    "item": "",
+    "title": false,
+    "skill": -1
+   },
+   {
+    "dp": 0,
+    "rarity": "uncommon",
+    "item": "Knife",
+    "title": false,
+    "skill": -1
+   },
+   {
+    "dp": 0,
+    "rarity": "uncommon",
+    "item": "Ring",
+    "title": false,
+    "skill": -1
+   },
+   {
+    "dp": 0,
+    "rarity": "common",
+    "item": "",
+    "title": false,
+    "skill": -1
+   },
+   {
+    "dp": 0,
+    "rarity": "epic",
+    "item": "Sword",
+    "title": false,
+    "skill": -1
+   }
+  ]
+ }
+}

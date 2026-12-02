@@ -1,0 +1,211 @@
+{
+ "frames": [
+  {
+   "filename": "Cherry Blossoms 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 1",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 2",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 3",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 4",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 5",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 6",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 7",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 8",
+   "frame": {
+    "x": 0,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 9",
+   "frame": {
+    "x": 48,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 10",
+   "frame": {
+    "x": 96,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 11",
+   "frame": {
+    "x": 144,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 12",
+   "frame": {
+    "x": 192,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 13",
+   "frame": {
+    "x": 240,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 14",
+   "frame": {
+    "x": 288,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 15",
+   "frame": {
+    "x": 336,
+    "y": 40,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 16",
+   "frame": {
+    "x": 0,
+    "y": 80,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Cherry Blossoms 17",
+   "frame": {
+    "x": 48,
+    "y": 80,
+    "w": 48,
+    "h": 40
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "rpgtui/tools/pixelkit.py",
+  "version": "1",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 120
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "weather/cherry-blossoms",
+   "name": "Cherry Blossoms",
+   "fps": 14,
+   "loop": true,
+   "frames": 18,
+   "frameSize": [
+    48,
+    40
+   ],
+   "pivot": [
+    24,
+    20
+   ],
+   "columns": 8
+  }
+ }
+}

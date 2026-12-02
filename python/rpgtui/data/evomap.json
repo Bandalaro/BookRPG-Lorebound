@@ -1,0 +1,38 @@
+{
+ "_doc": "EVOMAP: the skill evolution map (docs/features/evolution-map.md). Read by python evomap.py and rust evomap.rs (include_str!); pinned by evomap_vectors.json. Code PREDICTS the shape of a skill's next forms (atoms in skillatoms.json space), the AI names them when the hero reaches one. Genre ceiling steers suggestions only; never rejects a skill. distance = base[edge] + the new atom's cost (- lean_bonus for a genre lean atom, floor 1).",
+ "edges": ["deepen", "branch", "shift", "fuse", "awaken", "mutate"],
+ "base": {"deepen": 1, "branch": 1, "shift": 2, "fuse": 2, "awaken": 3, "mutate": 2},
+ "show": 6,
+ "per_edge": 2,
+ "lean_bonus": 1,
+ "max_rank": 5,
+ "max_step": 7,
+ "branch_axes": ["mod", "element", "form", "target", "delivery"],
+ "shift_axes": ["element", "form", "delivery", "verb"],
+ "awaken_axes": ["element", "form", "mod"],
+ "branch_sessions": 2,
+ "mutate_tier": "major",
+ "witness_show": 3,
+ "native_show": 3,
+ "unlock": {
+  "deepen": "practice {n} sessions",
+  "realm": "a breakthrough",
+  "branch_mod": "practice {n} sessions",
+  "branch_element": "a manual",
+  "branch": "a test",
+  "shift": "a manual or a mentor",
+  "awaken": "a breakthrough",
+  "mutate": "a {tier} deed (a priced drawback)",
+  "fuse": "fuse with {name}",
+  "witness": "learn from {actor}"
+ },
+ "text": {
+  "silhouette": "???",
+  "head": "GRIMOIRE · {owned} skill{pl} · {paths} paths",
+  "seen": "WITNESSED",
+  "none": "No skills yet: the GM adds them as the story offers paths.",
+  "native": "Kinds native to this world (silhouettes, unnamed):",
+  "placed": "placed by its name",
+  "facts": "- Evolution map, {name}: {line} ({edge}, {unlock})"
+ }
+}

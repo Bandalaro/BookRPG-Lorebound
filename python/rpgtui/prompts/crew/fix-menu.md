@@ -1,0 +1,1 @@
+- NO OPTION MENU: end on the open situation and, at most, one open question in prose. Never a numbered or bulleted list of choices for the player.

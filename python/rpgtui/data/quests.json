@@ -1,0 +1,32 @@
+{
+  "_doc": "Quests + bounty boards (docs/features/quests-bounties.md). Read by python quests.py and rust quests.rs (include_str!). The AI proposes a quest as JSON; code validates it, clamps the reward into a band and keeps the log. Band (era coin) = day_keep x band[rank-1] x settlement size % x dial % / 10000, day_keep = the era's cheapest lodging + cheapest meal. The dial never cuts a reward (gentle = fair); brutal pays danger money. Hero rank = 1 + how many rank_at thresholds the count of done quests reaches. A posting above hero rank + reach can be seen, not taken.",
+  "ranks": 5,
+  "band": [[2, 5], [5, 12], [12, 30], [30, 75], [75, 200]],
+  "dial_pct": {"gentle": 100, "fair": 100, "brutal": 125},
+  "items_max": [1, 1, 2, 2, 3],
+  "rank_at": [0, 3, 8, 15, 25],
+  "reach": 1,
+  "size_cap": {"camp": 1, "village": 2, "outpost": 2, "town": 3, "colony": 3, "station": 4, "city": 5, "metropolis": 5, "hive city": 5},
+  "size_cap_default": 3,
+  "max_objectives": 6,
+  "text_max": 160,
+  "kinds": ["quest", "bounty"],
+  "moves": {"offered": ["accepted", "failed", "expired"], "accepted": ["done", "failed", "expired"]},
+  "era_board": {"tribal": "hunt", "ancient": "guild", "medieval": "guild", "wuxia": "sect", "renaissance": "guild",
+                "industrial": "police", "modern": "police", "scifi": "station"},
+  "boards": {
+    "hunt":    {"label": "elders' fire (hunt calls)", "ranks": ["Youth", "Hunter", "Brave", "Champion", "Legend"]},
+    "guild":   {"label": "guild board", "ranks": ["Copper", "Iron", "Silver", "Gold", "Mithril"]},
+    "sect":    {"label": "sect mission hall", "ranks": ["Outer Disciple", "Inner Disciple", "Core Disciple", "Elder", "Grand Elder"]},
+    "police":  {"label": "precinct bounty board", "ranks": ["Tipster", "Bounty Hunter", "Licensed Agent", "Veteran", "Legend"]},
+    "station": {"label": "station contract board", "ranks": ["Drifter", "Contractor", "Operator", "Specialist", "Ace"]}
+  },
+  "fact_quest": "- Quest {id} \"{title}\" ({kind}, rank {rank}, {state}{due}; reward {reward} {coin}{items}; giver {giver} @ {place}): objectives {done}/{total} — next: {next}",
+  "fact_all_done": "all done, report back to the giver",
+  "fact_due":", due {date} (in {span})",
+  "fact_board": "- {label} at {where}: {n} posting(s), {open} open to the hero (rank {rank} {rank_name})",
+  "fact_none": "- Quests: none open (offer new ones as a quest proposal; code stores them and sets the reward)",
+  "fact_expired": "- Quest {id} \"{title}\" expired: its deadline passed",
+  "max_facts": 6,
+  "doc_head": "# Quests — kept by the app's quest log (code-owned; deadline = absolute minute; plot = gm-secret; do not edit)\n\n| id | kind | state | rank | title | giver | place | board | deadline | reward | items | objectives | proposed | plot | since |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+}

@@ -1,0 +1,1 @@
+- Do not count hunger, fatigue, wounds, missing gear, preparation or who is for / against the hero in situational: the app adds those from the save and tells you what to play out.

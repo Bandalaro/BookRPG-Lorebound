@@ -1,0 +1,23 @@
+{
+  "_doc": "Phase 1d: /knows <npc> + NPC diaries (docs/features/knows-and-diaries.md). Shared by knows.py and knows.rs.",
+  "suspect": ["suspected", "rumor", "rumour", "inferred", "unconfirmed", "lead", "hunch", "guess", "believed", "uncertain"],
+  "drop": ["superseded", "retracted", "obsolete", "forgotten"],
+  "belief_only": ["false"],
+  "name_stop": ["the", "old", "young", "lady", "lord", "sir", "dame", "captain", "mister", "miss", "mrs", "auntie", "aunt", "uncle", "doctor", "king", "queen", "prince", "princess", "brother", "sister", "mother", "father", "master", "elder", "guard", "boss", "big", "little", "saint", "chief", "and", "von", "van", "del", "dela", "les", "das"],
+  "list_max": 12,
+  "never_max": 8,
+  "diary_npcs": 6,
+  "diary_min": 3,
+  "diary_entries_max": 80,
+  "diary_max_tokens": 1200,
+  "kind_order": ["did", "learned", "suspected", "felt", "aims"],
+  "fallback": {
+    "did": "{t}",
+    "learned": "I learned that {t}",
+    "suspected": "I suspect that {t}",
+    "felt": "My feelings {t}",
+    "aims": "What I want now: {t}"
+  },
+  "diary_system": "@prompt:knows/diary-system",
+  "diary_user": "@prompt:knows/diary-user"
+}

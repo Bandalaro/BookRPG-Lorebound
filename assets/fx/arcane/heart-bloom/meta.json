@@ -1,0 +1,211 @@
+{
+ "frames": [
+  {
+   "filename": "Heart Bloom 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 1",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 2",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 3",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 4",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 5",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 6",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 7",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 8",
+   "frame": {
+    "x": 0,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 9",
+   "frame": {
+    "x": 48,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 10",
+   "frame": {
+    "x": 96,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 11",
+   "frame": {
+    "x": 144,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 12",
+   "frame": {
+    "x": 192,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 13",
+   "frame": {
+    "x": 240,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 14",
+   "frame": {
+    "x": 288,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 15",
+   "frame": {
+    "x": 336,
+    "y": 48,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 16",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  },
+  {
+   "filename": "Heart Bloom 17",
+   "frame": {
+    "x": 48,
+    "y": 96,
+    "w": 48,
+    "h": 48
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "rpgtui/tools/pixelkit.py",
+  "version": "1",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 144
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "arcane/heart-bloom",
+   "name": "Heart Bloom",
+   "fps": 14,
+   "loop": false,
+   "frames": 18,
+   "frameSize": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    24
+   ],
+   "columns": 8
+  }
+ }
+}

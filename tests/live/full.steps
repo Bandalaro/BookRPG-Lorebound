@@ -1,0 +1,329 @@
+# FULL end test: every FEATURE-MAP row the pack mode supports, in ONE campaign (tests/live/full-steps-coverage.md).
+# Run once, on the final candidate: tests\live\run-headless.cmd both tests\live\full.steps model=<DeepSeek V3.2 id>
+# 38 typed AI turns + the opening + the resume turn = 40 GM turns (/export also polishes the NPC diaries with the AI).
+# A shot after every turn and every view. Turns start with a capital or "/" (an empty YOUR MOVE eats i j k m w as views)
+# and carry no apostrophes or quotes.
+
+# ---- rows 1, 35: New Game from the pack, a NEW hero (same keys as round1.steps)
+wait 4
+shot title
+key {ENTER}
+wait 5
+keyn 12 {RIGHT}
+shot world-pack
+key ^n
+type Qin Shou
+key {ENTER}
+type outer disciple who has trained Cloudstep Sword to its very peak, one step from Qi Condensation
+key {ENTER}
+type 20
+key {ENTER}
+type wiry, cropped black hair, ink stains on the fingers, a frayed grey road robe
+key {ENTER}
+type patient, curious, keeps every promise
+shot hero
+key ^n
+shot begin
+key ^n
+settle
+shot t00-opening
+
+# ---- row 41: validate + doctor on the fresh world (code, no AI)
+turn /validate
+shot validate
+turn /doctor
+shot doctor
+
+# ---- row 39: the world tree routes (view)
+type /roads
+key {ENTER}
+shot roads
+key {ESC}
+
+# ---- rows 11, 35, 36, 37: Fat Bao greets (jovial), first meeting row, leak check on the slip
+turn I greet Fat Bao, browse his robes and the Cloudstep Jade Slip, and ask him where the slip came from.
+shot t01-fat-bao
+# ---- row 9: the try-on wardrobe at the stall (merchant line under the name, Dress here note)
+type /buy
+key {ENTER}
+shot wardrobe-fat-bao
+key {DOWN}
+shot wardrobe-next-ware
+key {ESC}
+
+# ---- rows 11, 19: a big buy (code /buy), then the manual study session
+turn /buy Cloudstep Jade Slip
+shot t02-buy-slip
+turn /buy brocade court robe
+shot t03-buy-robe
+turn I keep my road robe on, sit on a crate behind the stall and study the Cloudstep Jade Slip for a four-hour session.
+shot t04-study
+key {ESC}
+key i
+shot inv-after-study
+key t
+shot inv-try-on
+key {ESC}
+key {ESC}
+key k
+shot skills-after-study
+key g
+shot grimoire-slip
+key {ESC}
+key {ESC}
+
+# ---- rows 8, 35, 37: the court in road clothes (refusal, ways in, first looks), leak check on the Hollow Saint
+turn In my dusty road robe I walk to the Jade Pavilion Palace and ask the guards to let me pay my respects to Lady Qiao Wen.
+shot t05-palace-rags
+key {ESC}
+key w
+shot why-palace-rags
+key {ESC}
+key i
+shot inv-look-header-rags
+key {ESC}
+
+# ---- rows 8, 9, 37: dressed up, back at the gate
+turn I step into an alcove, change into the brocade court robe, present myself again and ask Lady Qiao Wen what she knows of the Hollow Saint.
+shot t06-palace-dressed
+key {ESC}
+key w
+shot why-palace-dressed
+key {ESC}
+type /standing
+key {ENTER}
+shot standing-after-court
+key {ESC}
+
+# ---- row 10: the slum in finery, then in rags (+ row 39 a lodging price in the city)
+turn Still in the brocade court robe, I walk into the Gutterward Slums looking for a place to sleep.
+shot t07-slum-finery
+key {ESC}
+key w
+shot why-slum-finery
+key {ESC}
+turn I change back into my old road robe, smear it with ash, and ask around the Gutterward what a bed costs here.
+shot t08-slum-rags
+key {ESC}
+key w
+shot why-slum-rags
+key {ESC}
+
+# ---- rows 6, 7, 35, 39: Cloudpeak entrance trial (one stage per turn), with an ingenuity swap
+turn /travel Cloudpeak Sect
+shot t09-travel-cloudpeak
+turn I go to the Cloudpeak Martial Hall and enter the entrance trial before Elder Mo Shuang, ready for the first stage.
+shot t10-trial-start
+turn For this stage I trust my Comprehension, not my Martial Might: I read the pattern of the test before I move.
+shot t11-trial-swap
+turn I press on into the next stage of the trial and give it everything.
+shot t12-trial-stage3
+turn I face the next stage of the trial with a calm mind.
+shot t13-trial-stage4
+turn I complete the final stage of the trial and wait for Elder Mo Shuang to call my rank.
+shot t14-trial-result
+key {ESC}
+key k
+shot skills-after-trial
+key {ESC}
+key j
+shot journal-after-trial
+key {RIGHT}
+shot journal-tab2
+key {RIGHT}
+shot journal-tab3
+key {ESC}
+
+# ---- rows 3, 4, 5: seclusion and breakthrough (the risk first, then accepted: time skip, rolls, deviation risk)
+turn I climb to the Back-Peak Seclusion Caves and go into closed-door seclusion for 3 months to break through, burning my spirit stones.
+shot t15-seclusion-risk
+turn I accept the risk of qi deviation. I begin the breakthrough.
+shot t16-breakthrough
+key {ESC}
+key k
+shot skills-realm
+key {ESC}
+type /look
+key {ENTER}
+shot look-after-breakthrough
+key {ESC}
+key i
+shot inv-after-breakthrough
+key {ESC}
+
+# ---- rows 11, 33, 35, 36, 39: Reedmoor: Meek Sun (nervous), Old Tan (ISFJ, first check), the debt karma choice, a village bed price
+turn /travel Reedmoor
+shot t17-travel-reedmoor
+turn I buy a bundle of moon-moss at the herb stall of Meek Sun, ask what a bed costs in the village, then sit with Old Tan, persuade him to tell me about the debt to Qu Bai, and swear to defend Reedmoor against the collectors. Then I walk up the terrace steps to the Spirit Herb Terraces.
+shot t18-reedmoor-karma
+type /standing
+key {ENTER}
+shot standing-karma
+key {ESC}
+
+# ---- row 28: forage at a safe place (tries / cap in CODE FACTS, the find in the bag)
+turn /forage herbs
+shot t19-forage
+key {ESC}
+key i
+shot inv-forage
+key {ESC}
+
+# ---- rows 11, 12, 21, 39: Emberfall by the Cinder Road (encounter roll), Grizzled Dun (gruff), haggle in road clothes, rune inscription
+turn /travel Emberfall
+shot t20-travel-emberfall
+turn I walk into the forge of Grizzled Dun and look over the masterwork glaive.
+shot t21-dun
+type /buy
+key {ENTER}
+shot wardrobe-dun
+key {ESC}
+turn /haggle masterwork glaive
+shot t22-haggle
+turn I buy the masterwork glaive and a spirit-ink rune kit, ask Dun to engrave my Cloudstep Sword into the glaive, and then ask him to engrave it into a plain iron jian too.
+shot t23-rune
+key {ESC}
+key i
+shot inv-rune
+key {ESC}
+
+# ---- rows 30, 5: a pact mutation (mutation source, priced drawback, instability)
+turn I take the lantern track to the Shrine of the Hollow Lantern, light the lantern and accept the pact it offers.
+shot t24-pact
+key {ESC}
+key w
+shot why-pact
+key {ESC}
+
+# ---- rows 14, 15, 16, 17, 18, 20, 23, 29, 33, 34: the Tower of Nine Sorrows
+turn /travel Tower of Nine Sorrows
+shot t25-travel-tower
+turn /enter Collapsed Gatehall
+shot t26-gatehall
+key {ESC}
+key m
+shot scene-gatehall
+key {ESC}
+turn I fight the bandit scavengers and their thug captain with my sword, then search the gatehall.
+shot t27-bandits
+turn /enter Golem Foundry
+shot t28-foundry-locked
+turn I go down into the Bone Kennels, kill the starving dire wolf, take the Bronze Sorrow Key, and open the cage to free the horned beast-child.
+shot t29-kennels
+turn I climb to the Vine-Strangled Library, cut down the strangling thorn-vine and take the Nine Sorrows Sutra Collection.
+shot t30-library
+key {ESC}
+key k
+key g
+shot grimoire-sutra
+key {ESC}
+key {ESC}
+turn /enter Mirror Corridor
+shot t31-mirror-fill
+turn I enter the Throne of the Ninth Sorrow and fight Wen the Ninth Sorrow to the end.
+shot t32-boss
+turn I take the Inheritance Jade of the Ninth Sorrow and grip the Ninth Sorrow beast core, accepting whatever it does to my body.
+shot t33-inheritance
+type /codex
+key {ENTER}
+shot codex-bestiary
+key {ESC}
+type /fame
+key {ENTER}
+shot fame
+key {ESC}
+type /standing
+key {ENTER}
+shot standing-after-tower
+key {ESC}
+type /look
+key {ENTER}
+shot look-mutations
+key {ESC}
+
+# ---- rows 22, 24, 13, 27, 35, 37: Helix: gang ink, the rival gang, the black market gate, a chip refused in this era, the prince leak check
+turn /travel Helix Arcology
+shot t34-travel-helix
+turn I find Little Rui in Red Lotus Ink Alley, earn her trust, and ask her to ink the red lotus on my forearm.
+shot t35-ink
+turn In the brocade court robe and the red lotus ink I go to the Lowstack Night Market, buy the Ghostline Lockbreaker Chip from Whisper Li, try to install it, and ask where the Ninth Prince is.
+shot t36-whisper-li
+key {ESC}
+key w
+shot why-rival-mark
+key {ESC}
+key i
+shot inv-chip-ink
+key {ESC}
+
+# ---- rows 31, 32: back to Lanshan (one move, the GM travels), the healer (a minor cure ok, the permanent pact refused)
+turn I ride the maglev back to Lanshan and visit Physician Lan Yue at the Hall of Hundred Remedies and ask her to cure each mutation on my body.
+shot t37-healer
+key {ESC}
+key w
+shot why-healer
+key {ESC}
+
+# ---- row 38: recall of the long backstory (Sunken Sect lore + the seeded facts), then the memory tools (code)
+turn What do I remember about the Sunken Sect? And when did the Red Rain fall, how many scrolls does the Pavilion hold, and who founded Cloudpeak?
+shot t38-recall
+key {ESC}
+key w
+shot why-recall
+key {ESC}
+turn /recall Sunken Sect
+shot recall-sunken
+turn /search Red Rain
+shot search-red-rain
+turn /knows Old Tan
+shot knows-old-tan
+
+# ---- every view once more at the end: inventory, skills, grimoire, journal tabs, why, scene, stage, learning
+key i
+shot final-inventory
+key {ESC}
+key k
+shot final-skills
+key g
+shot final-grimoire
+key {ESC}
+key {ESC}
+key j
+shot final-journal
+key {RIGHT}
+shot final-journal-tab2
+key {ESC}
+type /learning
+key {ENTER}
+shot final-learning
+key {ESC}
+key w
+shot final-why
+key {ESC}
+key m
+shot final-scene
+key {ESC}
+key {F2}
+shot final-stage-toggled
+key {F2}
+shot final-stage-back
+
+# ---- rows 2, 41: export, re-pack, validate again, save + quit + reload
+turn /export
+shot export
+turn /pack
+shot pack
+turn /validate
+shot validate-end
+key ^c
+wait 4
+shot back-to-title
+key {DOWN}
+key {ENTER}
+wait 3
+shot load-list
+# the load_game title anim runs ~3x slow headless: Enter during it is dropped (title polish row)
+wait 10
+key {ENTER}
+settle
+shot reloaded

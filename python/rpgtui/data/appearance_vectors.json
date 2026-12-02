@@ -1,0 +1,462 @@
+{
+ "_doc": "appearance.py / appearance.rs parity: fixture saves -> profile, venue, fit, presence shift, facts, try-on note, inventory line, price %. Regenerate: python -m rpgtui.appearance --regen.",
+ "cases": [
+  {
+   "name": "rags + blood + sword at court: -2, gated, first looks by type",
+   "terms": [
+    "persuasion"
+   ],
+   "present": [
+    "npc:lady-vey",
+    "npc:bram",
+    "npc:odo",
+    "rhen"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | Royal Palace, the throne room |\n| present | npc:lady-vey, npc:bram, npc:odo |\n| tracks | health=2/6, grime=70/100 |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Ragged Tunic | outfit | body | 1 | |\n| Rusty Longsword | weapon | main-hand | 1 | |\n",
+    "NPCS.md": "# NPCS\n\n## npc:lady-vey\n| field | value |\n|---|---|\n| name | Lady Vey |\n| type | ESTJ |\n\n## npc:bram\n| field | value |\n|---|---|\n| name | Bram |\n| type | INTP |\n\n## npc:odo\n| field | value |\n|---|---|\n| name | Odo |\n| type | ENFP |\n"
+   }
+  },
+  {
+   "name": "epic silk at court: +2, try on a patched tunic",
+   "terms": [
+    "etiquette 2"
+   ],
+   "extra": {
+    "name": "Patched Wool Tunic",
+    "kind": "outfit",
+    "grade": "common"
+   },
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | Royal Palace ballroom |\n| present |  |\n| tracks | grime=10/100 |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Silk Doublet | outfit | body | 1 | |\n| Signet Ring | trinket | accessory | 1 | |\n",
+    "LOOT.md": "# LOOT\n\n| item | rarity | stats | durability | upgrade | set | identified | lore |\n|---|---|---|---|---|---|---|---|\n| Silk Doublet | epic | - | - | 0 | | yes | |\n| Signet Ring | rare | - | - | 0 | | yes | |\n"
+   }
+  },
+  {
+   "name": "silk in the slums: stands out, prices up",
+   "terms": [
+    "haggle"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | The Rookery slums |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Silk Doublet | outfit | body | 1 | |\n",
+    "LOOT.md": "# LOOT\n\n| item | rarity | stats | durability | upgrade | set | identified | lore |\n|---|---|---|---|---|---|---|---|\n| Silk Doublet | epic | - | - | 0 | | yes | |\n"
+   }
+  },
+  {
+   "name": "rags in the slums blend; intimidation with a blade",
+   "terms": [
+    "intimidation"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | a slum alley |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Patched Rags | outfit | body | 1 | |\n| Shiv | weapon | main-hand | 1 | |\n"
+   }
+  },
+  {
+   "name": "cyberpunk corp HQ: the suit is the court dress, chrome shows",
+   "terms": [
+    "negotiation"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | Arasaka corporate headquarters, floor 90 |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| genre_lens | cyberpunk |\n| genre | cyberpunk |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Pinstripe Suit | outfit | body | 1 | |\n| Chrome Cyberarm | trinket | accessory | 1 | |\n",
+    "LOOT.md": "# LOOT\n\n| item | rarity | stats | durability | upgrade | set | identified | lore |\n|---|---|---|---|---|---|---|---|\n| Pinstripe Suit | rare | - | - | 1 | | yes | |\n"
+   }
+  },
+  {
+   "name": "stolen finery: disguised at court",
+   "terms": [
+    "deception"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | Duke's manor |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Stolen Velvet Finery | outfit | body | 1 | |\n",
+    "LOOT.md": "# LOOT\n\n| item | rarity | stats | durability | upgrade | set | identified | lore |\n|---|---|---|---|---|---|---|---|\n| Stolen Velvet Finery | rare | - | - | 0 | | yes | |\n"
+   }
+  },
+  {
+   "name": "torn armour in a temple, robe from LOOK.md",
+   "terms": [
+    "diplomacy"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | Temple of the Dawn |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Chain Mail | armor | armor | 1 | |\n",
+    "LOOT.md": "# LOOT\n\n| item | rarity | stats | durability | upgrade | set | identified | lore |\n|---|---|---|---|---|---|---|---|\n| Chain Mail | common | - | 4/20 | 0 | | yes | |\n",
+    "LOOK.md": "# LOOK\n\n| who | slot | item | color |\n|---|---|---|---|\n| hero | torso | torso_clothes_robe | - |\n| hero | hat | - | blue |\n"
+   }
+  },
+  {
+   "name": "the wild has no dress code",
+   "terms": [
+    "persuasion"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | deep forest |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Silk Doublet | outfit | body | 1 | |\n"
+   }
+  },
+  {
+   "name": "nothing worn: neutral",
+   "terms": [
+    "persuasion"
+   ],
+   "files": {
+    "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | rhen |\n| last_turn | T0010 |\n| position | Royal Palace |\n| present |  |\n| tracks |  |\n| resources | coins=40 |\n",
+    "CHARACTER.md": "# CHARACTER - Rhen\n\n## Equipment\n| item | kind | slot | qty | note |\n|---|---|---|---|---|\n| Rope | misc | pack | 1 | |\n"
+   }
+  },
+  {
+   "name": "old save without STATE",
+   "terms": [
+    "persuasion"
+   ],
+   "files": {
+    "CAMPAIGN.md": "# CAMPAIGN\n"
+   }
+  }
+ ],
+ "want": [
+  {
+   "name": "rags + blood + sword at court: -2, gated, first looks by type",
+   "profile": {
+    "styles": [
+     "ragged",
+     "common"
+    ],
+    "quality": 0,
+    "condition": [
+     "bloodied",
+     "grimy"
+    ],
+    "grime": 70,
+    "grime_stage": 2,
+    "signals": [
+     "Rusty Longsword at hand"
+    ],
+    "armed": true,
+    "disguised": false
+   },
+   "venue": "court",
+   "fit": {
+    "venue": "court",
+    "label": "the court",
+    "expects": [
+     "noble",
+     "formal"
+    ],
+    "score": -2,
+    "why": [
+     "ragged is frowned on",
+     "below the expected finish",
+     "unkempt",
+     "armed"
+    ],
+    "gate": true,
+    "stand_out": false,
+    "price_pct": 4,
+    "blend": false
+   },
+   "shift": 2,
+   "facts": "- Appearance: ragged, common, bloodied, grimy, Rusty Longsword at hand - the court expects noble / formal: -2 presence, guards may refuse (ways in: a bribe, a disguise, an escort, another door), prices +4%\n- First looks: Lady Vey (ESTJ) contempt, Bram (INTP) disdain, Odo (ENFP) contempt",
+   "try": "",
+   "short": "Look: ragged, common, bloodied, grimy, Rusty Longsword at hand · the court -2",
+   "price": 4
+  },
+  {
+   "name": "epic silk at court: +2, try on a patched tunic",
+   "profile": {
+    "styles": [
+     "noble",
+     "ragged",
+     "common"
+    ],
+    "quality": 0,
+    "condition": [],
+    "grime": 10,
+    "grime_stage": 0,
+    "signals": [],
+    "armed": false,
+    "disguised": false
+   },
+   "venue": "court",
+   "fit": {
+    "venue": "court",
+    "label": "the court",
+    "expects": [
+     "noble",
+     "formal"
+    ],
+    "score": -1,
+    "why": [
+     "noble fits",
+     "below the expected finish"
+    ],
+    "gate": true,
+    "stand_out": false,
+    "price_pct": 2,
+    "blend": false
+   },
+   "shift": 1,
+   "facts": "- Appearance: noble, rich - the court expects noble / formal: +2 presence, prices -4%",
+   "try": "the court: -1 (now +2)",
+   "short": "Look: noble, rich · the court +2",
+   "price": -4
+  },
+  {
+   "name": "silk in the slums: stands out, prices up",
+   "profile": {
+    "styles": [
+     "noble"
+    ],
+    "quality": 3,
+    "condition": [],
+    "grime": 0,
+    "grime_stage": 0,
+    "signals": [],
+    "armed": false,
+    "disguised": false
+   },
+   "venue": "slum",
+   "fit": {
+    "venue": "slum",
+    "label": "the slums",
+    "expects": [
+     "ragged",
+     "common",
+     "street",
+     "criminal"
+    ],
+    "score": -2,
+    "why": [
+     "noble is frowned on",
+     "finery stands out"
+    ],
+    "gate": false,
+    "stand_out": true,
+    "price_pct": 10,
+    "blend": false
+   },
+   "shift": 2,
+   "facts": "- Appearance: noble, rich - the slums expects ragged / common / street / criminal: -2 presence, stands out: mugging risk, prices +10%",
+   "try": "",
+   "short": "Look: noble, rich · the slums -2",
+   "price": 10
+  },
+  {
+   "name": "rags in the slums blend; intimidation with a blade",
+   "profile": {
+    "styles": [
+     "criminal",
+     "ragged"
+    ],
+    "quality": 0,
+    "condition": [],
+    "grime": 0,
+    "grime_stage": 0,
+    "signals": [
+     "Shiv at hand"
+    ],
+    "armed": true,
+    "disguised": false
+   },
+   "venue": "slum",
+   "fit": {
+    "venue": "slum",
+    "label": "the slums",
+    "expects": [
+     "ragged",
+     "common",
+     "street",
+     "criminal"
+    ],
+    "score": 1,
+    "why": [
+     "criminal fits"
+    ],
+    "gate": false,
+    "stand_out": false,
+    "price_pct": -2,
+    "blend": true
+   },
+   "shift": -1,
+   "facts": "- Appearance: criminal, ragged, Shiv at hand - the slums expects ragged / common / street / criminal: +1 presence, prices -2%, blends in",
+   "try": "",
+   "short": "Look: criminal, ragged, Shiv at hand · the slums +1",
+   "price": -2
+  },
+  {
+   "name": "cyberpunk corp HQ: the suit is the court dress, chrome shows",
+   "profile": {
+    "styles": [
+     "formal",
+     "corporate"
+    ],
+    "quality": 3,
+    "condition": [],
+    "grime": 0,
+    "grime_stage": 0,
+    "signals": [
+     "cyberware"
+    ],
+    "armed": false,
+    "disguised": false
+   },
+   "venue": "court",
+   "fit": {
+    "venue": "court",
+    "label": "the court",
+    "expects": [
+     "corporate",
+     "formal",
+     "noble"
+    ],
+    "score": 2,
+    "why": [
+     "formal fits",
+     "fine finish"
+    ],
+    "gate": false,
+    "stand_out": false,
+    "price_pct": -4,
+    "blend": false
+   },
+   "shift": -2,
+   "facts": "- Appearance: formal, corporate, rich, cyberware - the court expects corporate / formal / noble: +2 presence, prices -4%",
+   "try": "",
+   "short": "Look: formal, corporate, rich, cyberware · the court +2",
+   "price": -4
+  },
+  {
+   "name": "stolen finery: disguised at court",
+   "profile": {
+    "styles": [
+     "noble"
+    ],
+    "quality": 2,
+    "condition": [],
+    "grime": 0,
+    "grime_stage": 0,
+    "signals": [],
+    "armed": false,
+    "disguised": true
+   },
+   "venue": "court",
+   "fit": {
+    "venue": "court",
+    "label": "the court",
+    "expects": [
+     "noble",
+     "formal"
+    ],
+    "score": 1,
+    "why": [
+     "noble fits"
+    ],
+    "gate": false,
+    "stand_out": false,
+    "price_pct": -2,
+    "blend": false
+   },
+   "shift": -1,
+   "facts": "- Appearance: noble, fine - the court expects noble / formal: +1 presence, prices -2%, disguised: a close look = a deception roll (presence / finesse), exposed = -2 and alarm",
+   "try": "",
+   "short": "Look: noble, fine · the court +1",
+   "price": -2
+  },
+  {
+   "name": "torn armour in a temple, robe from LOOK.md",
+   "profile": {
+    "styles": [
+     "clerical",
+     "military",
+     "common"
+    ],
+    "quality": 0,
+    "condition": [
+     "torn"
+    ],
+    "grime": 0,
+    "grime_stage": 0,
+    "signals": [
+     "armoured"
+    ],
+    "armed": false,
+    "disguised": false
+   },
+   "venue": "temple",
+   "fit": {
+    "venue": "temple",
+    "label": "the temple",
+    "expects": [
+     "clerical",
+     "formal",
+     "noble",
+     "common"
+    ],
+    "score": 0,
+    "why": [
+     "clerical fits",
+     "unkempt"
+    ],
+    "gate": false,
+    "stand_out": false,
+    "price_pct": 0,
+    "blend": false
+   },
+   "shift": 0,
+   "facts": "- Appearance: clerical, military, torn, armoured - the temple expects clerical / formal / noble / common: +0 presence",
+   "try": "",
+   "short": "Look: clerical, military, torn, armoured · the temple +0",
+   "price": 0
+  },
+  {
+   "name": "the wild has no dress code",
+   "profile": {
+    "styles": [
+     "noble"
+    ],
+    "quality": 0,
+    "condition": [],
+    "grime": 0,
+    "grime_stage": 0,
+    "signals": [],
+    "armed": false,
+    "disguised": false
+   },
+   "venue": "",
+   "fit": {},
+   "shift": 0,
+   "facts": "",
+   "try": "",
+   "short": "",
+   "price": 0
+  },
+  {
+   "name": "nothing worn: neutral",
+   "profile": null,
+   "venue": "court",
+   "fit": {},
+   "shift": 0,
+   "facts": "",
+   "try": "",
+   "short": "",
+   "price": 0
+  },
+  {
+   "name": "old save without STATE",
+   "profile": null,
+   "venue": "",
+   "fit": {},
+   "shift": 0,
+   "facts": "",
+   "try": "",
+   "short": "",
+   "price": 0
+  }
+ ]
+}

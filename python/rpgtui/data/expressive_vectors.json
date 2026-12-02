@@ -1,0 +1,478 @@
+{
+ "_doc": "expressive.py / expressive.rs parity (python -m rpgtui.expressive --regen)",
+ "cases": {
+  "voice": [
+   [
+    "## npc:nella-saye [T0000]\n| field | value |\n|---|---|\n| temperament | Warm, distractible, touchy [T0000] |\n| expression | Runs ahead of her sentences, loses a word then laughs [T0316] |\n| speaks_about | lunch boxes; circuits |",
+    "| source | target | trust | respect | affection | fear | turn |\n|---|---|---|---|---|---|---|\n| @protagonist | npc:nella-saye | 0.9 | | 0.8 | | T0000 |\n| npc:nella-saye | @protagonist | 0.7 | | 0.85 | | T0000 |\n| npc:nella-saye | @protagonist | 0.6 | 0.02 | 0.9 | | T0008 |",
+    "goal: finish the hearth\nplan: ask Rian\nmood: anxious [T0009]",
+    "npc:nella-saye"
+   ],
+   [
+    "# Bo\nvoice: loud, clipped\n- **tics:** cracks his knuckles\npersonality: blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt ",
+    "",
+    "",
+    "npc:bo"
+   ],
+   [
+    "# Ghost\n(no card in the save yet)",
+    "(none recorded)",
+    "(none yet)",
+    "npc:ghost"
+   ],
+   [
+    "# Vey\n- **Type:** estp (code T0003; missing)\nvoice: loud, clipped\nmood: bored",
+    "",
+    "",
+    "npc:vey"
+   ]
+  ],
+  "schema": [
+   {
+    "type": "object",
+    "required": [
+     "mode",
+     "story",
+     "changes"
+    ],
+    "properties": {
+     "mode": {
+      "type": "string"
+     },
+     "story": {
+      "type": "string"
+     },
+     "changes": {
+      "type": "array"
+     }
+    }
+   },
+   {
+    "type": "object",
+    "required": [
+     "mode",
+     "beat"
+    ],
+    "properties": {
+     "mode": {
+      "type": "string"
+     },
+     "beat": {
+      "type": "string"
+     }
+    }
+   }
+  ],
+  "inputs": [
+   {
+    "id": "npc:bo",
+    "name": "Bo",
+    "card": "VOICE: speaks: loud\n# Bo"
+   },
+   {
+    "id": "npc:nella",
+    "name": "Nella",
+    "card": "# Nella"
+   }
+  ],
+  "fill": [
+   {
+    "feelings": [
+     {
+      "npc": "Bo",
+      "feeling": "angry",
+      "subtext": " wants  coin ",
+      "tell": "fists",
+      "voice_line": "Pay up!"
+     },
+     {
+      "npc": "npc:ghost",
+      "feeling": "x"
+     },
+     "junk"
+    ],
+    "hook": "a knock",
+    "sensory": [
+     "rain",
+     "",
+     "smoke",
+     "wet wool",
+     "extra"
+    ],
+    "choices": [
+     "run"
+    ]
+   },
+   {
+    "feelings": [
+     {
+      "npc": "npc:nella",
+      "feeling": "",
+      "tell": 5
+     }
+    ],
+    "sensory": "rain",
+    "choices": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   null
+  ],
+  "cast": [
+   [
+    "npc:bo",
+    "Bo"
+   ],
+   [
+    "npc:nella",
+    "Nella"
+   ]
+  ],
+  "tone": [
+   "| field | value |\n|---|---|\n| tone | grim, low-magic |\n| genre | heroic fantasy |",
+   "genre: Cozy slice of life",
+   "tone: whatever\ngenre: space opera",
+   ""
+  ],
+  "style": [
+   [
+    "| tone | grim |",
+    {
+     "grim": "placeholder: x",
+     "default": "placeholder: y"
+    }
+   ],
+   [
+    "| tone | grim |",
+    {
+     "grim": "Rain on iron.\n\nA second passage.",
+     "default": "D"
+    }
+   ],
+   [
+    "| tone | grim |",
+    {
+     "grim": "placeholder",
+     "default": "Default passage zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    }
+   ],
+   [
+    "genre: horror",
+    {
+     "horror": "  hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh  "
+    }
+   ]
+  ],
+  "style_cap": 20,
+  "check": [
+   "She let out a breath. “Fine,” she said.\n— Go.\nIt was a testament to A Sense Of dread.",
+   "\"Fine,\" she said. The rain kept on."
+  ]
+ },
+ "want": {
+  "voice": [
+   "VOICE: speaks: Runs ahead of her sentences, loses a word then laughs; talks about: lunch boxes; circuits; mood: anxious; nature: Warm, distractible, touchy; toward the hero: trust 0.6, respect 0.02, affection 0.9",
+   "VOICE: speaks: loud, clipped; tics: cracks his knuckles; nature: blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt…",
+   "",
+   "VOICE: type: ESTP (loud, bold, physical; acts first, thinks after; takes reckless risks under stress); speaks: loud, clipped; mood: bored"
+  ],
+  "voiced": [
+   "VOICE: speaks: Runs ahead of her sentences, loses a word then laughs; talks about: lunch boxes; circuits; mood: anxious; nature: Warm, distractible, touchy; toward the hero: trust 0.6, respect 0.02, affection 0.9\n## npc:nella-saye [T0000]\n| field | value |\n|---|---|\n| temperament | Warm, distractible, touchy [T0000] |\n| expression | Runs ahead of her sentences, loses a word then laughs [T0316] |\n| speaks_about | lunch boxes; circuits |",
+   "VOICE: speaks: loud, clipped; tics: cracks his knuckles; nature: blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt…\n# Bo\nvoice: loud, clipped\n- **tics:** cracks his knuckles\npersonality: blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt blunt ",
+   "# Ghost\n(no card in the save yet)",
+   "VOICE: type: ESTP (loud, bold, physical; acts first, thinks after; takes reckless risks under stress); speaks: loud, clipped; mood: bored\n# Vey\n- **Type:** estp (code T0003; missing)\nvoice: loud, clipped\nmood: bored"
+  ],
+  "schema": [
+   {
+    "type": "object",
+    "required": [
+     "mode",
+     "feelings",
+     "hook",
+     "sensory",
+     "choices",
+     "story",
+     "changes"
+    ],
+    "properties": {
+     "mode": {
+      "type": "string"
+     },
+     "feelings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "npc",
+        "feeling",
+        "subtext",
+        "tell",
+        "voice_line"
+       ],
+       "properties": {
+        "npc": {
+         "type": "string"
+        },
+        "feeling": {
+         "type": "string"
+        },
+        "subtext": {
+         "type": "string"
+        },
+        "tell": {
+         "type": "string"
+        },
+        "voice_line": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "hook": {
+      "type": "string"
+     },
+     "sensory": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "story": {
+      "type": "string"
+     },
+     "changes": {
+      "type": "array"
+     }
+    }
+   },
+   {
+    "type": "object",
+    "required": [
+     "mode",
+     "beat",
+     "feelings",
+     "hook",
+     "sensory",
+     "choices"
+    ],
+    "properties": {
+     "mode": {
+      "type": "string"
+     },
+     "beat": {
+      "type": "string"
+     },
+     "feelings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "npc",
+        "feeling",
+        "subtext",
+        "tell",
+        "voice_line"
+       ],
+       "properties": {
+        "npc": {
+         "type": "string"
+        },
+        "feeling": {
+         "type": "string"
+        },
+        "subtext": {
+         "type": "string"
+        },
+        "tell": {
+         "type": "string"
+        },
+        "voice_line": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "hook": {
+      "type": "string"
+     },
+     "sensory": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  ],
+  "cast_lines": [
+   "- Bo (npc:bo): speaks: loud\n- Nella (npc:nella)",
+   "- Bo (npc:bo)\n- Nella (npc:nella)",
+   ""
+  ],
+  "director": [
+   "=== EXPRESSIVE PLAN ===\nYour JSON also carries these REQUIRED fields (before the scene):\n- feelings: one entry per character in PRESENT below: {\"npc\": their id, \"feeling\": what they feel right now, \"subtext\": what they want but do not say, \"tell\": one physical sign of it the hero can see, \"voice_line\": one line they would say, in their own voice (their VOICE)}.\n- hook: the one concrete thing in this scene that pulls the player forward.\n- sensory: exactly 3 short concrete details of this place right now (a sound, a smell, a touch or a light).\n- choices: exactly 2 short options the scene leaves open to the hero (never chosen for them).\nPRESENT:\n- Bo (npc:bo): speaks: loud\n- Nella (npc:nella)",
+   "=== EXPRESSIVE PLAN ===\nYour JSON also carries these REQUIRED fields (before the scene):\n- feelings: one entry per character in PRESENT below: {\"npc\": their id, \"feeling\": what they feel right now, \"subtext\": what they want but do not say, \"tell\": one physical sign of it the hero can see, \"voice_line\": one line they would say, in their own voice (their VOICE)}.\n- hook: the one concrete thing in this scene that pulls the player forward.\n- sensory: exactly 3 short concrete details of this place right now (a sound, a smell, a touch or a light).\n- choices: exactly 2 short options the scene leaves open to the hero (never chosen for them).\nPRESENT:\n- Bo (npc:bo)\n- Nella (npc:nella)",
+   "=== EXPRESSIVE PLAN ===\nYour JSON also carries these REQUIRED fields (before the scene):\n- feelings: one entry per character in PRESENT below: {\"npc\": their id, \"feeling\": what they feel right now, \"subtext\": what they want but do not say, \"tell\": one physical sign of it the hero can see, \"voice_line\": one line they would say, in their own voice (their VOICE)}.\n- hook: the one concrete thing in this scene that pulls the player forward.\n- sensory: exactly 3 short concrete details of this place right now (a sound, a smell, a touch or a light).\n- choices: exactly 2 short options the scene leaves open to the hero (never chosen for them).\nPRESENT:\n(nobody else is here)"
+  ],
+  "scene": [
+   "=== EXPRESSIVE SCENE ===\nThe scene must deliver the plan's feelings, hook, sensory and choices: show each character's tell (never name the feeling), let the subtext sit under what they say, have them speak their voice_line (reworded to fit if needed), weave in the 3 sensory details, land the hook, and end with the 2 choices still open (not listed as a menu). Every spoken line goes in straight double quotes (\"like this\"), one speaker per paragraph. Never write the hero's words, thoughts or choices. Avoid stock phrases such as: \"a testament to\", \"sent shivers down\", \"shiver down\", \"shivers down\", \"barely above a whisper\", \"a mix of\", \"in a voice that\", \"eyes sparkling with\", \"let out a breath\", \"breath she didn't know\", \"breath he didn't know\", \"the air was thick with\".\nVOICES:\n- Bo (npc:bo): speaks: loud\n- Nella (npc:nella)",
+   "=== EXPRESSIVE SCENE ===\nThe scene must deliver the plan's feelings, hook, sensory and choices: show each character's tell (never name the feeling), let the subtext sit under what they say, have them speak their voice_line (reworded to fit if needed), weave in the 3 sensory details, land the hook, and end with the 2 choices still open (not listed as a menu). Every spoken line goes in straight double quotes (\"like this\"), one speaker per paragraph. Never write the hero's words, thoughts or choices. Avoid stock phrases such as: \"a testament to\", \"sent shivers down\", \"shiver down\", \"shivers down\", \"barely above a whisper\", \"a mix of\", \"in a voice that\", \"eyes sparkling with\", \"let out a breath\", \"breath she didn't know\", \"breath he didn't know\", \"the air was thick with\".",
+   "=== EXPRESSIVE SCENE ===\nThe scene must deliver the plan's feelings, hook, sensory and choices: show each character's tell (never name the feeling), let the subtext sit under what they say, have them speak their voice_line (reworded to fit if needed), weave in the 3 sensory details, land the hook, and end with the 2 choices still open (not listed as a menu). Every spoken line goes in straight double quotes (\"like this\"), one speaker per paragraph. Never write the hero's words, thoughts or choices. Avoid stock phrases such as: \"a testament to\", \"sent shivers down\", \"shiver down\", \"shivers down\", \"barely above a whisper\", \"a mix of\", \"in a voice that\", \"eyes sparkling with\", \"let out a breath\", \"breath she didn't know\", \"breath he didn't know\", \"the air was thick with\"."
+  ],
+  "fill": [
+   [
+    {
+     "feelings": [
+      {
+       "npc": "npc:bo",
+       "feeling": "angry",
+       "subtext": "wants coin",
+       "tell": "fists",
+       "voice_line": "Pay up!"
+      },
+      {
+       "npc": "npc:nella",
+       "feeling": "wary",
+       "subtext": "wants more than they say",
+       "tell": "a small, guarded movement",
+       "voice_line": ""
+      }
+     ],
+     "hook": "a knock",
+     "sensory": [
+      "rain",
+      "smoke",
+      "wet wool"
+     ],
+     "choices": [
+      "run",
+      "hold back and watch"
+     ]
+    },
+    [
+     "feelings.npc:nella: default",
+     "choices: default"
+    ]
+   ],
+   [
+    {
+     "feelings": [
+      {
+       "npc": "npc:bo",
+       "feeling": "wary",
+       "subtext": "wants more than they say",
+       "tell": "a small, guarded movement",
+       "voice_line": ""
+      },
+      {
+       "npc": "npc:nella",
+       "feeling": "wary",
+       "subtext": "wants more than they say",
+       "tell": "a small, guarded movement",
+       "voice_line": ""
+      }
+     ],
+     "hook": "",
+     "sensory": [
+      "a sound close by",
+      "a smell on the air",
+      "the feel of the ground underfoot"
+     ],
+     "choices": [
+      "a",
+      "b"
+     ]
+    },
+    [
+     "feelings.npc:bo: default",
+     "feelings.npc:nella.feeling: default",
+     "feelings.npc:nella.subtext: default",
+     "feelings.npc:nella.tell: default",
+     "feelings.npc:nella.voice_line: default",
+     "hook: default",
+     "sensory: default"
+    ]
+   ],
+   [
+    {
+     "feelings": [
+      {
+       "npc": "npc:bo",
+       "feeling": "wary",
+       "subtext": "wants more than they say",
+       "tell": "a small, guarded movement",
+       "voice_line": ""
+      },
+      {
+       "npc": "npc:nella",
+       "feeling": "wary",
+       "subtext": "wants more than they say",
+       "tell": "a small, guarded movement",
+       "voice_line": ""
+      }
+     ],
+     "hook": "",
+     "sensory": [
+      "a sound close by",
+      "a smell on the air",
+      "the feel of the ground underfoot"
+     ],
+     "choices": [
+      "press on",
+      "hold back and watch"
+     ]
+    },
+    [
+     "feelings.npc:bo: default",
+     "feelings.npc:nella: default",
+     "hook: default",
+     "sensory: default",
+     "choices: default"
+    ]
+   ]
+  ],
+  "tone": [
+   "grim",
+   "light",
+   "default",
+   "default"
+  ],
+  "style": [
+   "",
+   "\n\n=== STYLE EXAMPLES (match their rhythm and texture only: never reuse their names, events or lines) ===\nRain on iron.\n\nA sec…",
+   "\n\n=== STYLE EXAMPLES (match their rhythm and texture only: never reuse their names, events or lines) ===\nDefault passage zzzz…",
+   "\n\n=== STYLE EXAMPLES (match their rhythm and texture only: never reuse their names, events or lines) ===\nhhhhhhhhhhhhhhhhhhhh…"
+  ],
+  "style_shipped": "",
+  "check": [
+   {
+    "cliches": [
+     "a testament to",
+     "let out a breath",
+     "a sense of"
+    ],
+    "dialogue": 3
+   },
+   {
+    "cliches": [],
+    "dialogue": 0
+   }
+  ]
+ }
+}

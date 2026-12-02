@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "_doc": "Era templates for world genesis (docs/features/era-world.md). Twins: rpgtui/world.py, rust/src/world.rs. Level keys are shared by every era (top > realm > domain > settlement > place) so eras can blend; each era names them. Prices are in the era's coin (whole units); a settlement's size multiplies them (percent). Lists, not objects, wherever order matters.",
+  "order": ["tribal", "ancient", "medieval", "wuxia", "renaissance", "industrial", "modern", "scifi"],
+  "default": "medieval",
+  "level_order": ["top", "realm", "domain", "settlement", "place"],
+  "relations": ["ally", "rival", "war", "trade", "vassal", "overlord", "neutral"],
+  "eras": {
+    "tribal": {
+      "label": "prehistoric / tribal",
+      "lens": ["tribal", "prehistoric", "stone age", "primal", "caveman", "hunter gatherer", "shaman", "mammoth", "nomad"],
+      "coin": "shells",
+      "governments": ["chiefdom", "council of elders", "shamanic rule"],
+      "levels": [
+        {"key": "top", "label": "land", "kinds": ["land", "valley", "steppe", "isle", "forest"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "tribe", "kinds": ["tribe", "confederacy"], "min": 2, "office": true, "titles": ["Chief", "High Chief", "Matriarch"]},
+        {"key": "domain", "label": "clan", "kinds": ["clan", "band"], "min": 1, "office": true, "titles": ["Clan Elder", "Headman", "Shaman"]},
+        {"key": "settlement", "label": "camp / village", "kinds": ["camp", "village"], "min": 2, "office": true, "titles": ["Headman", "Elder", "Fire-keeper"]},
+        {"key": "place", "label": "place", "kinds": ["lodge", "shrine", "cave", "field", "forest", "river", "mountain", "camp", "ruins", "other"], "min": 0, "office": false, "titles": ["Shaman", "Hunt-leader", "Healer"]}
+      ],
+      "sizes": [
+        ["camp", 80, ["lodging", "meal", "healer"]],
+        ["village", 100, ["lodging", "meal", "healer", "market", "smith", "temple"]]
+      ],
+      "services": {
+        "lodging": {"label": "guest hearth", "tiers": [["fireside", 1], ["guest hut", 3], ["chief's lodge", 10]]},
+        "meal": {"label": "meal", "tiers": [["shared pot", 1], ["feast", 5]]},
+        "healer": {"label": "healer", "tiers": [["herbs", 2], ["shaman rite", 8]]},
+        "market": {"label": "barter", "tiers": [["food", 1], ["furs and tools", 4]]},
+        "smith": {"label": "flint-knapper", "tiers": [["tool", 2], ["spear", 6]]},
+        "temple": {"label": "spirit shrine", "tiers": [["offering", 1], ["vision rite", 12]]}
+      }
+    },
+    "ancient": {
+      "label": "ancient",
+      "lens": ["ancient", "antiquity", "bronze age", "classical", "rome", "roman", "greek", "egypt", "pharaoh", "mythic", "sumer", "legion", "pantheon", "olympus", "olympian"],
+      "coin": "obols",
+      "governments": ["empire", "republic", "theocracy", "city-state", "tyranny"],
+      "levels": [
+        {"key": "top", "label": "continent", "kinds": ["continent", "sea", "land"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "empire / city-state", "kinds": ["empire", "city-state", "kingdom", "republic"], "min": 2, "office": true, "titles": ["Emperor", "Consul", "Pharaoh", "High Priest", "King", "Archon"]},
+        {"key": "domain", "label": "province", "kinds": ["province", "satrapy", "nome"], "min": 1, "office": true, "titles": ["Governor", "Satrap", "Proconsul", "Nomarch"]},
+        {"key": "settlement", "label": "city / town / village", "kinds": ["city", "town", "village", "port", "temple-city"], "min": 2, "office": true, "titles": ["Magistrate", "Mayor", "Priest-King", "Headman"]},
+        {"key": "place", "label": "place", "kinds": ["temple", "market", "tavern", "arena", "palace", "dock", "hall", "library", "barracks", "street", "house", "ruins", "other"], "min": 0, "office": false, "titles": ["High Priest", "Innkeeper", "Lanista", "Guildmaster"]}
+      ],
+      "sizes": [
+        ["village", 80, ["lodging", "meal", "market"]],
+        ["town", 100, ["lodging", "meal", "market", "smith", "healer", "temple", "transport"]],
+        ["city", 130, ["lodging", "meal", "market", "smith", "healer", "temple", "transport", "guild", "school"]]
+      ],
+      "services": {
+        "lodging": {"label": "inn", "tiers": [["common room", 2], ["private room", 6], ["villa suite", 25]]},
+        "meal": {"label": "meal", "tiers": [["bread and wine", 1], ["hot meal", 3], ["banquet", 15]]},
+        "market": {"label": "market", "tiers": [["rations", 2], ["gear", 8]]},
+        "smith": {"label": "bronzesmith", "tiers": [["repair", 3], ["weapon", 20], ["armour", 70]]},
+        "healer": {"label": "physician", "tiers": [["bandage", 2], ["treatment", 8], ["surgery", 35]]},
+        "transport": {"label": "transport", "tiers": [["cart", 2], ["chariot", 10], ["ship passage", 25]]},
+        "temple": {"label": "temple", "tiers": [["offering", 1], ["oracle", 20]]},
+        "guild": {"label": "collegium entry", "tiers": [["entry fee", 40]]},
+        "school": {"label": "academy", "tiers": [["lesson", 4], ["enrolment", 80]]}
+      }
+    },
+    "medieval": {
+      "label": "medieval / feudal",
+      "lens": ["medieval", "feudal", "fantasy", "high fantasy", "dark fantasy", "sword", "knight", "kingdom", "castle", "noble", "court", "dragon", "grimdark", "arthurian", "camelot", "fairy tale", "sword and sorcery", "dark lord", "demon king", "norse", "viking", "asgard"],
+      "coin": "pennies",
+      "governments": ["monarchy", "feudal", "theocracy", "elective monarchy"],
+      "levels": [
+        {"key": "top", "label": "continent", "kinds": ["continent", "isle", "land"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "kingdom", "kinds": ["kingdom", "empire", "principality", "theocracy", "free city"], "min": 2, "office": true, "titles": ["King", "Queen", "Emperor", "Empress", "Prince", "High Priest"]},
+        {"key": "domain", "label": "noble domain", "kinds": ["duchy", "march", "county", "barony"], "min": 1, "office": true, "titles": ["Duke", "Duchess", "Margrave", "Count", "Countess", "Baron", "Baroness"]},
+        {"key": "settlement", "label": "city / town / village", "kinds": ["city", "town", "village", "castle", "port"], "min": 2, "office": true, "titles": ["Lord Mayor", "Mayor", "Reeve", "Castellan", "Knight"]},
+        {"key": "place", "label": "place", "kinds": ["tavern", "market", "temple", "shrine", "hall", "gate", "dock", "palace", "barracks", "shop", "workshop", "library", "prison", "street", "house", "forest", "cave", "ruins", "other"], "min": 0, "office": false, "titles": ["Innkeeper", "Guildmaster", "Priest", "Captain of the Guard", "Smith"]}
+      ],
+      "sizes": [
+        ["village", 80, ["lodging", "meal", "market"]],
+        ["town", 100, ["lodging", "meal", "market", "smith", "healer", "temple", "transport"]],
+        ["city", 130, ["lodging", "meal", "market", "smith", "healer", "temple", "transport", "guild", "school"]]
+      ],
+      "services": {
+        "lodging": {"label": "inn", "tiers": [["common room", 2], ["private room", 8], ["suite", 30]]},
+        "meal": {"label": "meal", "tiers": [["plain", 1], ["hearty", 3], ["feast", 12]]},
+        "market": {"label": "market", "tiers": [["rations", 2], ["gear", 10]]},
+        "smith": {"label": "smith", "tiers": [["repair", 3], ["weapon", 25], ["armour", 80]]},
+        "healer": {"label": "healer", "tiers": [["bandage", 2], ["treatment", 10], ["surgery", 40]]},
+        "transport": {"label": "transport", "tiers": [["cart", 2], ["coach", 10], ["ship passage", 30]]},
+        "temple": {"label": "temple", "tiers": [["blessing", 2], ["rite", 15]]},
+        "guild": {"label": "guild entry", "tiers": [["entry fee", 50]]},
+        "school": {"label": "academy", "tiers": [["lesson", 5], ["enrolment", 100]]}
+      }
+    },
+    "wuxia": {
+      "label": "wuxia / xianxia",
+      "lens": ["wuxia", "xianxia", "cultivation", "cultivator", "martial arts", "sect", "jianghu", "qi", "dao", "immortal", "murim", "xuanhuan", "spirit master"],
+      "coin": "taels",
+      "governments": ["dynasty", "sect alliance", "warlord rule"],
+      "levels": [
+        {"key": "top", "label": "continent", "kinds": ["continent", "realm of heaven", "land"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "empire", "kinds": ["empire", "kingdom", "dynasty"], "min": 2, "office": true, "titles": ["Emperor", "Empress", "King", "Grand Chancellor"]},
+        {"key": "domain", "label": "province", "kinds": ["province", "prefecture", "commandery"], "min": 1, "office": true, "titles": ["Governor", "Prefect", "Marquis"]},
+        {"key": "settlement", "label": "city / town / village", "kinds": ["city", "town", "village", "sect", "port"], "min": 2, "office": true, "titles": ["Magistrate", "Mayor", "Village Head", "Sect Master"]},
+        {"key": "place", "label": "place", "kinds": ["tavern", "market", "temple", "hall", "arena", "library", "mountain", "cave", "garden", "shop", "gate", "street", "ruins", "other"], "min": 0, "office": false, "titles": ["Sect Master", "Elder", "Innkeeper", "Merchant Master"]}
+      ],
+      "sizes": [
+        ["village", 80, ["lodging", "meal", "market"]],
+        ["town", 100, ["lodging", "meal", "market", "smith", "healer", "temple", "transport", "sect"]],
+        ["city", 130, ["lodging", "meal", "market", "smith", "healer", "temple", "transport", "sect", "guild", "school"]]
+      ],
+      "services": {
+        "lodging": {"label": "inn", "tiers": [["common room", 1], ["private room", 5], ["upper suite", 20]]},
+        "meal": {"label": "meal", "tiers": [["noodles", 1], ["full table", 4], ["banquet", 15]]},
+        "market": {"label": "market", "tiers": [["rations", 1], ["herbs and gear", 8]]},
+        "smith": {"label": "smith", "tiers": [["repair", 2], ["sword", 30], ["spirit weapon", 300]]},
+        "healer": {"label": "physician", "tiers": [["herbs", 2], ["acupuncture", 10], ["pill refining", 60]]},
+        "transport": {"label": "transport", "tiers": [["cart", 1], ["carriage", 8], ["river boat", 15]]},
+        "temple": {"label": "temple", "tiers": [["incense", 1], ["blessing", 10]]},
+        "sect": {"label": "sect entry", "tiers": [["outer disciple test", 10], ["inner disciple fee", 200]]},
+        "guild": {"label": "merchant guild", "tiers": [["entry fee", 60]]},
+        "school": {"label": "martial school", "tiers": [["lesson", 5], ["enrolment", 120]]}
+      }
+    },
+    "renaissance": {
+      "label": "renaissance / colonial",
+      "lens": ["renaissance", "colonial", "pirate", "privateer", "musket", "age of sail", "swashbuckler", "conquistador", "baroque", "explorer"],
+      "coin": "ducats",
+      "governments": ["monarchy", "merchant republic", "colonial charter", "papal state"],
+      "levels": [
+        {"key": "top", "label": "continent", "kinds": ["continent", "ocean", "new world"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "nation", "kinds": ["kingdom", "republic", "empire", "trading company"], "min": 2, "office": true, "titles": ["King", "Queen", "Doge", "Chairman", "Emperor"]},
+        {"key": "domain", "label": "colony / region", "kinds": ["colony", "duchy", "region", "territory"], "min": 1, "office": true, "titles": ["Governor", "Viceroy", "Duke", "Factor"]},
+        {"key": "settlement", "label": "city / port / town", "kinds": ["city", "port", "town", "village", "fort"], "min": 2, "office": true, "titles": ["Mayor", "Harbourmaster", "Commandant", "Alcalde"]},
+        {"key": "place", "label": "place", "kinds": ["tavern", "dock", "market", "temple", "hall", "palace", "shop", "workshop", "warehouse", "library", "ship", "street", "house", "other"], "min": 0, "office": false, "titles": ["Innkeeper", "Guildmaster", "Captain", "Banker"]}
+      ],
+      "sizes": [
+        ["village", 80, ["lodging", "meal", "market"]],
+        ["town", 100, ["lodging", "meal", "market", "smith", "healer", "temple", "transport"]],
+        ["city", 130, ["lodging", "meal", "market", "smith", "healer", "temple", "transport", "guild", "school"]]
+      ],
+      "services": {
+        "lodging": {"label": "inn", "tiers": [["common room", 1], ["private room", 4], ["apartment", 15]]},
+        "meal": {"label": "meal", "tiers": [["plain", 1], ["good table", 2], ["banquet", 10]]},
+        "market": {"label": "market", "tiers": [["provisions", 1], ["gear", 6]]},
+        "smith": {"label": "gunsmith", "tiers": [["repair", 2], ["sword", 15], ["pistol", 40]]},
+        "healer": {"label": "surgeon", "tiers": [["bandage", 1], ["treatment", 6], ["surgery", 25]]},
+        "transport": {"label": "transport", "tiers": [["coach", 3], ["coastal passage", 10], ["ocean passage", 60]]},
+        "temple": {"label": "church", "tiers": [["candle", 1], ["mass", 8]]},
+        "guild": {"label": "guild entry", "tiers": [["entry fee", 40]]},
+        "school": {"label": "university", "tiers": [["lecture", 3], ["enrolment", 90]]}
+      }
+    },
+    "industrial": {
+      "label": "industrial",
+      "lens": ["industrial", "steampunk", "victorian", "gaslight", "railway", "western", "frontier", "1800s", "dieselpunk", "factory"],
+      "coin": "shillings",
+      "governments": ["constitutional monarchy", "republic", "empire", "company rule"],
+      "levels": [
+        {"key": "top", "label": "continent", "kinds": ["continent", "land"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "nation", "kinds": ["nation", "empire", "republic", "kingdom"], "min": 2, "office": true, "titles": ["President", "Prime Minister", "Queen", "King", "Emperor"]},
+        {"key": "domain", "label": "region", "kinds": ["region", "county", "territory", "province"], "min": 1, "office": true, "titles": ["Governor", "Lord Lieutenant", "Marshal", "Commissioner"]},
+        {"key": "settlement", "label": "city / town", "kinds": ["city", "town", "factory town", "village", "port"], "min": 2, "office": true, "titles": ["Mayor", "Sheriff", "Alderman", "Mill Owner"]},
+        {"key": "place", "label": "place", "kinds": ["tavern", "factory", "station", "market", "office", "club", "theatre", "clinic", "warehouse", "dock", "prison", "street", "house", "other"], "min": 0, "office": false, "titles": ["Landlord", "Foreman", "Constable", "Doctor"]}
+      ],
+      "sizes": [
+        ["village", 80, ["lodging", "meal", "market"]],
+        ["town", 100, ["lodging", "meal", "market", "smith", "healer", "temple", "transport"]],
+        ["city", 130, ["lodging", "meal", "market", "smith", "healer", "temple", "transport", "guild", "school"]]
+      ],
+      "services": {
+        "lodging": {"label": "lodging", "tiers": [["boarding house", 2], ["hotel room", 8], ["grand hotel suite", 40]]},
+        "meal": {"label": "meal", "tiers": [["pie and ale", 1], ["dinner", 3], ["fine dining", 15]]},
+        "market": {"label": "shops", "tiers": [["provisions", 2], ["gear", 12]]},
+        "smith": {"label": "machinist", "tiers": [["repair", 4], ["revolver", 30], ["engine work", 120]]},
+        "healer": {"label": "doctor", "tiers": [["dressing", 2], ["consultation", 6], ["surgery", 50]]},
+        "transport": {"label": "transport", "tiers": [["omnibus", 1], ["rail ticket", 6], ["steamship", 40]]},
+        "temple": {"label": "church", "tiers": [["alms", 1], ["service", 4]]},
+        "guild": {"label": "union / society", "tiers": [["membership", 30]]},
+        "school": {"label": "college", "tiers": [["lecture", 3], ["enrolment", 120]]}
+      }
+    },
+    "modern": {
+      "label": "modern",
+      "lens": ["modern", "contemporary", "urban", "crime", "detective", "mystery", "thriller", "spy", "zombie", "superhero", "slice of life", "school life", "noir", "urban fantasy", "gate hunter", "system apocalypse", "reverse isekai", "idol", "legal drama", "medical drama", "espionage", "pulp", "magical girl", "death game", "kaiju"],
+      "coin": "dollars",
+      "governments": ["democracy", "autocracy", "federation", "one-party state"],
+      "levels": [
+        {"key": "top", "label": "continent", "kinds": ["continent", "region"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "country", "kinds": ["country", "federation", "city-state"], "min": 2, "office": true, "titles": ["President", "Prime Minister", "Chancellor", "Premier"]},
+        {"key": "domain", "label": "state / province", "kinds": ["state", "province", "prefecture", "county"], "min": 1, "office": true, "titles": ["Governor", "Premier", "Commissioner"]},
+        {"key": "settlement", "label": "city / town / district", "kinds": ["city", "town", "suburb", "district", "village"], "min": 2, "office": true, "titles": ["Mayor", "Councillor", "Crime Boss", "Police Chief"]},
+        {"key": "place", "label": "place", "kinds": ["apartment", "office", "club", "hospital", "school", "station", "shop", "warehouse", "street", "alley", "rooftop", "plaza", "lab", "prison", "house", "other"], "min": 0, "office": false, "titles": ["Owner", "Manager", "Captain", "Principal", "Boss"]}
+      ],
+      "sizes": [
+        ["town", 90, ["lodging", "meal", "market", "healer", "transport"]],
+        ["city", 110, ["lodging", "meal", "market", "healer", "transport", "smith", "temple", "school", "guild"]],
+        ["metropolis", 140, ["lodging", "meal", "market", "healer", "transport", "smith", "temple", "school", "guild"]]
+      ],
+      "services": {
+        "lodging": {"label": "lodging", "tiers": [["motel", 60], ["hotel room", 150], ["suite", 600]]},
+        "meal": {"label": "meal", "tiers": [["fast food", 10], ["restaurant", 35], ["fine dining", 150]]},
+        "market": {"label": "stores", "tiers": [["groceries", 20], ["gear", 120]]},
+        "smith": {"label": "mechanic", "tiers": [["repair", 80], ["parts", 300]]},
+        "healer": {"label": "clinic", "tiers": [["pharmacy", 15], ["doctor visit", 120], ["surgery", 4000]]},
+        "transport": {"label": "transport", "tiers": [["bus fare", 3], ["taxi", 30], ["flight", 400]]},
+        "temple": {"label": "place of worship", "tiers": [["donation", 5]]},
+        "guild": {"label": "club / union membership", "tiers": [["membership", 200]]},
+        "school": {"label": "school / course", "tiers": [["class", 40], ["tuition", 5000]]}
+      }
+    },
+    "scifi": {
+      "label": "sci-fi / space",
+      "lens": ["sci-fi", "scifi", "science fiction", "space", "space opera", "cyberpunk", "starship", "galaxy", "android", "mech", "colony", "alien", "sci fi", "dystopian", "dystopia", "space pirate"],
+      "coin": "credits",
+      "governments": ["federation", "corporate rule", "AI governance", "military junta", "empire"],
+      "levels": [
+        {"key": "top", "label": "sector", "kinds": ["sector", "cluster", "nebula"], "min": 1, "office": false, "titles": []},
+        {"key": "realm", "label": "system / polity", "kinds": ["system", "federation", "corporate zone", "empire"], "min": 2, "office": true, "titles": ["Chancellor", "CEO", "Admiral", "Governor-General", "Overseer AI"]},
+        {"key": "domain", "label": "world", "kinds": ["planet", "moon", "belt", "habitat"], "min": 1, "office": true, "titles": ["Planetary Governor", "Director", "Commander"]},
+        {"key": "settlement", "label": "station / colony / city", "kinds": ["station", "colony", "city", "outpost", "arcology"], "min": 2, "office": true, "titles": ["Station Master", "Administrator", "Mayor", "Boss"]},
+        {"key": "place", "label": "place", "kinds": ["station", "dock", "lab", "club", "market", "clinic", "office", "apartment", "factory", "ship", "street", "alley", "prison", "other"], "min": 0, "office": false, "titles": ["Quartermaster", "Dockmaster", "Owner", "Captain"]}
+      ],
+      "sizes": [
+        ["outpost", 90, ["lodging", "meal", "market"]],
+        ["colony", 100, ["lodging", "meal", "market", "smith", "healer", "transport"]],
+        ["station", 120, ["lodging", "meal", "market", "smith", "healer", "transport", "guild", "school"]],
+        ["hive city", 140, ["lodging", "meal", "market", "smith", "healer", "transport", "guild", "school", "temple"]]
+      ],
+      "services": {
+        "lodging": {"label": "berth", "tiers": [["bunk", 20], ["cabin", 60], ["stateroom", 250]]},
+        "meal": {"label": "meal", "tiers": [["ration pack", 5], ["galley meal", 15], ["real food", 80]]},
+        "market": {"label": "exchange", "tiers": [["supplies", 20], ["gear", 150]]},
+        "smith": {"label": "fabricator", "tiers": [["repair", 40], ["weapon print", 300], ["ship refit", 3000]]},
+        "healer": {"label": "medbay", "tiers": [["medpatch", 15], ["treatment", 100], ["regrowth", 2500]]},
+        "transport": {"label": "transport", "tiers": [["tram", 2], ["shuttle", 80], ["jump passage", 900]]},
+        "temple": {"label": "chapel", "tiers": [["offering", 5]]},
+        "guild": {"label": "guild licence", "tiers": [["licence", 500]]},
+        "school": {"label": "academy", "tiers": [["course", 100], ["enrolment", 4000]]}
+      }
+    }
+  },
+  "prompt": "@prompt:world/prompt",
+  "locked_note": "@prompt:world/locked-note",
+  "genesis_ask": "@prompt:world/genesis-ask",
+  "fill_retry": "@prompt:world/fill-retry",
+  "fill_prompt": "@prompt:world/fill-prompt"
+}

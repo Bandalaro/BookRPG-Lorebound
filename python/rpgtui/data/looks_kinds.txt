@@ -1,0 +1,55 @@
+# place_kind keyword table: `kind: keyword keyword ...` (exact tokens, no stemming; list plurals).
+# Shared verbatim by python/rpgtui/looks.py and rust/src/looks.rs (include_str!). A kind's own name
+# is always a keyword. First line to claim a keyword wins. The kind list here (+ "other") is the
+# list the GM skill picks `kind:` from. Changing this file re-derives looks.
+tavern: taverns inn inns pub pubs bar bars alehouse saloon saloons cantina teahouse canteen canteens restaurant restaurants cafe diner
+gate: gates gatehouse portcullis checkpoint checkpoints portal portals
+hall: halls guildhall longhouse corridor corridors lobby
+street: streets road roads avenue lane lanes boulevard district districts neighborhood neighbourhood quarter tram trams
+market: markets bazaar bazaars marketplace stalls
+dock: docks quay quays wharf wharves pier piers harbor harbour ferry ferries shipyard
+shrine: shrines altar altars
+temple: temples church churches cathedral chapel monastery abbey mosque pagoda sanctum
+office: offices bureau registry headquarters annex
+lab: labs laboratory laboratories
+clinic: clinics infirmary triage
+alley: alleys alleyway alleyways backstreet
+forest: forests woods woodland grove jungle orchard
+cave: caves cavern caverns grotto mine mines tunnel tunnels
+field: fields meadow meadows plains pasture prairie
+bridge: bridges viaduct
+tower: towers spire turret
+throne: thrones
+camp: camps campsite encampment tents
+ship: ships vessel boat boats galley airship starship
+station: stations terminal terminals depot platform
+apartment: apartments tenement residence dormitory dorm
+shop: shops boutique emporium goods
+workshop: workshops forge smithy workbench workbenches atelier garage
+arena: arenas colosseum stadium gym gymnasium dojo
+library: libraries archive archives
+prison: prisons jail gaol dungeon dungeons brig
+sewer: sewers catacomb catacombs
+rooftop: rooftops roof roofs
+plaza: plazas square courtyard forum
+house: houses home cottage manor estate villa mansion hut cabin
+room: rooms bedroom chamber chambers
+garden: gardens park parks greenhouse
+mountain: mountains peak peaks cliff cliffs highlands plateau alpine volcano volcanic
+river: rivers canal canals lake creek
+coast: coasts beach shore seaside coastal island islands archipelago
+desert: deserts dunes wasteland
+snowfield: snowfields tundra glacier icefield
+ruins: ruin ruined
+palace: palaces castle castles citadel fortress
+barracks: garrison armory armoury
+school: schools academy university universities college institute classroom
+hospital: hospitals wards
+club: clubs clubhouse nightclub lounge casino
+theatre: theatres theater theaters opera cinema
+warehouse: warehouses storehouse
+factory: factories foundry foundries mill mills glassworks steelworks
+farm: farms farmstead ranch vineyard barn
+village: villages hamlet town towns settlement
+city: cities capital metropolis
+country: countries kingdom empire republic federation commonwealth nation

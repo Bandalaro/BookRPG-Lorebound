@@ -1,0 +1,34 @@
+{
+ "start": {
+  "chess": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "checkers": ".b.b.b.b/b.b.b.b./.b.b.b.b/......../......../w.w.w.w./.w.w.w.w/w.w.w.w. b 0"
+ },
+ "chess_values": {"P": 1, "N": 3, "B": 3, "R": 5, "Q": 9, "K": 0},
+ "checkers_values": {"man": 2, "king": 3},
+ "mate": 1000,
+ "fifty_plies": 100,
+ "checkers_draw_plies": 80,
+ "levels": [[0, 0], [1, 1], [3, 2]],
+ "practice_per_move": 2,
+ "practice_cap": 60,
+ "sides": {"w": "White", "b": "Black"},
+ "reasons": {
+  "checkmate": "checkmate", "stalemate": "stalemate", "fifty": "the fifty-move rule",
+  "threefold": "threefold repetition", "material": "insufficient material", "no_moves": "no moves left",
+  "no_progress": "forty moves each without a capture or a man moving", "resigned": "resignation"
+ },
+ "move_note": "{side} plays {san}.",
+ "over_win": " Game over: {side} wins by {reason}.",
+ "over_draw": " Game over: a draw by {reason}.",
+ "fallback_note": " ({npc} hesitated; code picked the move.)",
+ "settle_win": "You won the {game}; the stake of {stake} {coin} is yours.",
+ "settle_loss": "You lost the {game}; the stake of {stake} {coin} goes to {npc}.",
+ "settle_draw": "The {game} ends in a draw; no coin changes hands.",
+ "settle_why": "{game} stake (boardgames, code)",
+ "err_kind": "unknown board game '{kind}' (chess or checkers)",
+ "err_fen": "bad board position '{fen}'",
+ "err_over": "the game is over",
+ "err_not_over": "the game is not over yet",
+ "err_move": "'{text}' is not a legal move here ({n} legal: {some})",
+ "skills": {"roll": "strategy", "info": "strategy", "read": "read_people", "access": {"master_table": ["strategy", 4]}}
+}

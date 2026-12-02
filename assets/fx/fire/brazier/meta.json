@@ -1,0 +1,191 @@
+{
+ "frames": [
+  {
+   "filename": "Brazier 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 1",
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 2",
+   "frame": {
+    "x": 48,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 3",
+   "frame": {
+    "x": 72,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 4",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 5",
+   "frame": {
+    "x": 120,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 6",
+   "frame": {
+    "x": 144,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 7",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 8",
+   "frame": {
+    "x": 0,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 9",
+   "frame": {
+    "x": 24,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 10",
+   "frame": {
+    "x": 48,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 11",
+   "frame": {
+    "x": 72,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 12",
+   "frame": {
+    "x": 96,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 13",
+   "frame": {
+    "x": 120,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 14",
+   "frame": {
+    "x": 144,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  },
+  {
+   "filename": "Brazier 15",
+   "frame": {
+    "x": 168,
+    "y": 34,
+    "w": 24,
+    "h": 34
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "app": "rpgtui/tools/pixelkit.py",
+  "version": "1",
+  "image": "sheet.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 192,
+   "h": 68
+  },
+  "scale": "1",
+  "pixelfx": {
+   "id": "fire/brazier",
+   "name": "Brazier",
+   "fps": 12,
+   "loop": true,
+   "frames": 16,
+   "frameSize": [
+    24,
+    34
+   ],
+   "pivot": [
+    12,
+    24
+   ],
+   "columns": 8
+  }
+ }
+}

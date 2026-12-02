@@ -1,0 +1,484 @@
+{
+ "_doc": "Parity vectors for legacy.py / rust legacy.rs. deeds: [parts, want]; legend: [rec, ai, taken ids, want]; table: [text, want]; scenario -> want (python -m rpgtui.legacy --regen).",
+ "deeds": [
+  [
+   {
+    "class": null,
+    "titles": [],
+    "quests": [],
+    "standing": [],
+    "party": []
+   },
+   []
+  ],
+  [
+   {
+    "class": {
+     "archetype": "River Warden",
+     "name": "Novice"
+    },
+    "titles": [
+     "the Bold",
+     "Ferry|Saver"
+    ],
+    "quests": [
+     "Ferry Toll",
+     "The   Drowned Bell"
+    ],
+    "standing": [
+     [
+      "Ferrymen",
+      40,
+      "friendly"
+     ],
+     [
+      "River Toll",
+      -55,
+      "hostile"
+     ]
+    ],
+    "party": [
+     "Ann Vey",
+     "Rook"
+    ]
+   },
+   [
+    "River Warden (Novice)",
+    "known as the Bold",
+    "known as Ferry/Saver",
+    "completed \"Ferry Toll\"",
+    "completed \"The Drowned Bell\"",
+    "friendly with Ferrymen",
+    "hostile with River Toll",
+    "travelled with Ann Vey, Rook"
+   ]
+  ],
+  [
+   {
+    "class": null,
+    "titles": [
+     "t0",
+     "t1",
+     "t2",
+     "t3",
+     "t4",
+     "t5",
+     "t6",
+     "t7",
+     "t8"
+    ],
+    "quests": [
+     "q0",
+     "q1",
+     "q2",
+     "q3",
+     "q4",
+     "q5",
+     "q6",
+     "q7",
+     "q8"
+    ],
+    "standing": [],
+    "party": [
+     "X"
+    ]
+   },
+   [
+    "known as t0",
+    "known as t1",
+    "known as t2",
+    "known as t3",
+    "known as t4",
+    "known as t5",
+    "known as t6",
+    "known as t7",
+    "known as t8",
+    "completed \"q0\"",
+    "completed \"q1\"",
+    "completed \"q2\""
+   ]
+  ]
+ ],
+ "legend": [
+  [
+   {
+    "hero": "Ivo Brand",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "medieval",
+    "slug": "ash",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 120,
+    "days": 33,
+    "ended": "Day 40, 09:00",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "known as the Bold"
+    ]
+   },
+   {
+    "cause": "  fell   from the  tower ",
+    "epitaph": "He climbed. | He fell.",
+    "legend": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "notable": [
+     "the wyrm",
+     7,
+     "",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ],
+    "remembered": "Bells ring.",
+    "unfinished": "the crown"
+   },
+   [],
+   {
+    "hero": "Ivo Brand",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "medieval",
+    "slug": "ash",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 120,
+    "days": 33,
+    "ended": "Day 40, 09:00",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "known as the Bold"
+    ],
+    "id": "ivo-brand",
+    "cause": "fell from the tower",
+    "epitaph": "He climbed. / He fell.",
+    "legend": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "remembered": "Bells ring.",
+    "unfinished": "the crown",
+    "notable": [
+     "the wyrm",
+     "a",
+     "b",
+     "c",
+     "d",
+     "e"
+    ],
+    "pack": ""
+   }
+  ],
+  [
+   {
+    "hero": "Ivo Brand",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "medieval",
+    "slug": "ash",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 120,
+    "days": 33,
+    "ended": "Day 40, 09:00",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "known as the Bold"
+    ]
+   },
+   "not json",
+   [
+    "ivo-brand",
+    "ivo-brand-2"
+   ],
+   {
+    "hero": "Ivo Brand",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "medieval",
+    "slug": "ash",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 120,
+    "days": 33,
+    "ended": "Day 40, 09:00",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "known as the Bold"
+    ],
+    "id": "ivo-brand-3",
+    "cause": "health fell to 0",
+    "epitaph": "Here lies Ivo Brand.",
+    "legend": "",
+    "remembered": "",
+    "unfinished": "",
+    "notable": [],
+    "pack": ""
+   }
+  ],
+  [
+   {
+    "hero": "???",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "medieval",
+    "slug": "ash",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 120,
+    "days": null,
+    "ended": "Day 40, 09:00",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "known as the Bold"
+    ]
+   },
+   {
+    "notable": "x"
+   },
+   [
+    "hero"
+   ],
+   {
+    "hero": "???",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "medieval",
+    "slug": "ash",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 120,
+    "days": null,
+    "ended": "Day 40, 09:00",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "known as the Bold"
+    ],
+    "id": "hero-2",
+    "cause": "health fell to 0",
+    "epitaph": "Here lies ???.",
+    "legend": "",
+    "remembered": "",
+    "unfinished": "",
+    "notable": [],
+    "pack": ""
+   }
+  ]
+ ],
+ "table": [
+  [
+   "# Legacy\n\n| field | value |\n|---|---|\n| id | a |\n| id | b |\n| state | dead |\n| x | |\n",
+   {
+    "id": "a",
+    "state": "dead",
+    "x": ""
+   }
+  ],
+  [
+   "| a | b | c |\nplain\n",
+   {}
+  ]
+ ],
+ "scenario": {
+  "files": {
+   "STATE.md": "# STATE\n\n| field | value |\n|---|---|\n| character_id | mara |\n| last_turn | T0003 |\n| absolute_day | 10 |\n| world_date | 08:00 |\n| life_state | alive |\n| tracks | health=6/10 |\n| resources | coins=12 |\n",
+   "CHARACTER.md": "# CHARACTER — Mara Quill\n",
+   "CAMPAIGN.md": "# CAMPAIGN — Ash & Ember\n\n| field | value |\n|---|---|\n| genre | Low fantasy; river trade |\n",
+   "CLASS.md": "| actor | archetype | skills |\n|---|---|---|\n| mara | River Warden | swimming, archery |\n",
+   "TITLES.md": "| actor | perk | reason | title |\n|---|---|---|---|\n| mara | respect | saved the ferry | the Ferry-Saver |\n"
+  },
+  "quests": {
+   "proposals": {
+    "q1": {
+     "kind": "quest",
+     "title": "Ferry Toll",
+     "giver": "Old Ben",
+     "rank": 1,
+     "objectives": [
+      "pay the toll"
+     ]
+    }
+   },
+   "moves": [
+    [
+     "q1",
+     "offer"
+    ],
+    [
+     "quest:ferry-toll",
+     "accepted"
+    ],
+    [
+     "quest:ferry-toll",
+     "done"
+    ]
+   ]
+  },
+  "standing": [
+   [
+    "Ferrymen",
+    40
+   ],
+   [
+    "River Toll",
+    -55
+   ],
+   [
+    "Guild",
+    0
+   ]
+  ],
+  "turn2": {
+   "| last_turn | T0003 |": "| last_turn | T0004 |"
+  },
+  "skip": 5000,
+  "die": {
+   "| tracks | health=6/10 |": "| tracks | health=0/10 |",
+   "| last_turn | T0004 |": "| last_turn | T0005 |"
+  },
+  "ai": {
+   "cause": "drowned under the ferry",
+   "epitaph": "She paid every toll but the last.",
+   "legend": "Mara Quill kept the river honest for a season, and the river kept her.",
+   "notable": [
+    "the pike of Black Weir",
+    5,
+    "  "
+   ],
+   "remembered": "Ferrymen spit in the river for luck in her name.",
+   "unfinished": "find her brother"
+  }
+ },
+ "want": {
+  "start": {
+   "id": "run1",
+   "ironman": "on",
+   "state": "alive",
+   "born": "14880",
+   "turn_end": "",
+   "cause": "",
+   "legend": "",
+   "from_legend": ""
+  },
+  "writable": "",
+  "facts_lines": "- IRONMAN (code): permadeath is on. health at 0, or life_state dead, ends this run for good: no reload, no second chance. Keep danger real and fair; telegraph lethal threats before they land.",
+  "enshrine_alive": {
+   "error": "the hero still lives: retire them or let the story end first"
+  },
+  "turn_alive": {
+   "ended": "",
+   "cause": ""
+  },
+  "load_ok": "",
+  "load_copy": "Ironman: this is a copy of the run in 'vale': an Ironman hero has one save.",
+  "load_rewound": "Ironman: this save is older than its last played turn (T0003 < T0004): a backup or copy cannot be loaded.",
+  "dead": "health fell to 0",
+  "turn_dead": {
+   "ended": "dead",
+   "cause": "health fell to 0"
+  },
+  "writable2": "This run is over (dead): the save is sealed and read-only. Its hero is in the Hall of Fame; start a New Game+ to return to this world.",
+  "retire_again": {
+   "error": "this run is already over"
+  },
+  "ledger": {
+   "run1": {
+    "sealed": true,
+    "slug": "vale",
+    "turn": 5
+   }
+  },
+  "enshrined": {
+   "legend": {
+    "hero": "Mara Quill",
+    "world": "Ash & Ember",
+    "genre": "Low fantasy",
+    "era": "",
+    "slug": "vale",
+    "ironman": true,
+    "fate": "dead",
+    "turns": 5,
+    "days": 3,
+    "ended": "Year 1 · 1/14 · 19:20",
+    "cause_code": "health fell to 0",
+    "deeds": [
+     "River Warden (Initiate)",
+     "known as the Ferry-Saver",
+     "completed \"Ferry Toll\"",
+     "hostile with River Toll",
+     "honored with Ferrymen"
+    ],
+    "id": "mara-quill",
+    "cause": "drowned under the ferry",
+    "epitaph": "She paid every toll but the last.",
+    "legend": "Mara Quill kept the river honest for a season, and the river kept her.",
+    "remembered": "Ferrymen spit in the river for luck in her name.",
+    "unfinished": "find her brother",
+    "notable": [
+     "the pike of Black Weir"
+    ],
+    "pack": "packs/mara-quill.lbworld"
+   }
+  },
+  "enshrine_twice": {
+   "error": "this hero is already in the Hall of Fame"
+  },
+  "hall": [
+   {
+    "cause": "drowned under the ferry",
+    "cause_code": "health fell to 0",
+    "days": 3,
+    "deeds": [
+     "River Warden (Initiate)",
+     "known as the Ferry-Saver",
+     "completed \"Ferry Toll\"",
+     "hostile with River Toll",
+     "honored with Ferrymen"
+    ],
+    "ended": "Year 1 · 1/14 · 19:20",
+    "epitaph": "She paid every toll but the last.",
+    "era": "",
+    "fate": "dead",
+    "genre": "Low fantasy",
+    "hero": "Mara Quill",
+    "id": "mara-quill",
+    "ironman": true,
+    "legend": "Mara Quill kept the river honest for a season, and the river kept her.",
+    "notable": [
+     "the pike of Black Weir"
+    ],
+    "pack": "packs/mara-quill.lbworld",
+    "remembered": "Ferrymen spit in the river for luck in her name.",
+    "slug": "vale",
+    "turns": 5,
+    "unfinished": "find her brother",
+    "world": "Ash & Ember"
+   }
+  ],
+  "doc": "# Legacy — kept by the app (code-owned; do not edit)\n\n| field | value |\n|---|---|\n| id | run1 |\n| ironman | on |\n| state | dead |\n| born | 14880 |\n| turn_end | 5 |\n| cause | health fell to 0 |\n| legend | mara-quill |\n| from_legend |  |\n",
+  "hall_bytes": "{\"format\":\"lorebound-hall\",\"legends\":[{\"cause\":\"drowned under the ferry\",\"cause_code\":\"health fell to 0\",\"days\":3,\"deeds\":[\"River Warden (Initiate)\",\"known as the Ferry-Saver\",\"completed \\\"Ferry Toll\\\"\",\"hostile with River Toll\",\"honored with Ferrymen\"],\"ended\":\"Year 1 · 1/14 · 19:20\",\"epitaph\":\"She paid every toll but the last.\",\"era\":\"\",\"fate\":\"dead\",\"genre\":\"Low fantasy\",\"hero\":\"Mara Quill\",\"id\":\"mara-quill\",\"ironman\":true,\"legend\":\"Mara Quill kept the river honest for a season, and the river kept her.\",\"notable\":[\"the pike of Black Weir\"],\"pack\":\"packs/mara-quill.lbworld\",\"remembered\":\"Ferrymen spit in the river for luck in her name.\",\"slug\":\"vale\",\"turns\":5,\"unfinished\":\"find her brother\",\"world\":\"Ash & Ember\"}],\"version\":1}\n",
+  "ledger_bytes": "{\"format\":\"lorebound-ironman\",\"runs\":{\"run1\":{\"sealed\":true,\"slug\":\"vale\",\"turn\":5}},\"version\":1}\n",
+  "calm_start": "off",
+  "calm_load": "",
+  "calm_retire": {
+   "ended": "retired",
+   "cause": ""
+  },
+  "load_stripped": "Ironman: this run's Ironman flag was removed outside the app.",
+  "ng_game": "ash-ember",
+  "ng_legends": "# LEGENDS — heroes of earlier runs in this world (New Game+, code-written; the GM plays them as NPCs, do not edit)\n\n## npc:legend-mara-quill\n\n| field | value |\n|---|---|\n| name | Mara Quill |\n| kind | legend: the hero of an earlier run (FORMER_HERO.md shows them at that run's start) |\n| fate | dead after 3 days (Year 1 · 1/14 · 19:20) |\n| cause | drowned under the ferry |\n| epitaph | She paid every toll but the last. |\n| deeds | River Warden (Initiate); known as the Ferry-Saver; completed \"Ferry Toll\"; hostile with River Toll; honored with Ferrymen |\n| notable | the pike of Black Weir |\n| remembered | Ferrymen spit in the river for luck in her name. |\n| unfinished | find her brother |\n\nMara Quill kept the river honest for a season, and the river kept her.\n",
+  "ng_info": {
+   "id": "",
+   "ironman": "off",
+   "state": "alive",
+   "born": "",
+   "turn_end": "",
+   "cause": "",
+   "legend": "",
+   "from_legend": "mara-quill"
+  },
+  "ng_facts": "- Legends of earlier runs live on in this world (LEGENDS.md, code-written): Mara Quill. Play them as NPCs with their own goals; they are remembered, not forgotten.",
+  "ng_missing": {
+   "error": "no legend 'nobody' in the Hall of Fame"
+  }
+ }
+}

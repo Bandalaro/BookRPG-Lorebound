@@ -1,0 +1,4 @@
+anthropic[bedrock]>=0.40
+openai>=1.40
+textual>=0.80
+pillow>=10.0

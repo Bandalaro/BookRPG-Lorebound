@@ -1,0 +1,645 @@
+{
+ "_doc": "fame.py / fame.rs parity: pure weight / tier_of / fnv / recognises / shift_for cases + the scenario on the ripple test world (python -m rpgtui.fame --regen rewrites the expected values).",
+ "world": {
+  "era": "medieval",
+  "home": "village:fenwick",
+  "places": [
+   {
+    "id": "continent:aster",
+    "level": "top",
+    "kind": "continent",
+    "name": "Aster"
+   },
+   {
+    "id": "country:valdmark",
+    "level": "realm",
+    "kind": "kingdom",
+    "parent": "continent:aster",
+    "name": "Valdmark",
+    "gov": "monarchy"
+   },
+   {
+    "id": "country:ostmark",
+    "level": "realm",
+    "kind": "empire",
+    "parent": "continent:aster",
+    "name": "Ostmark",
+    "gov": "feudal",
+    "stub": true
+   },
+   {
+    "id": "county:renn",
+    "level": "domain",
+    "kind": "county",
+    "parent": "country:valdmark",
+    "name": "Renn",
+    "house": "house:renn"
+   },
+   {
+    "id": "village:fenwick",
+    "level": "settlement",
+    "kind": "village",
+    "parent": "county:renn",
+    "name": "Fenwick",
+    "size": "village",
+    "services": [
+     "lodging",
+     "meal"
+    ]
+   },
+   {
+    "id": "city:greyhold",
+    "level": "settlement",
+    "kind": "city",
+    "parent": "county:renn",
+    "name": "Greyhold",
+    "size": "city"
+   },
+   {
+    "id": "loc:tankard",
+    "level": "place",
+    "kind": "tavern",
+    "parent": "village:fenwick",
+    "name": "The Tankard"
+   }
+  ],
+  "offices": [
+   {
+    "place": "country:valdmark",
+    "title": "King",
+    "npc": "npc:aldric"
+   },
+   {
+    "place": "country:ostmark",
+    "title": "Empress",
+    "npc": "npc:irsa"
+   },
+   {
+    "place": "county:renn",
+    "title": "Count",
+    "npc": "npc:tove"
+   },
+   {
+    "place": "village:fenwick",
+    "title": "Reeve",
+    "npc": "npc:bo"
+   },
+   {
+    "place": "city:greyhold",
+    "title": "Lord Mayor",
+    "npc": "npc:hale"
+   }
+  ]
+ },
+ "weight": [
+  [
+   "legendary",
+   0,
+   0,
+   1440,
+   1440,
+   55,
+   60
+  ],
+  [
+   "legendary",
+   1,
+   1440,
+   1440,
+   1440,
+   55,
+   33
+  ],
+  [
+   "legendary",
+   2,
+   2879,
+   1440,
+   1440,
+   55,
+   0
+  ],
+  [
+   "legendary",
+   2,
+   2880,
+   1440,
+   1440,
+   70,
+   29
+  ],
+  [
+   "epic",
+   3,
+   100000,
+   1440,
+   1440,
+   55,
+   3
+  ],
+  [
+   "minor",
+   0,
+   907200,
+   1440,
+   1440,
+   55,
+   0
+  ],
+  [
+   "major",
+   0,
+   1296000,
+   1440,
+   1440,
+   55,
+   2
+  ],
+  [
+   "legendary",
+   0,
+   4276800,
+   1,
+   1440,
+   55,
+   36
+  ],
+  [
+   "dull",
+   0,
+   0,
+   1,
+   1440,
+   55,
+   0
+  ],
+  [
+   "minor",
+   1,
+   10,
+   1,
+   1440,
+   55,
+   2
+  ]
+ ],
+ "tier_of": [
+  [
+   0,
+   "unknown"
+  ],
+  [
+   4,
+   "unknown"
+  ],
+  [
+   5,
+   "whispered"
+  ],
+  [
+   14,
+   "whispered"
+  ],
+  [
+   15,
+   "known"
+  ],
+  [
+   34,
+   "known"
+  ],
+  [
+   35,
+   "famous"
+  ],
+  [
+   69,
+   "famous"
+  ],
+  [
+   70,
+   "legendary"
+  ],
+  [
+   100,
+   "legendary"
+  ]
+ ],
+ "fnv": [
+  [
+   "",
+   2166136261
+  ],
+  [
+   "a",
+   3826002220
+  ],
+  [
+   "npc:bo|village:fenwick",
+   2972789072
+  ],
+  [
+   "Wren ü",
+   2360231650
+  ]
+ ],
+ "recognises": [
+  [
+   "npc:bo",
+   "village:fenwick",
+   "famous",
+   true
+  ],
+  [
+   "npc:hale",
+   "city:greyhold",
+   "known",
+   true
+  ],
+  [
+   "npc:x",
+   "p",
+   "unknown",
+   false
+  ],
+  [
+   "npc:y",
+   "p",
+   "legendary",
+   true
+  ],
+  [
+   "NPC:Bo",
+   "village:fenwick",
+   "whispered",
+   false
+  ]
+ ],
+ "shift_for": [
+  [
+   "fame",
+   "famous",
+   true,
+   "persuasion",
+   -1
+  ],
+  [
+   "infamy",
+   "famous",
+   true,
+   "persuasion",
+   1
+  ],
+  [
+   "infamy",
+   "famous",
+   true,
+   "intimidation",
+   -1
+  ],
+  [
+   "fame",
+   "famous",
+   true,
+   "intimidation",
+   0
+  ],
+  [
+   "fame",
+   "known",
+   false,
+   "persuade",
+   0
+  ],
+  [
+   "fame",
+   "whispered",
+   true,
+   "persuade",
+   0
+  ],
+  [
+   "infamy",
+   "legendary",
+   true,
+   "stealth",
+   0
+  ],
+  [
+   "fame",
+   "legendary",
+   true,
+   "Haggling 3",
+   -1
+  ]
+ ],
+ "scenario": {
+  "files": {
+   "CAMPAIGN.md": "# Campaign\n\n| field | value |\n|---|---|\n| title | Vale |\n| difficulty | fair |\n| calendar | week=7, month=30, year_length=360 |\n| epoch | Year 312 |\n",
+   "STATE.md": "# State\n\n| field | value |\n|---|---|\n| last_turn | T0000 |\n| world_date | Year 312 · 1/3 · 08:00 |\n| position | location=loc:tankard |\n| tracks | health=8/10 |\n| resources | coins=15 |\n",
+   "CHARACTER.md": "# CHARACTER — Wren\n\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n",
+   "NPCS.md": "# NPCS\n## npc:bo [T0000]\n| name | Bo Renn |\n| status | alive |\n| location | village:fenwick |\n\n## npc:hale [T0000]\n| name | Lord Hale |\n| location | The Tankard |\n",
+   "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | content | class | turn |\n|---|---|---|---|\n| @protagonist | the mill floods | character-known | T0000 |\n",
+   "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n| source | target | trust | turn |\n|---|---|---|---|\n| npc:hale | npc:bo | 0.35 | T0000 |\n",
+   "REWARDS.md": "# Rewards\n\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| deed:old-feat | an old feat | epic | paid | 5 | rare | Ring | yes | - | T0001 |\n"
+  },
+  "t0": 3360,
+  "step": 4320,
+  "late": 1036800,
+  "rewards": "# Rewards\n\n## Deeds\n| deed | what | tier | state | dp | rarity | item | title | skill | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| deed:old-feat | an old feat | epic | paid | 5 | rare | Ring | yes | - | T0001 |\n| deed:the-wyrm-of-fenwick | the wyrm of Fenwick | legendary | paid | 30 | legendary | Crown | yes | 5 | T0002 |\n| deed:rats | rats in the cellar | minor | owed | 0 | - | - | no | - | T0002 |\n| deed:rats | rats in the cellar | minor | paid | 1 | - | - | no | - | T0003 |\n",
+  "trials": "# Trials\n\n## Trials\n| trial | institution | kind | grade | stages | scores | state | placement | retry_after | turn |\n|---|---|---|---|---|---|---|---|---|---|\n| trial:azure:1 | Azure Sect | sect | 2 | aptitude,bout,insight | 0,1,0 | failed |  | 9999 | T0004 |\n| trial:azure:2 | Azure Sect | sect | 2 | aptitude,bout,insight |  | open |  |  | T0005 |\n",
+  "renown": [
+   {
+    "what": "burned the Greyhold granary",
+    "sign": -1,
+    "tier": "major",
+    "region": "Greyhold"
+   },
+   {
+    "what": "x",
+    "sign": 2
+   },
+   {
+    "what": ""
+   },
+   {
+    "what": "a song",
+    "tier": "legendary"
+   },
+   {
+    "what": "burned the Greyhold granary",
+    "sign": -1
+   },
+   {
+    "what": "a ballad of the wyrm",
+    "sign": 1
+   },
+   {
+    "what": "a third boast",
+    "sign": 1
+   },
+   null
+  ],
+  "recognise": [
+   [
+    "",
+    ""
+   ],
+   [
+    "Greyhold",
+    "npc:hale"
+   ],
+   [
+    "village:fenwick",
+    "npc:bo"
+   ],
+   [
+    "village:fenwick",
+    "npc:mara"
+   ],
+   [
+    "country:ostmark",
+    "npc:irsa"
+   ]
+  ],
+  "presence": [
+   [
+    "village:fenwick",
+    "npc:bo",
+    "persuasion"
+   ],
+   [
+    "Greyhold",
+    "npc:hale",
+    "intimidation"
+   ],
+   [
+    "Greyhold",
+    "npc:hale",
+    "haggling"
+   ],
+   [
+    "village:fenwick",
+    "npc:bo",
+    "stealth"
+   ]
+  ],
+  "check": {
+   "actor": "@protagonist",
+   "opposed_by": "npc:bo",
+   "capability_from": "persuasion 2 + charm 1",
+   "target": 10
+  },
+  "titles": "# Titles\n\n| actor | title | perk | reason |\n|---|---|---|---|\n| {hero} | Wyrmslayer | renown | the wyrm |\n",
+  "weeks": 10
+ },
+ "want": {
+  "baseline": 0,
+  "sync": 2,
+  "sync_again": 0,
+  "here": [
+   64,
+   0
+  ],
+  "greyhold_now": [
+   0,
+   0
+  ],
+  "greyhold_later": [
+   19,
+   0
+  ],
+  "trial_sync": 1,
+  "renown": [
+   {
+    "note": "renown: burned the Greyhold granary (infamy, major) is spreading from Greyhold"
+   },
+   {
+    "error": "renown: sign must be 1 (fame) or -1 (infamy)"
+   },
+   {
+    "error": "renown: needs what (the deed in a few words)"
+   },
+   {
+    "error": "renown: tier must be one of minor, major, epic (legendary deeds go through a deed op)"
+   },
+   {
+    "error": "renown: burned the Greyhold granary is already known"
+   },
+   {
+    "note": "renown: a ballad of the wyrm (fame, minor) is spreading from Fenwick"
+   },
+   {
+    "error": "renown: at most 2 renown deeds per day"
+   },
+   {
+    "error": "renown: needs what (the deed in a few words)"
+   }
+  ],
+  "recognition": [
+   {
+    "place": "village:fenwick",
+    "fame": 68,
+    "infamy": 4,
+    "kind": "fame",
+    "tier": "famous",
+    "score": 68,
+    "recognised": true,
+    "hint": "Those who recognise the hero crowd round: shopkeepers knock off 10%, the powerful grant an audience, rivals take note.",
+    "presence": -1,
+    "fear": 0,
+    "price_pct": -10
+   },
+   {
+    "place": "city:greyhold",
+    "fame": 19,
+    "infamy": 12,
+    "kind": "fame",
+    "tier": "known",
+    "score": 19,
+    "recognised": true,
+    "hint": "Those who recognise the hero put a name to the face: a warmer first word, doors a little easier.",
+    "presence": -1,
+    "fear": 0,
+    "price_pct": 0
+   },
+   {
+    "place": "village:fenwick",
+    "fame": 68,
+    "infamy": 4,
+    "kind": "fame",
+    "tier": "famous",
+    "score": 68,
+    "recognised": true,
+    "hint": "Those who recognise the hero crowd round: shopkeepers knock off 10%, the powerful grant an audience, rivals take note.",
+    "presence": -1,
+    "fear": 0,
+    "price_pct": -10
+   },
+   {
+    "place": "village:fenwick",
+    "fame": 68,
+    "infamy": 4,
+    "kind": "fame",
+    "tier": "famous",
+    "score": 68,
+    "recognised": true,
+    "hint": "Those who recognise the hero crowd round: shopkeepers knock off 10%, the powerful grant an audience, rivals take note.",
+    "presence": -1,
+    "fear": 0,
+    "price_pct": -10
+   },
+   {
+    "place": "country:ostmark",
+    "fame": 0,
+    "infamy": 0,
+    "kind": "fame",
+    "tier": "unknown",
+    "score": 0,
+    "recognised": false,
+    "hint": "No one here knows the hero: a stranger.",
+    "presence": 0,
+    "fear": 0,
+    "price_pct": 0
+   }
+  ],
+  "presence": [
+   -1,
+   0,
+   -1,
+   0
+  ],
+  "mod": {
+   "key": "fame",
+   "shift": -1,
+   "why": "Bo knows the hero's name (famous): -1",
+   "play": "Bo recognises the hero: play it (a name spoken, a favour, a crowd)"
+  },
+  "titled": [
+   30,
+   0
+  ],
+  "facts": "- Fame at Fenwick: famous (68). Those who recognise the hero crowd round: shopkeepers knock off 10%, the powerful grant an audience, rivals take note. (a title carries the name further)\n- Renown: a public deed code can't see (a crime, a public shame, a song about the hero) -> {\"op\": \"renown\", \"what\", \"sign\": 1|-1, \"tier\"?: minor|major|epic}. Quests, deeds, trials and foes count by themselves.",
+  "rival": null,
+  "view": [
+   [
+    "h",
+    "FAME · INFAMY"
+   ],
+   [
+    "t",
+    "   Fenwick: fame famous (68) · infamy unknown (4)"
+   ],
+   [
+    "t",
+    "   Renn: fame famous (44) · infamy unknown (0)"
+   ],
+   [
+    "t",
+    "   Greyhold: fame known (30) · infamy whispered (12)"
+   ],
+   [
+    "t",
+    "   Valdmark: fame known (30) · infamy unknown (0)"
+   ],
+   [
+    "",
+    ""
+   ],
+   [
+    "h",
+    "DEEDS THAT TRAVEL · 5"
+   ],
+   [
+    "t",
+    "   + rats in the cellar (minor) · from Fenwick · Year 312 · 1/3 · 08:00"
+   ],
+   [
+    "t",
+    "   + the wyrm of Fenwick (legendary) · from Fenwick · Year 312 · 1/3 · 08:00"
+   ],
+   [
+    "t",
+    "   + a ballad of the wyrm (minor) · from Fenwick · Year 312 · 1/6 · 08:00"
+   ],
+   [
+    "t",
+    "   - burned the Greyhold granary (major) · from Greyhold · Year 312 · 1/6 · 08:00"
+   ],
+   [
+    "t",
+    "   - failed the Azure Sect trial (minor) · from Fenwick · Year 312 · 1/6 · 08:00"
+   ]
+  ],
+  "rivals": [
+   null,
+   {
+    "place": "village:fenwick",
+    "at": 17760,
+    "kind": "fame"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "place": "village:fenwick",
+    "at": 68160,
+    "kind": "fame"
+   },
+   {
+    "place": "village:fenwick",
+    "at": 78240,
+    "kind": "fame"
+   },
+   null,
+   null
+  ],
+  "faded": [
+   36,
+   0
+  ],
+  "doc": "# Fame — kept by the app (deeds as news, where they started; the .md copy for export / import; do not edit)\n\n## Deeds\n| deed | what | tier | sign | place | at | src |\n|---|---|---|---|---|---|---|\n| deed:old-feat | an old feat |  | 0 |  | 0 | old |\n| deed:rats | rats in the cellar | minor | 1 | village:fenwick | 3360 | deed |\n| deed:the-wyrm-of-fenwick | the wyrm of Fenwick | legendary | 1 | village:fenwick | 3360 | deed |\n| renown:a-ballad-of-the-wyrm | a ballad of the wyrm | minor | 1 | village:fenwick | 7680 | renown |\n| renown:burned-the-greyhold-granary | burned the Greyhold granary | major | -1 | city:greyhold | 7680 | renown |\n| trial:azure:1:failed | failed the Azure Sect trial | minor | -1 | village:fenwick | 7680 | trial |\n\n## Rivals\n| period | place | at | kind |\n|---|---|---|---|\n| 1 | village:fenwick | 17760 | fame |\n| 6 | village:fenwick | 68160 | fame |\n| 7 | village:fenwick | 78240 | fame |\n\n## Regions (as of Year 312 · 2/25 · 08:00)\n| place | fame | tier | infamy | tier |\n|---|---|---|---|---|\n| Fenwick | 63 | famous | 5 | whispered |\n| Renn | 41 | famous | 6 | whispered |\n| Greyhold | 27 | known | 11 | whispered |\n| Valdmark | 27 | known | 2 | unknown |\n| Ostmark | 13 | whispered | 0 | unknown |\n",
+  "reimport": true
+ }
+}
