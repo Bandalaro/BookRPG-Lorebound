@@ -1,7 +1,27 @@
-# BookRPG: Lorebound
+<p align="center">
+  <img src="assets/installer/crest.png" alt="BookRPG: Lorebound crest" width="180">
+</p>
 
-**A Game Master that lives in your terminal.**
-Pick a world, make a hero, and play a story that remembers everything you do.
+<h1 align="center">BookRPG: Lorebound</h1>
+
+<p align="center">
+  <b>A Game Master that lives in your terminal.</b><br>
+  Pick a world, make a hero, and play a story that remembers everything you do.
+</p>
+
+<p align="center">
+  <a href="https://bookrpg.rahulaiengineer.dev">Website</a> ·
+  <a href="https://github.com/Bandalaro/BookRPG-Lorebound/releases">Download</a> ·
+  <a href="https://discord.gg/zGgK3medhq">Discord</a> ·
+  <a href="https://rahulaiengineer.dev/">Portfolio</a>
+</p>
+
+<p align="center">
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-native-DEA584?logo=rust&logoColor=black">
+  <img alt="Source-available" src="https://img.shields.io/badge/licence-source--available-8A2BE2">
+</p>
 
 ---
 
@@ -82,6 +102,8 @@ others) bring their gods and myths in with respect, and gods can still be villai
 ### It remembers
 - Every turn is saved. Pick up a campaign weeks later exactly where you left off.
 - `/recall` and `/search` find past events, people and promises, and each turn the GM gets the moments that matter.
+- What your hero did stays in view: when you move or change something, the old fact is replaced, so the GM
+  answers with the latest one.
 - `/graph` shows who knows whom, who owes what, and who's hiding something.
 - Secrets stay secret. `/knows <name>` shows what a character knows, suspects and never saw.
 
@@ -206,9 +228,9 @@ Donations are optional. To support the project, contact the creator (details bel
 
 ## Community and contact
 
-- Website: **BookRPG** at https://bookrpg.pages.dev
+- Website: **BookRPG** at https://bookrpg.rahulaiengineer.dev (also hosted at https://bookrpg.rahulsreedharan54.workers.dev)
 - Discord: https://discord.gg/zGgK3medhq
-- Creator: Rahul S on [LinkedIn](https://www.linkedin.com/in/rahul-s-338b032a7/) or rahulsreedharan54@gmail.com
+- Creator: Rahul S. Portfolio: https://rahulaiengineer.dev/ · [LinkedIn](https://www.linkedin.com/in/rahul-s-338b032a7/) · rahulsreedharan54@gmail.com
 
 ## Art credits
 
