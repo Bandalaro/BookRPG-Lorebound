@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/installer/crest.png" alt="BookRPG: Lorebound crest" width="180">
+  <img src="assets/icons/logo.png" alt="Lorebound logo" width="256">
 </p>
 
 <h1 align="center">BookRPG: Lorebound</h1>

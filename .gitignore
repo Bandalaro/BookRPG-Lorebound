@@ -51,3 +51,8 @@ scratch/
 
 # --- LPC sprite sheets: shipped in the installer + lpc-art.zip on the Release, not in the repo ---
 assets/lpc/spritesheets/
+
+# --- local only: research data, rust build dir, sprite renders ---
+tests/live/research/
+rust/rust/
+spritegen/out/

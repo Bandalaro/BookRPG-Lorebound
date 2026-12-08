@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import io
+import json
 import os
 import subprocess
 import sys
@@ -249,6 +250,9 @@ async def drive(r: Round, app, pilot) -> None:
             after = story(app)
             res += "" if after != before else " (no new story text)"
             r.rows.append({"op": "story", "arg": arg, "secs": 0, "res": after[-6000:]})   # the whole turn: the story is not kept anywhere else
+            with (r.shots / "turns.jsonl").open("a", encoding="utf-8") as f:   # research scorer input (docs/features/research-pilot.md)
+                f.write(json.dumps({"step": r.i + 1, "player": arg, "res": res, "secs": round(time.monotonic() - t, 2),
+                                    "story": after[-6000:]}, ensure_ascii=False) + "\n")
             if "⚠" in after[-2000:]:
                 r.errors.append(f"turn '{arg}': " + after[after.rfind("⚠"):][:300])
         elif op == "wait":
@@ -271,15 +275,15 @@ async def drive(r: Round, app, pilot) -> None:
         app.exit()
 
 
-def override(run: Path, model: str = "", provider: str = "", region: str = "") -> None:
-    """--model / --provider / --region: change the run's COPIED config only (run/home/.rpgtui/config.json), never the
-    owner's. The region also goes into this process's AWS_REGION, which Config.load lets win over config.json."""
-    if not (model or provider or region):
+def override(run: Path, model: str = "", provider: str = "", region: str = "", extra: dict | None = None) -> None:
+    """--model / --provider / --region / --set k=v: change the run's COPIED config only (run/home/.rpgtui/config.json),
+    never the owner's. The region also goes into this process's AWS_REGION, which Config.load lets win over config.json."""
+    if not (model or provider or region or extra):
         return
-    import json
     f = run / "home" / ".rpgtui" / "config.json"
     cfg = json.loads(f.read_text(encoding="utf-8"))
     cfg.update({k: v for k, v in (("model", model), ("provider", provider), ("aws_region", region)) if v})
+    cfg.update(extra or {})
     f.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
     if region:
         os.environ["AWS_REGION"] = region
@@ -287,9 +291,10 @@ def override(run: Path, model: str = "", provider: str = "", region: str = "") -
           file=sys.__stdout__, flush=True)
 
 
-def prepare() -> tuple[Path, Path]:
+def prepare(tag: str = "") -> tuple[Path, Path]:
+    # the pid keeps parallel runs started in the same second apart (research pilot runs 3 at once)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    run = LIVE / "runs" / f"{stamp}-py-headless"
+    run = LIVE / "runs" / f"{stamp}-{os.getpid()}-py-headless{'-' + tag if tag else ''}"
     shots = LIVE / "shots" / run.name
     shots.mkdir(parents=True, exist_ok=True)
     # a subprocess: build_test_world imports rpgtui, whose config paths are fixed at import (this process must import
@@ -299,9 +304,11 @@ def prepare() -> tuple[Path, Path]:
     return run, shots
 
 
-async def main_async(steps: Path, model: str = "", provider: str = "", region: str = "") -> Path:
-    run, shots = prepare()
-    override(run, model, provider, region)
+async def main_async(steps: Path, model: str = "", provider: str = "", region: str = "", extra: dict | None = None,
+                     tag: str = "") -> Path:
+    run, shots = prepare(tag)
+    (shots / "run.txt").write_text(str(run), encoding="utf-8")   # the scorer finds metrics.log + the save from here
+    override(run, model, provider, region, extra)
     os.environ["USERPROFILE"] = str(run / "home")
     os.environ["RPGTUI_GAMES_DIR"] = str(run / "games")
     os.environ["COLORTERM"] = "truecolor"
@@ -402,10 +409,14 @@ def main() -> None:
     ap.add_argument("--provider", default="", help="provider for this run only (bedrock|anthropic|openai)")
     ap.add_argument("--region", default="", help="AWS region for this run only (a model offered in another region)")
     ap.add_argument("--patch", metavar="RUN", help="only apply --model/--provider to RUN's copied config (Rust round)")
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
+                    help="any other config key for this run only, e.g. --set memory=off (repeatable)")
+    ap.add_argument("--tag", default="", help="suffix for the run folder name (research pilot condition)")
     a = ap.parse_args()
+    extra = dict(s.split("=", 1) for s in a.set)
     if a.patch:
-        return override(Path(a.patch), a.model, a.provider, a.region)
-    shots = asyncio.run(main_async(Path(a.steps).resolve(), a.model, a.provider, a.region))
+        return override(Path(a.patch), a.model, a.provider, a.region, extra)
+    shots = asyncio.run(main_async(Path(a.steps).resolve(), a.model, a.provider, a.region, extra, a.tag))
     print(f"shots + logs: {shots}")
 
 
