@@ -1,5 +1,5 @@
 @echo off
-REM Builds BookRPG-Setup-1.0.exe: packs the skill + prompt + asset blobs, renders the wizard
+REM Builds BookRPG-Setup-1.0.2.exe: packs the skill + prompt + asset blobs, renders the wizard
 REM images from assets\installer\crest.png, then compiles RPGDungeon.iss with Inno Setup's ISCC.
 setlocal
 set "HERE=%~dp0"
@@ -51,5 +51,5 @@ REM LPC art credits -> CREDITS-ART.txt + the wizard's licence page (LICENSE-WIZA
 "%PY%" "%HERE%make_art_credits.py" || exit /b 1
 "%ISCC%" "%HERE%RPGDungeon.iss" || exit /b 1
 echo.
-echo Done. Installer at: %HERE%output\BookRPG-Setup-1.0.exe
+echo Done. Installer at: %HERE%output\BookRPG-Setup-1.0.2.exe
 endlocal

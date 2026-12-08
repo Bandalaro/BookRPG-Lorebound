@@ -1,6 +1,6 @@
 {
   "name": "lorebound",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "BookRPG — a text RPG Game Master for Claude Code and Codex.",
   "type": "module",
   "bin": { "lorebound": "bin/lorebound.mjs" },

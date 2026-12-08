@@ -7,7 +7,7 @@
 ; Build:  installer\build.cmd   (runs blob + logo build, then ISCC on this file)
 
 #define AppName "BookRPG"
-#define AppVer  "1.0.0"
+#define AppVer  "1.0.2"
 ; Older builds had no AppId, so Inno used their AppName. Keep it so upgrades + uninstall still match.
 #define OldAppId "RPG Dungeon game"
 
@@ -22,7 +22,7 @@ DisableProgramGroupPage=yes
 ; Program Files install = admin, and files aren't user-writable (part of "inaccessible").
 PrivilegesRequired=admin
 OutputDir=output
-OutputBaseFilename=BookRPG-Setup-1.0
+OutputBaseFilename=BookRPG-Setup-{#AppVer}
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
