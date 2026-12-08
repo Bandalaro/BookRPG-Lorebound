@@ -326,7 +326,61 @@ def _field(root, c: dict) -> tuple[str, str, str]:
     return rel, tools.patch_row(text, key, _clean(c["value"])), f"{rel[:-3]}.{key} | -> {_clean(c['value'])[:120]}"
 
 
-def _row(root, c: dict, turn: str) -> tuple[str, str, str]:
+HERO_IDS = ("@protagonist", "@hero", "hero", "protagonist")
+_SAME_STOP = {"that", "this", "with", "from", "have", "were", "they", "their", "there", "them", "into", "your",
+              "about", "still", "been", "will", "which", "when", "where", "what"}
+_RECALL_WORDS = re.compile(r"\b(remember|recall|recollect|remind)\b", re.I)
+_FIRST_PERSON = re.compile(r"\b(i|my|me|mine)\b", re.I)
+
+
+def _gist(text: str) -> set[str]:
+    """Content words of a fact, 5-letter prefixes (a cheap stem). Twin: records.rs gist."""
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", str(text).lower()) if len(w) >= 4 and w not in _SAME_STOP}
+
+
+def same_gist(a: set[str], b: set[str]) -> bool:
+    """Two facts' gists say the same fact: >= 3 shared content words covering at least half of the shorter. The write
+    guard (same_fact) and MEMORY's read-time dedupe (memory.fact_rows) both use it. Twin: records.rs same_gist."""
+    n = len(a & b)
+    return n >= 3 and n * 2 >= min(len(a), len(b))
+
+
+def recall_turn(player: str) -> bool:
+    """The player asks about their own memory ("What do I remember…", "Where are my taels?"): such a turn changes
+    nothing in the world, so it may not rewrite a saved fact. Twin: records.rs recall_turn."""
+    p = str(player or "")
+    return bool(_RECALL_WORDS.search(p)) or ("?" in p and bool(_FIRST_PERSON.search(p)))
+
+
+def same_fact(text: str, fact: str) -> tuple[str, str] | None:
+    """The hero's saved KNOWLEDGE fact this new one restates or updates: >= 3 shared content words covering at least
+    half of the shorter fact (best overlap, then the newest row) -> (its column, its text). research-pilot.md:
+    duplicates let stale state win.
+    Twin: records.rs same_fact."""
+    from .engine_native import FACT, HOLDER, KLASS
+    new = _gist(fact)
+    best, score = None, (0, 0.0)
+    lines = text.split("\n")
+    for t in tables(text):
+        h = t["head"]
+        hc = next((h.index(n) for n in HOLDER if n in h), None)
+        fc = next((h.index(n) for n in FACT if n in h), None)
+        kc = next((h.index(n) for n in KLASS if n in h), None)
+        if hc is None or fc is None:
+            continue
+        for i in t["rows"]:
+            cs = _cells(lines[i])
+            if fc >= len(cs) or (cs[hc] if hc < len(cs) else "") not in HERO_IDS \
+                    or (kc is not None and kc < len(cs) and cs[kc] == "gm-secret"):
+                continue
+            old = _gist(cs[fc])
+            n = len(new & old)
+            if same_gist(new, old) and (n, n / max(len(old), 1)) >= score:
+                best, score = (h[fc], cs[fc]), (n, n / max(len(old), 1))
+    return best
+
+
+def _row(root, c: dict, turn: str, ctx: dict | None = None) -> tuple[str, str, str]:
     rel = _path(c.get("file"))
     values = {str(k).strip().lower(): v for k, v in (c.get("values") or {}).items()}
     match = {str(k).strip().lower(): str(v).strip() for k, v in (c.get("match") or {}).items()}
@@ -336,13 +390,23 @@ def _row(root, c: dict, turn: str) -> tuple[str, str, str]:
         values["class"] = CLASS_ALIAS.get(str(values["class"]).strip().lower(), str(values["class"]).strip())
     if "class" in values and values["class"] not in CLASSES:
         raise Reject(f"row {rel}: class must be one of {', '.join(CLASSES)}")
-    if rel == "KNOWLEDGE.md" and values.get("class") != "gm-secret" and             str(values.get("owner") or "@protagonist").strip() in ("@protagonist", "@hero", "hero", "protagonist"):
+    if rel == "KNOWLEDGE.md" and values.get("class") != "gm-secret" and             str(values.get("owner") or "@protagonist").strip() in HERO_IDS:
         leak = secret_leak(root, " ".join(str(v) for v in values.values()))
         if leak:   # full-3: the hero learns a hidden fact only when play reveals it, never by a write
             raise Reject(f"row {rel}: that is a gm-secret not revealed in play ({leak[:60]})")
         clash = world_conflict_text(_read(root, "WORLD.md"), " ".join(str(v) for v in values.values()))
         if clash:   # full-5: the world's canon wins over a mis-told number
             raise Reject(f"row {rel}: contradicts the world fact ({clash[:80]})")
+        # write guard (research-pilot.md): a fact the hero already holds is superseded in place (latest state wins),
+        # and a turn that only asks the hero's memory may not rewrite it (a recall answer must not become a fact)
+        fk = next((k for k in ("content", "fact", "claim", "belief", "statement") if values.get(k)), None)
+        old = same_fact(_read(root, rel), values[fk]) if fk and not match else None
+        if old:
+            if recall_turn((ctx or {}).get("player_input", "")):
+                raise Reject(f"row {rel}: a recall turn restates a saved fact, it does not change it ({old[1][:60]})")
+            match = {old[0]: old[1]}
+            if old[0] != fk:   # the table names the fact column differently: write the new text there
+                values[old[0]] = values.pop(fk)
     text = _read(root, rel)
     create = str(c.get("create") or "")   # the table this row needs (a heading + header), made once, here only
     if create and not any(set(match) <= set(t["head"]) and set(values) <= set(t["head"]) for t in tables(text)):
@@ -420,7 +484,9 @@ def _append(root, c: dict) -> tuple[str, str, str]:
     if not add.strip():
         raise Reject(f"append {rel}: empty text")
     old = _read(root, rel)
-    return rel, old + ("" if not old or old.endswith("\n") else "\n") + add.rstrip("\n") + "\n", f"{rel[:-3]} += | {_clean(add)[:120]}"
+    # JOURNAL's line is what MEMORY quotes as a scene: at 120 it lost "...reburied under the old well" (research-pilot.md)
+    cap = 400 if rel == "JOURNAL.md" else 120
+    return rel, old + ("" if not old or old.endswith("\n") else "\n") + add.rstrip("\n") + "\n", f"{rel[:-3]} += | {_clean(add)[:cap]}"
 
 
 def _item(root, c: dict, turn: str) -> tuple[str, str, str]:
@@ -602,7 +668,7 @@ def apply(campaign, changes: list, ctx: dict | None = None, turn_file: bool = Tr
                 elif op == "field":
                     rel, text, what = _field(root, c)
                 elif op == "row":
-                    rel, text, what = _row(root, c, turn)
+                    rel, text, what = _row(root, c, turn, ctx)
                 elif op == "section":
                     rel, text, what = _section(root, c)
                 elif op == "append":

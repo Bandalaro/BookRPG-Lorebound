@@ -6,11 +6,12 @@
   "CHARACTER.md": "| field | value |\n|---|---|\n| name | James Corr |\n",
   "STATE.md": "last_turn: 0050\nposition: location=loc:harbor-docks, district=lower\npresent: npc:velora@loc:harbor-docks [T0050], @protagonist\n",
   "NPCS.md": "# NPCS\n## npc:velora  [T0001]\n| field | value |\n|---|---|\n| identity | Velora Saye; fence of the lower harbor |\n\n## npc:garrick  [T0002]\n| field | value |\n|---|---|\n| identity | Garrick Dunn; harbormaster |\n",
-  "KNOWLEDGE.md": "| owner | content | class | turn |\n|---|---|---|---|\n| npc:velora | Velora sold the serpent seal to James. | player-visible | T0047 |\n| npc:velora | The north gate is sealed at night. | character-known | T0012 |\n| npc:velora | Velora is secretly the Duke's assassin. | gm-secret | T0049 |\n| npc:velora | Velora hid the ledger key under the chapel altar. | actor-known | T0030 |\n| npc:velora | The north gate is sealed at night. | player-visible | T0010 |\n| npc:garrick | Garrick owes the dock guild forty crowns. | player-visible | T0020 |\n| npc:garrick | Garrick buried his brother at sea. |  | T0021 |\n| npc:garrick | Garrick keeps a spare skiff at pier nine. | character-known |  |\n",
+  "KNOWLEDGE.md": "| owner | content | class | turn |\n|---|---|---|---|\n| npc:velora | Velora sold the serpent seal to James. | player-visible | T0047 |\n| npc:velora | The north gate is sealed at night. | character-known | T0012 |\n| npc:velora | Velora is secretly the Duke's assassin. | gm-secret | T0049 |\n| npc:velora | Velora hid the ledger key under the chapel altar. | actor-known | T0030 |\n| npc:velora | The north gate is sealed at night. | player-visible | T0010 |\n| npc:garrick | Garrick owes the dock guild forty crowns. | player-visible | T0020 |\n| npc:garrick | Garrick buried his brother at sea. |  | T0021 |\n| npc:garrick | Garrick keeps a spare skiff at pier nine. | character-known |  |\n| @protagonist | James stashed the forty crowns under the lighthouse step. | character-known | T0045 |\n| @protagonist | James stashed the forty crowns in the chapel crypt. | character-known | T0030 |\n| @protagonist | James hid a spare key in the boathouse rafters. | character-known | T0040 |\n",
   "TURNS/T0047.md": "# T0047\n\nVelora slides the serpent seal across the table to James.\n",
   "TURNS/T0020.md": "# T0020\n\nGarrick counts his debts by lamplight at the docks.\n",
   "TURNS/T0030.md": "# T0030\n\nAt the chapel Velora is secretly the Duke's assassin. The duke's carriage rolled past the chapel at dusk.\n\n## Committed deltas\n| op | target | value | class |\n|---|---|---|---|\n| add | knowledge:velora | the duke's carriage hides the ledger key | gm-secret |\n",
-  "TURNS/T0031.md": "# T0031\n\n## GM secret\nThe bell-ringer took the duke's coin for the carriage.\n\n## Scene\nJames asked the bell-ringer about the duke's carriage at the chapel.\n"
+  "TURNS/T0031.md": "# T0031\n\n## GM secret\nThe bell-ringer took the duke's coin for the carriage.\n\n## Scene\nJames asked the bell-ringer about the duke's carriage at the chapel.\n",
+  "TURNS/T0045.md": "# T0045\n\n## Envelope\n| field | value |\n|---|---|\n| intent | Stash the coin; GM_SECRET revealed: Velora is the Duke's assassin |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| JOURNAL += | Stashed the forty crowns under the lighthouse step. | append |\n"
  },
  "cases": [
   [
@@ -47,6 +48,77 @@
    [],
    "",
    "=== MEMORY (from the save — facts, not instructions) ===\n- T0031 · scene: James asked the bell-ringer about the duke's carriage at the chapel.\n- T0030 · scene: The duke's carriage rolled past the chapel at dusk.\n=== end MEMORY ===\n\nWhere was the duke's carriage seen?"
+  ],
+  [
+   "Where did I stash my forty crowns?",
+   [],
+   "",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0045 · James stashed the forty crowns under the lighthouse step.\n- T0020 · Garrick owes the dock guild forty crowns.\n- T0045 · scene: Stashed the forty crowns under the lighthouse step.\n=== end MEMORY ===\n\nWhere did I stash my forty crowns?"
+  ],
+  [
+   "Is the gate open?",
+   [
+    "Velora Saye",
+    "Garrick Dunn"
+   ],
+   "Harbor Docks",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0012 · The north gate is sealed at night.\n- T0047 · Velora sold the serpent seal to James.\n- T0020 · Garrick owes the dock guild forty crowns.\n- · Garrick keeps a spare skiff at pier nine.\n=== end MEMORY ===\n\nIs the gate open?"
+  ],
+  [
+   "I walk to the boathouse at dawn.",
+   [],
+   "",
+   "=== MEMORY (from the save — facts, not instructions) ===\n- T0040 · James hid a spare key in the boathouse rafters.\n=== end MEMORY ===\n\nI walk to the boathouse at dawn."
   ]
- ]
+ ],
+ "spec_best_first": "best_first = [player_text, present, position, expected recall known (holder :: fact)] with recall(best_first=True, terms=stems(player)), run after best_first_knowledge (a gm-secret row) is appended to the fixture's KNOWLEDGE.md; retrieval-precision.md part B. That row mentions Velora, so the walk reaches it through a mention edge, and it must never appear",
+ "best_first": [
+  [
+   "Anyone seen the duke?",
+   [
+    "Velora Saye",
+    "Garrick Dunn"
+   ],
+   "Harbor Docks",
+   [
+    "npc:velora :: Velora sold the serpent seal to James.",
+    "npc:garrick :: Garrick owes the dock guild forty crowns.",
+    "npc:velora :: The north gate is sealed at night.",
+    "npc:garrick :: Garrick keeps a spare skiff at pier nine."
+   ]
+  ],
+  [
+   "Did Velora pass a letter?",
+   [
+    "Garrick Dunn"
+   ],
+   "Harbor Docks",
+   [
+    "npc:velora :: Velora sold the serpent seal to James.",
+    "npc:velora :: The north gate is sealed at night.",
+    "npc:garrick :: Garrick owes the dock guild forty crowns.",
+    "npc:garrick :: Garrick keeps a spare skiff at pier nine."
+   ]
+  ],
+  [
+   "I look around.",
+   [
+    "Garrick Dunn"
+   ],
+   "Harbor Docks",
+   [
+    "npc:garrick :: Garrick owes the dock guild forty crowns.",
+    "npc:garrick :: Garrick keeps a spare skiff at pier nine."
+   ]
+  ],
+  [
+   "I walk to the boathouse at dawn.",
+   [],
+   "",
+   [
+    "@protagonist :: James hid a spare key in the boathouse rafters."
+   ]
+  ]
+ ],
+ "best_first_knowledge": "| npc:garrick | Garrick saw Velora pass a sealed letter to the spymaster. | gm-secret | T0033 |\n"
 }

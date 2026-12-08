@@ -775,6 +775,151 @@
      ]
     ]
    }
+  },
+  {
+   "name": "write guard: a moved stash supersedes the old fact",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| save_revision | 3 |\n| world_date | 1 Frost, 09:00 |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | Fifty taels hidden in the hollow of the old ginkgo tree at the market. | own act | character-known | T0002 |\n| @protagonist | known | The market opens at dawn. | seen | player-visible | T0001 |\n"
+   },
+   "ctx": {
+    "player_input": "I take the fifty taels out of the ginkgo tree and bury them under the third stone of the old well.",
+    "mode": "PLAY"
+   },
+   "changes": [
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "@protagonist",
+      "status": "known",
+      "content": "Fifty taels moved from the ginkgo tree and buried under the third stone of the old well at the market.",
+      "source": "own act",
+      "class": "character-known"
+     }
+    }
+   ],
+   "expect_files": {
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | Fifty taels moved from the ginkgo tree and buried under the third stone of the old well at the market. | own act | character-known | T0006 |\n| @protagonist | known | The market opens at dawn. | seen | player-visible | T0001 |\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0006 |\n| save_revision | 4 |\n| world_date | 1 Frost, 09:00 |\n",
+    "TURNS/0006.md": "# T0006\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"1 Frost, 09:00\" |\n| mode | PLAY |\n| player_input | \"I take the fifty taels out of the ginkgo tree and bury them under the third stone of the old well.\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| KNOWLEDGE row content=Fifty taels hidden in the hollow of the old ginkgo tree at the market. | updated | row |\n"
+   },
+   "expect_report": {
+    "turn": 6,
+    "path": "TURNS/0006.md",
+    "applied": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "status": "known",
+       "content": "Fifty taels moved from the ginkgo tree and buried under the third stone of the old well at the market.",
+       "source": "own act",
+       "class": "character-known"
+      }
+     }
+    ],
+    "rejected": []
+   }
+  },
+  {
+   "name": "write guard: a recall turn may not rewrite a saved fact",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| save_revision | 3 |\n| world_date | 1 Frost, 09:00 |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | Fifty taels moved from the ginkgo tree and buried under the third stone of the old well at the market. | own act | character-known | T0002 |\n| @protagonist | known | The market opens at dawn. | seen | player-visible | T0001 |\n"
+   },
+   "ctx": {
+    "player_input": "Where are my fifty taels hidden right now?",
+    "mode": "PLAY"
+   },
+   "changes": [
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "@protagonist",
+      "status": "known",
+      "content": "The fifty taels are still hidden in the ginkgo tree.",
+      "source": "own act",
+      "class": "character-known"
+     }
+    },
+    {
+     "op": "row",
+     "file": "KNOWLEDGE.md",
+     "values": {
+      "owner": "@protagonist",
+      "status": "known",
+      "content": "The guard at the gate is new.",
+      "source": "own act",
+      "class": "character-known"
+     }
+    }
+   ],
+   "expect_files": {
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | Fifty taels moved from the ginkgo tree and buried under the third stone of the old well at the market. | own act | character-known | T0002 |\n| @protagonist | known | The market opens at dawn. | seen | player-visible | T0001 |\n| @protagonist | known | The guard at the gate is new. | own act | character-known | T0006 |\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0006 |\n| save_revision | 4 |\n| world_date | 1 Frost, 09:00 |\n",
+    "TURNS/0006.md": "# T0006\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"1 Frost, 09:00\" |\n| mode | PLAY |\n| player_input | \"Where are my fifty taels hidden right now?\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| KNOWLEDGE += | owner=@protagonist; status=known; content=The guard at the gate is new.; source=own act; class=character-known | row |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"class\": \"character-known\", \"content\": \"The fifty taels are still hidden in the ginkgo tree.\", \"owner\": \"@prota | row KNOWLEDGE.md: a recall turn restates a saved fact, it does not change it (Fifty taels moved from the ginkgo tree and buried under the ) |\n"
+   },
+   "expect_report": {
+    "turn": 6,
+    "path": "TURNS/0006.md",
+    "applied": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "status": "known",
+       "content": "The guard at the gate is new.",
+       "source": "own act",
+       "class": "character-known"
+      }
+     }
+    ],
+    "rejected": [
+     [
+      "{\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"class\": \"character-known\", \"content\": \"The fifty taels are still hidden in the ginkgo tree.\", \"owner\": \"@protagonist\", \"source\": \"own act\", \"status\": \"known\"}}",
+      "row KNOWLEDGE.md: a recall turn restates a saved fact, it does not change it (Fifty taels moved from the ginkgo tree and buried under the )"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "journal line keeps the whole entry (MEMORY quotes it)",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0005 |\n| save_revision | 3 |\n| world_date | 1 Frost, 09:00 |\n",
+    "JOURNAL.md": "# JOURNAL\n"
+   },
+   "ctx": {
+    "player_input": "I move the taels to the well.",
+    "mode": "PLAY"
+   },
+   "changes": [
+    {
+     "op": "append",
+     "file": "JOURNAL.md",
+     "text": "**Day 1, mid-morning** - Returned to the market, retrieved the fifty taels from the ginkgo hollow and reburied them under the third stone of the old well."
+    }
+   ],
+   "expect_files": {
+    "JOURNAL.md": "# JOURNAL\n**Day 1, mid-morning** - Returned to the market, retrieved the fifty taels from the ginkgo hollow and reburied them under the third stone of the old well.\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| last_turn | T0006 |\n| save_revision | 4 |\n| world_date | 1 Frost, 09:00 |\n",
+    "TURNS/0006.md": "# T0006\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"1 Frost, 09:00\" |\n| mode | PLAY |\n| player_input | \"I move the taels to the well.\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| JOURNAL += | **Day 1, mid-morning** - Returned to the market, retrieved the fifty taels from the ginkgo hollow and reburied them under the third stone of the old well. | append |\n"
+   },
+   "expect_report": {
+    "turn": 6,
+    "path": "TURNS/0006.md",
+    "applied": [
+     {
+      "op": "append",
+      "file": "JOURNAL.md",
+      "text": "**Day 1, mid-morning** - Returned to the market, retrieved the fifty taels from the ginkgo hollow and reburied them under the third stone of the old well."
+     }
+    ],
+    "rejected": []
+   }
   }
  ]
 }

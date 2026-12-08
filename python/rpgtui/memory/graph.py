@@ -118,7 +118,11 @@ def load_aliases(game_dir: str | Path) -> dict:
         if not nid.startswith("npc:"):
             continue
         npc_ids.add(nid)
-        for d in en.parse_tables("## " + sec):
+        # card form 'identity: Lady Qiao Wen, 48, …' (the name is the part before , ; ( |); tables come first below
+        card = next((re.split(r"[,;(|]", ln.split(":", 1)[1])[0] for ln in sec.split("\n")
+                     if ln.strip().lower().startswith("identity:")), None)
+        rows = en.parse_tables("## " + sec) + ([{"field": "identity", "value": card}] if card else [])
+        for d in rows:
             if (d.get("field") or "").lower() == "identity":
                 name = str(d.get("value", "")).split(";")[0].strip().lower()
                 if name and name not in _NAME_STOP:

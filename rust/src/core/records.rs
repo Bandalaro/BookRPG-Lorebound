@@ -774,7 +774,62 @@ fn field(f: &Files, c: &J) -> Result<(String, String, String), Rej> {
     Ok((rel.clone(), patch_row(&text, &key, &v), format!("{}.{key} | -> {}", stem(&rel), take(&v, 120))))
 }
 
-fn row(f: &Files, c: &J, turn: &str) -> Result<(String, String, String), Rej> {
+const HERO_IDS: &[&str] = &["@protagonist", "@hero", "hero", "protagonist"];
+const SAME_STOP: &[&str] = &["that", "this", "with", "from", "have", "were", "they", "their", "there", "them", "into",
+                             "your", "about", "still", "been", "will", "which", "when", "where", "what"];
+
+/// Content words of a fact, 5-letter prefixes (a cheap stem). Twin: records.py _gist.
+pub(crate) fn gist(text: &str) -> std::collections::BTreeSet<String> {
+    text.to_lowercase().split(|c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit()))
+        .filter(|w| w.len() >= 4 && !SAME_STOP.contains(w)).map(|w| w.chars().take(5).collect()).collect()
+}
+
+/// Two facts' gists say the same fact: >= 3 shared content words covering at least half of the shorter. The write
+/// guard (same_fact) and MEMORY's read-time dedupe (memory::fact_rows) both use it. Twin: records.py same_gist.
+pub(crate) fn same_gist(a: &std::collections::BTreeSet<String>, b: &std::collections::BTreeSet<String>) -> bool {
+    let n = a.intersection(b).count();
+    n >= 3 && n * 2 >= a.len().min(b.len())
+}
+
+/// The player asks about their own memory: such a turn may not rewrite a saved fact. Twin: records.py recall_turn.
+pub fn recall_turn(player: &str) -> bool {
+    let low = player.to_lowercase();
+    let words: Vec<&str> = low.split(|c: char| !(c.is_alphanumeric() || c == '_')).collect();
+    words.iter().any(|w| ["remember", "recall", "recollect", "remind"].contains(w))
+        || (player.contains('?') && words.iter().any(|w| ["i", "my", "me", "mine"].contains(w)))
+}
+
+/// The hero's saved KNOWLEDGE fact a new one restates or updates -> (its column, its text): >= 3 shared content words
+/// covering at least half of the shorter fact (best overlap, then the newest row). Twin: records.py same_fact.
+pub fn same_fact(text: &str, fact: &str) -> Option<(String, String)> {
+    use crate::core::validate::{FACT, HOLDER, KLASS};
+    let new = gist(fact);
+    let (mut best, mut score) = (None, (0usize, 0.0f64));
+    let lines: Vec<&str> = text.split('\n').collect();
+    for t in tables(text) {
+        let h = &t.head;
+        let at = |names: &[&str]| names.iter().find_map(|n| h.iter().position(|x| x == n));
+        let (Some(hc), Some(fc)) = (at(HOLDER), at(FACT)) else { continue };
+        let kc = at(KLASS);
+        for &i in &t.rows {
+            let cs = cells(lines[i]);
+            if fc >= cs.len() || !HERO_IDS.contains(&cs.get(hc).map(String::as_str).unwrap_or(""))
+                || kc.map_or(false, |k| cs.get(k).map(String::as_str) == Some("gm-secret")) {
+                continue;
+            }
+            let old = gist(&cs[fc]);
+            let n = new.intersection(&old).count();
+            let s = (n, n as f64 / old.len().max(1) as f64);
+            if same_gist(&new, &old) && (s.0 > score.0 || (s.0 == score.0 && s.1 >= score.1)) {
+                best = Some((h[fc].clone(), cs[fc].clone()));
+                score = s;
+            }
+        }
+    }
+    best
+}
+
+fn row(f: &Files, c: &J, turn: &str, player: &str) -> Result<(String, String, String), Rej> {
     let rel = path(c.get("file"))?;
     let mut values: Vec<(String, J)> = Vec::new();
     if let Some(J::Obj(o)) = c.get("values") {
@@ -816,6 +871,30 @@ fn row(f: &Files, c: &J, turn: &str) -> Result<(String, String, String), Rej> {
     if let Some((_, cl)) = values.iter().find(|(k, _)| k == "class") {
         if !CLASSES.contains(&py_str(cl).trim()) {
             return Err(format!("row {rel}: class must be one of {}", CLASSES.join(", ")));
+        }
+    }
+    // write guard (research-pilot.md): a fact the hero already holds is superseded in place (latest state wins), and
+    // a turn that only asks the hero's memory may not rewrite it. Twin: records.py _row.
+    if rel == "KNOWLEDGE.md" && mtch.is_empty() {
+        let get = |k: &str| values.iter().find(|(x, _)| x == k).map(|(_, v)| py_str(v).trim().to_string());
+        let owner = get("owner").filter(|s| !s.is_empty()).unwrap_or_else(|| "@protagonist".into());
+        let fk = crate::core::validate::FACT.iter().find(|k| get(k).map_or(false, |v| !v.is_empty())).map(|k| k.to_string());
+        if get("class").as_deref() != Some("gm-secret") && HERO_IDS.contains(&owner.as_str()) {
+            if let Some(fk) = fk {
+                let fact = values.iter().find(|(x, _)| *x == fk).map(|(_, v)| py_str(v)).unwrap_or_default();
+                if let Some((col, old)) = same_fact(&f.read(&rel), &fact) {
+                    if recall_turn(player) {
+                        return Err(format!("row {rel}: a recall turn restates a saved fact, it does not change it ({})",
+                                           old.chars().take(60).collect::<String>()));
+                    }
+                    if col != fk {
+                        let i = values.iter().position(|(x, _)| *x == fk).unwrap();
+                        let (_, v) = values.remove(i);
+                        values.push((col.clone(), v));
+                    }
+                    mtch.push((col, J::Str(old)));
+                }
+            }
         }
     }
     let mut text = f.read(&rel);
@@ -922,7 +1001,7 @@ fn link(f: &Files, c: &J, turn: &str) -> Result<(String, String, String), Rej> {
     if old.is_empty() {
         req.push(("create".into(), J::s("# LINKS\n\n| text | id | turn |\n|---|---|---|\n")));
     }
-    let (rel, new, _) = row(f, &J::Obj(req), turn)?;
+    let (rel, new, _) = row(f, &J::Obj(req), turn, "")?;
     Ok((rel, new, format!("LINKS += | {text} = {lid}")))
 }
 
@@ -945,7 +1024,9 @@ fn append(f: &Files, c: &J) -> Result<(String, String, String), Rej> {
     let old = f.read(&rel);
     let sep = if old.is_empty() || old.ends_with('\n') { "" } else { "\n" };
     let text = format!("{old}{sep}{}\n", add.trim_end_matches('\n'));
-    Ok((rel.clone(), text, format!("{} += | {}", stem(&rel), take(&clean(&add), 120))))
+    // JOURNAL's line is what MEMORY quotes as a scene: at 120 it lost the stash's new place. Twin: records.py _append.
+    let cap = if rel == "JOURNAL.md" { 400 } else { 120 };
+    Ok((rel.clone(), text, format!("{} += | {}", stem(&rel), take(&clean(&add), cap))))
 }
 
 fn item(f: &Files, c: &J) -> Result<(String, String, String), Rej> {
@@ -1132,7 +1213,7 @@ pub fn plan_turn(root: &Path, changes: &[J], ctx: &Value, turn_file: bool) -> (B
             None => Err(format!("unknown op {} (ops: {})", py_repr(if matches!(c, J::Obj(_)) { c.get("op").unwrap_or(&J::Null) } else { c }), OPS.join(", "))),
             Some("stat") => stat(&f, c).map(|(t, w)| ("STATE.md".to_string(), t, w)),
             Some("field") => field(&f, c),
-            Some("row") => row(&f, c, &turn),
+            Some("row") => row(&f, c, &turn, ctx.get("player_input").and_then(Value::as_str).unwrap_or("")),
             Some("section") => section(&f, c),
             Some("link") => link(&f, c, &turn),
             Some("append") => append(&f, c),

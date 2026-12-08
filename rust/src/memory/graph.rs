@@ -122,19 +122,22 @@ pub(crate) fn load_aliases(game_dir: &Path) -> Aliases {
             continue;
         }
         npc_ids.insert(nid.clone());
-        for d in parse_tables(&sec) {
-            if d.get("field").map(|s| s.eq_ignore_ascii_case("identity")).unwrap_or(false) {
-                let name = d.get("value").unwrap_or("").split(';').next().unwrap_or("")
-                    .trim().to_lowercase();
-                if !name.is_empty() && !NAME_STOP.contains(&name.as_str()) {
-                    full.insert(name.clone(), nid.clone());
-                    let tok = name.split_whitespace().next().unwrap_or("").to_string();
-                    if tok.len() >= 3 && !NAME_STOP.contains(&tok.as_str()) {
-                        *first_count.entry(tok.clone()).or_insert(0) += 1;
-                        first_map.insert(tok, nid.clone());
-                    }
+        // card form 'identity: Lady Qiao Wen, 48, …' (the name is the part before , ; ( |); tables come first
+        let card: Option<String> = sec.lines().find(|ln| ln.trim().to_lowercase().starts_with("identity:"))
+            .map(|ln| ln.splitn(2, ':').nth(1).unwrap_or("").split(|c| ",;(|".contains(c)).next().unwrap_or("").to_string());
+        let ident = parse_tables(&sec).iter()
+            .find(|d| d.get("field").map(|s| s.eq_ignore_ascii_case("identity")).unwrap_or(false))
+            .map(|d| d.get("value").unwrap_or("").to_string())
+            .or(card);
+        if let Some(v) = ident {
+            let name = v.split(';').next().unwrap_or("").trim().to_lowercase();
+            if !name.is_empty() && !NAME_STOP.contains(&name.as_str()) {
+                full.insert(name.clone(), nid.clone());
+                let tok = name.split_whitespace().next().unwrap_or("").to_string();
+                if tok.len() >= 3 && !NAME_STOP.contains(&tok.as_str()) {
+                    *first_count.entry(tok.clone()).or_insert(0) += 1;
+                    first_map.insert(tok, nid.clone());
                 }
-                break;
             }
         }
     }

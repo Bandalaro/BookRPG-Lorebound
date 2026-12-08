@@ -7,6 +7,14 @@ use crate::memory::ftsindex;
 
 pub const MEM_MAX: usize = 12;
 const FACT_MAX: usize = 200;
+// retrieval-precision.md: MEMORY's fact rules (python memory.py holds the same constants; the replay switches them there).
+const FLOOR: bool = true; // 1: graph-route facts sharing a move / recall stem first; a non-seed holder's unmatched fact dropped
+const SEEDS_ONLY: bool = true; // 2: graph-route facts come from the seeds' own rows
+const RARE: bool = false; // 3: word-match weights (off: cost recall at 1/10, changed nothing at 1/3)
+const COMMON_DIV: usize = 3; //    a stem in more than 1/COMMON_DIV of all facts is common (weighs 1, else 2); the lane uses it
+const DEDUPE: bool = true; // 4: of two same-gist candidates of one holder (records::same_gist), only the newest
+const HERO_SLOTS: usize = 3; // hero lane: fact slots reserved first for the hero's facts that share an uncommon stem
+const BEST_FIRST: bool = true; // part B: the graph route is a scored best-first walk (ftsindex::best_first); see the doc
 
 /// Player text + present cast names + place through the index's word reader (wordread::toks):
 /// lower-cased, accents folded, split on non-alphanumerics, single spaces. Twin: python build_query.
@@ -69,9 +77,11 @@ pub(crate) fn facts(game_dir: &Path, player_text: &str, present: &[String], posi
 }
 
 /// facts + expansion: the Director's `recall` terms / ids, or (empty) ftsindex::expand_terms. Twin: python facts.
+/// Without the MEMORY fact rules: what the save records about a name (crew's stand-in card for an NPC with no card;
+/// its own rows rarely repeat its name, so the floor would drop them). Twin: python facts.
 pub(crate) fn facts_x(game_dir: &Path, player_text: &str, present: &[String], position: &str, limit: usize,
                       expand: &[String]) -> Vec<String> {
-    fact_rows(game_dir, player_text, present, position, limit, expand).iter().map(fact_line).collect()
+    fact_rows_s(game_dir, player_text, present, position, limit, expand, false).iter().map(fact_line).collect()
 }
 
 fn clip_fact(fact: &str) -> String {
@@ -91,16 +101,52 @@ fn fact_line(k: &ftsindex::Known) -> String {
 /// the present cast IS in this query (its ids are the seeds). Twin: python fact_rows.
 pub(crate) fn fact_rows(game_dir: &Path, player_text: &str, present: &[String], position: &str, limit: usize,
                         expand: &[String]) -> Vec<ftsindex::Known> {
+    fact_rows_s(game_dir, player_text, present, position, limit, expand, true)
+}
+
+/// fact_rows; `sharp` = the MEMORY fact rules above (off for a name lookup). Twin: python fact_rows(sharp=).
+fn fact_rows_s(game_dir: &Path, player_text: &str, present: &[String], position: &str, limit: usize,
+               expand: &[String], sharp: bool) -> Vec<ftsindex::Known> {
+    use crate::core::records::{gist, same_gist};
     let q = build_query(player_text, present, position);
     if q.is_empty() || ftsindex::ensure_index(game_dir).is_err() {
         return Vec::new();
     }
     let ex = if expand.is_empty() { ftsindex::expand_terms(game_dir, present) } else { expand.to_vec() };
-    let Ok(rc) = ftsindex::recall_x(game_dir, &q, limit as i64, 1, ftsindex::DEFAULT_ALLOWED, None, 30, 60, &ex) else {
+    let words: Vec<&str> = std::iter::once(player_text)
+        .chain(expand.iter().map(String::as_str).filter(|t| crate::memory::graph::link_id(t).is_none())).collect();
+    let rules = ftsindex::Rules { terms: stems(&words.join(" ")), floor: sharp && FLOOR, seeds_only: sharp && SEEDS_ONLY,
+                                  common: COMMON_DIV, rare: sharp && RARE, hero: sharp && HERO_SLOTS > 0,
+                                  best_first: sharp && BEST_FIRST };
+    let Ok(rc) = ftsindex::recall_r(game_dir, &q, limit as i64, 1, ftsindex::DEFAULT_ALLOWED, None, 30, 60, &ex, &rules)
+    else {
         return Vec::new();
     };
+    let (mut known, mut lane) = (rc.known, rc.hero);
+    if sharp && DEDUPE { // a stale duplicate (the save kept both versions) loses to the newest one
+        let id = |k: &ftsindex::Known| (k.holder.clone(), k.fact.clone(), k.turn);
+        let ids: std::collections::HashSet<_> = known.iter().map(id).collect();
+        let cands: Vec<&ftsindex::Known> = known.iter().chain(lane.iter().filter(|k| !ids.contains(&id(k)))).collect();
+        let gs: Vec<_> = cands.iter().map(|k| gist(&k.fact)).collect();
+        let stale: std::collections::HashSet<_> = cands.iter().enumerate().filter(|&(i, k)| cands.iter().enumerate().any(|(j, o)|
+            o.holder == k.holder && (o.turn.unwrap_or(0), -(j as i64)) > (k.turn.unwrap_or(0), -(i as i64))
+                && same_gist(&gs[i], &gs[j]))).map(|(_, k)| id(k)).collect(); // newest wins; one turn: recall's first
+        known.retain(|k| !stale.contains(&id(k)));
+        lane.retain(|k| !stale.contains(&id(k)));
+    }
     let mut seen = std::collections::HashSet::new();
-    rc.known.into_iter().filter(|k| { let t = clip_fact(&k.fact); !t.is_empty() && seen.insert(t) }).take(limit).collect()
+    let mut out: Vec<ftsindex::Known> = Vec::new();
+    for k in lane { // the hero lane: up to HERO_SLOTS reserved, first; unused slots go to the others
+        if out.len() >= HERO_SLOTS.min(limit) { break; }
+        let t = clip_fact(&k.fact);
+        if seen.insert(t) { out.push(k); }
+    }
+    for k in known {
+        if out.len() >= limit { break; }
+        let t = clip_fact(&k.fact);
+        if !t.is_empty() && seen.insert(t) { out.push(k); }
+    }
+    out
 }
 
 // --- past-scene snippets (recall-upgrades.md "MEMORY block"). Twin: python memory.scenes & co. ---
@@ -110,6 +156,8 @@ pub const SNIP_MAX: usize = 3;
 const SNIP_CHARS: usize = 220;
 const SCAN: i64 = 8; // recall turns scanned for snippets (the /recall default limit)
 const HIDDEN_HEAD: &[&str] = &["secret", "secrets", "gm", "private", "hidden"];
+/// Turn-file table rows quoted as scenes: the player's own log (intent once said "GM_SECRET revealed"). Twin: _SCENE_CELLS.
+const SCENE_CELLS: &[&str] = &["journal +="];
 
 pub struct Scene {
     pub turn: i64,
@@ -132,7 +180,14 @@ fn sentences(text: &str) -> Vec<String> {
             continue;
         }
         let low = s.to_lowercase();
-        if hidden || s.is_empty() || s.starts_with('|') || low.contains("gm-secret") || low.contains("actor-known") {
+        if hidden || s.is_empty() || low.contains("gm-secret") || low.contains("gm_secret") || low.contains("actor-known") {
+            continue;
+        }
+        if s.starts_with('|') { // turn files are tables now: only the player's own log cell is scene text
+            let c: Vec<&str> = s.trim_matches('|').split('|').map(str::trim).collect();
+            if c.len() > 1 && SCENE_CELLS.contains(&c[0].to_lowercase().as_str()) && !c[1].is_empty() {
+                out.push(c[1].to_string());
+            }
             continue;
         }
         let mut cur: Vec<&str> = Vec::new();
@@ -149,9 +204,7 @@ fn sentences(text: &str) -> Vec<String> {
 }
 
 /// ponytail: a 5-letter prefix stands in for porter; a real stemmer if snippets pick badly. Twin: python _stems.
-fn stems(text: &str) -> std::collections::HashSet<String> {
-    crate::art::wordread::tokenize(text).into_iter().map(|w| w.chars().take(5).collect()).collect()
-}
+fn stems(text: &str) -> std::collections::HashSet<String> { super::ftsindex::stems(text) }
 
 /// Past-scene snippets for MEMORY, best first: ranked like /recall (the player's words + the Director's terms only;
 /// the present cast and the place stay out), each turn's best player-visible sentence, never one holding a denied fact
@@ -452,6 +505,28 @@ mod tests {
         assert!(!mem.contains("assassin") && !sc.is_empty() && !sc.iter().any(|s| s.text.to_lowercase().contains("assassin")));
         let skip = skip_turns(&d, "");
         assert!(skip.contains(&47) && !scenes(&d, "serpent seal Velora", &[], 10, &skip).iter().any(|s| s.turn == 47));
+        // part B: the best-first walk (python memory.check); the gm-secret spymaster row mentions Velora, so the walk
+        // reaches it through that mention edge from a seed, and the class filter must still refuse it
+        let kp = d.join("KNOWLEDGE.md");
+        let kt = std::fs::read_to_string(&kp).unwrap() + v["best_first_knowledge"].as_str().unwrap();
+        std::fs::write(&kp, kt).unwrap();
+        ftsindex::ensure_index(&d).unwrap();
+        let con = rusqlite::Connection::open(d.join(".cache").join("index.db")).unwrap(); // the route exists
+        let n: i64 = con.query_row("SELECT count(*) FROM edges m JOIN edges k ON k.dst=m.src AND k.type='knows' \
+            WHERE m.dst='npc:velora' AND m.type='mentions' AND k.label LIKE '%spymaster%'", [], |r| r.get(0)).unwrap();
+        assert_eq!(n, 1, "the secret row's fact node mentions Velora");
+        drop(con);
+        for c in v["best_first"].as_array().unwrap() {
+            let present: Vec<String> = c[1].as_array().unwrap().iter().map(|s| s.as_str().unwrap().to_string()).collect();
+            let player = c[0].as_str().unwrap();
+            let rules = ftsindex::Rules { terms: stems(player), best_first: true, ..Default::default() };
+            let rc = ftsindex::recall_r(&d, &build_query(player, &present, c[2].as_str().unwrap()), 9, 1,
+                ftsindex::DEFAULT_ALLOWED, None, 30, 60, &ftsindex::expand_terms(&d, &present), &rules).unwrap();
+            let got: Vec<String> = rc.known.iter().map(|k| format!("{} :: {}", k.holder, k.fact)).collect();
+            let want: Vec<String> = c[3].as_array().unwrap().iter().map(|s| s.as_str().unwrap().to_string()).collect();
+            assert_eq!(got, want, "best-first case {player:?}");
+            assert!(!got.iter().any(|x| x.contains("spymaster")), "a gm-secret reached through a mention edge leaked");
+        }
         // the engine path reads present/position from the fixture STATE via the HUD
         let h = crate::ui::hud::Hud::load(&d);
         assert_eq!(for_turn(Some(&d), "I ask about the seal"), memory_block(&d, "I ask about the seal", &h.present, &h.position));

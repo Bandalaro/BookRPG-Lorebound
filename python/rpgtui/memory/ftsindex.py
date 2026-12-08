@@ -33,7 +33,7 @@ from ..core import engine_native
 from . import graph
 from ..art import looks
 
-SCHEMA_VERSION = "7"   # 7: porter stemming + LINKS.md (recall-upgrades.md); 6: looks.text + who-lines (pronouns/identity) for the NPC kit; 5: looks.text (raw source for the art kits), loc: ids for name-only gazetteers
+SCHEMA_VERSION = "8"   # 8: edges.stems (a fact's recall stems, stored at index time: retrieval-precision.md part A); 7: porter stemming + LINKS.md (recall-upgrades.md); 6: looks.text + who-lines (pronouns/identity) for the NPC kit; 5: looks.text (raw source for the art kits), loc: ids for name-only gazetteers
 
 # Top-level projected state files worth indexing alongside each turn.
 STATE_FILES = [
@@ -123,7 +123,8 @@ def _ensure_schema(con: sqlite3.Connection) -> None:
             cls   TEXT,                   -- knowledge class on 'knows'
             attrs TEXT,                   -- JSON weights on 'social'
             label TEXT,                   -- fact display text on 'knows'
-            file  TEXT NOT NULL           -- provenance: source .md
+            file  TEXT NOT NULL,          -- provenance: source .md
+            stems TEXT                    -- 'knows' only: sorted _stems(label), space-joined (recall's word match)
         );
         CREATE INDEX edges_src  ON edges(src);
         CREATE INDEX edges_dst  ON edges(dst);
@@ -216,11 +217,11 @@ def _reindex_file(con: sqlite3.Connection, game_dir: Path, path: Path, turn: int
         )
     for e in graph.derive_edges(rel, turn, text, aliases):
         con.execute(
-            "INSERT INTO edges(src, dst, type, turn, cls, attrs, label, file) "
-            "VALUES (?,?,?,?,?,?,?,?)",
+            "INSERT INTO edges(src, dst, type, turn, cls, attrs, label, file, stems) "
+            "VALUES (?,?,?,?,?,?,?,?,?)",
             (e["src"], e["dst"], e["type"], e["turn"], e["cls"],
              graph.attrs_json(e["attrs"]),
-             e["label"], rel),
+             e["label"], rel, " ".join(sorted(_stems(e["label"] or ""))) if e["type"] == "knows" else None),
         )
 
 
@@ -349,6 +350,20 @@ def _escape_like(q: str) -> str:
     return q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
+def _ranked(con: sqlite3.Connection, m: str, limit: int) -> list[dict]:
+    """The top `limit` docs by BM25, then snippet() for those alone (retrieval-precision.md part A: snippet() over every
+    matching doc before the LIMIT was ~half the retrieval time at 500 turns). Twin: ftsindex::ranked."""
+    top = con.execute("SELECT rowid, bm25(docs_fts) AS score FROM docs_fts WHERE docs_fts MATCH ? ORDER BY score LIMIT ?",
+                      (m, limit)).fetchall()
+    out = []
+    for rid, score in top:
+        r = con.execute("SELECT d.turn, d.path, snippet(docs_fts, 0, '[', ']', ' … ', 12) FROM docs_fts "
+                        "JOIN docs d ON d.id = docs_fts.rowid WHERE docs_fts MATCH ? AND docs_fts.rowid = ?",
+                        (m, rid)).fetchone()
+        out.append({"turn": r[0], "path": r[1], "snippet": r[2], "score": score})
+    return out
+
+
 def search(game_dir: str | Path, query: str, limit: int = 8) -> list[dict]:
     """Ranked hits. FTS5: BM25 + snippet(). Fallback: LIKE substring, no ranking."""
     game_dir = P(game_dir)
@@ -359,24 +374,10 @@ def search(game_dir: str | Path, query: str, limit: int = 8) -> list[dict]:
     try:
         if FTS5:
             try:
-                rows = con.execute(
-                    "SELECT d.turn AS turn, d.path AS path, "
-                    "snippet(docs_fts, 0, '[', ']', ' … ', 12) AS snippet, "
-                    "bm25(docs_fts) AS score "
-                    "FROM docs_fts JOIN docs d ON d.id = docs_fts.rowid "
-                    "WHERE docs_fts MATCH ? ORDER BY score LIMIT ?",
-                    (q, limit),
-                ).fetchall()
+                rows = _ranked(con, q, limit)
             except sqlite3.OperationalError:
                 # malformed MATCH (e.g. stray quotes) -> treat as a quoted phrase
-                rows = con.execute(
-                    "SELECT d.turn AS turn, d.path AS path, "
-                    "snippet(docs_fts, 0, '[', ']', ' … ', 12) AS snippet, "
-                    "bm25(docs_fts) AS score "
-                    "FROM docs_fts JOIN docs d ON d.id = docs_fts.rowid "
-                    "WHERE docs_fts MATCH ? ORDER BY score LIMIT ?",
-                    ('"' + q.replace('"', '') + '"', limit),
-                ).fetchall()
+                rows = _ranked(con, '"' + q.replace('"', '') + '"', limit)
         else:
             like = f"%{_escape_like(q)}%"
             rows = con.execute(
@@ -497,7 +498,7 @@ DUMP_TABLES = (
     ("meta", "SELECT k, v FROM meta ORDER BY k"),
     ("files", "SELECT path, size, sha256 FROM files ORDER BY path"),
     ("docs", "SELECT id, path, turn, body FROM docs ORDER BY id"),
-    ("edges", "SELECT id, src, dst, type, turn, cls, attrs, label, file FROM edges ORDER BY id"),
+    ("edges", "SELECT id, src, dst, type, turn, cls, attrs, label, file, stems FROM edges ORDER BY id"),
     ("nodes", "SELECT id, kind, label FROM nodes ORDER BY id"),
     ("looks", f"SELECT {LOOK_COLS} FROM looks ORDER BY id"),
 )
@@ -618,6 +619,16 @@ EXPAND_MAX = 8    # recall-upgrades.md: expansion terms / ids taken (Director `r
 OR_MAX = 24       # FTS terms in one OR query (query words first, then expansion surface forms)
 
 
+def _stems(text: str) -> set[str]:
+    # ponytail: a 5-letter prefix stands in for porter ("hiding" ~ "hidden"); a real stemmer if matches pick badly
+    return {w[:5] for w in looks.tokenize(text)}
+
+
+def _fs(r) -> set[str]:
+    """A knows row's stems as stored at index time (= _stems(label))."""
+    return set((r["stems"] or "").split())
+
+
 def or_query(text: str) -> str:
     """recall's FTS query: the content words (looks.tokenize: folded, len >= 3, stopwords out), deduped, each quoted,
     OR-joined, capped at OR_MAX. bm25 ranks by how many / how rare. '' when no word is left. Twin: ftsindex::or_query."""
@@ -636,15 +647,95 @@ def expand_terms(game_dir: str | Path, present: list[str]) -> list[str]:
     return [e for e in graph.extract_entities(" ; ".join(present or []), al) if e != "@protagonist"][:EXPAND_MAX]
 
 
+# best-first traversal (retrieval-precision.md part B). Integer scores; a node's score = 4 x stems it shares with the
+# terms + its route's weight + half its parent's score. Seeds: named / present, the top text hits' entities, the hero.
+BF_W = {"named": 8, "hit": 4, "hero": 0, "held": 3, "social": 2, "mention": 1, "comention": 1}
+BF_BUDGET = 48   # nodes popped (entities and facts)
+BF_DEPTH = 2     # entity hops from a seed
+BF_HITS = 3      # top fused turns whose entities become seeds
+
+
+def _best_first(con, aliases: dict, seeds: set[str], hit_seeds: set[str], terms: set[str], allowed, actor) -> list[dict]:
+    """Facts in pop order of a best-first walk from the seeds: pop the best node; an entity pushes its own facts
+    ('held'), the facts that mention it ('mention'; not through a hub), its social neighbours and (not a hub) its
+    co-mentioned entities, up to BF_DEPTH hops. Ties: score, then newer turn, then key, then shallower. A fact failing the class filter
+    is never pushed, whichever route reached it; nor is one sharing no stem with the terms, unless a named / present
+    seed holds it (scores inherit, so without this a named seed's neighbours' unrelated facts flooded in). Twin:
+    ftsindex::best_first."""
+    import heapq
+    import itertools
+    forms: dict[str, set[str]] = {}
+    for a, i in aliases["names"].items():
+        forms.setdefault(i, set()).update(_stems(a))
+    ename = lambda e: _stems(e) | forms.get(e, set())   # noqa: E731
+    heap: list = []
+    tick = itertools.count()
+
+    def push(score: int, turn: int, key: str, depth: int, item) -> None:   # the order: score, newer, key, shallower
+        heapq.heappush(heap, (-score, -turn, key, depth, next(tick), item))   # (equal up to depth = the same node)
+
+    for e in sorted(seeds | hit_seeds | {"@protagonist"}):
+        base = BF_W["hero"] if e == "@protagonist" else BF_W["named"] if e in seeds else BF_W["hit"]
+        push(4 * len(terms & ename(e)) + base, 0, "e:" + e, 0, ("e", e, 0))
+    seen: set[str] = set()
+    out: list[dict] = []
+    pops = 0
+    while heap and pops < BF_BUDGET:
+        nsc, _, key, _, _, item = heapq.heappop(heap)
+        if key in seen:
+            continue
+        seen.add(key)
+        pops += 1
+        if item[0] == "f":
+            out.append(item[1])
+            continue
+        _, e, depth = item
+        sc = -nsc
+        facts = [("held", r) for r in con.execute(
+            "SELECT src, dst, label, cls, turn, stems FROM edges WHERE type='knows' AND src=?", (e,))]
+        if not _is_hub(e):
+            facts += [("mention", r) for r in con.execute(
+                "SELECT k.src, k.dst, k.label, k.cls, k.turn, k.stems FROM edges m JOIN edges k "
+                "ON k.dst=m.src AND k.type='knows' WHERE m.dst=? AND m.type='mentions'", (e,))]
+        for how, r in facts:
+            if not _class_ok(r["cls"], allowed, actor, r["src"]):
+                continue
+            m = len(terms & _fs(r))
+            if m or (how == "held" and e in seeds):
+                push(4 * m + BF_W[how] + sc // 2, r["turn"] or 0, f"f:{r['src']} {r['dst']}", 0,
+                     ("f", {"holder": r["src"], "fact": r["label"], "class": r["cls"], "turn": r["turn"]}))
+        if depth >= BF_DEPTH:
+            continue
+        nb = [("social", r[0]) for r in con.execute("SELECT dst FROM edges WHERE src=? AND type='social'", (e,))]
+        nb += [("social", r[0]) for r in con.execute("SELECT src FROM edges WHERE dst=? AND type='social'", (e,))]
+        if not _is_hub(e):
+            nb += [("comention", r[0]) for r in con.execute(
+                "SELECT DISTINCT e2.dst FROM edges e1 JOIN edges e2 ON e1.src=e2.src "
+                "WHERE e1.dst=? AND e1.type='mentions' AND e2.type='mentions'", (e,))
+                if graph.node_kind(r[0]) in _ENTITY_KINDS and not _is_hub(r[0])]
+        for how, n in nb:
+            if n != e and "e:" + n not in seen:
+                push(4 * len(terms & ename(n)) + BF_W[how] + sc // 2, 0, "e:" + n, depth + 1, ("e", n, depth + 1))
+    return out
+
+
 def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
            allowed=DEFAULT_ALLOWED, actor: str | None = None,
-           known_limit: int = 30, max_reached: int = 60, expand=()) -> dict:
+           known_limit: int = 30, max_reached: int = 60, expand=(),
+           terms: set[str] | None = None, floor: bool = False, seeds_only: bool = False, common: int = 0,
+           rare: bool = False, hero: bool = False, best_first: bool = False) -> dict:
     """Fused retrieval: FTS keyword seed -> graph expand -> RRF rerank of turns, plus the
     class-filtered who-knows subgraph for the in-scope cast. gm-secret never survives the
     filter (default-deny). READ-ONLY, never routed to the model (CODE-01).
     expand (recall-upgrades.md): up to EXPAND_MAX extra terms / entity ids (the Director's `recall`, or
     expand_terms): ids join the seeds, words join the FTS query; every seed's known surface forms (names, LINKS.md
-    aliases) join the FTS query too, so "Old Bridge" also finds the turns that only said "the crossing"."""
+    aliases) join the FTS query too, so "Old Bridge" also finds the turns that only said "the crossing".
+    MEMORY's fact rules (retrieval-precision.md; off by default, so /recall is unchanged). terms = the stems of the move
+    + the Director's recall words. floor: graph-route facts sharing a term go first, and one whose holder is no seed
+    (neither present nor named) that shares none is dropped. seeds_only: graph-route facts come from the seeds' rows, not
+    every reached holder. Weights (common > 0): a stem in more than 1/common of all facts weighs 1, any other 2; rare
+    applies them to the word match. hero: rc["hero"] = the hero's facts sharing a term of weight 2, most weight then
+    newest (MEMORY reserves slots for them: the hero is never a seed)."""
     game_dir = P(game_dir)
     aliases = graph.load_aliases(game_dir)
     # seeds = the entities the QUERY itself names (id tokens + alias/name resolution) + expansion ids, minus the PC.
@@ -707,12 +798,14 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
             # who-knows subgraph, class-filtered then ranked (queried cast first, recent first)
             # and capped — a seed like @protagonist owns hundreds of facts and would flood.
             kr = [r for r in con.execute(
-                f"SELECT src holder, label fact, cls, turn FROM edges "
+                f"SELECT src holder, label fact, cls, turn, stems FROM edges "
                 f"WHERE type='knows' AND src IN ({ph})", rl)
-                if _class_ok(r["cls"], allowed, actor, r["holder"])]
+                if _class_ok(r["cls"], allowed, actor, r["holder"])
+                and (not seeds_only or r["holder"] in seeds)
+                and (not floor or r["holder"] in seeds or (terms or set()) & _fs(r))]
             known_total = len(kr)
-            kr.sort(key=lambda r: (0 if r["holder"] in seeds else 1,
-                                   -(r["turn"] or 0), r["holder"]))
+            kr.sort(key=lambda r: (0 if not floor or (terms or set()) & _fs(r) else 1,
+                                   0 if r["holder"] in seeds else 1, -(r["turn"] or 0), r["holder"]))
             known = [{"holder": r["holder"], "fact": r["fact"],
                       "class": r["cls"], "turn": r["turn"]} for r in kr[:known_limit]]
             for r in con.execute(
@@ -722,24 +815,55 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
                              "attrs": json.loads(r["attrs"]) if r["attrs"] else {},
                              "turn": r["turn"]})
 
-        if not known:   # full: a lore name no entity carries ("Sunken Sect"): the facts that name every query word
-            qw = [w for w in re.findall(r"\w+", query.lower()) if len(w) >= 4][:6]
-            if qw:
-                kr = [r for r in con.execute(
-                    "SELECT src holder, label fact, cls, turn FROM edges WHERE type='knows' AND "
-                    + " AND ".join(["lower(label) LIKE ?"] * len(qw)) + " ORDER BY turn DESC, src", [f"%{w}%" for w in qw])
-                    if _class_ok(r["cls"], allowed, actor, r["holder"])]
-                known_total = len(kr)
-                known = [{"holder": r["holder"], "fact": r["fact"], "class": r["cls"], "turn": r["turn"]}
-                         for r in kr[:known_limit]]
-
-        # RRF fuse the FTS turn order and the graph turn order
         fts_turns = [h["turn"] for h in hits if h["turn"]][:limit]
         fused = _rrf([fts_turns, graph_turns])
+        if best_first:   # part B: the graph route is the best-first walk (seeds + the top fused turns' entities + hero)
+            hit_seeds = {r[0] for t in fused[:BF_HITS] for r in con.execute(
+                "SELECT dst FROM edges WHERE src=? AND type='mentions'", (f"turn:{t:04d}",))
+                if graph.node_kind(r[0]) in _ENTITY_KINDS}
+            bf = _best_first(con, aliases, seeds, hit_seeds, terms or set(), allowed, actor)
+            # the named / present cast's own facts first (stable), the rest in pop order: without it one present
+            # character's fact lost its line to walk facts on the replay (retrieval-precision.md part B)
+            bf = [f for f in bf if f["holder"] in seeds] + [f for f in bf if f["holder"] not in seeds]
+            known, known_total = bf[:known_limit], len(bf)
+
+        # word match: facts sharing >= 2 query words (1 for a one-word query) come first, most shared then newest.
+        # Reaches what no seed does: a lore name no entity carries ("Sunken Sect") and the hero's own facts ("my
+        # taels": @protagonist is never a seed, it would flood). research-pilot.md: without it MEMORY was empty.
+        qs = _stems(query)
+        lane: list[dict] = []
+        rows = [(r, _fs(r)) for r in con.execute(   # stems stored at index time (part A): no re-tokenising here
+            "SELECT src holder, label fact, cls, turn, stems FROM edges WHERE type='knows'")] if qs or (hero and terms) else []
+        # rare-word weights (integers only, so both apps agree): df = facts holding the stem, of len(rows); a stem in
+        # more than 1/common of them is "common" and weighs 1, any other 2. Only the query's / terms' stems are counted.
+        common_set = {s for s in qs | (terms or set()) if common and sum(s in fs for _, fs in rows) * common > len(rows)}
+        if hero and terms:   # the hero lane: one shared term that is not common is enough
+            hl = []
+            for r, fs in rows:
+                sh = terms & fs
+                if r["holder"] == "@protagonist" and sh - common_set and _class_ok(r["cls"], allowed, actor, r["holder"]):
+                    hl.append((sum(1 if s in common_set else 2 for s in sh), r))
+            hl.sort(key=lambda x: (-x[0], -(x[1]["turn"] or 0), x[1]["fact"] or "", x[1]["cls"] or ""))
+            lane = [{"holder": r["holder"], "fact": r["fact"], "class": r["cls"], "turn": r["turn"]}
+                    for _, r in hl[:known_limit]]
+        if qs:
+            need = 2 * min(2, len(qs))   # in weight units: a plain shared stem weighs 2
+            have = {(k["holder"], k["fact"]) for k in known}
+            wr = []
+            for r, fs in rows:
+                n = sum(1 if rare and s in common_set else 2 for s in qs & fs)
+                if n >= need and (r["holder"], r["fact"]) not in have and _class_ok(r["cls"], allowed, actor, r["holder"]):
+                    wr.append((n, r))
+            wr.sort(key=lambda x: (-x[0], -(x[1]["turn"] or 0), x[1]["holder"], x[1]["fact"] or "", x[1]["cls"] or ""))
+            known_total += len(wr)
+            known = ([{"holder": r["holder"], "fact": r["fact"], "class": r["cls"], "turn": r["turn"]}
+                      for _, r in wr] + known)[:known_limit]
+
+        # RRF fuse the FTS turn order and the graph turn order (above)
         snippet = {h["turn"]: h["snippet"] for h in hits if h["turn"]}
         turns = [{"turn": t, "snippet": snippet.get(t, "")} for t in fused]
 
-        return {"query": query, "seeds": sorted(seeds), "reached": sorted(reached),
+        return {"query": query, "seeds": sorted(seeds), "reached": sorted(reached), "hero": lane,
                 "turns": turns, "known": known, "known_total": known_total,
                 "relationships": rels, "fts_only": [h for h in hits if not h["turn"]][:limit]}
     finally:

@@ -6,7 +6,7 @@
 # once differed: social tables with their own columns, non-ASCII, quotes, a backslash, a TAB,
 # articles glued to punctuation ("A-2149"), a CRLF file, towers, the WORLD.md registry.
 # Change the golden ONLY when Python and Rust both print the same new value.
-golden 1fdf867fd6d16d669ff7e4a1d03af341b3565131108cd73dbb14aa116e381fe1
+golden 11fb57efc11cc25d3cc55c81c83793aa1bfb8861fb33936c4b5feaa654291b18
 === CAMPAIGN.md
 | field | value |
 |---|---|

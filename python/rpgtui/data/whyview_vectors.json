@@ -80,7 +80,7 @@
     ]
    ],
    "recall": true,
-   "record": "{\"facts\":[{\"class\":\"player-visible\",\"fact\":\"Velora sold the serpent seal to James.\",\"holder\":\"npc:velora\",\"turn\":47},{\"class\":\"player-visible\",\"fact\":\"Garrick owes the dock guild forty crowns.\",\"holder\":\"npc:garrick\",\"turn\":20},{\"class\":\"character-known\",\"fact\":\"The north gate is sealed at night.\",\"holder\":\"npc:velora\",\"turn\":12},{\"class\":\"character-known\",\"fact\":\"Garrick keeps a spare skiff at pier nine.\",\"holder\":\"npc:garrick\",\"turn\":0}],\"npcs\":[{\"id\":\"npc:garrick\",\"knows\":[{\"class\":\"player-visible\",\"fact\":\"Garrick owes the dock guild forty crowns.\",\"turn\":20},{\"class\":\"gm-secret\",\"fact\":\"Garrick buried his brother at sea.\",\"turn\":21},{\"class\":\"character-known\",\"fact\":\"Garrick keeps a spare skiff at pier nine.\",\"turn\":0}],\"name\":\"Garrick\"},{\"id\":\"npc:velora\",\"knows\":[{\"class\":\"player-visible\",\"fact\":\"Velora sold the serpent seal to James.\",\"turn\":47},{\"class\":\"character-known\",\"fact\":\"The north gate is sealed at night.\",\"turn\":12},{\"class\":\"gm-secret\",\"fact\":\"Velora is secretly the Duke's assassin.\",\"turn\":49},{\"class\":\"actor-known\",\"fact\":\"Velora hid the ledger key under the chapel altar.\",\"turn\":30},{\"class\":\"player-visible\",\"fact\":\"The north gate is sealed at night.\",\"turn\":10}],\"name\":\"Velora\"}],\"player\":\"Garrick, what do you owe the guild?\",\"recall\":true,\"scenes\":[],\"turn\":52}",
+   "record": "{\"facts\":[{\"class\":\"player-visible\",\"fact\":\"Garrick owes the dock guild forty crowns.\",\"holder\":\"npc:garrick\",\"turn\":20},{\"class\":\"character-known\",\"fact\":\"Garrick keeps a spare skiff at pier nine.\",\"holder\":\"npc:garrick\",\"turn\":0},{\"class\":\"player-visible\",\"fact\":\"Velora sold the serpent seal to James.\",\"holder\":\"npc:velora\",\"turn\":47},{\"class\":\"character-known\",\"fact\":\"The north gate is sealed at night.\",\"holder\":\"npc:velora\",\"turn\":12}],\"npcs\":[{\"id\":\"npc:garrick\",\"knows\":[{\"class\":\"player-visible\",\"fact\":\"Garrick owes the dock guild forty crowns.\",\"turn\":20},{\"class\":\"gm-secret\",\"fact\":\"Garrick buried his brother at sea.\",\"turn\":21},{\"class\":\"character-known\",\"fact\":\"Garrick keeps a spare skiff at pier nine.\",\"turn\":0}],\"name\":\"Garrick\"},{\"id\":\"npc:velora\",\"knows\":[{\"class\":\"player-visible\",\"fact\":\"Velora sold the serpent seal to James.\",\"turn\":47},{\"class\":\"character-known\",\"fact\":\"The north gate is sealed at night.\",\"turn\":12},{\"class\":\"gm-secret\",\"fact\":\"Velora is secretly the Duke's assassin.\",\"turn\":49},{\"class\":\"actor-known\",\"fact\":\"Velora hid the ledger key under the chapel altar.\",\"turn\":30},{\"class\":\"player-visible\",\"fact\":\"The north gate is sealed at night.\",\"turn\":10}],\"name\":\"Velora\"}],\"player\":\"Garrick, what do you owe the guild?\",\"recall\":true,\"scenes\":[],\"turn\":52}",
    "lines": [
     [
      "h",
@@ -100,19 +100,19 @@
     ],
     [
      "t",
-     "T0047 · player-visible · Velora · Velora sold the serpent seal to James."
-    ],
-    [
-     "t",
      "T0020 · player-visible · Garrick · Garrick owes the dock guild forty crowns."
     ],
     [
      "t",
-     "T0012 · character-known · Velora · The north gate is sealed at night."
+     "T---- · character-known · Garrick · Garrick keeps a spare skiff at pier nine."
     ],
     [
      "t",
-     "T---- · character-known · Garrick · Garrick keeps a spare skiff at pier nine."
+     "T0047 · player-visible · Velora · Velora sold the serpent seal to James."
+    ],
+    [
+     "t",
+     "T0012 · character-known · Velora · The north gate is sealed at night."
     ],
     [
      "",
@@ -170,7 +170,7 @@
     ]
    ],
    "recall": true,
-   "record": "{\"facts\":[{\"class\":\"player-visible\",\"fact\":\"Velora sold the serpent seal to James.\",\"holder\":\"npc:velora\",\"turn\":47},{\"class\":\"character-known\",\"fact\":\"The north gate is sealed at night.\",\"holder\":\"npc:velora\",\"turn\":12}],\"npcs\":[{\"id\":\"npc:jian-lian\",\"knows\":[],\"name\":\"Jian Lian\"}],\"player\":\"I wait by the north gate.\",\"recall\":true,\"scenes\":[],\"turn\":53}",
+   "record": "{\"facts\":[{\"class\":\"character-known\",\"fact\":\"The north gate is sealed at night.\",\"holder\":\"npc:velora\",\"turn\":12},{\"class\":\"player-visible\",\"fact\":\"Velora sold the serpent seal to James.\",\"holder\":\"npc:velora\",\"turn\":47}],\"npcs\":[{\"id\":\"npc:jian-lian\",\"knows\":[],\"name\":\"Jian Lian\"}],\"player\":\"I wait by the north gate.\",\"recall\":true,\"scenes\":[],\"turn\":53}",
    "lines": [
     [
      "h",
@@ -190,11 +190,11 @@
     ],
     [
      "t",
-     "T0047 · player-visible · Velora · Velora sold the serpent seal to James."
+     "T0012 · character-known · Velora · The north gate is sealed at night."
     ],
     [
      "t",
-     "T0012 · character-known · Velora · The north gate is sealed at night."
+     "T0047 · player-visible · Velora · Velora sold the serpent seal to James."
     ],
     [
      "",

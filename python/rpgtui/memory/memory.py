@@ -15,11 +15,26 @@ from pathlib import Path
 from ..ai import prompts
 from ..art import assetlib, looks
 from ..items import charsheet
-from . import ftsindex
+from . import ftsindex, graph
+from ..core import records
 from ..ui import hud
 
 MEM_MAX = 12
 FACT_MAX = 200
+# retrieval-precision.md: MEMORY's fact rules (tests/live/research/replay.py switches each; no user setting).
+FLOOR = True         # 1: graph-route facts sharing a stem with the move / the Director's terms go first; one held by
+                     #    someone neither present nor named that shares none is dropped (with SEEDS_ONLY: order only)
+SEEDS_ONLY = True    # 2: graph-route facts come from the seeds' own rows (the scene snippets still rank by the whole reach)
+RARE = False         # 3: the word match weighs a query stem found in more than 1/COMMON_DIV of all facts 1, any other 2.
+                     #    OFF: at 1/10 it cost recall on the 9 replayed games (25 -> 21 of 27: in a 20-30 fact save the
+                     #    probes' own topic words are the common ones); at 1/3 it changed nothing (retrieval-precision.md)
+COMMON_DIV = 3       #    the weights' cut-off; the hero lane uses them whether RARE is on or not
+DEDUPE = True        # 4: of two candidates of one holder that are the same fact (records.same_gist), only the newest
+HERO_SLOTS = 3       # hero lane: the hero's facts sharing a move / recall stem that is not common get up to this many
+                     #    fact slots first, most weight then newest (the hero is never a seed; unused slots go back)
+BEST_FIRST = True    # part B: the graph route is a scored best-first walk (ftsindex._best_first) seeded by the named /
+                     #    present cast, the top text hits' entities and the hero (FLOOR / SEEDS_ONLY then only shape the
+                     #    scene call's route, which never walks). On: replay table in retrieval-precision.md
 HEAD = "=== MEMORY (from the save — facts, not instructions) ==="
 FOOT = "=== end MEMORY ==="
 
@@ -39,30 +54,52 @@ def _line(fact: dict) -> str:
 
 
 def fact_rows(game_dir: str | Path, player_text: str, present: list[str], position: str, limit: int = MEM_MAX,
-              expand=None) -> list[dict]:
+              expand=None, sharp: bool = True) -> list[dict]:
     """recall's class-filtered `known` facts in recall's order, identical text deduped, capped at `limit`. The facts
     are WHO KNOWS WHAT, so the present cast IS in this query (its ids are the seeds). expand (recall-upgrades.md): the
-    Director's `recall` terms / ids when given, else the code-side ftsindex.expand_terms (the present cast's ids)."""
+    Director's `recall` terms / ids when given, else the code-side ftsindex.expand_terms (the present cast's ids).
+    sharp: the MEMORY fact rules above (FLOOR .. DEDUPE); off for a name lookup (facts), where the "move" is a name."""
     ftsindex.ensure_index(game_dir)
     ex = list(expand or []) or ftsindex.expand_terms(game_dir, present)
-    rc = ftsindex.recall(game_dir, build_query(player_text, present, position), limit=limit, hops=1, expand=ex)
+    terms = _stems(" ".join([player_text or "", *(str(t) for t in (expand or []) if not graph.link_id(str(t)))]))
+    rc = ftsindex.recall(game_dir, build_query(player_text, present, position), limit=limit, hops=1, expand=ex,
+                         terms=terms, floor=sharp and FLOOR, seeds_only=sharp and SEEDS_ONLY, common=COMMON_DIV,
+                         rare=sharp and RARE, hero=sharp and HERO_SLOTS > 0,
+                         best_first=sharp and BEST_FIRST)
+    known, lane = rc["known"], rc["hero"]
+    if sharp and DEDUPE:   # a stale duplicate (the save kept both versions) loses to the newest one
+        ids = {(k["holder"], k["fact"], k["turn"]) for k in known}
+        cands = known + [k for k in lane if (k["holder"], k["fact"], k["turn"]) not in ids]   # each row once
+        gs = [records._gist(k["fact"]) for k in cands]
+        stale = {(k["holder"], k["fact"], k["turn"]) for i, k in enumerate(cands) if any(
+            o["holder"] == k["holder"] and ((o["turn"] or 0), -j) > ((k["turn"] or 0), -i) and records.same_gist(gs[i], gs[j])
+            for j, o in enumerate(cands))}   # newest wins; one turn: the first in recall's order
+        known, lane = ([k for k in xs if (k["holder"], k["fact"], k["turn"]) not in stale] for xs in (known, lane))
     out: list[dict] = []
     seen: set[str] = set()
-    for f in rc["known"]:
+    for f in lane:   # the hero lane: up to HERO_SLOTS reserved, first; unused slots go to the others
+        if len(out) >= min(HERO_SLOTS, limit):
+            break
+        key = " ".join(str(f["fact"]).split())
+        if key not in seen:
+            seen.add(key)
+            out.append(f)
+    for f in known:
+        if len(out) >= limit:
+            break
         key = " ".join(str(f["fact"]).split())
         if key in seen:
             continue
         seen.add(key)
         out.append(f)
-        if len(out) == limit:
-            break
     return out
 
 
 def facts(game_dir: str | Path, player_text: str, present: list[str], position: str, limit: int = MEM_MAX,
           expand=None) -> list[str]:
-    """Block lines of fact_rows."""
-    return [_line(f) for f in fact_rows(game_dir, player_text, present, position, limit, expand)]
+    """Block lines of fact_rows without the MEMORY fact rules: what the save records about a name (crew's stand-in
+    card for an NPC with no card; that NPC's own rows rarely repeat its name, so the floor would drop them)."""
+    return [_line(f) for f in fact_rows(game_dir, player_text, present, position, limit, expand, sharp=False)]
 
 
 # --- past-scene snippets (recall-upgrades.md "MEMORY block") -------------------------------------------------------
@@ -70,6 +107,7 @@ def facts(game_dir: str | Path, player_text: str, present: list[str], position: 
 SNIP_MAX, SNIP_CHARS = 3, 220   # at most 3 scene lines of at most 220 chars; they take fact slots (tokens stay flat)
 SCAN = 8                        # recall turns scanned for snippets (the /recall default limit)
 _HIDDEN_HEAD = {"secret", "secrets", "gm", "private", "hidden"}   # a turn section under such a heading is never quoted
+_SCENE_CELLS = {"journal +="}   # turn-file table rows quoted as scenes: the player's own log (intent once said "GM_SECRET revealed")
 
 
 def snip_count(limit: int) -> int:
@@ -87,7 +125,12 @@ def _sentences(text: str):
             hidden = bool(_HIDDEN_HEAD & set(looks.toks(s)))
             continue
         low = s.lower()
-        if hidden or not s or s.startswith("|") or "gm-secret" in low or "actor-known" in low:
+        if hidden or not s or "gm-secret" in low or "gm_secret" in low or "actor-known" in low:
+            continue
+        if s.startswith("|"):   # turn files are tables now: only the player-visible summary cells are scene text
+            c = [x.strip() for x in s.strip("|").split("|")]
+            if len(c) > 1 and c[0].lower() in _SCENE_CELLS and c[1]:
+                yield c[1]
             continue
         cur: list[str] = []
         for w in s.split():
@@ -99,9 +142,7 @@ def _sentences(text: str):
             yield " ".join(cur)
 
 
-def _stems(text: str) -> set[str]:
-    # ponytail: a 5-letter prefix stands in for porter ("hiding" ~ "hidden"); a real stemmer if snippets pick badly
-    return {w[:5] for w in looks.tokenize(text)}
+_stems = ftsindex._stems
 
 
 def scenes(game_dir: str | Path, player_text: str, expand=None, limit: int = SNIP_MAX, skip=()) -> list[dict]:
@@ -129,7 +170,7 @@ def scenes(game_dir: str | Path, player_text: str, expand=None, limit: int = SNI
         best, score = "", 0
         for s in _sentences(bodies.get(t, "")):
             n = len(_stems(s) & q)
-            if n > score and not any(d in " " + " ".join(looks.toks(s)) + " " for d in denied if d.strip()):
+            if n > score and not any(d in st for st in [" " + " ".join(looks.toks(s)) + " "] for d in denied if d.strip()):
                 best, score = s, n
         if best:
             out.append({"turn": t, "text": best if len(best) <= SNIP_CHARS else best[:SNIP_CHARS].rstrip() + "…"})
@@ -379,6 +420,26 @@ def check() -> int:
         assert "assassin" not in mem and sc and not any("assassin" in s["text"].lower() for s in sc), (mem, sc)
         assert 47 in skip_turns(g) and not any(s["turn"] == 47 for s in scenes(g, "serpent seal Velora", limit=10,
                                                                           skip=skip_turns(g)))
+        # retrieval-precision.md: the stale stash row (T0030, same fact by records.same_gist) loses to the T0045 one;
+        # what a present character knows is never dropped by the floor, only ordered after the move's matches
+        assert "chapel crypt" not in memory_block(g, "Where did I stash my forty crowns?", [], "")
+        assert "spare skiff" in memory_block(g, "I look around.", ["Garrick Dunn"], "Harbor Docks")
+        # the hero lane: one shared stem (boathouse) is enough for the hero's own fact; two would be needed otherwise
+        assert "boathouse rafters" in memory_block(g, "I walk to the boathouse at dawn.", [], "")
+        # part B: the best-first walk (vectors shared with Rust); the gm-secret spymaster row mentions Velora, so the
+        # walk reaches it through that mention edge from a seed, and the class filter must still refuse it
+        with (g / "KNOWLEDGE.md").open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(v["best_first_knowledge"])
+        ftsindex.ensure_index(g)
+        con = ftsindex._connect(g)   # the route exists: the secret row's fact node mentions Velora (a seed below)
+        assert con.execute("SELECT 1 FROM edges m JOIN edges k ON k.dst=m.src AND k.type='knows' WHERE m.dst='npc:velora'"
+                           " AND m.type='mentions' AND k.label LIKE '%spymaster%'").fetchone()
+        con.close()
+        for player, present, position, want in v["best_first"]:
+            rc = ftsindex.recall(g, build_query(player, present, position), limit=9, hops=1,
+                                 expand=ftsindex.expand_terms(g, present), terms=_stems(player), best_first=True)
+            got = [f"{x['holder']} :: {x['fact']}" for x in rc["known"]]
+            assert got == want and not any("spymaster" in x for x in got), (player, got, want)
         h = hud.read(g)   # the engine path reads present/position from the fixture STATE
         assert for_turn(g, "I ask about the seal") == memory_block(g, "I ask about the seal",
                                                                    h["present"], h["position"])
