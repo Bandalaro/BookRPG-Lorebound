@@ -3,7 +3,7 @@ name = "rpg-tui"
 version = "0.1.0"
 edition = "2021"
 description = "Dedicated terminal RPG player (Rust) — wraps the rpg-engine skill, BYOK"
-license = "MIT"
+license-file = "../LICENSE"
 
 [dependencies]
 ratatui = "0.29"
