@@ -1,0 +1,25 @@
+[package]
+name = "spritegen"
+version = "0.1.0"
+edition = "2021"
+description = "Lorebound v2 sprite engine (Rust port of spritegen/*.py, pixel-identical)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+regex = "1"
+
+[features]
+# Python dict order for the standalone CLI + parity harness (env / effect JSON output). The apps turn it off
+# (default-features = false) so their serde_json maps stay sorted; the character path does not depend on key order.
+default = ["ordered"]
+ordered = ["serde_json/preserve_order"]
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[[bin]]
+name = "spritegen"
+path = "src/main.rs"

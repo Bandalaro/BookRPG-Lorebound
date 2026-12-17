@@ -2,7 +2,7 @@
 
 Launch -> random world. The world's place + its LPC hero (lpc-everywhere.md: data/lpc_heroes.json) fill the scene
 area at 1x (half-block: 1 art px = half a cell, a camera crop, never shrunk); the hero acts each chapter out with LPC
-rows (idle / walk / spellcast / hurt). The BOOKRPG pixel logo floats over it with the hero's line under it.
+rows (idle / walk / spellcast / hurt). The BOOKRPG: LOREBOUND pixel logo floats over it with the hero's line under it.
 Bottom-left, a carousel of the 10 worlds (◂ ▸ / h l / click) switches world through a pixel dissolve.
 The parchment page (right; a bottom band when W < 100) is the chapter menu (↑↓ / click, ⏎ opens):
   I.   New      -> new_game anim -> NewGameScreen (displayed world preselected) -> ("new", brief)
@@ -30,7 +30,7 @@ from textual.widget import Widget
 from textual.widgets import Static
 
 from . import hud, pixfont, pointer, theme
-from ..art import lpc, lpc_words, sixel
+from ..art import engine, lpc, lpc_words, sixel
 from ..pack import worldpack
 from ..core.config import Config
 from ..art.pixel_scene import Player, Scene, compose, fit, fit_crisp, grid_rich
@@ -79,7 +79,7 @@ def hero_row(world: str, anim: str) -> str:
 
 @functools.lru_cache(maxsize=512)
 def _hero_px(world: str, row: str, col: int):
-    return lpc.frame(lpc_words.heroes()[world]["spec"], row, "down", col)
+    return engine.frame(lpc_words.heroes()[world]["spec"], row, "down", col)
 
 
 def hero_frame(world: str, anim: str, t: int):
@@ -649,7 +649,7 @@ def demo() -> None:
         chip = head_chip(sid)
         assert (len(chip[0]), len(chip)) == (8, 6), f"{sid} chip {len(chip[0])}x{len(chip)}"
         # lpc-everywhere: the logo shrinks, then hides, rather than cover the hero's head
-        assert (logo_scale(160, 92), logo_scale(120, 76), logo_scale(90, 44), logo_scale(100)) == (2, 1, 0, 2)
+        assert (logo_scale(160, 100), logo_scale(120, 84), logo_scale(90, 44), logo_scale(112)) == (2, 1, 0, 2)
         assert (view_foot(92), view_foot(76), view_foot(44)) == (76, 60, 52)
         # lpc-everywhere: an LPC hero for every world, each chapter row drawable (or the walk fallback), 1x
         wb = world_bg(sid)

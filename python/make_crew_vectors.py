@@ -74,19 +74,37 @@ FOCUS = {"focus/KNOWLEDGE.md": "| owner | status | content | class | turn |\n|--
                            "| gm-secret | The sect hides below. | T0000 |\n| player-visible | The sunken  bell rings. | T0000 |\n"}
 FOCUS_MOVE = "What do I remember about the sunken sect?"
 TOUCHED = [{"op": "section", "file": "NPCS.md", "heading": "## npc:old-tam [T0004]", "text": "x"}]
+# paid GUI round 1: crew.touch_threads (rows + scenes from that run's THREADS.md / turns; the GM's own row; a closed one)
+TOUCH = {"touch/THREADS.md": "| id | status | opened | owed / payoff (what still has to happen) | last_touched |\n|---|---|---|---|---|\n"
+         "| thread:nine-sorrows | open | T0000 | The Tower of Nine Sorrows waits near Emberfall: three floors, a bronze key, "
+         "Wen the Ninth Sorrow and his inheritance. | T0000 |\n"
+         "| thread:caged-beast-child | open | T0000 | KARMA CHOICE: a horned beast-child is caged in the Bone Kennels of the "
+         "tower; Tie Gang will pay well for her. Free her (merit) or sell her (sin). | T0000 |\n"
+         "| thread:gang-war | open | T0000 | The Red Lotus Knives and the Azure Fang fight over Lowstack; each wants the "
+         "hero inked or on their payroll. | T0000 |\n"
+         "| thread:missing-prince | open | T0000 | The Ninth Prince vanished last year; the Emperor offers a marquisate. | T0000 |\n"
+         "| thread:oath | open | T0000 | Bram swore an oath to Hask. | T0000 |\n| thread:feud | open | T0000 | Bram owes Hask a blade. | T0000 |\n"
+         "| thread:oath | resolved | T0000 | Bram swore an oath to Hask. | T0002 |\n\n## Resolved\n| id | opened | resolved | outcome |\n|---|---|---|---|\n"}
+TOUCH_SCENES = [["“Move sharp! Marquis Tie‑gang wants the gate clear before sundown.” ... the skyline—the Tower of Nine "
+                 "Sorrows. Marquis Tie‑gang—the Mayor of Emberfall—has been gathering sellswords.", []],
+                ["“They hire out of the Red Lotus for picking off runners. Cheap knives, cheaper morals.”", []],
+                ["“They hire out of the Red Lotus.”", [{"op": "thread", "values": {"id": "thread:gang-war", "status": "advancing"}}]],
+                ["The road runs on toward Emberfall; Lowstack smokes.", []],
+                ["Hask waits for Bram at the gate.", []],
+                ["", []]]
 
 
 def main() -> None:
     d = Path(tempfile.mkdtemp(prefix="lbcrew-"))
     try:
-        for rel, text in {**FILES, **FOCUS}.items():
+        for rel, text in {**FILES, **FOCUS, **TOUCH}.items():
             (d / rel).parent.mkdir(parents=True, exist_ok=True)
             (d / rel).write_bytes(text.encode("utf-8"))
         present = ["npc:bo-renn", "Jian Lian with sword", "a guard"]
         cast = crew.cast(d, {"present_raw": present}, PLAYER + "\n" + LAST)
         inputs = [crew.npc_inputs(d, n) for n, _ in cast if n != "npc:jian-lian"]
         out = {"note": "crew.py prompt parity (rust crew.rs); regenerate with make_crew_vectors.py",
-               "files": {**FILES, **FOCUS}, "scenes": SCENES, "recall": RECALL, "focus_move": FOCUS_MOVE, "present": present, "player": PLAYER, "last_scene": LAST, "plan": PLAN, "facts": FACTS,
+               "files": {**FILES, **FOCUS, **TOUCH}, "touch_scenes": TOUCH_SCENES, "scenes": SCENES, "recall": RECALL, "focus_move": FOCUS_MOVE, "present": present, "player": PLAYER, "last_scene": LAST, "plan": PLAN, "facts": FACTS,
                "intents": INTENTS, "prep": PREP, "due": DUE, "shift": SHIFT, "pronouns": PRONOUNS, "touched": TOUCHED, "types": TYPES,
                "expect": {
                    "cast": [list(c) for c in cast],
@@ -111,9 +129,10 @@ def main() -> None:
                    "fix_prompt": crew.fix_prompt(["fragments", "move", "person", "menu"], SCENES[0][1]),
                    "recall_ask": [crew.recall_ask(m) for m in RECALL],
                    "focus_text": crew.focus_text(d / "focus", FOCUS_MOVE),
+                   "touch_threads": [crew.touch_threads(d / "touch", sc, ch) for sc, ch in TOUCH_SCENES],
                }}
         (Path(__file__).parent / "rpgtui" / "data" / "crew_vectors.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
-                                                                 encoding="utf-8")
+                                                                 encoding="utf-8", newline="\n")   # LF: Rust include_str!
         print("wrote crew_vectors.json")
     finally:
         shutil.rmtree(d, ignore_errors=True)

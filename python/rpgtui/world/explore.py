@@ -349,9 +349,10 @@ def add_route(root, p) -> dict:
     return {"route": r, "errors": [], "notes": notes}
 
 
-def _origin(root) -> str:
-    """Where a trip starts: the world place here, or the dungeon's entrance when the hero is in one of its rooms."""
-    h = _pos(root)["here"]
+def _origin(root, position: str | None = None) -> str:
+    """Where a trip starts: the world place here (or at `position`, a STATE position text), or the dungeon's entrance
+    when the hero is in one of its rooms."""
+    h = _pos(root)["here"] if position is None else world.here(position)
     r = room(root, h) if h.startswith("room:") else None
     if r:
         return dungeon(root, r["dungeon"])["place"]
@@ -386,16 +387,21 @@ def note_visit(root) -> None:
 
 
 def _path(root, a: str, b: str) -> list[dict]:
-    """Shortest route chain a -> b (Dijkstra by minutes; ties: lower place id first). [] = unreachable."""
+    """Shortest route chain a -> b (Dijkstra by minutes; ties: lower place id first). [] = unreachable. A place inside
+    another uses the roads of the places around it, at both ends and any depth: a free step up the place tree, never up
+    to a place holding both ends (a road is still needed). Only real routes come back (the free steps are not legs)."""
     rs = _rows(root, "route")
-    nodes = sorted({x for r in rs for x in (r["a"], r["b"])} | {a})
+    ca, cb = (([r["id"] for r in world._chain_rows(root.save, x)] if is_save(root) else []) or [x] for x in (a, b))
+    es = rs + [{"a": x, "b": y, "minutes": 0, "up": 1} for c, o in ((ca, cb), (cb, ca)) for x, y in zip(c, c[1:])
+               if y not in o]
+    nodes = sorted({x for r in es for x in (r["a"], r["b"])} | {a})
     dist, prev, done = {a: 0}, {}, set()
     while True:
         cur = min((n for n in nodes if n in dist and n not in done), key=lambda n: (dist[n], n), default=None)
         if cur is None or cur == b:
             break
         done.add(cur)
-        for r in rs:
+        for r in es:
             if cur in (r["a"], r["b"]):
                 nxt = r["b"] if r["a"] == cur else r["a"]
                 if nxt not in dist or dist[cur] + r["minutes"] < dist[nxt]:
@@ -403,9 +409,43 @@ def _path(root, a: str, b: str) -> list[dict]:
     out, n = [], b
     while n in prev:
         cur, r = prev[n]
-        out.insert(0, {**r, "from": cur, "to": n})
+        if not r.get("up"):
+            out.insert(0, {**r, "from": cur, "to": n})
         n = cur
     return out if n == a and b != a else []
+
+
+def _left(r: dict, i: int, road0: str) -> int:
+    """A leg's road minutes; the first leg toward road0 (STATE position road=: the hero stopped on it) is half done.
+    Shared by travel and road_minutes. Twin: rust explore::left."""
+    return r["minutes"] // 2 if i == 0 and r["to"] == road0 else r["minutes"]
+
+
+def road_minutes(root, a: str, b: str, speed_pct: int = 100, road0: str = "") -> int:
+    """Travel time a -> b along known roads (_path legs, travel's per-leg rounding at the clamped speed); 0 = no road.
+    road0 = the road the hero stopped on (_left: half done, as travel). engine's travel-time floor: a saved move between
+    two places a road joins takes at least this long."""
+    speed = max(skillfx.val(root, "explore.speed_min", D["speed_min"]),
+                min(skillfx.val(root, "explore.speed_max", D["speed_max"]), int(speed_pct)))
+    return sum(max(1, (_left(r, i, road0) * 100 + speed - 1) // speed)
+               for i, r in enumerate(_path(root, a, b))) if a and b and a != b else 0
+
+
+def floor_note(root, a: str, b: str, road: int, spent: int) -> str:
+    """The travel-time floor's line (shown after the scene, the turn's clock row, the next CODE FACTS): road = the road's
+    minutes a -> b, spent = what the turn itself took; the clock already moved on."""
+    cal = clock.calendar(root)
+    return _fill(D["floor_note"], {"tag": D["floor_tag"], "from": _name(root, a), "to": _name(root, b),
+                                   "road": clock.span_text(road, cal), "spent": clock.span_text(spent, cal),
+                                   "added": clock.span_text(road - spent, cal), "date": clock.render(clock.now(root), cal)})
+
+
+def floor_lines(root, turn: int | None = None) -> list[str]:
+    """/why: the travel-time floor lines code recorded in a turn file's deltas (default: the last turn)."""
+    from ..core import records
+    n = records._turn_no(_state(root)) if turn is None else turn
+    text = records._read(root, f"TURNS/{n:04d}.md") or records._read(root, f"TURNS/T{n:04d}.md")
+    return [c[2] for c in (records._cells(ln) for ln in text.split("\n")) if len(c) > 2 and c[2].startswith(D["floor_tag"])]
 
 
 def _seed_cursor(root, seed, cursor) -> tuple[int, int]:
@@ -466,8 +506,7 @@ def travel(root, to: str, speed_pct: int = 100, seed: int | None = None, cursor:
     legs, rolls, cum, stop, enc = [], [], 0, None, ""
     road0 = _pos(root).get("road", "")
     for i, r in enumerate(path):
-        m = r["minutes"] // 2 if i == 0 and r["to"] == road0 else r["minutes"]   # going on after a stop: half done
-        lm = max(1, (m * 100 + speed - 1) // speed)
+        lm = max(1, (_left(r, i, road0) * 100 + speed - 1) // speed)   # going on after a stop: half done
         leg = {"from": r["from"], "to": r["to"], "minutes": lm, "danger": r["danger"], "result": ""}
         if r["danger"] > 0:
             o = _roll(root, f"the road to {_name(root, r['to'])}", "safe passage or an encounter",
@@ -497,6 +536,8 @@ def travel(root, to: str, speed_pct: int = 100, seed: int | None = None, cursor:
         else:
             road = leg["to"]
             break
+    if not road:   # every road walked: the steps down the place tree to the goal are free
+        at = b
     want = used // skillfx.val(root, "explore.ration_every", D["ration_every"])
     want -= want * ladder.efficiency(root, D["skills"]["travel"]["rations"]) // 100   # skill-ladder.md: survive
     eaten, rops = _rations(root, want)
@@ -511,7 +552,8 @@ def travel(root, to: str, speed_pct: int = 100, seed: int | None = None, cursor:
         if hit else "",
         "rations": (_fill(D["rations_note"], {"n": eaten}) if eaten else "")
         + (_fill(D["short_note"], {"n": want - eaten}) if want > eaten else ""),
-        "hunger": v["hunger"], "fatigue": v["fatigue"]}) + "\n" + res["note"]
+        "hunger": needs.stage_name("hunger", v["hunger"]),   # live 12-16: words, never meter numbers in prose
+        "fatigue": needs.stage_name("fatigue", v["fatigue"])}) + "\n" + res["note"]
     pos = f"location={at}" + (f", road={road}" if road else "")
     return {"from": a, "to": b, "legs": legs, "planned": planned, "minutes": used, "arrived": at == b, "at": at,
             "road": road, "encounter": enc, "rolls": rolls, "drawn": pipeline.drawn(rolls),
@@ -704,6 +746,10 @@ def _scenario(v: dict) -> dict:
                 (root / "STATE.md").write_text(st.replace(old, f"| position | {t['ops'][0]['value']} |"), encoding="utf-8")
             trips.append(t)
         got["trips"] = trips
+        # the travel-time floor's road time (engine-fixes-2026-12-15.md): places inside places use the roads around them
+        # [a, b, speed(, road0)]: a stop on the road (position road=) leaves its first leg half done
+        got["road_minutes"] = [road_minutes(root, *x) for x in sc["road_minutes"]]
+        got["floor_note"] = floor_note(root, "loc:greyhold-gate", "village:fenwick", got["road_minutes"][0], 15)
         got["known"] = known(root)
         got["facts1"] = facts_lines(root)
         stirs = []

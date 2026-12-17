@@ -1,0 +1,1 @@
+- THE DICE RULE: the roll lines in your scene are the app's real rolls, fixed. Rewrite what happens so it matches each one exactly: a failure fails, a complication or partial success comes with a real cost, a success succeeds. Keep the roll lines as they are.

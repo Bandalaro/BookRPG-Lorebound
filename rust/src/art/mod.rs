@@ -2,6 +2,7 @@
 pub mod artbin;
 pub mod assetlib;
 pub mod assetui;
+pub mod engine; // v2 sprite engine (spritegen crate): generated characters
 pub mod loaderart;
 pub mod lpc;
 pub mod lookui;

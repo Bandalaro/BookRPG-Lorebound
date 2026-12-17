@@ -20,7 +20,7 @@
  "deed": {"legendary": {"climax": true, "depth": 50}, "epic": {"climax": true}},
  "pool_growth": {"_doc": "a successful breakthrough grows each listed pool's max by pct % of its max before it (rounded half up) + the hero's rating in the role (Records stat op `grow`, the bar fills by the same), capped so the new max is at most cap_x times the max before it (compounding, capped: user 2026-11-30); never shrinks (setbacks only empty the bar). Costs scale with it via pool_pct; enemies scale by catalog tiers / genre scale, not by this", "pct": 50, "cap_x": 2, "pools": [["power", "spirit"], ["vital", "vigor"]]},
  "fasting": {"_doc": "the FASTING CULTIVATOR: during a seclusion, hunger / fatigue rise at pct % (needs.tick pct) when the realm >= min_realm, or the hero offered resources / pills that were consumed; starve_harm false = no starvation harm while secluded (any seclusion). Breakthroughs exist only in ladder worlds, so no-ladder / mundane worlds keep the normal /timeskip needs path.", "pct": 10, "min_realm": 1, "starve_harm": false},
- "fx": {"success": "cultivation/qi-charge", "tribulation": "lightning/lightning-strike", "node": "arcane/spell-charge"},
+ "fx": {"success": "qi-charge", "tribulation": "lightning-strike", "node": "spell-charge"},
  "text": {
   "mortal": "below the first realm",
   "realm_head": "## Realm",

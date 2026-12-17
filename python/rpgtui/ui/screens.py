@@ -750,12 +750,33 @@ BUILT = ("The player built this hero on the setup screen: do NOT run the questio
          "and role; then lock CHARACTER.md (LOCKED: true) and register @protagonist, all in this reply.")
 
 
+PACK_BUILT = (
+    "The app has already done the Pack start re-init: every world file (campaign contract, world, people, places, "
+    "factions, secrets, knowledge, relationships, threads) is saved and stays exactly as it is, PACK.md is claimed, the "
+    "former hero is an ordinary NPC and the @protagonist row names the new hero. Never write, rewrite or re-save any of "
+    "those files. Do NOT run the questionnaire and ask the player nothing: synthesize this hero (P4) from the choices "
+    "above (attributes 0-5 from the role and class mapped onto the campaign's attributes, skills, the starting kit and "
+    "coin per P5 from their own history and role, never the former hero's). The story owes nothing to the original "
+    "player's plot. Your reply: the opening scene as story prose first (never phase names, file names, sheets or a "
+    "word about the pack), then ONE @@SAVE block holding only @@FILE {slug}/CHARACTER.md (the whole sheet, LOCKED: "
+    "true) and @@ROW {slug}/STATE.md with the hero rows character_id, hero_age, resources, equipped, dp, tracks, "
+    "conditions, last_event, open_decision (+ scene, present, position when the hero starts somewhere else).")
+
+
 def brief_text(r: dict) -> str:
     """The New Game result as the player's opening message to the GM."""
     hero = {k: r.get(f"hero_{k}", "") for k in ("name", "role", "age", "look", "personality", "goal", "class")}
     given = [f"- {k}: {v}" for k, v in hero.items() if v]
     if r.get("cloak"):
         given.append(f"- cloak colour: {r['cloak']} (cosmetic)")
+    if r.get("pack_game") and hero["name"]:   # group1: the app did the re-init (worldpack.claim); the GM adds the hero
+        slug = r["pack_game"]
+        return "\n".join([
+            "[NEW CAMPAIGN FROM A WORLD PACK — the player loaded another player's world]",
+            f"Game folder: games/{slug}/ (already created and claimed; its files are below)",
+            "Hero (player's choices — keep them):", *given,
+            difficulty.brief_line(r.get("difficulty") or difficulty.DEFAULT),
+            PACK_BUILT.replace("{slug}", slug)])
     if r.get("pack_game"):
         return "\n".join([
             "[NEW CAMPAIGN FROM A WORLD PACK — the player loaded another player's world]",

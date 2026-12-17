@@ -6,7 +6,7 @@
 //! Priority per slot: equipment > npc words > faction livery > role words > world words > seed.
 //! Seed = fnv1a32("world_key|npc_id"), wordread::roll per key: the same NPC always gets the same look.
 use crate::art::pixel_scene::Px;
-use crate::{art::lpc, art::pixelup, art::wordread as wr};
+use crate::{art::engine, art::lpc, art::pixelup, art::wordread as wr};
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -419,6 +419,24 @@ fn ramp_of(d: &Data, hexc: &str) -> String {
 }
 
 #[allow(clippy::too_many_arguments)]
+/// The first species word of the look lines. A species word is only a modifier (no species) when it is the first
+/// part of a hyphenated word ("ghost-thread"; "half-elf" = elf) or the next word in the same phrase is a
+/// `species_mod` noun ("wolf pelt", "fox mask", "dragon slayer"). Twin: python _species_word.
+fn species_word(v: &Value, look: &[String]) -> Option<String> {
+    let m = strs(&v["species_mod"]);
+    for x in look {
+        for ph in x.split(|c: char| ",.;:!?()".contains(c)) {
+            let ws = wr::toks(&ph.split_whitespace().map(|p| p.rsplit('-').next().unwrap_or("")).collect::<Vec<_>>().join(" "));
+            for (i, w) in ws.iter().enumerate() {
+                if v["species"].get(w.as_str()).is_some() && !ws.get(i + 1).is_some_and(|n| m.contains(n)) {
+                    return Some(w.clone());
+                }
+            }
+        }
+    }
+    None
+}
+
 fn compute(d: &Data, world_key: &str, npc_id: &str, lines: &[String], faction_id: Option<&str>, faction_text: &[String],
            world_text: &[String], lens: Option<&str>, equip: Option<&BTreeMap<String, String>>, rating: &str) -> Value {
     let v = &d.v;
@@ -431,7 +449,7 @@ fn compute(d: &Data, world_key: &str, npc_id: &str, lines: &[String], faction_id
     let lw: HashSet<String> = lt.iter().flatten().cloned().collect();
     let any_in = |k: &str| strs(&v[k]).iter().any(|w| lw.contains(w));
     // ---- who: species, gender, age, build
-    let sp_word = lt.iter().flatten().find(|w| v["species"].get(w.as_str()).is_some()).cloned();
+    let sp_word = species_word(v, &look);
     let sp = &v["species"][sp_word.as_deref().unwrap_or("human")];
     if sp == &Value::Bool(false) {
         return json!({"lpc": false, "species": sp_word, "seed": seed});
@@ -668,7 +686,8 @@ fn compute(d: &Data, world_key: &str, npc_id: &str, lines: &[String], faction_id
         if let Some(w) = cx.why.get(&s) { why.insert(s, json!(w)); }
     }
     let mut o =     json!({"lpc": true, "body_type": bt, "parts": out, "why": why, "g": g, "age": age,
-           "species": sp_word.unwrap_or_else(|| "human".into()), "seed": seed});
+           "species": sp_word.unwrap_or_else(|| "human".into()), "seed": seed,
+           "engine": crate::art::engine::npc_tags(&look, seed, build)});
     if guess { o["g_guess"] = json!("name"); } // debug only: g came from the first name
     o
 }
@@ -709,6 +728,15 @@ fn rows(px: &[Vec<lpc::Px>], d: usize) -> Rows {
     out
 }
 
+/// What a figure is drawn from (its cache key): the LPC parts + the engine's own tags (python _drawn).
+pub fn drawn(spec: &Value) -> Value {
+    let mut m = Map::new();
+    for k in ["body_type", "parts", "engine"] {
+        if let Some(v) = spec.get(k).filter(|v| !v.is_null()) { m.insert(k.into(), v.clone()); }
+    }
+    Value::Object(m)
+}
+
 pub fn drawable(sp: &lpc::Spec, row: &str) -> bool {
     sp.parts.iter().all(|s| lpc::has_row(lpc::part(&s.item), row))
 }
@@ -716,16 +744,16 @@ pub fn drawable(sp: &lpc::Spec, row: &str) -> bool {
 /// The band figure of a spec (walk frame 0 facing down, or the scene's combat / sit row). Cached.
 pub fn figure(spec: &Value, row: &str, direction: &str) -> Arc<Fig> {
     static C: OnceLock<Mutex<HashMap<String, Arc<Fig>>>> = OnceLock::new();
-    let sub = json!({"body_type": spec["body_type"], "parts": spec["parts"]});
+    let sub = crate::art::lpc_words::drawn(spec);
     let key = format!("{sub}|{row}|{direction}");
     let c = C.get_or_init(Default::default);
     if let Some(f) = c.lock().unwrap_or_else(|e| e.into_inner()).get(&key) { return f.clone(); }
     let sp: lpc::Spec = serde_json::from_value(sub.clone()).unwrap_or(lpc::Spec { body_type: "male".into(), parts: vec![] });
     let row = if drawable(&sp, row) { row } else { "walk" };
-    let stand = lpc::frame(&sp, row, direction, 0);
+    let stand = engine::frame(&sub, row, direction, 0);
     let down = if row == "walk" { // breathing: idle frame 1 when every part has an idle row
-        if drawable(&sp, "idle") { lpc::frame(&sp, "idle", direction, 1) } else { stand.clone() }
-    } else if row == "combat_idle" { lpc::frame(&sp, row, direction, 1) } else { stand.clone() };
+        if drawable(&sp, "idle") { engine::frame(&sub, "idle", direction, 1) } else { stand.clone() }
+    } else if row == "combat_idle" { engine::frame(&sub, row, direction, 1) } else { stand.clone() };
     let grid = |f: &lpc::Frame| rows(&f.chunks(lpc::FRAME).map(|r| r.to_vec()).collect::<Vec<_>>(), 1);
     let fig = Arc::new(Fig { stand: grid(&stand), down: grid(&down), spec: sub, row: row.to_string(), rgba: (stand, down), hi: Default::default() });
     let mut g = c.lock().unwrap_or_else(|e| e.into_inner());
@@ -748,9 +776,8 @@ pub fn action(fig: &Fig) -> Arc<Vec<Rows>> {
     let key = format!("{}|{}", fig.spec, fig.row);
     let c = C.get_or_init(Default::default);
     if let Some(f) = c.lock().unwrap_or_else(|e| e.into_inner()).get(&key) { return f.clone(); }
-    let sp: lpc::Spec = serde_json::from_value(fig.spec.clone()).unwrap_or(lpc::Spec { body_type: "male".into(), parts: vec![] });
     let out = Arc::new((0..row_frames(&fig.row)).map(|col| {
-        let f = lpc::frame(&sp, &fig.row, "down", col);
+        let f = engine::frame(&fig.spec, &fig.row, "down", col);
         rows(&f.chunks(lpc::FRAME).map(|r| r.to_vec()).collect::<Vec<_>>(), 1)
     }).collect::<Vec<_>>());
     let mut g = c.lock().unwrap_or_else(|e| e.into_inner());
@@ -772,6 +799,11 @@ pub fn heroes() -> &'static Map<String, Value> {
 }
 
 /// A world hero's spec as lpc::Spec (None for an unknown world).
+/// The world hero's spec as JSON (what engine::frame takes).
+pub fn hero_spec_value(world: &str) -> Option<Value> {
+    heroes().get(world).map(|w| w["spec"].clone())
+}
+
 pub fn hero_spec(world: &str) -> Option<lpc::Spec> {
     serde_json::from_value(heroes().get(world)?["spec"].clone()).ok()
 }

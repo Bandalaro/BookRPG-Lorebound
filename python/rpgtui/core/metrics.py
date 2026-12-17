@@ -94,6 +94,7 @@ class Turn:
         self.single: dict = {}              # the single call's repairs
         self.expressive: dict = {}          # expressive pack: {cliches, dialogue, filled} (local profile only)
         self.scene_fix: dict = {}           # test 1b: the Scene Writer repair {faults, after, kept} (crew turns)
+        self.events: list[list[str]] = []   # the engine's own notes [kind, text]: opening, recall, npc_error, rejected ...
 
     def call(self, done: dict) -> None:
         """One native Ollama call ended (its final chunk). Thread-safe."""
@@ -132,6 +133,8 @@ class Turn:
             self._cur += len(text)
             if self.first is None and text.strip():   # referee.md must-fix 5: seconds to the first scene text
                 self.first = time.monotonic() - self.t0
+        elif kind not in ("status", "error") and len(self.events) < 20:   # paid GUI round 1: they were dropped
+            self.events.append([kind, str(text)[:200]])
 
     def line(self, cfg, nudge: bool, saved: bool, scene: str) -> dict:
         return {"ts": datetime.now().isoformat(timespec="seconds"), "app": "python",
@@ -148,7 +151,7 @@ class Turn:
                 "tokens_in": self.tokens_in, "tokens_out": self.tokens_out, "tokens_cached": self.tokens_cached,
                 "tok_calls": self.tok_calls,
                 "calls": self.calls, "gpu": self.gpu, "idle_calls": _take_idle(), "single": self.single, "expressive": self.expressive, "scene_fix": self.scene_fix,
-                "profile": str(getattr(cfg, "local_profile", "") or "").strip().lower()}
+                "profile": str(getattr(cfg, "local_profile", "") or "").strip().lower(), "events": self.events}
 
 
 def _take_idle() -> list[dict]:
@@ -240,6 +243,24 @@ def check() -> None:
         with mock.patch.object(engine, "make_client", lambda c: fake), mock.patch.object(config, "HOME", root / "home"):
             shown = "".join(t for k, t in engine.RPGEngine(cfg).send("I wait.") if k == "delta")
     assert shown == "s" * 400 and engine.STUCK not in shown, shown[:80]
+    # paid GUI round 1: an app-mode setup reply that saved the campaign but showed one plan line -> its line is
+    # discarded and one more round writes the opening (recorded as an "opening" event); a real scene -> no extra round
+    block = "\n@@SAVE\n@@FILE vale/STATE.md\n| field | value |\n|---|---|\n| scene | Gate |\n@@END\n"
+    scene = "Rain hammers the gate while the bell above it swings. " * 9
+    for first, rounds, want in (("I'll set the campaign up now.", 2, scene.strip()), (scene + block, 1, scene.strip())):
+        with store.tempdir() as d:
+            root = P(d)
+            steps = [(first + ("" if "@@SAVE" in first else block), []), (scene, [])]
+            fake = NS(messages=NS(stream=lambda **kw: FakeStream(*steps.pop(0))))
+            cfg = config.Config(provider="anthropic", model="fake-1", games_dir=str(root / "games"), turn_mode="app")
+            with mock.patch.object(engine, "make_client", lambda c: fake), mock.patch.object(config, "HOME", root / "home"):
+                text, at = "", 0
+                for k, t in engine.RPGEngine(cfg).send("Begin a new campaign in the vale."):
+                    at, text = (len(text), text) if k == "mark" else (at, text[:at]) if k == "discard" else \
+                        (at, text + t) if k == "delta" else (at, text)
+                rec = json.loads((root / "home" / "metrics.log").read_text(encoding="utf-8").splitlines()[-1])
+        assert text.strip() == want and rec["rounds"] == rounds, (text[:80], rec)
+        assert any(e[0] == "opening" for e in rec["events"]) is (rounds == 2), rec["events"]
     print("metrics check ok")
 
 

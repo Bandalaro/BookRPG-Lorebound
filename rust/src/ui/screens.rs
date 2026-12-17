@@ -184,12 +184,26 @@ fn legends_of(games_dir: &str) -> Vec<(std::path::PathBuf, String, String)> {
 /// test 1c: a hero built on the setup screen is never re-asked (python screens.BUILT).
 pub const BUILT: &str = "The player built this hero on the setup screen: do NOT run the questionnaire and ask the player nothing. Synthesize the hero (P4) straight from these choices: attributes 0-5 from the role and class mapped onto the campaign's attributes, skills, the starting kit and coin per P5 from their own history and role; then lock CHARACTER.md (LOCKED: true) and register @protagonist, all in this reply.";
 
+/// group1: a pack start whose hero was built on the setup screen (python screens.PACK_BUILT).
+pub const PACK_BUILT: &str = "The app has already done the Pack start re-init: every world file (campaign contract, world, people, places, factions, secrets, knowledge, relationships, threads) is saved and stays exactly as it is, PACK.md is claimed, the former hero is an ordinary NPC and the @protagonist row names the new hero. Never write, rewrite or re-save any of those files. Do NOT run the questionnaire and ask the player nothing: synthesize this hero (P4) from the choices above (attributes 0-5 from the role and class mapped onto the campaign's attributes, skills, the starting kit and coin per P5 from their own history and role, never the former hero's). The story owes nothing to the original player's plot. Your reply: the opening scene as story prose first (never phase names, file names, sheets or a word about the pack), then ONE @@SAVE block holding only @@FILE {slug}/CHARACTER.md (the whole sheet, LOCKED: true) and @@ROW {slug}/STATE.md with the hero rows character_id, hero_age, resources, equipped, dp, tracks, conditions, last_event, open_decision (+ scene, present, position when the hero starts somewhere else).";
+
 /// The New Game result as the player's opening message to the GM (same text as Python).
 pub fn brief_text(r: &NewGameResult) -> String {
     let built = r.hero.iter().any(|(k, v)| *k == "name" && !v.is_empty());
     let mut given: Vec<String> = r.hero.iter().filter(|(_, v)| !v.is_empty()).map(|(k, v)| format!("- {k}: {v}")).collect();
     if !r.cloak.is_empty() {
         given.push(format!("- cloak colour: {} (cosmetic)", r.cloak));
+    }
+    if let (Some(slug), true) = (&r.pack_game, built) { // group1: the app did the re-init (worldpack::claim)
+        let mut lines = vec![
+            "[NEW CAMPAIGN FROM A WORLD PACK — the player loaded another player's world]".to_string(),
+            format!("Game folder: games/{slug}/ (already created and claimed; its files are below)"),
+            "Hero (player's choices — keep them):".into(),
+        ];
+        lines.extend(given);
+        lines.push(crate::world::difficulty::brief_line(&r.difficulty));
+        lines.push(PACK_BUILT.replace("{slug}", slug));
+        return lines.join("\n");
     }
     if let Some(slug) = &r.pack_game {
         let mut lines = vec![

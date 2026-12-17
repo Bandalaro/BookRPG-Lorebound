@@ -136,8 +136,8 @@ mod tests {
     fn prompts_format_like_python() {
         assert_eq!(format("a {x} {{y}} {{{{z}}}} {nope} }", &[("x", "{x}")]), "a {x} {y} {{z}} {nope} }");
         let conf = get("leakguard/confidential");
-        let w = format(get("engine/wrapper-rust"), &[("core", "C{O}RE"), ("fx_list", "fire/x"), ("confidential", conf)]);
+        let w = format(get("engine/wrapper-rust"), &[("core", "C{O}RE"), ("fx_list", "fireball"), ("confidential", conf)]);
         assert!(w.starts_with("You are the Game Master engine") && w.ends_with(conf), "{w}");
-        assert!(w.contains("=== core rules ===\nC{O}RE\n") && w.contains("{{fx:affinity/name}}") && w.contains("effects: fire/x\n"));
+        assert!(w.contains("=== core rules ===\nC{O}RE\n") && w.contains("{{fx:name}}") && w.contains("effects: fireball\n"));
     }
 }

@@ -17,7 +17,7 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import Screen
 from textual.widgets import Static
 
-from . import assetui, lpc, lpc_look as L
+from . import assetui, engine, lpc, lpc_look as L
 from .lookui import FigView, _banner
 from ..social import shop
 from ..ui import hud, pointer, theme
@@ -53,7 +53,7 @@ def band_line(floor: int, haggled: int | None, asking: int, base: int, n: int) -
 def keeper_px(spec: dict, row: str, col: int, max_w: int, max_h: int) -> list:
     """The keeper 1x: the frame cut to its edges, max_w wide around the centre, head kept, feet cut below max_h px
     (the Title surface's head-down rule; never scaled). Height made even."""
-    px = L._bbox([[c[:3] if c[3] >= 128 else None for c in r] for r in lpc.frame(spec, row, "down", col, 64)])
+    px = L._bbox([[c[:3] if c[3] >= 128 else None for c in r] for r in engine.frame(spec, row, "down", col, 64)])
     if len(px[0]) > max_w:
         k = (len(px[0]) - max_w) // 2
         px = [r[k:k + max_w] for r in px]

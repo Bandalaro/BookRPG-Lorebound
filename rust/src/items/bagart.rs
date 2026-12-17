@@ -881,9 +881,10 @@ pub fn kind_for(kind: &str, item: &str) -> String {
         return k.to_string();
     }
     let low = item.to_lowercase();
-    let clean: String = low.chars().map(|c| if c.is_ascii_alphabetic() { c } else { ' ' }).collect();
+    let clean: String = low.chars().map(|c| if c.is_ascii_alphabetic() || c == '-' { c } else { ' ' }).collect();
     let listed = |w: &str| GEM_WORDS.contains(&w) || FOOD_WORDS.contains(&w);
-    let words: Vec<&str> = clean.split_whitespace().map(|w| match w.strip_suffix('s') { Some(x) if listed(x) => x, _ => w }).collect();
+    // a hyphen compound is one word: "rice-paper" is no rice (python bagart.kind_for)
+    let words: Vec<&str> = clean.split_whitespace().map(|w| w.trim_matches('-')).map(|w| match w.strip_suffix('s') { Some(x) if listed(x) => x, _ => w }).collect();
     if words.iter().any(|w| GEM_WORDS.contains(w)) {
         return "gem".into();
     }

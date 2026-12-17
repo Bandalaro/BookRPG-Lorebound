@@ -8,6 +8,7 @@ are the recall seeds, so NPC facts come from what those NPCs know. Twin: rust/sr
 """
 from __future__ import annotations
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -163,12 +164,14 @@ def scenes(game_dir: str | Path, player_text: str, expand=None, limit: int = SNI
     al = graph.load_aliases(game_dir)
     terms = [str(t) for t in (expand or []) if not graph.link_id(str(t))]
     q = _stems(" ".join([player_text, *terms, *(a for a, i in al["names"].items() if i in rc["seeds"])]))
-    denied = [" " + " ".join(looks.toks(d)) for d in ftsindex.denied_facts(game_dir)]
+    denied = ftsindex.denied_tokens(game_dir)   # tokenised once per index generation
     bodies = ftsindex.turn_bodies(game_dir, turns)
     out: list[dict] = []
     for t in turns:
         best, score = "", 0
-        for s in _sentences(bodies.get(t, "")):
+        body = bodies.get(t, "")
+        said = _said(body)   # the player's own words (an exact offer, a promise) live in a table row sentences skip
+        for s in [*_sentences(body), *([said] if said else [])]:   # last: it wins only when strictly better
             n = len(_stems(s) & q)
             if n > score and not any(d in st for st in [" " + " ".join(looks.toks(s)) + " "] for d in denied if d.strip()):
                 best, score = s, n
@@ -177,6 +180,15 @@ def scenes(game_dir: str | Path, player_text: str, expand=None, limit: int = SNI
             if len(out) == limit:
                 break
     return out
+
+
+def _said(body: str) -> str:
+    """The turn envelope's player_input as a MEMORY candidate ("you said: ..."); "" when none. Twin: rust said."""
+    for ln in body.split("\n"):
+        if ln.startswith("| player_input |"):
+            v = ln[len("| player_input |"):].rsplit("|", 1)[0].strip().strip('"').strip()
+            return f"you said: {v}" if v else ""
+    return ""
 
 
 def _scene_line(s: dict) -> str:
@@ -277,6 +289,12 @@ def _npc_cards(game_dir: Path, present: list[str]) -> list[tuple[str, str]]:
     return out
 
 
+def card_key(ln: str) -> str:
+    """An NPC card line's field name ("current_emotion: {...}", "| plan | ... |", "- **drives:** ..."), lowercased.
+    Twin: rust memory::card_key."""
+    return re.split(r"[:|]", ln.strip().lstrip("|-* "), maxsplit=1)[0].strip("*_ ").lower()
+
+
 def files_section(game_dir: Path, present: list[str], which: str = "files", cap: int | None = None,
                   skip: tuple = ()) -> str:
     """The FILES section: STATE.md always, then <which>.order while it fits <which>.cap (whole entries skipped).
@@ -304,6 +322,11 @@ def files_section(game_dir: Path, present: list[str], which: str = "files", cap:
             if item == "STATE.md":   # STATE (always attached) gets 2/3 of the cap, lines in order (token-cuts.md cut 5: every tier)
                 from ..ai.lowend import pick
                 text = "\n".join(pick(text.rstrip().split("\n"), cap * 2 // 3, set()))
+            elif which == "scene_files" and item.startswith("TURNS@"):   # full-3: the Scene Writer reads no secret line
+                from .ftsindex import SECRET_MARKS   # (a refused hidden fact's request, a gm-secret row)
+                text = "\n".join(ln for ln in text.split("\n") if not any(m in ln.lower() for m in SECRET_MARKS))
+            elif item == "NPCS@present" and spec.get("private"):   # an NPC's inner state is never narratable
+                text = "\n".join(ln for ln in text.split("\n") if card_key(ln) not in spec["private"])
             e = f"----- {label if item == 'NPCS@present' else slug + '/' + label} -----\n{text.rstrip()}"
             if item != "STATE.md" and size + 1 + len(e) > cap:
                 continue
@@ -315,16 +338,21 @@ def files_section(game_dir: Path, present: list[str], which: str = "files", cap:
 PACK_BRIEF = "[NEW CAMPAIGN FROM A WORLD PACK"
 
 
-def pack_files(games_dir: Path, brief: str) -> str:
-    """test 1b: a world-pack start brief ('Game folder: games/<slug>/') -> the unpacked folder's FILES section
-    (app_turn.json pack_files), so setup reads them in one round, not ~15 one-file rounds. "" for any other text.
-    Twin: rust memory::pack_files."""
+def pack_game(brief: str) -> tuple[str, str]:
+    """A world-pack start brief ('Game folder: games/<slug>/', '- name: <hero>') -> (slug, hero name); ("", "") for
+    any other text. Twin: rust memory::pack_game."""
     if not brief.startswith(PACK_BRIEF):
-        return ""
+        return "", ""
     key = "Game folder: games/"
     slug = brief.split(key, 1)[1].split("/", 1)[0].strip() if key in brief else ""
-    g = Path(games_dir) / slug
-    return files_section(g, [], "pack_files") if slug and (g / "PACK.md").is_file() else ""
+    m = re.search(r"^- name: (.+)$", brief, re.M)
+    return slug, (m.group(1).strip() if m and slug else "")
+
+
+def pack_files(game) -> str:
+    """test 1b: the unpacked pack folder (its game.db root) -> its FILES section (app_turn.json pack_files), so setup
+    reads them in one round, not ~15 one-file rounds. "" without PACK.md. Twin: rust memory::pack_files."""
+    return files_section(game, [], "pack_files") if (game / "PACK.md").is_file() else ""
 
 
 ASSETS_HEAD = prompts.get("memory/assets-head")
@@ -448,6 +476,8 @@ def check() -> int:
 
 
 if __name__ == "__main__":
+    # paid run 12-16: the Scene Writer's NPC card never holds its inner state (app_turn.json scene_files.private)
+    assert [card_key(x) for x in ("current_emotion: {a}", "| plan | x |", "- **drives:** y", "look: z")] ==         ["current_emotion", "plan", "drives", "look"] and "plan" in APP["scene_files"]["private"]
     n = check()
     print(f"memory: {n} vectors ok")
     sys.exit(0)

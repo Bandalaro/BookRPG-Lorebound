@@ -828,7 +828,8 @@ def kind_for(kind: str, item: str = "") -> str:
     if k in ICONS and k not in ("consumable", "misc"):
         return k
     words = [w[:-1] if w.endswith("s") and w[:-1] in GEM_WORDS + FOOD_WORDS else w
-             for w in "".join(c if c.isascii() and c.isalpha() else " " for c in item.lower()).split()]
+             for w in (x.strip("-") for x in "".join(c if c.isascii() and c.isalpha() or c == "-" else " "
+                                                         for c in item.lower()).split())]   # "rice-paper" is no rice
     if any(w in GEM_WORDS for w in words):
         return "gem"
     if any(w in FOOD_WORDS for w in words):

@@ -16,7 +16,7 @@ import functools
 import json
 from pathlib import Path
 
-from . import lpc, lpc_words as W, pixelate
+from . import engine, lpc, lpc_words as W, pixelate
 from .assetlib import slug
 from .looks import toks
 from ..core.store import P, write_atomic
@@ -129,7 +129,10 @@ def _key(sel: dict) -> str | None:
 
 def put(spec: dict, slot: str, item: str = "-", color: str = "-") -> dict:
     """A copy of spec with one slot changed: item '-' keeps the part, 'none' takes it off; color '-' keeps the old
-    colour when the new part takes it."""
+    colour when the new part takes it. Gear / a row in the weapon or shield slot drops the words' engine weapon tag
+    (engine.worded_weapon): what is equipped now is what is held."""
+    if slot in ("weapon", "shield") and spec.get("engine"):
+        spec = {**spec, "engine": [t for t in spec["engine"] if not t.startswith("weapon:")]}
     parts = [dict(s) for s in spec["parts"]]
     i = next((k for k, s in enumerate(parts) if (slot_of(s["item"]) or s["item"]) == slot), None)
     old = parts[i] if i is not None else {}
@@ -168,11 +171,16 @@ def finish_step(it: dict) -> int:
     return min(top, s + (1 if (it.get("upgrade") or 0) > 0 else 0))
 
 
+NO_WEAR = ("consumable", "key", "misc", "manual", "book", "scroll")   # item kinds nothing wears (twin: rust NO_WEAR)
+
+
 def item_look(it: dict, bt: str = "male", rows: dict | None = None, rating: str = "teen") -> tuple | None:
     """An item {name, kind?, grade?, rarity?, upgrade?} -> (slot, item, colour) or None (nothing LPC can wear).
     Shape: the first slot the name's words name (slot_rank), its parts then the slot's default, else the kind's
     default; the first that fits the body. Finish: a colour / metal word bound in the name, else the grade ladder
     (legendary arming / longsword -> the glowing sword). A picture's item:<slug> row wins over both."""
+    if str(it.get("kind") or "").strip().lower() in NO_WEAR:   # live 12-16: a "manual of Cloudstep Sword" is no sword
+        return None
     v = V()
     N, NC, loose, _ = W.parse([it.get("name") or ""])
     s = next((s for s in D["slot_rank"] if s in N), None)
@@ -207,7 +215,17 @@ def dress(spec: dict, gear: list[dict], rows: dict | None = None, rating: str = 
         r = item_look(g, spec["body_type"], rows, rating)
         if r:
             spec = put(spec, *r)
-    return apply(spec, rows)
+    return covered(apply(spec, rows), rating)
+
+
+def covered(spec: dict, rating: str = "teen") -> dict:
+    """Never bare below the waist: gear that swaps a dress for a shirt (or a row taking the legs off) leaves no
+    legs part, so plain trousers go back on. Twin: rust covered."""
+    ps = spec["parts"]
+    if any(slot_of(s["item"]) == "legs" or (V()["P"].get(s["item"]) or {}).get("type") == "dress" for s in ps):
+        return spec
+    it = next((i for i in ("legs_pants", "legs_childpants") if fits(i, spec["body_type"], rating)), None)
+    return put(spec, "legs", it) if it else spec
 
 
 def gear_of(game_dir) -> list[dict]:
@@ -268,17 +286,17 @@ def attack_of(spec: dict) -> tuple[str, int] | None:
 @functools.lru_cache(maxsize=64)
 def _poses(key: str) -> tuple:
     sp, n = json.loads(key), D["canvas"]
-    out = [("front", lpc.frame(sp, "walk", "down", 0, n)), ("side", lpc.frame(sp, "walk", "right", 0, n))]
+    out = [("front", engine.frame(sp, "walk", "down", 0, n)), ("side", engine.frame(sp, "walk", "right", 0, n))]
     a = attack_of(sp)
     if a:
-        out.append(("attack", lpc.frame(sp, a[0], "right", a[1], n)))
+        out.append(("attack", engine.frame(sp, a[0], "right", a[1], n)))
     return tuple(out)
 
 
 def poses(spec: dict) -> tuple:
     """(label, RGBA canvas x canvas frame): front, side, + the weapon's attack frame (shoot / thrust / spellcast /
     slash), the body centred, oversize weapons whole."""
-    return _poses(json.dumps({k: spec[k] for k in ("body_type", "parts")}, sort_keys=True))
+    return _poses(json.dumps({k: spec[k] for k in ("body_type", "parts", "engine") if k in spec}, sort_keys=True))
 
 
 def crop(frames: list, max_w: int, max_h: int) -> list[list]:
@@ -321,7 +339,7 @@ def _layer(bt: str, slot: str, item: str, colour: str) -> tuple:
         a = ("walk", "left", 0, 128)
     else:
         a = ("slash", "right", 3, 128)
-    return tuple(tuple(c[:3] if c[3] >= 128 else None for c in r) for r in lpc.frame(sp, *a))
+    return tuple(tuple(c[:3] if c[3] >= 128 else None for c in r) for r in engine.layer(sp, *a))
 
 
 def ware_icon(it: dict, t: int, bt: str = "male", rows: dict | None = None, rating: str = "teen") -> tuple[list, str]:

@@ -32,7 +32,7 @@ def band_layout(w: int, prev: bool | None) -> bool:
     return w < SIDEBAR_MIN_W + BAND_HYST if prev else w < SIDEBAR_MIN_W - BAND_HYST
 ACCENT2 = "#4fc3c9"
 FLASH_BAD, FLASH_GOOD, GHOST = "#5c1f1f", "#1f4d36", "#f7f0e0"
-CRIT_FX = "holy/sunburst"
+CRIT_FX = "sunburst"   # data/fx_tags.json name
 CHIPS = ["/status", "/recall", "inventory", "skills", "/export", "/ghost", "/lineage", "/audit"]   # bare name = open that view (Chip)
 # phase6-ui-audit.md: /help shows the app's own commands first, then the GM's answer. Twin: rust main.rs HELP
 HELP = [

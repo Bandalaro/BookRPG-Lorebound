@@ -74,14 +74,81 @@ fn could_mark(part: &str) -> bool {
     s == "*" || s == ">" || MARKS.iter().any(|m| m.starts_with(s))
 }
 
+/// A message's first paragraph up to this long, followed by a --- rule, is a planning note.
+const LEAD_MAX: usize = 160;
+
+/// paid run 12-16: "## T0004 – A Slow Morning" -> "## A Slow Morning"; a heading that is only a turn id -> "" (the line
+/// goes); any other line -> None (unchanged). Twin: python engine._head_id.
+fn head_id(line: &str) -> Option<String> {
+    let s = line.trim_start_matches([' ', '\t']);
+    let h = s.len() - s.trim_start_matches('#').len();
+    let rest = s[h..].trim_start_matches([' ', '\t']);
+    let cs: Vec<char> = rest.chars().collect();
+    if h == 0 || cs.len() < 2 || !matches!(cs[0], 'T' | 't') {
+        return None;
+    }
+    let mut k = 1;
+    while k < cs.len() && cs[k].is_ascii_digit() {
+        k += 1;
+    }
+    if k < 4 || cs.get(k).is_some_and(|c| c.is_alphanumeric()) {
+        return None;
+    }
+    let tail = rest[k..].trim_start_matches([' ', '\t', '-', '–', '—', ':', '·', '.', '|']);
+    Some(if tail.trim().is_empty() { String::new() } else { format!("{} {tail}", &s[..h]) })
+}
+
+/// paid run 12-16 ("Good, Qin Shou is ready. Now for the world.\n\n---\n\n<the opening>"): a message's first paragraph,
+/// when short (LEAD_MAX) and followed by a ---/***/___ rule, is a planning note: it and the rule go. -> the text to show
+/// from (buf itself when there is no note), None = undecided (final: the message ended, decide now). Twin: python
+/// engine._lead_note.
+fn lead_note(buf: &str, fin: bool) -> Option<String> {
+    let lines: Vec<&str> = buf.split('\n').collect();
+    let (full, part) = (&lines[..lines.len() - 1], lines[lines.len() - 1]);
+    let blank = |l: &str| l.trim().is_empty();
+    let mut i = 0;
+    while i < full.len() && blank(full[i]) {
+        i += 1;
+    }
+    let mut j = i;
+    while j < full.len() && !blank(full[j]) {
+        j += 1;
+    }
+    let para = full[i..j].join("\n");
+    let n = |t: &str| t.chars().count();
+    if n(&para) > LEAD_MAX || para.contains("@@") || para.trim_start().starts_with('#') || j - i > 1 { // a note is ONE line
+        return Some(buf.to_string());
+    }
+    if j == full.len() {
+        return (fin || part.contains("@@") || n(&para) + n(part) > LEAD_MAX).then(|| buf.to_string());
+    }
+    let mut k = j;
+    while k < full.len() && blank(full[k]) {
+        k += 1;
+    }
+    if k == full.len() {
+        return (fin || part.contains("@@") || n(part.trim()) > 8).then(|| buf.to_string());
+    }
+    let d: Vec<char> = full[k].trim().chars().collect();
+    if d.len() >= 3 && matches!(d[0], '-' | '*' | '_') && d.iter().all(|c| *c == d[0]) {
+        let rest = lines[k + 1..].join("\n").trim_start_matches(['\r', '\n']).to_string();
+        return (!rest.is_empty() || fin).then_some(rest);
+    }
+    Some(buf.to_string())
+}
+
 /// App-driven turns, stage 2: everything from a line starting with a block marker (@@SAVE, or a stray @@FILE /
 /// @@APPEND / @@SECTION / @@END) on is hidden from the player and kept for parse_block. A partial line that could still
 /// become a marker is held back, so no piece of it reaches the screen (or the corner loader) even split across stream
 /// chunks. A code-fence line (``` / ```text) right before the block is hidden too (the one after @@END is inside the
-/// captured block). Twin: python engine.SaveFilter.
+/// captured block). The story's own text is tidied too: a planning note before a --- rule at a message's start goes
+/// (lead_note), a heading loses its turn id (head_id). Twin: python engine.SaveFilter.
 #[derive(Default)]
 pub struct SaveFilter {
     hold: String,
+    /// a message's first paragraph, held until lead_note decides
+    lead: String,
+    lead_done: bool,
     /// not at a line start
     mid: bool,
     cap: Option<String>,
@@ -96,6 +163,19 @@ impl SaveFilter {
         if let Some(c) = &mut self.cap {
             c.push_str(text);
             return String::new();
+        }
+        let got;
+        let mut text = text;
+        if !self.lead_done {
+            let all = std::mem::take(&mut self.lead) + text;
+            match lead_note(&all, false) {
+                None => {
+                    self.lead = all;
+                    return String::new();
+                }
+                Some(g) => (self.lead_done, got) = (true, g),
+            }
+            text = &got;
         }
         let buf = std::mem::take(&mut self.hold) + text;
         let (mut out, mut i) = (String::new(), 0);
@@ -121,9 +201,14 @@ impl SaveFilter {
                     self.cap = Some(buf[i..].to_string());
                     break;
                 }
-                if j.is_none() && (could_mark(line) || fence(line, true)) {
-                    self.hold = line.to_string();
+                if j.is_none() && (could_mark(line) || fence(line, true) || line.trim_start_matches([' ', '\t']).starts_with('#')) {
+                    self.hold = line.to_string();   // a heading waits for its whole line (head_id)
                     break;
+                }
+                if let Some(h) = head_id(line) {
+                    out.push_str(&h);
+                    i = end;
+                    continue;
                 }
                 if j.is_some() && fence(line, false) {
                     // a ``` / ```text line right before the block is part of it: wait for the next line
@@ -149,6 +234,13 @@ impl SaveFilter {
     /// held partial marker is dropped, never shown. Returns held text that turned out to be prose (a fence line not
     /// followed by a block, a trailing ``` with no newline) — the caller shows it.
     pub fn finish(&mut self, cut: bool) -> String {
+        let mut pre = String::new();
+        if !self.lead_done {   // the message ended before lead_note decided: decide now
+            self.lead_done = true;
+            let lead = std::mem::take(&mut self.lead);
+            pre = self.feed(&lead_note(&lead, true).unwrap_or(lead));
+        }
+        self.lead_done = false;   // the next message starts with its own first paragraph
         if let Some(c) = self.cap.take() {
             self.blocks.push(c);
             self.cuts.push(cut);
@@ -159,10 +251,11 @@ impl SaveFilter {
             None => (String::new(), h.as_str()),
         };
         if !rest.is_empty() && !could_mark(rest) {
-            out.push_str(rest);
+            let t = if !self.mid || !out.is_empty() { head_id(rest) } else { None };
+            out.push_str(t.as_deref().unwrap_or(rest));
         }
         self.mid = false;
-        out
+        pre + &out
     }
 }
 
@@ -290,6 +383,14 @@ pub struct Engine {
     /// content-guard.md: the rating line every model call carries (send sets it from the campaign)
     rate: String,
     want: std::collections::HashSet<String>,
+    /// the player's move text of the turn being played (price lines)
+    mv: String,
+    /// the world place the hero stood in when the play turn began (the travel-time floor)
+    at0: String,
+    /// ... and the road it had stopped on (STATE position road=; that road counts half done)
+    road0: String,
+    /// paid GUI round 1: this turn's shown reply was refused (content guard) or withheld (leak guard): no opening round
+    guarded: bool,
     /// the last plan marked its beat dramatic: this turn's NPC agents may speak long and see the whole last scene
     dramatic: bool,
     s5_secs: Vec<String>,
@@ -309,6 +410,7 @@ pub struct Engine {
     cut: bool,
     /// play turns: block saves stay inside this campaign
     scope: Option<PathBuf>,
+    pack: Option<PathBuf>, // group1: this setup turn is a pack start whose brief named the hero (code claimed the world)
     /// the turn's block save errors so far (send() retries them once, then one notice)
     errs: Vec<String>,
     /// content-guard.md: the reply was refused on the first attempt (send rewrites the turn once); the hidden hint
@@ -334,6 +436,9 @@ pub struct Engine {
     /// file-writing save + the paths it saved (the referee's seen view). Twin: python _pre_reqs / _intents / _present /
     /// _prep / _pre_tracks / _saved_paths.
     pre_reqs: Vec<crate::core::records::J>,
+    /// the single call's code rolls (scene_fix syncs its repair to them) + a tag that narrated the wrong outcome
+    single_outs: Vec<Value>,
+    dice_clash: bool,
     intents: Vec<Value>,
     present: Vec<String>,
     prep: std::collections::BTreeMap<String, crate::core::records::J>,
@@ -864,6 +969,10 @@ impl Engine {
             pre: String::new(),
             rate: crate::memory::guard::rating_line(""),
             want: Default::default(),
+            mv: String::new(),
+            at0: String::new(),
+            road0: String::new(),
+            guarded: false,
             dramatic: false,
             s5_secs,
             crew: cfg.turn_mode() == "crew",
@@ -874,6 +983,7 @@ impl Engine {
             piped: false,
             cut: false,
             scope: None,
+            pack: None,
             errs: Vec::new(),
             retry_due: false,
             hint: String::new(),
@@ -899,6 +1009,8 @@ impl Engine {
             changes: Vec::new(),
             wear: Vec::new(),
             pre_reqs: Vec::new(),
+            single_outs: Vec::new(),
+            dice_clash: false,
             intents: Vec::new(),
             present: Vec::new(),
             prep: Default::default(),
@@ -981,8 +1093,9 @@ impl Engine {
     fn unsaved(&mut self) {
         let Some(camp) = self.sandbox.campaign().or_else(|| self.loaded.clone()) else { return };
         if let Some(s) = crate::core::store::save_of(&camp) {
-            if s.restore().unwrap_or(0) > 0 {
-                let _ = crate::core::store::refresh(&s); // the typed view the HUD reads follows the docs back
+            // the typed view the HUD reads follows the docs back; a failure: load restores it then (open_campaign)
+            if let Err(e) = s.restore().and_then(|n| if n > 0 { crate::core::store::refresh(&s) } else { Ok(()) }) {
+                crate::core::metrics::event("restore_error", &e);
             }
         }
     }
@@ -1009,38 +1122,62 @@ impl Engine {
         (self.cp, self.prep_taken) = (None, false); // once per turn
         (self.pre_tracks, self.saved_paths) = (None, Vec::new());
         // metrics: chars of prose left on screen (Discard drops back to the last Mark)
-        let (mut shown, mut mark) = (0usize, 0usize);
-        let mut r = self.send_guarded(user, &mut |ev: Ev| {
-            match &ev {
-                Ev::Mark => mark = shown,
+        fn count(ev: &Ev, shown: &mut usize, mark: &mut usize, t0: std::time::Instant) {
+            match ev {
+                Ev::Mark => *mark = *shown,
                 Ev::Delta(t) => {
                     // code-printed lines (the referee say "*..*\n\n", the shown notes "\n\n*..*") are not prose (python
                     // counts the model's scene only). ponytail: by shape; a model chunk of exactly that shape is missed too
                     let code = (t.starts_with('*') && t.ends_with("*\n\n")) || (t.starts_with("\n\n*") && t.ends_with('*'));
                     if !code {
-                        shown += t.chars().count();
+                        *shown += t.chars().count();
                     }
                     // referee.md must-fix 5: secs to the first scene text
                     if !t.trim().is_empty() && !code {
                         crate::core::metrics::first(t0.elapsed().as_secs_f64());
                     }
                 }
-                Ev::Discard => shown = mark,
+                Ev::Discard => *shown = *mark,
                 Ev::Status(_) => {}
             }
+        }
+        let (mut shown, mut mark) = (0usize, 0usize);
+        let mut r = self.send_guarded(user, &mut |ev: Ev| {
+            count(&ev, &mut shown, &mut mark, t0);
             emit(ev)
         });
         // an existing campaign (or an app-mode setup turn) that saved nothing, or a block with failed saves: one silent
         // commit round (its text is never shown; the retry lists the errors); a pipeline turn's BOOKKEEP had its own
-        let errs = std::mem::take(&mut self.errs);
+        let mut errs = std::mem::take(&mut self.errs);
         let setup = self.cfg.app_mode() && self.phase == "setup";
-        if r.is_ok() && !self.piped && !self.retry_due && (!errs.is_empty()
-            || ((self.sandbox.campaign().is_some() || setup) && self.sandbox.writes() == writes)) {
+        // group1: a pack start nudges only while the new hero is missing, and asks for just that (the 12-16 run re-sent
+        // every world file in a second 7K-token round); a refused world-file rewrite there is a metrics note, not a
+        // retry. Twin: python _send.
+        let need = self.pack.as_deref().map(crate::pack::worldpack::missing);
+        if need.as_ref().is_some_and(|n| n.is_empty()) && !errs.is_empty() {
+            crate::core::metrics::event("save_errors", &errs.join("; ").chars().take(300).collect::<String>());
+            errs.clear();
+        }
+        let go = match &need {
+            Some(n) => !n.is_empty(),
+            None => !errs.is_empty() || ((self.sandbox.campaign().is_some() || setup) && self.sandbox.writes() == writes),
+        };
+        if r.is_ok() && !self.piped && !self.retry_due && go {
             emit(Ev::Status(SAVING.into()));
             let (app, mut nf) = (self.cfg.app_mode(), SaveFilter::default());
             nudge = true;
             self.sandbox.unstick();
-            let nudge_text = if !errs.is_empty() { crate::memory::memory::app_text("retry").replace("{errors}", &errs.join("\n")) }
+            let need = need.unwrap_or_default();
+            let why = if !need.is_empty() { format!("missing: {}", need.join("; ")) }
+                else if !errs.is_empty() { format!("errors: {}", errs.join("; ")) } else { "nothing saved".into() };
+            crate::core::metrics::event("nudge", &why.chars().take(300).collect::<String>()); // why the extra round ran
+            let retry = crate::memory::memory::app_text("retry").replace("{errors}", &errs.join("\n"));
+            let nudge_text = if !need.is_empty() {
+                let list: Vec<String> = need.iter().map(|x| format!("- {x}")).collect();
+                crate::memory::memory::app_text("pack_nudge").replace("{missing}", &list.join("\n"))
+                    + &if errs.is_empty() { String::new() } else { format!("\n{retry}") }
+            }
+            else if !errs.is_empty() { retry }
                 else if setup { crate::memory::memory::app_text("setup_nudge").to_string() }
                 else if app { crate::memory::memory::app_text("nudge").to_string() } else { commit_nudge().to_string() };
             // errors come back through the Result; nudge text is never shown, only its @@SAVE block counts. content-guard.md:
@@ -1067,6 +1204,30 @@ impl Engine {
             self.errs = self.save_blocks(&mut nf);
         } else {
             self.errs = errs;
+        }
+        // paid GUI round 1 (engine-fixes-2026-12-15.md): a pack start answered with one plan line + save blocks showed no
+        // scene. The campaign is saved now: drop that line, one more round writes the opening (its blocks are saved).
+        // Twin: python RPGEngine._send (the opening round).
+        let made = self.sandbox.campaign().is_some_and(|c| crate::core::store::is_file(&c.join("STATE.md")));
+        let short = self.last_scene.trim().chars().count(); // send_guarded's shown text (python _show's return)
+        if setup && r.is_ok() && !self.guarded && made && short < crate::memory::memory::app()["opening_min"].as_u64().unwrap_or(0) as usize {
+            crate::core::metrics::event("opening", &format!("the setup reply showed {short} chars"));
+            let mut out = |ev: Ev| { count(&ev, &mut shown, &mut mark, t0); emit(ev) };
+            out(Ev::Discard); // the plan line goes (the text since the last mark; both UIs start a turn at mark 0)
+            let known = std::mem::take(&mut self.known);
+            let mut sc = Screen { app: true, cg: crate::memory::guard::Watch::new(camp0.clone(), Some(&self.cfg), user), ..Screen::default() };
+            sc.cg.retry = !self.retrying; // the same rewrite rule as the setup reply's own Watch
+            let n1 = self.messages.len();
+            r = self.send_raw(crate::memory::memory::app_text("opening"), &mut |ev| sc.pass(&known, user, ev, &mut out));
+            sc.end(&known, user, self.cut, &mut out);
+            scrub(&mut self.messages[n1..], &sc.cg, self.cfg.provider == "bedrock");
+            self.known = known;
+            self.retry_due = sc.cg.retry && sc.cg.refused;
+            if r.is_ok() {
+                self.last_scene = crate::core::pipeline::clean_rolls(&sc.buf);
+            }
+            let more = self.save_blocks(&mut sc.flt);
+            self.errs.extend(more);
         }
         if self.p2.is_some() && self.sandbox.writes() > writes { // phase2-app-mode.md: the code-owned commit
             if let Some(camp) = self.sandbox.campaign().or_else(|| self.loaded.clone()) {
@@ -1113,13 +1274,15 @@ impl Engine {
         let Some(camp) = self.sandbox.campaign().or_else(|| self.loaded.clone()) else { return };
         if self.sandbox.writes() == writes { return; }
         let Some(save) = crate::core::store::save_of(&camp) else { return };
-        // the turn is saved; a stale view must not break play
-        let _ = crate::core::store::refresh(&save); // phase6-robustness.md: records apply derived already
+        // the turn is saved; a stale view must not break play (the first error is a metrics note)
+        let fresh = crate::core::store::refresh(&save); // phase6-robustness.md: records apply derived already
         crate::core::clock::anchor(&camp); // test 1b: the setup / pack-start turn's first header already reads the anchored year
         crate::world::explore::note_visit(&camp); // B6: the hero's place is visited (fast travel) however the turn moved them
         let st =crate::core::validate::state_map(&camp);
         let n: String = crate::core::validate::map_get(&st, "last_turn").unwrap_or("").chars().filter(char::is_ascii_digit).collect();
-        let _ = crate::core::store::maybe_backup(&save, n.parse().unwrap_or(0));
+        if let Err(e) = fresh.and(crate::core::store::maybe_backup(&save, n.parse().unwrap_or(0)).map(|_| ())) {
+            crate::core::metrics::event("records_error", &e);
+        }
     }
 
     fn send_guarded(&mut self, said: &str, emit: &mut dyn FnMut(Ev)) -> Result<(), String> {
@@ -1142,12 +1305,16 @@ impl Engine {
             }
         }
         self.scope = if play { camp.clone() } else { None }; // a block never writes outside the campaign being played
+        self.pack = None;
         if let (true, Some(s)) = (play, camp.as_deref().and_then(crate::core::store::save_of)) {
             let _ = s.stage(); // phase6-robustness.md: this turn's doc writes count only once its commit lands
         }
         if let (true, Some(c)) = (play, camp.as_deref()) { // test 1c: play never runs on an unlocked all-zero hero
             let fixed = crate::core::records::hero_fallback(c);
-            if !fixed.is_empty() { emit(Ev::Status(format!("The hero sheet was unfinished: {fixed}."))); }
+            if !fixed.is_empty() {
+                crate::core::metrics::event("hero_fallback", &fixed);
+                emit(Ev::Status(format!("The hero sheet was unfinished: {fixed}.")));
+            }
         }
         crate::core::metrics::set_role("gm");
         crate::core::metrics::profile(&self.cfg.local_profile);
@@ -1155,7 +1322,14 @@ impl Engine {
             self.pre = if self.lp.is_some() { self.prefix(c) } else { String::new() };
             let h = crate::ui::hud::Hud::load(c);
             self.want = crate::ai::lowend::words(&[said, &h.present.join(" "), &h.position]);
+            self.mv = said.to_string();
         }
+        // the travel-time floor: where the hero stood before any save of this turn moved them (+ the road a stopped
+        // /travel left them on: paid GUI round 1)
+        (self.at0, self.road0) = match (play, camp.as_deref()) {
+            (true, Some(c)) if crate::core::store::save_of(c).is_some() => (crate::world::explore::origin(c), crate::world::explore::pos(c).1),
+            _ => Default::default(),
+        };
         let known = std::mem::take(&mut self.known);
         // stage 2: the @@SAVE block never reaches the screen (filtered before the leak guard and the corner loader)
         let mut scr = Screen { app: self.cfg.app_mode(), cg: crate::memory::guard::Watch::new(camp.clone(), Some(&self.cfg), said), ..Screen::default() };
@@ -1188,7 +1362,18 @@ impl Engine {
                     None => u,
                 }
             } else if self.cfg.app_mode() { // test 1b: a pack start carries the unpacked folder's files (no ~15 read rounds)
-                let pf = crate::memory::memory::pack_files(std::path::Path::new(&self.cfg.games_dir), said);
+                let (slug, hero) = crate::memory::memory::pack_game(said);
+                let g = std::path::Path::new(&self.cfg.games_dir).join(&slug);
+                let g = (!slug.is_empty() && g.join("PACK.md").is_file()).then_some(g);
+                if let Some(g) = g.as_ref() {
+                    if !crate::core::store::is_open(g) { let _ = crate::core::store::open_campaign(g); }
+                    if !hero.is_empty() { // group1: the re-init is code's; the GM writes only the new hero + the opening
+                        let done = crate::pack::worldpack::claim(g, &hero);
+                        crate::core::metrics::event("pack_claim", &if done.is_empty() { "-".to_string() } else { done.join(", ") });
+                        (self.pack, self.scope) = (Some(g.clone()), Some(g.clone())); // its blocks land in the pack's folder
+                    }
+                }
+                let pf = g.as_deref().map(crate::memory::memory::pack_files).unwrap_or_default();
                 self.sandbox.attach(crate::memory::memory::attached(&pf));
                 if pf.is_empty() { said.to_string() } else { format!("{said}\n\n{pf}") }
             } else {
@@ -1206,6 +1391,7 @@ impl Engine {
         }
         self.known = known;
         self.retry_due = scr.cg.retry && scr.cg.refused;
+        self.guarded = scr.cg.refused || scr.guard.blocked;
         if r.is_ok() {
             self.last_scene = crate::core::pipeline::clean_rolls(&scr.buf); // test 1c: roll math never stays in the stored prose
         }
@@ -1454,10 +1640,11 @@ impl Engine {
                     patch_rng(camp, cursor + pl::drawn(&ledger) as u32);
                     let _ = crate::games::diceledger::append(camp, seed, turn_no, cursor, &ledger); // never fails the turn
                     // Phase 2 onto the turn BOOKKEEP wrote: clock, needs, practice (no second turn file)
-                    let tv = self.turn_view(user, seen_view(camp, Some(&pre), &saved));
+                    let mut tv = self.turn_view(user, seen_view(camp, Some(&pre), &saved));
+                    tv.scene = scene.clone(); // python: _show made NARRATE's scene _last_scene (the referee, touch_threads)
                     let (_rep, shown) = self.commit_all(camp, &plan, user, std::mem::take(&mut p3), json!({}), false, Some(keep), &outs, tv, true, |_| Ok(()))?;
                     if !shown.is_empty() {
-                        emit(Ev::Delta(format!("\n\n{}", shown.iter().map(|t| format!("*{t}*")).collect::<Vec<_>>().join("\n"))));
+                        emit(Ev::Delta(format!("\n\n{}", shown_md(&shown))));
                     }
                     fill_world(&self.caller(), camp, turn_no);
                     fill_phase3(&self.caller(), camp, turn_no);
@@ -1545,7 +1732,8 @@ impl Engine {
             // test 1c: the 1b scene checks + ONE repair on the single call too (its changes field stays)
             let names: Vec<String> = people.iter().map(|p| p.1.clone()).collect();
             let ids: Vec<String> = inputs.iter().map(|i| i.id.clone()).collect();
-            self.scene_fix(&r.6, &prep, &h0.hero, &names, known, user, scr, emit, Some(&ids));
+            let extra: Vec<String> = if self.dice_clash { vec!["dice".into()] } else { vec![] };
+            self.scene_fix_x(&r.6, &prep, &h0.hero, &names, known, user, scr, emit, Some(&ids), &extra);
             r
         } else {
             // token-cuts.md cut 1: a stable NPC system (no CODE FACTS in it); each agent gets its own facts lines (cut 3)
@@ -1614,9 +1802,15 @@ impl Engine {
                 let mut intents = Vec::new();
                 for j in jobs {
                     // one NPC agent failing never stops the turn (the Director's does)
-                    if let Ok((r, part)) = j.join() {
-                        crate::core::metrics::merge(part);
-                        intents.extend(r.unwrap_or_default());
+                    match j.join() {
+                        Ok((r, part)) => {
+                            crate::core::metrics::merge(part);
+                            match r {
+                                Ok(v) => intents.extend(v),
+                                Err(e) => crate::core::metrics::event("npc_error", &e),
+                            }
+                        }
+                        Err(_) => crate::core::metrics::event("npc_error", "the NPC agent's thread failed"),
                     }
                 }
                 let (r, part) = dj.join().unwrap_or_else(|_| (Err("the Director's thread failed".into()), crate::core::metrics::take()));
@@ -1658,8 +1852,9 @@ impl Engine {
                 }
                 slen = [slen, crate::ui::expressive::scene_text(&ex_in, true)].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
             }
-            let msgs = cw::scene_messages(&self.role_rules("scene", false), user, &splan, &intents, &outs, &smem, &cw::tables_text(camp),
-                                          &slen, &cw::focus_text(camp, user)); // test 1b: a recall question's facts
+            // full-3: the Director read GM_SECRET; the Scene Writer gets its plan without a hidden fact (scope_plan)
+            let msgs = cw::scene_messages(&self.role_rules("scene", false), user, &cw::scope_plan(camp, &splan), &intents, &outs, &smem,
+                                          &cw::tables_text(camp), &slen, &cw::focus_text(camp, user)); // test 1b: a recall question's facts
             self.once(&msgs, false, &mut |t| scr.pass(known, user, piece(t), emit))?;
             scr.end(known, user, self.cut, emit);
             let names: Vec<String> = people.iter().map(|p| p.1.clone()).collect();
@@ -1732,7 +1927,7 @@ impl Engine {
                     Ok(())
                 })?;
                 if !shown.is_empty() {
-                    emit(Ev::Delta(format!("\n\n{}", shown.iter().map(|t| format!("*{t}*")).collect::<Vec<_>>().join("\n"))));
+                    emit(Ev::Delta(format!("\n\n{}", shown_md(&shown))));
                 }
                 let moved = crate::ui::hud::Hud::load(camp).position_raw != h0.position_raw;
                 let present: Vec<String> = people.iter().map(|p| p.0.clone()).collect();
@@ -1742,6 +1937,9 @@ impl Engine {
                 self.idle = Some(std::thread::spawn(move || idle_wave(c2, ir, &camp2, turn, &sz, moved, &present, &sc2)));
                 self.sandbox.wrote(); // the turn is committed (metrics `saved`, the Records refresh)
                 crate::core::metrics::block_files(rep.applied.len());
+                for (req, why) in &rep.rejected {
+                    crate::core::metrics::event("rejected", &format!("{why}: {}", req.chars().take(200).collect::<String>()));
+                }
                 note = cw::saved_note(&rep);
                 Ok(())
             })();
@@ -1766,11 +1964,32 @@ impl Engine {
     fn scene_fix(&mut self, msgs: &[Value], prep: &std::collections::BTreeMap<String, crate::core::records::J>, hero: &str,
                  names: &[String], known: &std::collections::HashSet<u64>, user: &str, scr: &mut Screen, emit: &mut dyn FnMut(Ev),
                  single_ids: Option<&[String]>) {
+        self.scene_fix_x(msgs, prep, hero, names, known, user, scr, emit, single_ids, &[]);
+    }
+
+    /// scene_fix + extra faults ("dice": the single call narrated an outcome its code roll did not give).
+    #[allow(clippy::too_many_arguments)]
+    fn scene_fix_x(&mut self, msgs: &[Value], prep: &std::collections::BTreeMap<String, crate::core::records::J>, hero: &str,
+                   names: &[String], known: &std::collections::HashSet<u64>, user: &str, scr: &mut Screen, emit: &mut dyn FnMut(Ev),
+                   single_ids: Option<&[String]>, extra: &[String]) {
         use crate::social::crew as cw;
         use crate::core::records::CHANGES_MARK;
-        let scene = crate::core::pipeline::clean_rolls(&scr.buf[scr.mark..]); // test 1c: the badge shows the roll, never its math
+        let mut scene = crate::core::pipeline::clean_rolls(&scr.buf[scr.mark..]); // test 1c: the badge shows the roll, never its math
         if scene.trim().is_empty() || scr.guard.blocked || scr.cg.refused { return; }
-        let f1 = cw::scene_faults(&scene, user, hero, names);
+        // paid run 12-16: a paragraph copied from the last scene goes first (self.last_scene is still the previous one)
+        let last = self.last_scene.trim();
+        let last: String = last.chars().skip(last.chars().count().saturating_sub(self.last_cap())).collect();
+        let tidy = cw::drop_copied(&scene, &last);
+        if !tidy.trim().is_empty() && tidy != scene { // the scene on screen loses the copy (as the dice sync re-shows it)
+            crate::core::metrics::event("copied", &format!("{} chars", scene.chars().count() - tidy.chars().count()));
+            scr.pass(known, user, Ev::Discard, emit);
+            say(prep, emit);
+            scr.pass(known, user, Ev::Delta(tidy), emit);
+            scr.end(known, user, self.cut, emit);
+            scene = crate::core::pipeline::clean_rolls(&scr.buf[scr.mark..]);
+        }
+        let mut f1 = cw::scene_faults(&scene, user, hero, names);
+        f1.extend(extra.iter().cloned());
         if f1.is_empty() { return; }
         emit(Ev::Status(cw::text("scene_fix_status")));
         let blk = scr.flt.blocks.iter().rev().find(|b| b.contains(CHANGES_MARK)).cloned().unwrap_or_default();
@@ -1788,9 +2007,16 @@ impl Engine {
                 return;
             }
         };
+        let raw = if single_ids.is_some() { // the repair's roll tags obey the code dice too
+            let i = raw.find(CHANGES_MARK);
+            let p = crate::core::pipeline::sync_rolls(i.map_or(&raw[..], |i| &raw[..i]), &self.single_outs).0;
+            match i { Some(i) => format!("{p}\n{}", &raw[i..]), None => p }
+        } else { raw };
         let prose = raw.find(CHANGES_MARK).map_or(&raw[..], |i| &raw[..i]);
         let f2 = cw::scene_faults(prose, user, hero, names);
-        let better = !prose.trim().is_empty() && (f2.len(), cw::short_lines(prose)) < (f1.len(), cw::short_lines(&scene));
+        // a repair that talks about the instructions is never the scene, even with fewer other faults
+        let better = !prose.trim().is_empty() && !f2.iter().any(|f| f == "meta")
+            && (f2.len(), cw::short_lines(prose)) < (f1.len(), cw::short_lines(&scene));
         crate::core::metrics::scene_fix(json!({"faults": f1, "after": f2, "kept": if better { "repair" } else { "first" }}));
         if !better { return; }
         scr.pass(known, user, Ev::Discard, emit); // back to the scene's mark: the referee's line again, then the repair
@@ -1857,7 +2083,18 @@ impl Engine {
         let scene = crate::core::pipeline::clean_rolls(&scr.buf[scr.mark..]); // test 1c: the badge shows the roll, never its math
         let miss: Vec<String> = outs.iter().map(pl::dice_line).filter(|l| !scene.contains(l.as_str())).collect();
         let notes: Vec<Value> = r["notes"].as_array().into_iter().flatten().take(20).cloned().collect();
-        crate::core::metrics::single(json!({"json": r["json"], "notes": notes, "dice_miss": miss}));
+        // the code roll rules: the model's roll tags become the code's lines; a wrong outcome class -> "dice" fault
+        let (fixed, clash) = pl::sync_rolls(&scene, &outs);
+        let synced = fixed != scene.trim();
+        crate::core::metrics::single(json!({"json": r["json"], "notes": notes, "dice_miss": miss, "dice_synced": synced}));
+        if synced {
+            scr.pass(known, user, Ev::Discard, emit); // back to the scene's mark, then the scene with the app's roll lines
+            say(prep, emit);
+            scr.pass(known, user, Ev::Delta(fixed), emit);
+            scr.end(known, user, self.cut, emit);
+        }
+        self.single_outs = outs.clone();
+        self.dice_clash = clash;
         // expressive pack: metrics only, no re-ask
         let raw = le::first_object(&text).map_or(Value::Null, |o| Value::Object(o.0));
         let cast: Vec<(String, String)> = inputs.iter().map(|i| (i.id.clone(), i.name.clone())).collect();
@@ -2394,6 +2631,26 @@ fn menu_must(parts: &[String]) -> Vec<bool> {
 /// Phase 3 notes for the next turn's CODE FACTS (clamps, refusals, expiries, haggle voice); code_prep drains it.
 /// ponytail: process-wide (one campaign per process), lost on restart; persist it in game.db if that ever matters.
 static P3_NOTES: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+/// A code command's rolls, shown as [roll N - x] lines after the next narrated turn's scene (python CMD_ROLLS).
+static CMD_ROLLS: std::sync::Mutex<Vec<Value>> = std::sync::Mutex::new(Vec::new());
+/// /forage finds (forage::fallback): the narrated (code) turn adds the item if its GM did not (python CMD_FINDS).
+static CMD_FINDS: std::sync::Mutex<Vec<Value>> = std::sync::Mutex::new(Vec::new());
+
+/// A request that hands the hero an item: a loot add (not an uncurse) or an item op with qty > 0 (an equip / removal is
+/// not). The GM turned a /forage find into an item itself (no CMD_FINDS fallback). Twin: python engine._gives.
+fn gives(c: &crate::core::records::J) -> bool {
+    use crate::core::records::py_str;
+    let s = |k: &str| c.get(k).map(py_str);
+    let q = s("qty").unwrap_or_default();
+    let q = q.trim().trim_start_matches('+');
+    (s("op").as_deref() == Some("loot") && s("act").as_deref() != Some("uncurse"))
+        || (s("op").as_deref() == Some("item") && !q.is_empty() && q.chars().all(|ch| ch.is_ascii_digit()) && q.chars().any(|ch| ch != '0'))
+}
+
+/// The lines shown after a scene: a code roll line stays plain (it renders as a dice badge), the rest are italic.
+fn shown_md(shown: &[String]) -> String {
+    shown.iter().map(|t| if t.starts_with("[roll ") { t.clone() } else { format!("*{t}*") }).collect::<Vec<_>>().join("\n")
+}
 
 fn p3_notes(v: impl IntoIterator<Item = String>) {
     P3_NOTES.lock().unwrap_or_else(|p| p.into_inner()).extend(v.into_iter().filter(|x| !x.is_empty()));
@@ -2504,6 +2761,13 @@ pub fn road_cap(camp: &std::path::Path) -> i64 {
     let best = ["spot", "track"].iter().map(|k| crate::power::ladder::level(camp, s[*k].as_str().unwrap_or(""), "")["rank"].as_i64().unwrap_or(0))
         .max().unwrap_or(0);
     best + (crate::social::party::watch(camp) || crate::world::housing::pet_perk(camp, &[])["watch"].as_bool().unwrap_or(false)) as i64
+}
+
+/// The hero's road pace (/travel and the travel-time floor): the mount's speed_pct over the navigate skill's efficiency
+/// (skill-ladder.md). Twin: python engine.travel_speed.
+pub fn travel_speed(camp: &std::path::Path) -> i64 {
+    let eff = crate::power::ladder::efficiency(camp, crate::world::explore::d()["skills"]["travel"]["efficiency"].as_str().unwrap_or(""), "");
+    crate::world::housing::travel_mod(camp)["speed_pct"].as_i64().unwrap_or(100) * 100 / (100 - eff).max(1)
 }
 
 /// (name, rarity) of the rarest item among `names` that loot has on record (else the first one, common).
@@ -3426,12 +3690,10 @@ fn code_command_in(camp: &std::path::Path, cmd: &str, arg: &str, text: &str) -> 
         if arg.trim().is_empty() {
             return Err(usage(cmd));
         }
-        let eff = crate::power::ladder::efficiency(camp, crate::world::explore::d()["skills"]["travel"]["efficiency"].as_str().unwrap_or(""), ""); // navigate
-        let speed = crate::world::housing::travel_mod(camp)["speed_pct"].as_i64().unwrap_or(100) * 100 / (100 - eff).max(1);
-        let res = crate::world::explore::travel(camp, arg, speed, None, None, Some(level), road_cap(camp));
+        let res = crate::world::explore::travel(camp, arg, travel_speed(camp), None, None, Some(level), road_cap(camp));
         if let Some(e) = res.get("error") { return Err(e.as_str().unwrap_or("").to_string()); }
         ops = to_ops(&res["ops"]);
-        note = format!("[travel] {}", res["note"].as_str().unwrap_or(""));
+        note = res["note"].as_str().unwrap_or("").to_string(); // the note carries its own [travel] tag
         rolls = res["rolls"].as_array().cloned().unwrap_or_default();
         end = res["cursor"].as_u64().unwrap_or(0) as u32;
         cur0 = end.saturating_sub(res["drawn"].as_u64().unwrap_or(0) as u32);
@@ -3516,6 +3778,7 @@ fn apply_cmd(camp: &std::path::Path, ops: &[crate::core::records::J], cmd: &str,
     if !rolls.is_empty() {
         ctx["rolls"] = json!(crate::social::crew::rolls_for_records(rolls));
         ctx["rng_cursor"] = json!(end);
+        lk(&CMD_ROLLS).extend(rolls.iter().cloned());
     }
     let mut ops = ops.to_vec();
     ops.extend(crate::power::skillfx::take_pending()); // skillfx::val's uses-counter ops since the last commit
@@ -3565,10 +3828,12 @@ fn settle_game(camp: &std::path::Path, cmd: &str, res: &Value, text: &str, minut
         _ => vec![],
     };
     let end = res["cursor"].as_u64().unwrap_or(0) as u32;
-    if ops.is_empty() && rolls.is_empty() && minutes == 0 { // phase6-update-audit.md #2: moved time = a commit
-        return Ok(());
+    if !ops.is_empty() || !rolls.is_empty() || minutes != 0 { // phase6-update-audit.md #2: moved time = a commit
+        apply_cmd(camp, &ops, cmd, text, &rolls, end.saturating_sub(res["drawn"].as_u64().unwrap_or(0) as u32), end)?;
     }
-    apply_cmd(camp, &ops, cmd, text, &rolls, end.saturating_sub(res["drawn"].as_u64().unwrap_or(0) as u32), end)
+    // paid GUI round 1: the GM narrated a fight instead and added no item
+    lk(&CMD_FINDS).extend(crate::world::forage::fallback(&res["find"]));
+    Ok(())
 }
 
 /// The tavern table view's data: {state, legal, view, rules, hints, limits} or {} (no open game).
@@ -4086,7 +4351,7 @@ impl Engine {
     /// The referee's view of this turn (commit2): the plan's skill acts (taken), intents, present, last scene, events due.
     fn turn_view(&mut self, _user: &str, seen: Vec<Value>) -> TurnView {
         TurnView { pre_reqs: std::mem::take(&mut self.pre_reqs), intents: self.intents.clone(), present: self.present.clone(),
-                   scene: self.last_scene.clone(), due: !self.due.is_empty(), seen }
+                   scene: self.last_scene.clone(), due: !self.due.is_empty(), seen, from: self.at0.clone(), road0: self.road0.clone() }
     }
 
     /// After commit2: legacy + ghost tick, then the ripple (world-ripple.md must-fix 4 + 6: the turn's applied changes +
@@ -4148,6 +4413,11 @@ impl Engine {
         }
         if let Some(l) = &self.lp { // a local profile: the head + time line, then the lines that matter for this move
             facts = crate::ai::lowend::pick_lines(&facts, l.b.facts, &self.want, 2);
+        }
+        let pl = if crate::core::store::is_save(camp) { crate::social::trade::price_lines(camp, &self.mv, None) } else { String::new() };
+        if !pl.is_empty() { facts += &format!("\n{pl}"); } // a ware named in the move: the code price
+        if crate::core::pipeline::is_recall(&self.mv) { // paid GUI round 1: answered from the save, never a hazy roll (dice)
+            facts += &format!("\n{}", crate::core::pipeline::data()["recall"]["fact"].as_str().unwrap_or(""));
         }
         self.cp = Some((facts.clone(), due.clone()));
         (facts, due)
@@ -4218,7 +4488,7 @@ impl Engine {
         let tv = self.turn_view(user, seen);
         let (_rep, shown) = self.commit_all(camp, &plan, user, changes, json!({}), false, self.keep, &[], tv, false, |_| Ok(()))?;
         if !shown.is_empty() {
-            emit(Ev::Delta(format!("\n\n{}", shown.iter().map(|t| format!("*{t}*")).collect::<Vec<_>>().join("\n"))));
+            emit(Ev::Delta(format!("\n\n{}", shown_md(&shown))));
         }
         let st = crate::core::records::state_map_text(&crate::core::store::read_to_string(&camp.join("STATE.md")).unwrap_or_default());
         let n = crate::core::records::turn_no(&st) as i64;
@@ -4308,8 +4578,20 @@ impl Engine {
     /// Roll targets, in order: the plan's modifier rulings -> the plan's skill acts (bonuses inside the gear cap) -> the
     /// dial -> needs -> situation -> loot -> the 2d6 -> a skill_use re-roll of a check that went badly (drawn right after;
     /// the narrator and the Referee see the new result, the ledger keeps both). -> (outcomes, ledger, situation lines).
-    /// Twin: python _dice.
+    /// A recall question (pipeline::is_recall) rolls nothing: the Director planned a memory check that failed and the
+    /// scene made up wrong facts (paid GUI round 1). Twin: python _dice.
     fn dice(&mut self, plan: &mut Value, camp: &std::path::Path, seed: u32, cursor: u32) -> (Vec<Value>, Vec<Value>, String) {
+        if crate::core::pipeline::is_recall(&self.mv) {
+            let n = plan["checks"].as_array().map_or(0, Vec::len);
+            if n > 0 {
+                crate::core::metrics::event("recall", &format!("{n} check(s) dropped: the hero's own memory is not rolled"));
+            }
+            plan["checks"] = json!([]);
+        }
+        // live 12-16: code rolled this command (/forage, /travel, /haggle, a night roll): never twice (python _dice)
+        if !lk(&CMD_ROLLS).is_empty() && CODE_NOTES.iter().any(|p| self.mv.trim_start().starts_with(p)) {
+            plan["checks"] = json!([]);
+        }
         for r in plan["rulings"].as_array().cloned().unwrap_or_default() {
             if let Some(id) = r.get("id").filter(|x| crate::core::records::J::from(*x).truthy()) {
                 crate::power::skillfx::set_ruling(&crate::core::records::py_str(&crate::core::records::J::from(id)), crate::core::records::J::from(&r["applies"]).truthy());
@@ -4464,6 +4746,9 @@ struct TurnView {
     scene: String,
     due: bool,
     seen: Vec<Value>,
+    /// the world place the hero stood in when the turn began (the travel-time floor) + the road it had stopped on
+    from: String,
+    road0: String,
 }
 
 /// Phase 2 at commit (python _commit2): the plan's minutes (clamped to its action_kind; none outside PLAY / DIALOGUE
@@ -4491,6 +4776,11 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
     let changes: Vec<J> = tv.pre_reqs.iter().cloned().chain(changes.into_iter().filter(|c| !is_ruling(c))).collect();
     let code = CODE_NOTES.iter().any(|m| user.trim_start().starts_with(m));
     let scene_text = ctx["scene"].as_str().unwrap_or("").to_string(); // B4b: the story shown this turn
+    // the command's rolls belong to its own narrated (code) turn only
+    let cmd_rolls = std::mem::take(&mut *lk(&CMD_ROLLS));
+    let roll_lines: Vec<String> = cmd_rolls.iter().map(crate::core::pipeline::dice_line).filter(|l| code && !scene_text.contains(l.as_str())).collect();
+    // paid GUI round 1: a /forage find whose narrating (code) turn gave no item itself -> code adds the plain item
+    let finds: Vec<Value> = std::mem::take(&mut *lk(&CMD_FINDS)).into_iter().filter(|_| code && !changes.iter().any(gives)).collect();
     let mode = plan["mode"].as_str().unwrap_or("PLAY");
     let kind = if code || !matches!(mode, "PLAY" | "DIALOGUE") { "none".to_string() } else {
         let k = J::from(&plan["action_kind"]);
@@ -4512,8 +4802,10 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         // python `plan.get("minutes") or None`: 0 / "" / false = no proposal (the kind's default)
         let minutes = plan.get("minutes").filter(|m| J::from(*m).truthy()).cloned().unwrap_or(Value::Null);
         let (used, _) = crate::core::clock::advance(camp, &minutes, &kind);
-        crate::world::needs::tick(camp, t0, t0 + used);
-        let fx = crate::world::needs::effects(camp, None, Some((t0, t0 + used)));
+        let road = if code { String::new() } else { road_floor(camp, &changes, &tv.from, &tv.road0, used) }; // a code command's note: /travel already paid
+        let t1 = crate::core::clock::now(camp); // practice keeps `used` (the road's floor is no practice time)
+        crate::world::needs::tick(camp, t0, t1);
+        let fx = crate::world::needs::effects(camp, None, Some((t0, t1)));
         let mut gone = crate::world::quests::expire(camp, None)["note"].as_str().unwrap_or("").to_string();
         let join = |a: &str, b: &str| [a, b].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n");
         let mut extra: Vec<J> = Vec::new(); // code-made requests (arena score): after the referee, routed by phase3_ops
@@ -4529,6 +4821,7 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
                 }
             }
         }
+        extra.extend(finds.iter().map(|f| J::from(&f["op"]))); // forage::fallback's loot requests (-> loot::add)
         let home = if save.is_some() { crate::world::housing::settle(camp, None) } else { json!({}) }; // rent / wages / income since the last settle
         // referee.md must-fix 1: the referee sees ONLY the AI's requests; code's DP / movement come in as numbers
         // phase6-update-audit.md #1: a code command's note already logged its practice (/train, /haggle)
@@ -4561,8 +4854,20 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
             let add = [crate::core::backstop::karma_op(plan, user, outs, &vals), crate::core::backstop::study_op(user, &held, &vals)];
             ai.extend(add.into_iter().flatten().map(|v| J::from(&v)));
         }
+        // live 12-16: a study op with no duration counts the time this turn already passed (python _commit2_in)
+        for c in ai.iter_mut() {
+            if let J::Obj(o) = c {
+                let is_study = o.iter().any(|(k, v)| k == "op" && matches!(v, J::Str(s) if s == "study"));
+                let has_dur = o.iter().any(|(k, v)| k == "duration" && v.truthy());
+                if is_study && !has_dur && used > 0 {
+                    crate::core::records::put(o, "spent", J::from(&json!(used)));
+                }
+            }
+        }
         let mut stirs: Vec<(u32, Value, u32)> = Vec::new();
         let (changes2, rej3, notes) = phase3_ops(camp, ai.into_iter().chain(back).chain(extra).collect(), &mut stirs, cur, outs);
+        let found: Vec<String> = finds.iter().filter(|f| !rej3.iter().any(|(k, _)| *k == py_dumps(&J::from(&f["op"]))))
+            .map(|f| f["line"].as_str().unwrap_or("").to_string()).collect(); // shown only once added
         let (wd, ad) = crate::core::clock::state_fields(camp);
         let events: Vec<Value> = lk(&SKILL_EVENTS).clone();
         let au = crate::memory::referee::skill_audit(camp, &events, &crate::power::skillfx::take_notes(), ad.trim().parse().unwrap_or(0));
@@ -4587,8 +4892,11 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         }
         let worn = if wear.is_empty() { json!({"ops": [], "note": ""}) } else { crate::items::loot::wear(camp, wear, 1) };
         let rej = crate::power::practice::guard(&changes2, camp);
+        // paid GUI round 1: open threads the shown scene names get this turn's last_touched (crew::touch_threads)
+        let touch = crate::social::crew::touch_threads(camp, if scene_text.is_empty() { &tv.scene } else { &scene_text }, &changes2);
         let mut changes: Vec<J> = changes2.into_iter().filter(|c| !rej.iter().any(|(k, _)| *k == py_dumps(c))).collect();
         changes.extend(fx["ops"].as_array().into_iter().flatten().map(J::from));
+        changes.extend(touch);
         changes.extend(worn["ops"].as_array().into_iter().flatten().map(J::from));
         changes.extend(home["ops"].as_array().into_iter().flatten().map(J::from));
         changes.extend(resets(camp, t0, false));
@@ -4597,6 +4905,9 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
             changes.extend(ops.iter().cloned());
         }
         changes.extend(rw_ops);
+        if !road.is_empty() { // the travel-time floor's clock row (/why reads it back)
+            changes.push(J::from(&json!({"op": "field", "file": "STATE.md", "key": "world_date", "value": wd.clone(), "why": road.clone()})));
+        }
         let (pops, events) = crate::power::practice::log_after(camp, &tags, &changes);
         changes.extend(pops);
         changes.extend(rf.ops.last().cloned()); // the REFEREE.md row (kept out of phase3_ops: p3_guard refuses it)
@@ -4605,7 +4916,7 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         ctx["absolute_day"] = json!(ad);
         ctx["rejected"] = json!(rej.iter().chain(&rejn).chain(&rej3).chain(&rf.rejected).map(|(a, b)| json!([a, b])).collect::<Vec<_>>());
         let p3: Vec<String> = notes.into_iter().chain([worn["note"].as_str().unwrap_or("").to_string(), gone,
-                                                       home["note"].as_str().unwrap_or("").to_string()]).collect();
+                                                       home["note"].as_str().unwrap_or("").to_string(), road.clone()]).collect();
         let rep = crate::core::records::apply_to(camp, &changes, &ctx, turn_file)?;
         if let (Some(first), Some(last)) = (stirs.first(), stirs.last()) { // into the dice ledger, rng_cursor after the last
             let outs: Vec<Value> = stirs.iter().map(|x| x.1.clone()).collect();
@@ -4619,10 +4930,10 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
                 rf.say = crate::memory::referee::say_unowned(&ware);
             }
         }
-        Ok((rep, fx, events, p3, rf))
+        Ok((rep, fx, events, p3, rf, road, found))
     };
     let r = match &save { Some(s) => s.turn(run), None => run() };
-    let (rep, fx, events, p3, rf) = match r {
+    let (rep, fx, events, p3, rf, road, found) = match r {
         Ok(x) => x,
         Err(e) => {
             crate::power::skillfx::clear_rulings();
@@ -4644,11 +4955,40 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
     fx_rank(camp, &c0);
     crate::power::skillfx::clear_rulings(); // rulings hold for this turn only
     let pass_out = if fx["pass_out"].as_bool().unwrap_or(false) { fx["note"].as_str().unwrap_or("").to_string() } else { String::new() };
-    let mut shown: Vec<String> = events.into_iter().filter(|e| e.event != "practice").map(|e| e.text).collect();
+    let mut shown: Vec<String> = roll_lines;
+    shown.extend(found); // paid GUI round 1: "Found (code): ..." once the item is added
+    shown.extend(events.into_iter().filter(|e| e.event != "practice").map(|e| e.text));
     if !rf.note.is_empty() {
         shown.push(rf.note.clone());
     }
+    if !road.is_empty() {
+        shown.push(road);
+    }
     Ok((rep, shown, pass_out, rf))
+}
+
+/// The travel-time floor (engine-fixes-2026-12-15.md): this turn's saved state moved the hero from the place the turn
+/// began in (`from`) to another that known roads join (explore::road_minutes at the hero's /travel pace), in less game
+/// time than the road takes -> code adds the missing minutes to the clock. The move itself always stands; no road =
+/// nothing (portals, captures, story moves stay the GM's). -> the note to show / record ("" = nothing added). Call
+/// inside the commit, right after clock::advance. Twin: python RPGEngine._road_floor.
+fn road_floor(camp: &std::path::Path, changes: &[crate::core::records::J], from: &str, road0: &str, used: i64) -> String {
+    use crate::core::records::{alias, py_str};
+    let get = |c: &crate::core::records::J, k: &str| c.get(k).map(py_str).unwrap_or_default();
+    let pos = changes.iter().rev().map(alias).find(|c| {
+        let file = c.get("file").filter(|x| x.truthy()).map(py_str).unwrap_or_else(|| "STATE.md".into()).replace('\\', "/");
+        get(c, "op") == "field" && get(c, "key").trim().to_lowercase() == "position"
+            && file.rsplit('/').next().unwrap_or("").to_lowercase() == "state.md"
+    }).map(|c| c.get("value").filter(|x| x.truthy()).map(py_str).unwrap_or_default());
+    let b = if from.is_empty() || crate::core::store::save_of(camp).is_none() { String::new() }
+            else { crate::world::explore::origin_at(camp, pos.as_deref()) };
+    // paid GUI round 1: a /travel stopped halfway (road=) already paid half its road; only the rest is owed
+    let need = if !b.is_empty() && b != from { crate::world::explore::road_minutes(camp, from, &b, travel_speed(camp), road0) - used } else { 0 };
+    if need <= 0 {
+        return String::new();
+    }
+    crate::core::clock::set_now(camp, crate::core::clock::now(camp) + need);
+    crate::world::explore::floor_note(camp, from, &b, need + used, used)
 }
 
 /// Pipeline BOOKKEEP writes files, not change requests: each entry for the campaign's PRACTICE.md / CHARACTER.md is
@@ -5424,6 +5764,27 @@ pub(crate) mod stream_tests {
         serde_json::from_str(&crate::core::metrics::LAST.with(|l| l.borrow().clone())).unwrap()
     }
 
+    /// paid GUI round 1: a setup reply that saved the campaign (STATE.md) but showed one plan line -> its line is discarded
+    /// and one more round writes the opening (an "opening" event); a real scene -> no extra round. Twin: python
+    /// metrics.check.
+    #[test]
+    fn app_mode_setup_plan_line_gets_opening_round() {
+        let block = "\n@@SAVE\n@@FILE vale/STATE.md\n| field | value |\n|---|---|\n| scene | Gate |\n@@END\n";
+        let scene = "Rain hammers the gate while the bell above it swings. ".repeat(9);
+        let plan = format!("I'll set the campaign up now.{block}");
+        for (k, replies) in [vec![plan, scene.clone()], vec![format!("{scene}{block}")]].into_iter().enumerate() {
+            let games = temp_games(&format!("opening{k}"));
+            let rounds = replies.len() as u64;
+            let url = serve(replies.iter().map(|r| oai_reply(&[r], &[])).collect());
+            let mut eng = Engine::new(app_cfg(&games, url));
+            let (shown, _) = turn(&mut eng, "Begin a new campaign in the vale.");
+            let m = last_metrics();
+            assert_eq!((shown.trim(), m["rounds"].as_u64()), (scene.trim(), Some(rounds)), "{m}");
+            assert_eq!(m["events"].as_array().unwrap().iter().any(|e| e[0] == "opening"), rounds == 2, "{m}");
+            crate::core::store::rm_tree(&games);
+        }
+    }
+
     /// Live Bedrock Qwen setup turns (2026-11-20): CAMPAIGN.md's contract rows printed as prose + the first questions,
     /// no @@SAVE -> nothing saved, and the leak guard replaced the reply. Twin: python test_appturn.setup_check.
     #[test]
@@ -5459,9 +5820,10 @@ pub(crate) mod stream_tests {
         let games = temp_games("pre");
         let block = format!("@@SAVE\n@@FILE vale/STATE.md\n{STATE}@@APPEND vale/JOURNAL.md\n- T0001 · gate\n@@END\n");
         let scene = "Rain falls on the mill.\n".repeat(20);
+        let welcome = "Welcome, traveller.\n".repeat(21); // >= opening_min shown: no opening round
         let split = [scene.as_str(), "@", "@SA", "VE\n@@FILE vale/STATE.md\n", STATE, "@@END"]; // marker cut mid-word
         let (url, log) = serve_log(vec![
-            oai_reply(&["Welcome, traveller.\n", &block], &[]),
+            oai_reply(&[&welcome, &block], &[]),
             oai_reply(&[&scene, &block], &[]),
             oai_reply(&split, &[]),
             oai_reply(&[&scene], &[]), oai_reply(&["Saving.\n", &block], &[]), // no block -> nudge -> block
@@ -5470,7 +5832,7 @@ pub(crate) mod stream_tests {
         cfg.compact = "on".into(); // the hard (app-mode) compaction of the previous turn shows in the next request
         let mut eng = Engine::new(cfg);
         assert!(eng.system.contains(crate::memory::memory::app_text("wrapper")) && eng.system.contains(crate::memory::memory::app_text("rules_open")));
-        assert_eq!(turn(&mut eng, "Begin.").0, "Welcome, traveller.\n");
+        assert_eq!(turn(&mut eng, "Begin.").0, welcome);
         let g = games.join("vale");
         assert_eq!(crate::core::store::read_to_string(&g.join("JOURNAL.md")).unwrap(), "- T0001 · gate\n");
         assert!(!g.join("JOURNAL.md").exists(), "the turn saved into game.db");
@@ -5578,12 +5940,12 @@ pub(crate) mod stream_tests {
         // 1) a good turn
         let (shown, evs) = turn_events(&mut eng, "I pick the lock.");
         // referee.md: a partial success that booked no cost -> the referee's note, italic, after the scene + SAVING
-        let referee = "\n\n*Referee: fatigue +1 (the partial success carries its cost).*";
+        // live 12-16: fatigue is never the owed cost and this fixture has no other cost track: the Director is nudged
+        let referee = "";
         assert_eq!(shown, format!("{scene}{referee}"));
         let st: Vec<&str> = evs.iter().filter_map(|e| if let Ev::Status(s) = e { Some(s.as_str()) } else { None }).collect();
         assert_eq!(st, [PREPARING, WRITING, SAVING]);
         let last_delta = evs.iter().rposition(|e| matches!(e, Ev::Delta(t) if !t.contains("*Referee:"))).unwrap();
-        assert!(evs.iter().rposition(|e| matches!(e, Ev::Delta(t) if t.contains("*Referee:"))).unwrap() > last_delta, "the note follows the scene");
         assert!(evs.iter().position(|e| *e == Ev::Status(SAVING.into())).unwrap() > last_delta, "BOOKKEEP after the scene");
         assert_eq!(crate::core::store::read_to_string(&g.join("JOURNAL.md")).unwrap(), "- T0002 \u{b7} lock\n", "saved before send() returns");
         let n_drawn = pl::drawn(&pl::roll_checks(&plan, pl::seed_from("7"), 3));
@@ -5815,7 +6177,8 @@ pub(crate) mod stream_tests {
         // one pre-flight and one post-flight notice per session, metrics ctx + prompt_tokens
         let games = temp_games("oll");
         let nd = |vs: &[Value]| vs.iter().map(|v| format!("{v}\n")).collect::<String>();
-        let block = format!("falls.\n@@SAVE\n@@FILE vale/STATE.md\n{STATE}@@END\n");
+        let falls = "falls.\n".repeat(60); // >= opening_min shown: no opening round
+        let block = format!("{falls}@@SAVE\n@@FILE vale/STATE.md\n{STATE}@@END\n");
         let again = format!("Again.\n@@SAVE\n@@FILE vale/STATE.md\n{STATE}@@END\n");
         let (url, log) = serve_log(vec![
             nd(&[json!({"message": {"role": "assistant", "content": "One moment."}, "done": false}),
@@ -5841,7 +6204,7 @@ pub(crate) mod stream_tests {
             (buf, notes)
         };
         let (shown, notes) = run(&mut eng, "Begin.");
-        assert_eq!(shown, "Rain falls.\n");
+        assert_eq!(shown, format!("Rain {falls}"));
         assert!(notes.len() == 2 && notes[0].contains("Settings") && notes[1].contains("cut the prompt"), "{notes:?}");
         assert_eq!(crate::core::store::read_to_string(&games.join("vale/STATE.md")).unwrap(), STATE);
         let m = last_metrics();
@@ -5989,6 +6352,29 @@ pub(crate) mod stream_tests {
         assert_eq!(cut_pointers("see `x.md` [topic `x`] and [topic `y`]. [topic `bad\n`] [topic `z"),
                    "see `x.md` and. [topic `bad\n`] [topic `z");
         crate::core::store::rm_tree(&games);
+    }
+
+    #[test]
+    fn save_filter_story_tidy() {
+        // paid run 12-16, every chunking: a planning note before a --- rule goes, a heading loses its turn id, real
+        // prose / markers unchanged. Twin: python engine._filter_check.
+        let cases = [("Good, Qin Shou is ready. Now for the world.\n\n---\n\nA petal drifts.\n\nMore.\n", "A petal drifts.\n\nMore.\n"),
+                     ("## T0004 – A Slow Morning\n\nYou sit.\n", "## A Slow Morning\n\nYou sit.\n"),
+                     ("You sit.\n\n### T0005\nRain.\n", "You sit.\n\nRain.\n"),
+                     ("## T-Rex Hunt\n\nRain.\n\n---\n", "## T-Rex Hunt\n\nRain.\n\n---\n"),
+                     ("Rain.\n\nThe gate opens.\n\n---\nEnd.\n", "Rain.\n\nThe gate opens.\n\n---\nEnd.\n"),
+                     ("Short.\n", "Short.\n"), ("Short.", "Short."),
+                     ("Done.\n@@SAVE\n@@FILE a/S.md\nb\n@@END\n", "Done.\n")];
+        for (text, want) in cases {
+            for cut in (1..text.len()).filter(|c| text.is_char_boundary(*c)) {
+                let mut f = SaveFilter::default();
+                let got = f.feed(&text[..cut]) + &f.feed(&text[cut..]) + &f.finish(false);
+                assert_eq!(got, want, "{text:?} cut {cut}");
+            }
+        }
+        let mut f = SaveFilter::default();   // each message decides its own first paragraph
+        let got = f.feed("Plan.\n\n---\n\nA.\n\nB.\n") + &f.finish(false) + &f.feed("Note.\n\n***\nC.\n") + &f.finish(false);
+        assert_eq!(got, "A.\n\nB.\nC.\n");
     }
 
     #[test]
@@ -6330,7 +6716,10 @@ pub(crate) mod stream_tests {
                         }
                     };
                     let refs: Vec<&str> = chunks.iter().map(String::as_str).collect();
-                    let _ = write!(c, "HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\nconnection: close\r\n\r\n{}", oai_reply(&refs, &[]));
+                    let _ = match refs.first().filter(|t| t.starts_with("HTTP/1.1 ")) {
+                        Some(raw) => write!(c, "{raw}"), // a scripted raw response: this call fails
+                        None => write!(c, "HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\nconnection: close\r\n\r\n{}", oai_reply(&refs, &[])),
+                    };
                 });
             }
         });
@@ -6399,6 +6788,54 @@ pub(crate) mod stream_tests {
     fn user_of(calls: &Calls, role: &str) -> Vec<String> {
         calls.lock().unwrap().iter().filter(|(r, _)| r == role)
             .map(|(_, v)| v["messages"][1]["content"].as_str().unwrap_or("").to_string()).collect()
+    }
+
+    /// The engine's own metrics notes (python Turn.event twins): hero_fallback, npc_error and rejected on a crew turn;
+    /// records_error when the typed view fails, restore_error when an uncommitted turn's undo fails.
+    #[test]
+    fn metric_events() {
+        let pv: Value = serde_json::from_str(include_str!("../../../python/rpgtui/data/pipeline_vectors.json")).unwrap();
+        let (mut eng, games, g, r, _calls) = crew_setup("events", "full");
+        crate::core::store::write(&g.join("CAMPAIGN.md"), "| field | value |\n|---|---|\n| rng_seed | 7 |\n\
+            | role_map | force=Martial Might, finesse=Footwork, mind=Comprehension |\n").unwrap();
+        crate::core::store::write(&g.join("CHARACTER.md"), "# CHARACTER\n\n## Header\n| field | value |\n|---|---|\n| LOCKED | false |\n\n\
+            ## Identity\n| field | value |\n|---|---|\n| name | Lin Yue |\n\n## Attributes\n| attribute | rating |\n|---|---|\n\
+            | Martial Might | 0 |\n| Footwork | 0 |\n| Comprehension | 0 |\n").unwrap();
+        let down = r#"{"error":{"message":"agent down"}}"#;
+        let down = format!("HTTP/1.1 400 Bad Request\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{down}", down.len());
+        script(&r, "plan", vec![vec![pv["plan"].to_string()]]);
+        script(&r, "npc", vec![npc_reply("hides the key behind her back"), vec![down]]);
+        script(&r, "scene", vec![vec![CREW_SCENE.repeat(4), CREW_CHANGES.into()]]);
+        let _ = turn_events(&mut eng, "I ask Nella about the cellar.");
+        eng.join_idle();
+        let ev = |m: &Value, k: &str| -> Vec<String> {
+            m["events"].as_array().unwrap().iter().filter(|e| e[0] == k).map(|e| e[1].as_str().unwrap().to_string()).collect()
+        };
+        let m = last_metrics();
+        assert_eq!(ev(&m, "hero_fallback"), ["Martial Might 3, Footwork 2, the rest 1; CHARACTER.md locked"], "{m}");
+        let npc = ev(&m, "npc_error");
+        assert!(npc.len() == 1 && npc[0].contains("agent down"), "one NPC agent failed, the turn played on: {m}");
+        assert!(ev(&m, "rejected").iter().any(|t| t.contains("last_turn") && t.contains("\"op\"")), "\"{{why}}: {{request}}\": {m}");
+        // records_error: a saved turn's typed view fails to derive (the docs keep the turn)
+        let save = crate::core::store::save_of(&g).unwrap();
+        crate::core::store::write(&g.join("JOURNAL.md"), "| T0003 | y |\n").unwrap(); // a doc changed: refresh derives
+        save.con().execute_batch("CREATE TEMP TRIGGER no_view BEFORE INSERT ON main.field BEGIN SELECT RAISE(ABORT, 'view down'); END;").unwrap();
+        crate::core::metrics::begin();
+        eng.records(usize::MAX);
+        save.con().execute_batch("DROP TRIGGER temp.no_view;").unwrap();
+        // restore_error: an uncommitted turn's journalled writes cannot be undone (load restores them then)
+        save.stage().unwrap();
+        crate::core::store::write(&g.join("JOURNAL.md"), "| T0004 | z |\n").unwrap();
+        save.con().execute_batch("CREATE TEMP TRIGGER no_undo_i BEFORE INSERT ON main.doc BEGIN SELECT RAISE(ABORT, 'undo down'); END;\
+            CREATE TEMP TRIGGER no_undo_u BEFORE UPDATE ON main.doc BEGIN SELECT RAISE(ABORT, 'undo down'); END;\
+            CREATE TEMP TRIGGER no_undo_d BEFORE DELETE ON main.doc BEGIN SELECT RAISE(ABORT, 'undo down'); END;").unwrap();
+        eng.unsaved();
+        save.con().execute_batch("DROP TRIGGER temp.no_undo_i; DROP TRIGGER temp.no_undo_u; DROP TRIGGER temp.no_undo_d;").unwrap();
+        let m: Value = serde_json::from_str(&crate::core::metrics::finish("p", "m", false, false, 0, "", 0.0, "app")).unwrap();
+        assert!(ev(&m, "records_error").first().is_some_and(|t| t.contains("view down")), "{m}");
+        assert!(ev(&m, "restore_error").first().is_some_and(|t| t.contains("undo down")), "{m}");
+        drop(save);
+        crate::core::store::rm_tree(&games);
     }
 
     // ---------------------------------------------------------------- phase6-robustness.md (twin: python test_robust)
@@ -6968,7 +7405,7 @@ pub(crate) mod stream_tests {
         assert_eq!(q1("SELECT dept FROM prep WHERE for_turn=4 ORDER BY dept"), [["director"], ["world"]]);
         // ---- turn 4: the scene forgot its list -> one hidden repair call; the Director gets the prep
         let shown = crew_turn(&mut eng, &r, &calls, "I wait.", &plan, vec![vec![scene4.clone()], vec!["Sure.\n@@CHANGES\n[]\n".into()]]);
-        assert_eq!(shown, format!("{scene4}\n\n*Referee: fatigue +1 (the partial success carries its cost).*"), "the referee note follows the scene");
+        assert_eq!(shown, format!("{scene4}\n\n*Referee: health -1 (the partial success carries its cost).*"), "the referee note follows the scene");
         let main: Vec<(String, Value)> = calls.lock().unwrap().iter().filter(|c| !["world", "heart", "prep"].contains(&c.0.as_str())).cloned().collect();
         assert_eq!((main[main.len() - 2].0.as_str(), main[main.len() - 1].0.as_str()), ("scene", "scene"));
         assert!(main.last().unwrap().1["messages"].as_array().unwrap().last().unwrap()["content"].as_str().unwrap().contains("no @@CHANGES list"));

@@ -1,4 +1,4 @@
-"""5x7 pixel font, the BOOKRPG logo, the drop cap and the parchment page (game-ui-v2 §2.1, §2.3).
+"""5x7 pixel font, the BOOKRPG: LOREBOUND logo, the drop cap and the parchment page (game-ui-v2 §2.1, §2.3).
 
 Reusable by the title (stage 2), the Hall of Saves delete-confirm and the Forge summary (stage 3).
 `Canvas` is a tiny cell grid: paste half-block pixel grids, write text over them, render to rich Text.
@@ -21,11 +21,12 @@ FONT = {   # 5x7, rows top->bottom, "1" = pixel (lpc-everywhere.md: the 3x5 font
     "B": "11110/10001/10001/11110/10001/10001/11110", "U": "10001/10001/10001/10001/10001/10001/01110",
     "N": "10001/11001/10101/10011/10001/10001/10001", "D": "11100/10010/10001/10001/10001/10010/11100",
     "K": "10001/10010/10100/11000/10100/10010/10001", "P": "11110/10001/10001/11110/10000/10000/10000",
-    "G": "01110/10001/10000/10111/10001/10001/01111",
+    "G": "01110/10001/10000/10111/10001/10001/01111", ":": "00000/01100/01100/00000/01100/01100/00000",
+    " ": "00000/00000/00000/00000/00000/00000/00000",
 }
 GW, GH = 5, 7             # glyph size in font px
 SHADOW = (0x12, 0x0b, 0x10)
-LOGO = "BOOKRPG"
+LOGO = ("BOOKRPG:", "LOREBOUND")   # two lines (one would be 107 px at 1x: wider than the HD title's ~100 px art)
 CREAM, SHIMMER = (0xf3, 0xe9, 0xd2), (0xff, 0xf7, 0xe0)
 
 PARCH, SPINE, INK = (0xef, 0xe3, 0xc2), (0xd8, 0xc9, 0xa2), (0x3a, 0x26, 0x16)
@@ -50,8 +51,8 @@ def glyph(ch: str) -> list[str]:
 
 # --- logo (drawn into a pixel grid) ---------------------------------------------
 def logo_size(scale: int) -> tuple[int, int]:
-    n = len(LOGO)
-    return n * GW * scale + (n - 1) * scale, GH * scale + 1   # + the 1-px drop shadow
+    n = max(len(ln) for ln in LOGO)   # the widest line; lines 2 px x scale apart, + the 1-px drop shadow
+    return n * GW * scale + max(n - 1, 0) * scale, len(LOGO) * (GH + 2) * scale - 2 * scale + 1
 
 
 PLAQUE = (0x14, 0x0e, 0x1c)   # the logo's backing (lpc-everywhere.md: busy LPC places garbled the bare letters)
@@ -70,16 +71,17 @@ def draw_logo(px: list[list], x0: int, y0: int, scale: int, accent, frame: int) 
             px[y][x] = edge if b else (lerp(px[y][x], PLAQUE, .85) if px[y][x] else PLAQUE)
     shim = frame % 80
     lit = {}
-    for i, ch in enumerate(LOGO):
-        col = lerp(accent, CREAM, i / (len(LOGO) - 1))
-        lx = i * (GW + 1) * scale
+    glyphs = [(ch, (lw - (len(ln) * (GW + 1) * scale - scale)) // 2 + i * (GW + 1) * scale, li * (GH + 2) * scale,
+               lerp(accent, CREAM, i / (len(ln) - 1)))   # each line centred, its own accent->cream gradient
+              for li, ln in enumerate(LOGO) for i, ch in enumerate(ln)]
+    for ch, lx, ly, col in glyphs:
         for r, row in enumerate(glyph(ch)):
             for c, bit in enumerate(row):
                 if bit == "1":
                     for dy in range(scale):
                         for dx in range(scale):
                             ox = lx + c * scale + dx
-                            lit[(x0 + ox, y0 + r * scale + dy)] = lerp(col, SHIMMER, .5) if shim <= ox < shim + 3                                 else col
+                            lit[(x0 + ox, y0 + ly + r * scale + dy)] = lerp(col, SHIMMER, .5) if shim <= ox < shim + 3                                 else col
     for (x, y) in lit if scale > 1 else ():   # 1-px strokes: the plaque is the contrast, a shadow only smears
         if (x + 1, y + 1) not in lit and 0 <= x + 1 < w and 0 <= y + 1 < h:
             px[y + 1][x + 1] = SHADOW
@@ -269,11 +271,11 @@ def chapter_at(w: int, h: int, band: bool, y: int) -> int | None:
 
 
 def demo() -> None:
-    assert logo_size(2) == (82, 15) and logo_size(1) == (41, 8)
-    px = [[None] * 110 for _ in range(18)]
+    assert logo_size(2) == (106, 33) and logo_size(1) == (53, 17)
+    px = [[None] * 112 for _ in range(40)]
     draw_logo(px, 2, 1, 2, (255, 0, 0), 200)
     lit = sum(p not in (None, SHADOW, PLAQUE, lerp(PLAQUE, (255, 0, 0), .4)) for row in px for p in row)
-    assert lit == 4 * sum(FONT[c].count("1") for c in LOGO) and any(SHADOW in row for row in px)
+    assert lit == 4 * sum(FONT[c].count("1") for c in "".join(LOGO)) and any(SHADOW in row for row in px)
     cap = drop_cap(2)
     assert (len(cap[0]), len(cap)) == (10, 14) and cap[0][0] == RED and cap[0][2] is None and cap[13][9] == RED
     assert (len(drop_cap(1)[0]), len(drop_cap(1))) == (5, 8) and drop_cap(1)[7][4] == RED   # foot on the last row

@@ -49,8 +49,8 @@ impl FxPlay {
     fn frame(&self) -> usize {
         (self.start.elapsed().as_secs_f32() * self.clip.fps as f32) as usize
     }
-    fn done(&self) -> bool {
-        self.frame() >= self.clip.frame_count()
+    fn done(&self) -> bool { // a loop ~2 s, else the clip once (python _tick)
+        self.frame() >= if self.clip.looped { (self.clip.fps as usize * 2).max(16) } else { self.clip.frame_count() }
     }
 }
 
@@ -708,7 +708,8 @@ impl App {
     }
 
     /// /why [turn]: the ripples the hero knows of that started at that turn (none = the last 5) + the skill precedents
-    /// stored that turn (none = the last 5). Twin: python app._p5_why.
+    /// stored that turn (none = the last 5) + the travel time code added that turn (none = the last turn). Twin: python
+    /// app._p5_why.
     fn p5_why(&mut self, turn: Option<i64>) {
         let Some(game) = self.current_campaign().filter(|g| store::is_file(&g.join("STATE.md"))) else { return };
         let key = turn.map(|t| format!("T{t:04}"));
@@ -728,6 +729,14 @@ impl App {
             }
             out.extend(["**/why — skill precedents**".to_string(), String::new()]);
             out.extend(ps.iter().map(|x| format!("- {x}")));
+        }
+        let ts = crate::world::explore::floor_lines(&game, turn); // the travel-time floor's clock rows (none = the last turn)
+        if !ts.is_empty() {
+            if !out.is_empty() {
+                out.push(String::new());
+            }
+            out.extend(["**/why — travel time**".to_string(), String::new()]);
+            out.extend(ts.iter().map(|x| format!("- {x}")));
         }
         if !out.is_empty() {
             self.transcript.push((false, out.join("\n")));
@@ -1712,8 +1721,9 @@ fn draw(f: &mut Frame, app: &App) {
     // pixel-effect overlay (top-centre of the transcript pane): front of the clip queue
     if let Some(p) = app.fx_queue.front() {
         let area = chunks[1];
-        let max_w = (area.width.saturating_sub(6)).min(48);
-        let lines = p.clip.halfblock(p.frame(), max_w as u32, 16);
+        // the engine's 64 px frame fits whole; never shrunk (fx::fit grows small effects, cuts on a small pane)
+        let max_w = (area.width.saturating_sub(6)).min(64);
+        let lines = p.clip.halfblock(p.frame(), max_w as u32, area.height.saturating_sub(2).min(32) as u32);
         let wdt = (lines.iter().map(|l| l.width()).max().unwrap_or(0) as u16 + 2).min(area.width);
         let hgt = (lines.len() as u16 + 2).min(area.height);
         let rect = Rect {
@@ -2107,9 +2117,6 @@ fn run<B: Backend>(
         }
     }
 }
-
-#[cfg(test)]
-mod headless; // the headless end-test round (docs/features/headless-tests.md)
 
 #[cfg(test)]
 mod tests {

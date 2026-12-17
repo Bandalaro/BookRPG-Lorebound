@@ -67,6 +67,13 @@
     "kind": "ruins",
     "parent": "county:renn",
     "name": "Old Barrow"
+   },
+   {
+    "id": "loc:greyhold-gate",
+    "level": "place",
+    "kind": "gate",
+    "parent": "city:greyhold",
+    "name": "Greyhold Gate"
    }
   ],
   "offices": [
@@ -172,6 +179,14 @@
    ],
    [
     "Nowhere",
+    100
+   ],
+   [
+    "Fenwick",
+    100
+   ],
+   [
+    "Greyhold Gate",
     100
    ],
    [
@@ -470,6 +485,55 @@
     "room:nope",
     null
    ]
+  ],
+  "road_minutes": [
+   [
+    "loc:greyhold-gate",
+    "village:fenwick",
+    100
+   ],
+   [
+    "village:fenwick",
+    "loc:greyhold-gate",
+    200
+   ],
+   [
+    "loc:greyhold-gate",
+    "loc:old-barrow",
+    100
+   ],
+   [
+    "village:fenwick",
+    "loc:tankard",
+    100
+   ],
+   [
+    "city:greyhold",
+    "loc:greyhold-gate",
+    100
+   ],
+   [
+    "village:fenwick",
+    "village:fenwick",
+    100
+   ],
+   [
+    "",
+    "village:fenwick",
+    100
+   ],
+   [
+    "loc:greyhold-gate",
+    "village:fenwick",
+    100,
+    "village:fenwick"
+   ],
+   [
+    "loc:greyhold-gate",
+    "loc:old-barrow",
+    100,
+    "village:fenwick"
+   ]
   ]
  },
  "want": {
@@ -611,7 +675,7 @@
     "short": 0,
     "hunger": 15,
     "fatigue": 40,
-    "note": "[travel] Fenwick -> Greyhold: 12 hours on the road. Stopped on the road from Fenwick to Greyhold. ENCOUNTER on the road to Greyhold (road roll 3 vs 5): someone or something blocks the way; the hero can act first. 1 ration(s) eaten. Hunger 15, fatigue 40. Narrate the journey from this; the numbers are kept by code.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/3 · 20:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
+    "note": "[travel] Fenwick -> Greyhold: 12 hours on the road. Stopped on the road from Fenwick to Greyhold. ENCOUNTER on the road to Greyhold (road roll 3 vs 5): someone or something blocks the way; the hero can act first. 1 ration(s) eaten. The hero is now fed and tired. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/3 · 20:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
     "ops": [
      {
       "op": "field",
@@ -671,7 +735,7 @@
     "short": 0,
     "hunger": 0,
     "fatigue": 70,
-    "note": "[travel] Fenwick -> Greyhold: 12 hours on the road. Arrived at Greyhold. 1 ration(s) eaten. Hunger 0, fatigue 70. Narrate the journey from this; the numbers are kept by code.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/4 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.",
+    "note": "[travel] Fenwick -> Greyhold: 12 hours on the road. Arrived at Greyhold. 1 ration(s) eaten. The hero is now fed and weary. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/4 · 08:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.",
     "ops": [
      {
       "op": "field",
@@ -731,7 +795,7 @@
     "short": 0,
     "hunger": 5,
     "fatigue": 77,
-    "note": "[travel] Greyhold -> Old Barrow: 3 hours on the road (speed 200%). Arrived at Old Barrow. Hunger 5, fatigue 77. Narrate the journey from this; the numbers are kept by code.\n[clock] 3 hours passed (kept by code). Now: Year 312 · 1/4 · 11:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.",
+    "note": "[travel] Greyhold -> Old Barrow: 3 hours on the road (speed 200%). Arrived at Old Barrow. The hero is now fed and weary. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 3 hours passed (kept by code). Now: Year 312 · 1/4 · 11:00 (morning). Narrate what happened in that time; do not change the date or the time yourself.",
     "ops": [
      {
       "op": "field",
@@ -785,7 +849,7 @@
     "short": 0,
     "hunger": 10,
     "fatigue": 85,
-    "note": "[travel] Old Barrow -> Fenwick via Greyhold: 3 hours on the road. Stopped on the road from Old Barrow to Greyhold. ENCOUNTER on the road to Greyhold (road roll 5 vs 7): someone or something blocks the way; the hero can act first. Hunger 10, fatigue 85. Narrate the journey from this; the numbers are kept by code.\n[clock] 3 hours passed (kept by code). Now: Year 312 · 1/4 · 14:00 (afternoon). Narrate what happened in that time; do not change the date or the time yourself.",
+    "note": "[travel] Old Barrow -> Fenwick via Greyhold: 3 hours on the road. Stopped on the road from Old Barrow to Greyhold. ENCOUNTER on the road to Greyhold (road roll 5 vs 7): someone or something blocks the way; the hero can act first. The hero is now fed and exhausted. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 3 hours passed (kept by code). Now: Year 312 · 1/4 · 14:00 (afternoon). Narrate what happened in that time; do not change the date or the time yourself.",
     "ops": [
      {
       "op": "field",
@@ -867,7 +931,7 @@
     "short": 0,
     "hunger": 0,
     "fatigue": 100,
-    "note": "[travel] Old Barrow -> Fenwick via Greyhold: 1 day 3 hours on the road. Arrived at Fenwick. 3 ration(s) eaten. Hunger 0, fatigue 100. Narrate the journey from this; the numbers are kept by code.\n[clock] 1 day 3 hours passed (kept by code). Now: Year 312 · 1/5 · 17:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
+    "note": "[travel] Old Barrow -> Fenwick via Greyhold: 1 day 3 hours on the road. Arrived at Fenwick. 3 ration(s) eaten. The hero is now fed and exhausted. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 1 day 3 hours passed (kept by code). Now: Year 312 · 1/5 · 17:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
     "ops": [
      {
       "op": "field",
@@ -882,21 +946,154 @@
       "why": "rations on the road (explore, code)"
      }
     ]
+   },
+   {
+    "from": "village:fenwick",
+    "to": "loc:greyhold-gate",
+    "legs": [
+     {
+      "from": "village:fenwick",
+      "to": "city:greyhold",
+      "minutes": 1440,
+      "danger": 1,
+      "result": "quiet"
+     }
+    ],
+    "planned": 1440,
+    "minutes": 1440,
+    "arrived": true,
+    "at": "loc:greyhold-gate",
+    "road": "",
+    "encounter": "",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Greyhold",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       1,
+       5
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 5,
+      "total": 6,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": 1,
+      "degree": "full success"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 14,
+    "rations": 3,
+    "short": 0,
+    "hunger": 0,
+    "fatigue": 100,
+    "note": "[travel] Fenwick -> Greyhold Gate: 1 day on the road. Arrived at Greyhold Gate. 3 ration(s) eaten. The hero is now fed and exhausted. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 1 day passed (kept by code). Now: Year 312 · 1/6 · 17:00 (evening). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=loc:greyhold-gate"
+     },
+     {
+      "op": "item",
+      "name": "Iron Rations",
+      "qty": -3,
+      "why": "rations on the road (explore, code)"
+     }
+    ]
+   },
+   {
+    "from": "loc:greyhold-gate",
+    "to": "village:fenwick",
+    "legs": [
+     {
+      "from": "city:greyhold",
+      "to": "village:fenwick",
+      "minutes": 1440,
+      "danger": 1,
+      "result": "encounter"
+     }
+    ],
+    "planned": 720,
+    "minutes": 720,
+    "arrived": false,
+    "at": "loc:greyhold-gate",
+    "road": "village:fenwick",
+    "encounter": "encounter",
+    "rolls": [
+     {
+      "actor": "road",
+      "action": "the road to Fenwick",
+      "stakes": "safe passage or an encounter",
+      "dice": [
+       2,
+       1
+      ],
+      "capability": 0,
+      "situational": 0,
+      "target": 5,
+      "total": 3,
+      "opposed_by": "",
+      "opp_dice": [],
+      "opp_total": 0,
+      "margin": -2,
+      "degree": "partial success"
+     }
+    ],
+    "drawn": 2,
+    "cursor": 16,
+    "rations": 1,
+    "short": 0,
+    "hunger": 0,
+    "fatigue": 100,
+    "note": "[travel] Greyhold Gate -> Fenwick: 12 hours on the road. Stopped on the road from Greyhold Gate to Fenwick. ENCOUNTER on the road to Fenwick (road roll 3 vs 5): someone or something blocks the way; the hero can act first. 1 ration(s) eaten. The hero is now fed and exhausted. Narrate the journey from this in words; code keeps the numbers, never print them.\n[clock] 12 hours passed (kept by code). Now: Year 312 · 1/7 · 05:00 (dawn). Narrate what happened in that time; do not change the date or the time yourself.",
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "position",
+      "value": "location=loc:greyhold-gate, road=village:fenwick"
+     },
+     {
+      "op": "item",
+      "name": "Iron Rations",
+      "qty": -1,
+      "why": "rations on the road (explore, code)"
+     }
+    ]
    }
   ],
+  "road_minutes": [
+   1440,
+   720,
+   360,
+   10,
+   0,
+   0,
+   0,
+   720,
+   360
+  ],
+  "floor_note": "Travel time (code): the road from Greyhold Gate to Fenwick takes 1 day; the story spent 15 minutes, so the clock moves on 23 hours 45 minutes to Year 312 · 1/7 · 05:00.",
   "known": [
    "city:greyhold",
+   "loc:greyhold-gate",
    "loc:old-barrow",
    "village:fenwick"
   ],
-  "facts1": "- Roads from Fenwick (code clock + rations + encounter rolls; travel = a route; fast travel only to known places): Greyhold (1 day, low, walked); Old Barrow (2 days, deadly); The Tankard (10 minutes, deadly)",
+  "facts1": "- On the road from Greyhold Gate to Fenwick (travel on or back)",
   "stirs": [
    {
     "what": "A crow follows the hero",
     "harm": false,
     "roll": null,
     "drawn": 0,
-    "cursor": 12,
+    "cursor": 16,
     "result": "none",
     "note": "[stir] The road stirs: A crow follows the hero (no harm; logged)."
    },
@@ -908,23 +1105,23 @@
      "action": "stirred: A rotten bridge plank",
      "stakes": "harm or none",
      "dice": [
-      1,
+      2,
       5
      ],
      "capability": 0,
      "situational": 0,
-     "target": 9,
-     "total": 6,
+     "target": 5,
+     "total": 7,
      "opposed_by": "",
      "opp_dice": [],
      "opp_total": 0,
-     "margin": -3,
-     "degree": "partial success"
+     "margin": 2,
+     "degree": "full success"
     },
     "drawn": 2,
-    "cursor": 14,
-    "result": "grazed",
-    "note": "[stir] The road stirs: A rotten bridge plank (stir roll 6 vs 9: grazed). Harm only as the roll allows: hurt = real harm, grazed = a small cost, avoided = none."
+    "cursor": 18,
+    "result": "avoided",
+    "note": "[stir] The road stirs: A rotten bridge plank (stir roll 7 vs 5: avoided). Harm only as the roll allows: hurt = real harm, grazed = a small cost, avoided = none."
    },
    {
     "error": "a harmful stir needs 1 day more on the clock (one per day); make this one harmless or wait"
@@ -946,7 +1143,7 @@
       "The Deep"
      ],
      "state": "open",
-     "since": 6780,
+     "since": 8940,
      "rooms": [
       {
        "id": "room:old-barrow-1-1",
@@ -959,7 +1156,7 @@
        "state": "stub",
        "cleared": 0,
        "contents": {},
-       "since": 6780
+       "since": 8940
       },
       {
        "id": "room:old-barrow-1-2",
@@ -972,7 +1169,7 @@
        "state": "stub",
        "cleared": 0,
        "contents": {},
-       "since": 6780
+       "since": 8940
       },
       {
        "id": "room:old-barrow-1-3",
@@ -985,7 +1182,7 @@
        "state": "stub",
        "cleared": 0,
        "contents": {},
-       "since": 6780
+       "since": 8940
       },
       {
        "id": "room:old-barrow-2-1",
@@ -998,7 +1195,7 @@
        "state": "stub",
        "cleared": 0,
        "contents": {},
-       "since": 6780
+       "since": 8940
       },
       {
        "id": "room:old-barrow-2-2",
@@ -1011,7 +1208,7 @@
        "state": "stub",
        "cleared": 0,
        "contents": {},
-       "since": 6780
+       "since": 8940
       }
      ]
     },
@@ -1047,7 +1244,7 @@
       "Floor 1"
      ],
      "state": "open",
-     "since": 6780,
+     "since": 8940,
      "rooms": [
       {
        "id": "room:the-old-barrow-1-1",
@@ -1060,7 +1257,7 @@
        "state": "stub",
        "cleared": 0,
        "contents": {},
-       "since": 6780
+       "since": 8940
       }
      ]
     },
@@ -1069,7 +1266,7 @@
    }
   ],
   "steps": [
-   "- Roads from Fenwick (code clock + rations + encounter rolls; travel = a route; fast travel only to known places): Greyhold (1 day, low, walked); Old Barrow (2 days, deadly); The Tankard (10 minutes, deadly)",
+   "- On the road from Greyhold Gate to Fenwick (travel on or back)",
    {
     "id": "room:old-barrow-1-1",
     "fill": true,
@@ -1289,7 +1486,7 @@
     "error": "room:nope: no such room"
    }
   ],
-  "doc": "# Explore — dungeons, rooms and known routes, kept by the app (code-owned; floors / contents = JSON; minutes on the code clock; do not edit)\n\n## dungeon\n\n| id | place | name | theme | boss | floors | state | since |\n|---|---|---|---|---|---|---|---|\n| dungeon:old-barrow | loc:old-barrow | The Old Barrow | a barrow-king's tomb, damp and cold | the Barrow-King | [\"The Upper Halls\",\"The Deep\"] | cleared | 6780 |\n| dungeon:the-old-barrow | loc:old-barrow | The Old Barrow | a second barrow | a rat king | [\"Floor 1\"] | open | 6780 |\n\n## room\n\n| id | dungeon | floor | num | name | key | final | state | cleared | contents | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n| room:old-barrow-1-1 | dungeon:old-barrow | 1 | 1 | Collapsed Gate |  | 0 | filled | 1 | {\"desc\":\"A gate of fallen lintels, bones in the dust.\",\"foes\":[\"Skeleton guard\"],\"items\":[\"Rusty Sword\"],\"keys\":[],\"traps\":[\"Falling stones\"]} | 6780 |\n| room:old-barrow-1-2 | dungeon:old-barrow | 1 | 2 | Bone Hall |  | 0 | filled | 1 | {\"desc\":\"Niches of stacked / skulls.\",\"foes\":[\"Ghoul\",\"Ghoul\"],\"items\":[\"Silver cup\",\"Amber bead\",\"Old coin\"],\"keys\":[\"Iron Key\"],\"traps\":[]} | 6780 |\n| room:old-barrow-1-3 | dungeon:old-barrow | 1 | 3 | Sealed Crypt | Iron Key | 0 | stub | 0 | {} | 6780 |\n| room:old-barrow-2-1 | dungeon:old-barrow | 2 | 1 | Black Pool |  | 0 | stub | 0 | {} | 6780 |\n| room:old-barrow-2-2 | dungeon:old-barrow | 2 | 2 | Barrow-King's Tomb |  | 1 | filled | 1 | {\"desc\":\"A throne of black stone.\",\"foes\":[\"the Barrow-King\",\"Two barrow-wights\"],\"items\":[\"Crown of the Barrow-King\"],\"keys\":[],\"traps\":[]} | 6780 |\n| room:the-old-barrow-1-1 | dungeon:the-old-barrow | 1 | 1 | Hole |  | 1 | stub | 0 | {} | 6780 |\n\n## route\n\n| a | b | name | minutes | danger | walked | since |\n|---|---|---|---|---|---|---|\n| city:greyhold | village:fenwick | the north road | 1440 | 1 | 2 | 3360 |\n| city:greyhold | loc:old-barrow |  | 360 | 2 | 2 | 3360 |\n| loc:old-barrow | village:fenwick | the moor path | 2880 | 3 | 0 | 3360 |\n| loc:tankard | village:fenwick |  | 10 | 3 | 0 | 3360 |\n",
+  "doc": "# Explore — dungeons, rooms and known routes, kept by the app (code-owned; floors / contents = JSON; minutes on the code clock; do not edit)\n\n## dungeon\n\n| id | place | name | theme | boss | floors | state | since |\n|---|---|---|---|---|---|---|---|\n| dungeon:old-barrow | loc:old-barrow | The Old Barrow | a barrow-king's tomb, damp and cold | the Barrow-King | [\"The Upper Halls\",\"The Deep\"] | cleared | 8940 |\n| dungeon:the-old-barrow | loc:old-barrow | The Old Barrow | a second barrow | a rat king | [\"Floor 1\"] | open | 8940 |\n\n## room\n\n| id | dungeon | floor | num | name | key | final | state | cleared | contents | since |\n|---|---|---|---|---|---|---|---|---|---|---|\n| room:old-barrow-1-1 | dungeon:old-barrow | 1 | 1 | Collapsed Gate |  | 0 | filled | 1 | {\"desc\":\"A gate of fallen lintels, bones in the dust.\",\"foes\":[\"Skeleton guard\"],\"items\":[\"Rusty Sword\"],\"keys\":[],\"traps\":[\"Falling stones\"]} | 8940 |\n| room:old-barrow-1-2 | dungeon:old-barrow | 1 | 2 | Bone Hall |  | 0 | filled | 1 | {\"desc\":\"Niches of stacked / skulls.\",\"foes\":[\"Ghoul\",\"Ghoul\"],\"items\":[\"Silver cup\",\"Amber bead\",\"Old coin\"],\"keys\":[\"Iron Key\"],\"traps\":[]} | 8940 |\n| room:old-barrow-1-3 | dungeon:old-barrow | 1 | 3 | Sealed Crypt | Iron Key | 0 | stub | 0 | {} | 8940 |\n| room:old-barrow-2-1 | dungeon:old-barrow | 2 | 1 | Black Pool |  | 0 | stub | 0 | {} | 8940 |\n| room:old-barrow-2-2 | dungeon:old-barrow | 2 | 2 | Barrow-King's Tomb |  | 1 | filled | 1 | {\"desc\":\"A throne of black stone.\",\"foes\":[\"the Barrow-King\",\"Two barrow-wights\"],\"items\":[\"Crown of the Barrow-King\"],\"keys\":[],\"traps\":[]} | 8940 |\n| room:the-old-barrow-1-1 | dungeon:the-old-barrow | 1 | 1 | Hole |  | 1 | stub | 0 | {} | 8940 |\n\n## route\n\n| a | b | name | minutes | danger | walked | since |\n|---|---|---|---|---|---|---|\n| city:greyhold | village:fenwick | the north road | 1440 | 1 | 3 | 3360 |\n| city:greyhold | loc:old-barrow |  | 360 | 2 | 2 | 3360 |\n| loc:old-barrow | village:fenwick | the moor path | 2880 | 3 | 0 | 3360 |\n| loc:tankard | village:fenwick |  | 10 | 3 | 0 | 3360 |\n",
   "reimport": true
  }
 }

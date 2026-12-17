@@ -10,7 +10,7 @@
    "row": "backslash",
    "dir": "right",
    "frames": 6,
-   "fx": "lightning/chain-lightning"
+   "fx": "chain-lightning"
   }
  },
  {
@@ -21,7 +21,7 @@
    "row": "slash",
    "dir": "right",
    "frames": 6,
-   "fx": "moves/sword-combo"
+   "fx": "sword-combo"
   }
  },
  {
@@ -33,7 +33,7 @@
    "row": "slash",
    "dir": "right",
    "frames": 6,
-   "fx": "fire/fireball"
+   "fx": "fireball"
   }
  },
  {
@@ -44,7 +44,7 @@
    "row": "thrust",
    "dir": "right",
    "frames": 8,
-   "fx": "moves/dash-strike"
+   "fx": "dash-strike"
   }
  },
  {
@@ -56,7 +56,7 @@
    "row": "thrust",
    "dir": "right",
    "frames": 8,
-   "fx": "moves/dash-strike"
+   "fx": "dash-strike"
   }
  },
  {
@@ -79,7 +79,7 @@
    "row": "shoot",
    "dir": "right",
    "frames": 13,
-   "fx": "lightning/chain-lightning"
+   "fx": "chain-lightning"
   }
  },
  {
@@ -91,7 +91,7 @@
    "row": "spellcast",
    "dir": "down",
    "frames": 7,
-   "fx": "cultivation/qi-charge"
+   "fx": "qi-charge"
   }
  },
  {
@@ -102,7 +102,7 @@
    "row": "spellcast",
    "dir": "down",
    "frames": 7,
-   "fx": "holy/heal"
+   "fx": "heal"
   }
  },
  {
@@ -114,7 +114,7 @@
    "row": "spellcast",
    "dir": "down",
    "frames": 7,
-   "fx": "shadow/void-orb"
+   "fx": "void-orb"
   }
  },
  {
@@ -125,7 +125,7 @@
    "row": "spellcast",
    "dir": "down",
    "frames": 7,
-   "fx": "nature/earth-spike"
+   "fx": "earth-spike"
   }
  },
  {
@@ -137,7 +137,7 @@
    "row": "spellcast",
    "dir": "down",
    "frames": 7,
-   "fx": "water/water-jet"
+   "fx": "water-jet"
   }
  },
  {
@@ -149,7 +149,7 @@
    "row": "spellcast",
    "dir": "down",
    "frames": 7,
-   "fx": "arcane/spell-charge"
+   "fx": "spell-charge"
   }
  },
  {
@@ -161,7 +161,7 @@
    "row": "run",
    "dir": "right",
    "frames": 8,
-   "fx": "moves/dash-strike"
+   "fx": "dash-strike"
   }
  },
  {
@@ -172,7 +172,7 @@
    "row": "run",
    "dir": "right",
    "frames": 8,
-   "fx": "moves/dash-strike"
+   "fx": "dash-strike"
   }
  },
  {
@@ -217,7 +217,7 @@
    "row": "slash",
    "dir": "right",
    "frames": 6,
-   "fx": "moves/sword-combo"
+   "fx": "sword-combo"
   }
  },
  {
@@ -229,7 +229,7 @@
    "row": "thrust",
    "dir": "right",
    "frames": 8,
-   "fx": "moves/dash-strike"
+   "fx": "dash-strike"
   }
  }
 ]

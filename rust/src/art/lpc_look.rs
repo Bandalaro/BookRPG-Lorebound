@@ -4,7 +4,7 @@
 //!     player override (LOOK.md slot rows) > equipped gear (item_look, grade = finish) > description words > harmonised fill
 //! LOOK.md: | who | slot | item | color |  who = hero | npc:<id>; slot = a look slot, or item:<slug> = how that item
 //! looks when worn; item - = keep, none = take off; color - = keep. Dropped from world packs.
-use crate::{art::lpc, art::lpc_words as w, art::pixelate};
+use crate::{art::engine as E, art::lpc, art::lpc_words as w, art::pixelate};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::Path;
@@ -203,6 +203,16 @@ fn sel_slot(s: &Value) -> String {
 /// A copy of spec with one slot changed: item '-' keeps the part, 'none' takes it off; color '-' keeps the old
 /// colour when the new part takes it.
 pub fn put(spec: &Value, slot: &str, item: &str, color: Option<&str>) -> Value {
+    // gear / a row in the weapon or shield slot drops the words' engine weapon tag (engine::worded_weapon)
+    let stripped;
+    let spec = if (slot == "weapon" || slot == "shield") && spec["engine"].is_array() {
+        let mut s = spec.clone();
+        s["engine"].as_array_mut().unwrap().retain(|t| !t.as_str().unwrap_or("").starts_with("weapon:"));
+        stripped = s;
+        &stripped
+    } else {
+        spec
+    };
     let mut parts: Vec<Value> = spec["parts"].as_array().cloned().unwrap_or_default();
     let i = parts.iter().position(|s| sel_slot(s) == slot);
     let old = i.map(|i| parts[i].clone()).unwrap_or(json!({}));
@@ -258,7 +268,14 @@ pub fn finish_step(it: &Value) -> usize {
 /// Shape: the first slot the name's words name (slot_rank), its parts then the slot's default, else the kind's
 /// default; the first that fits the body. Finish: a colour / metal word bound in the name, else the grade ladder
 /// (legendary arming / longsword -> the glowing sword). A picture's item:<slug> row wins over both.
+/// Item kinds nothing wears (python lpc_look.NO_WEAR).
+const NO_WEAR: [&str; 6] = ["consumable", "key", "misc", "manual", "book", "scroll"];
+
 pub fn item_look(it: &Value, bt: &str, rows: Option<&Rows>, rating: &str) -> Option<Look> {
+    // live 12-16: a "manual of Cloudstep Sword" is no sword
+    if NO_WEAR.contains(&it["kind"].as_str().unwrap_or("").trim().to_lowercase().as_str()) {
+        return None;
+    }
     let v = w::vocab();
     let name = it["name"].as_str().unwrap_or("");
     let (n, nc, loose, _) = w::parse_lines(&[name.to_string()])?;
@@ -313,7 +330,21 @@ pub fn dress(spec: &Value, gear: &[Value], rows: Option<&Rows>, rating: &str) ->
             spec = put(&spec, &s, &i, c.as_deref());
         }
     }
-    apply(&spec, rows)
+    covered(&apply(&spec, rows), rating)
+}
+
+/// Never bare below the waist: gear that swaps a dress for a shirt (or a row taking the legs off) leaves no legs
+/// part, so plain trousers go back on. Twin: python covered.
+pub fn covered(spec: &Value, rating: &str) -> Value {
+    let ps = spec["parts"].as_array().cloned().unwrap_or_default();
+    if ps.iter().any(|s| { let it = s["item"].as_str().unwrap_or(""); slot_of(it) == Some("legs") || lpc::part(it)["type"] == "dress" }) {
+        return spec.clone();
+    }
+    let bt = spec["body_type"].as_str().unwrap_or("male");
+    match ["legs_pants", "legs_childpants"].into_iter().find(|i| fits(i, bt, rating)) {
+        Some(it) => put(spec, "legs", it, None),
+        None => spec.clone(),
+    }
 }
 
 /// The hero's equipped items with their finish facts (read from CHARACTER.md + LOOT.md).
@@ -391,17 +422,16 @@ pub fn canvas() -> usize {
 /// slash), the body centred, oversize weapons whole. Cached by spec.
 pub fn poses(spec: &Value) -> Arc<Vec<(&'static str, lpc::Frame)>> {
     static C: OnceLock<Mutex<HashMap<String, Arc<Vec<(&'static str, lpc::Frame)>>>>> = OnceLock::new();
-    let sub = json!({"body_type": spec["body_type"], "parts": spec["parts"]});
+    let sub = crate::art::lpc_words::drawn(spec);
     let key = sub.to_string();
     let c = C.get_or_init(Default::default);
     if let Some(f) = c.lock().unwrap_or_else(|e| e.into_inner()).get(&key) {
         return f.clone();
     }
-    let sp: lpc::Spec = serde_json::from_value(sub).unwrap_or(lpc::Spec { body_type: "male".into(), parts: vec![] });
     let n = canvas();
-    let mut out = vec![("front", lpc::frame_sized(&sp, "walk", "down", 0, n)), ("side", lpc::frame_sized(&sp, "walk", "right", 0, n))];
+    let mut out = vec![("front", E::frame_sized(&sub, "walk", "down", 0, n)), ("side", E::frame_sized(&sub, "walk", "right", 0, n))];
     if let Some((r, col)) = attack_of(spec) {
-        out.push(("attack", lpc::frame_sized(&sp, &r, "right", col, n)));
+        out.push(("attack", E::frame_sized(&sub, &r, "right", col, n)));
     }
     let out = Arc::new(out);
     let mut g = c.lock().unwrap_or_else(|e| e.into_inner());
@@ -470,8 +500,6 @@ fn layer(bt: &str, slot: &str, item: &str, colour: Option<&str>) -> Arc<Vec<Vec<
         return v.clone();
     }
     let sp = put(&json!({"body_type": bt, "parts": []}), slot, item, colour);
-    let sp: lpc::Spec = serde_json::from_value(json!({"body_type": sp["body_type"], "parts": sp["parts"]}))
-        .unwrap_or(lpc::Spec { body_type: "male".into(), parts: vec![] });
     let (row, dir, col, n) = if slot != "weapon" {
         ("walk", "down", 0, 64)
     } else if item.starts_with("weapon_polearm") || item.starts_with("weapon_ranged") {
@@ -479,7 +507,7 @@ fn layer(bt: &str, slot: &str, item: &str, colour: Option<&str>) -> Arc<Vec<Vec<
     } else {
         ("slash", "right", 3, 128)
     };
-    let f = lpc::frame_sized(&sp, row, dir, col, n);
+    let f = E::layer(&sp, row, dir, col, n);
     let out = Arc::new(f.chunks(n).map(|r| r.iter().map(|c| (c[3] >= 128).then_some((c[0], c[1], c[2]))).collect()).collect());
     let mut g = c.lock().unwrap_or_else(|e| e.into_inner());
     if g.len() >= 256 {

@@ -25,7 +25,7 @@ def folder(root: Path = DIR) -> dict[str, str]:
     """{id: text} from the plaintext folder (the packer's input)."""
     out = {}
     for p in sorted(root.rglob("*.md")):
-        t = p.read_bytes().decode("utf-8")
+        t = p.read_bytes().decode("utf-8").replace("\r\n", "\n")   # an editor's CRLF never reaches a prompt
         out[p.relative_to(root).with_suffix("").as_posix()] = t[:-1] if t.endswith("\n") else t
     return out
 

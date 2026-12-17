@@ -1101,6 +1101,8 @@
    "npc:hilda"
   ],
   "facts": "Standing (code): Fenwick Traders 40 honored (prices -10%); Thieves Guild -10 unfriendly (prices +2%)\nMerchant Hilda Marr (npc:hilda) at The Tankard, pennies: Lantern 5 x2, Longsword 54 x1, Bread 1 x5, Silk Scarf 432 x20",
+  "price_lines": "- PRICE (code): Lantern at Hilda Marr costs 5 pennies today. Quote exactly this; never a different price.\n- PRICE (code): Bread at Hilda Marr costs 1 pennies today. Quote exactly this; never a different price.",
+  "price_browse": "- PRICES (code) at Hilda Marr, in pennies: Lantern 5, Longsword 54, Bread 1, Silk Scarf 432. Quote exactly these; never a different price.",
   "haggle_look": {
    "merchant": "npc:hilda",
    "ware": "Bread",

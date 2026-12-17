@@ -99,7 +99,34 @@ def _word_in(hay: str, needle: str) -> bool:
     return re.search(r"(?<!\w)" + re.escape(needle) + r"(?!\w)", hay) is not None
 
 
+ALIAS_FILES = ("NPCS.md", "CHARACTER.md", "TOWERS.md", "FACTIONS.md", "LINKS.md")   # what load_aliases reads
+_ALIASES: dict[str, tuple] = {}   # game dir -> (stat signature, loaded at, aliases)
+
+
 def load_aliases(game_dir: str | Path) -> dict:
+    """_load_aliases, cached per game dir while its source files keep their mtime + size (fts-traversal-2026-12.md j:
+    it was parsed 4x per MEMORY block). The cache is trusted only once every source is older than its load by 2 s
+    (racy-clean rule: a same-size rewrite in the same clock tick reloads). The dict is shared: callers never mutate it.
+    Twin: graph::load_aliases."""
+    import time
+    game_dir = P(game_dir)
+    sig = []
+    for n in ALIAS_FILES:
+        try:
+            st = (game_dir / n).stat()
+            sig.append((st.st_mtime, st.st_size))
+        except OSError:
+            sig.append(None)
+    hit = _ALIASES.get(str(game_dir))
+    if hit and hit[0] == sig and all(s is None or s[0] < hit[1] - 2.0 for s in sig):
+        return hit[2]
+    now = time.time()
+    al = _load_aliases(game_dir)
+    _ALIASES[str(game_dir)] = (sig, now, al)
+    return al
+
+
+def _load_aliases(game_dir: Path) -> dict:
     """Deterministic alias map from the committed save, for mention canonicalization:
       - every npc id (so @slug -> npc:slug and name-token -> npc:slug)
       - display names from NPCS.md `identity` field (full name + unambiguous first name)

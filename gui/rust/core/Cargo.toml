@@ -1,0 +1,25 @@
+[package]
+name = "lorebound-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The Rust app's engine (D:/TUI_Based/rust/src) compiled as a library for the GUI, unchanged."
+
+[lib]
+path = "lib.rs"
+
+# Same dependencies as rust/Cargo.toml (rpg-tui), which is a binary-only crate.
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+flate2 = "1"
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+spritegen = { path = "../../../spritegen/rust", default-features = false }   # rust/Cargo.toml: the sprite engine (rust/src/art/engine.rs)

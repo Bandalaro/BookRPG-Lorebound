@@ -244,12 +244,13 @@ def check() -> dict[str, list[str]]:
 
     # 8. shop (ui-merchant-skilltree-design.md 2.1): shop_keeper_{160,100} 1x, head row kept, colours from the frame;
     #    ware_icon_{cuirass,glaive,helm}_{16,10} + the bag icon: T x T, colours from the layer (no averaging)
-    from . import lpc, shopui
+    from . import engine, lpc, shopui
     if lpc.available():
         sk = std["shop_keeper"]
         kspec = {"body_type": "male", "parts": [{"item": "body"}, {"item": "heads_human_male"},
                                                 {"item": "torso_aprons_apron"}, {"item": "legs_pantaloons"}]}
-        src = colours([[c[:3] if c[3] >= 128 else None for c in r] for r in lpc.frame(kspec, "walk", "down", 0, 64)])
+        # the frame keeper_px draws from (engine.frame)
+        src = colours([[c[:3] if c[3] >= 128 else None for c in r] for r in engine.frame(kspec, "walk", "down", 0, 64)])
         for name, rows in (("shop_keeper_160", sk["max_rows"]), ("shop_keeper_100", sk["small_rows"])):
             g = shopui.keeper_px(kspec, "walk", 0, sk["cols"], 2 * rows)
             if len(g) > 2 * rows or len(g[0]) > sk["cols"] or not colours(g) <= src or not any(g[0]):
@@ -265,9 +266,10 @@ def check() -> dict[str, list[str]]:
                     fail("ware-icon", f"ware_icon_{ware.split()[-1]}_{t} ({src_kind}): not a {t}x{t} pick of its layer")
 
     # 6b. skill cast view (ui/skilltree.py; Rust side: PENDING PORT): window size, colours from the frame + fx only,
-    #    1x (the window is the frame's own px), head row present; full figure only when it fits with feet_up
+    #    1x (the window is the frame's own px), head row present; a figure that fits is whole, feet feet_up px above
+    #    the bottom (on the bottom row when only the figure fits: skilltree.place), a taller one head-down
     cast = cast_fixtures()
-    for name, (g, srcc, fits) in cast.items():
+    for name, (g, srcc, bh) in cast.items():
         cv = std["cast_view"]
         want_wh = cv["w160x48"] if name.endswith("_160") else [38, 38]
         if [len(g[0]), len(g)] != want_wh:
@@ -275,10 +277,12 @@ def check() -> dict[str, list[str]]:
         if not colours(g) <= srcc:
             fail("averaged", f"{name}: colours not in the LPC frame / fx clip")
         t, b = body(g)
+        fits = len(g) >= bh
+        feet = len(g) - 1 - (cv["feet_up"] if len(g) >= bh + cv["feet_up"] else 0)
         if t != 0 and not fits:
             fail("cast-view", f"{name}: head-down view does not start at the head (row {t})")
-        if fits and b != len(g) - 1 - cv["feet_up"]:
-            fail("cast-view", f"{name}: feet on row {b}, want {len(g) - 1 - cv['feet_up']}")
+        if fits and b != feet:
+            fail("cast-view", f"{name}: feet on row {b}, want {feet}")
     if cast and std.get("cast_digests") and std["cast_digests"] != {k: digest(v[0]) for k, v in cast.items()}:
         fail("parity", "cast digests changed: run with --write only for an owner-approved change")
 
@@ -293,7 +297,7 @@ def check() -> dict[str, list[str]]:
 def cast_fixtures() -> dict:
     """cast_{slash,spellcast,thrust}_160 + cast_slash_100: the wuxia world hero (lpc_words.heroes) in the HERO window
     (160: 42 x 52 px, 100: 38 x 38 px) at LPC frame 3, the skill's fx (skillview.cast) at clip frame 5.
-    -> {name: (grid, allowed colours, figure fits whole)}; {} without LPC art. Rust: pending port."""
+    -> {name: (grid, allowed colours, the standing figure's height in px)}; {} without LPC art. Rust: pending port."""
     from . import lpc, lpc_words
     from ..power import skillview
     from ..ui import skilltree as S
@@ -311,7 +315,7 @@ def cast_fixtures() -> dict:
         g = S.cast_grid(k, c["row"], c["dir"], 3, fx, pw, ph)
         src = colours(S.frame_px(k, c["row"], c["dir"], 3)) | (colours(fx) if fx else set())
         _, y0, _, y1 = S.body_box(k)
-        out[name] = (g, src, ph >= y1 - y0 + 1 + S.FEET_UP)
+        out[name] = (g, src, y1 - y0 + 1)
     return out
 
 

@@ -413,6 +413,65 @@ pub fn clean_rolls(text: &str) -> String {
     }).collect::<Vec<_>>().join("\n")
 }
 
+fn klass(degree: &str) -> &'static str {
+    let d = degree.to_lowercase();
+    if d.contains("fail") { "fail" } else if d.contains("partial") || d.contains("complication") { "mixed" } else { "win" }
+}
+
+/// The app's dice rule the story: each `[roll N — x]` tag, in order, becomes the code roll's dice_line; tags past the
+/// code rolls go; code rolls the story never tagged close it. -> (text, clash): clash = a tag whose outcome class
+/// (win / mixed / fail) differed from the code roll. Twin: python pipeline.sync_rolls (its _ROLL regex, by hand).
+pub fn sync_rolls(text: &str, outcomes: &[Value]) -> (String, bool) {
+    let lines: Vec<String> = outcomes.iter().map(dice_line).collect();
+    let (mut out, mut rest, mut used, mut clash) = (String::new(), text, 0usize, false);
+    while let Some(i) = rest.find("[roll") {
+        let after = &rest[i + 5..];
+        // \s+ -?\d+ \s* [—–-]+ \s* ([^\]]*) \]
+        let tag = (|| {
+            let a = after.trim_start();
+            if a.len() == after.len() { return None; }
+            let a = a.strip_prefix('-').unwrap_or(a);
+            let nd = a.bytes().take_while(u8::is_ascii_digit).count();
+            if nd == 0 { return None; }
+            let b = a[nd..].trim_start();
+            let c = b.trim_start_matches(['—', '–', '-']);
+            if c.len() == b.len() { return None; }
+            let c = c.trim_start();
+            c.find(']').map(|j| (c[..j].to_string(), rest.len() - c.len() + j + 1))
+        })();
+        match tag {
+            None => { out.push_str(&rest[..i + 5]); rest = after; }
+            Some((degree, end)) => {
+                out.push_str(&rest[..i]);
+                if used < lines.len() {
+                    clash |= klass(&degree) != klass(outcomes[used]["degree"].as_str().unwrap_or(""));
+                    out.push_str(&lines[used]);
+                    used += 1;
+                }
+                rest = &rest[end..];
+            }
+        }
+    }
+    out.push_str(rest);
+    if used < lines.len() { out = format!("{}\n\n{}", out.trim_end(), lines[used..].join("\n")); }
+    while out.contains("\n\n\n") { out = out.replace("\n\n\n", "\n\n"); }
+    (out.trim().to_string(), clash)
+}
+
+/// engine-fixes-2026-12-15.md (paid GUI round 1): the move asks what the hero remembers of their own past ("What exactly
+/// did Fat Bao tell me ...?"): ends with ?, no quote mark, a question word first, a past word, a self word, no you / your
+/// (a question put to someone in the scene). Word sets from pipeline.json recall. Twin: python pipeline.is_recall.
+pub fn is_recall(mv: &str) -> bool {
+    let (d, t) = (data(), mv.trim());
+    let set = |k: &str| -> Vec<String> { d["recall"][k].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect() };
+    let (starts, past, me, other) = (set("starts"), set("past"), set("self"), set("other"));
+    let low = t.to_lowercase();
+    let w: Vec<String> = low.split(|c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit())).filter(|x| !x.is_empty()).map(String::from).collect();
+    t.ends_with('?') && !set("quotes").iter().any(|q| t.contains(q.as_str()))
+        && w.first().is_some_and(|f| starts.contains(f)) && w.iter().any(|x| past.contains(x))
+        && w.iter().any(|x| me.contains(x)) && !w.iter().any(|x| other.contains(x))
+}
+
 /// The DICE section NARRATE / BOOKKEEP read.
 /// Dice the app drew for these outcomes (rng_cursor advances by this).
 pub fn drawn(outcomes: &[Value]) -> u32 {
@@ -457,6 +516,21 @@ mod tests {
 
     fn vectors() -> Value {
         serde_json::from_str(include_str!("../../../python/rpgtui/data/pipeline_vectors.json")).unwrap()
+    }
+
+    #[test]
+    fn sync_rolls_twin() { // python pipeline.check has the same cases
+        let win = vec![json!({"total": 13, "degree": "full success"})];
+        assert_eq!(sync_rolls("A [roll 8 — failure]: b.\n[roll 8 — failure]", &win), ("A [roll 13 — success]: b.".into(), true));
+        assert_eq!(sync_rolls("A.", &win), ("A.\n\n[roll 13 — success]".into(), false));
+        assert_eq!(sync_rolls("A [roll 9 — success] b.", &[]), ("A  b.".into(), false));
+    }
+
+    #[test]
+    fn is_recall_vectors() { // paid GUI round 1: the hero's own past is memory, never a roll
+        for c in vectors()["is_recall"].as_array().unwrap() {
+            assert_eq!(is_recall(c[0].as_str().unwrap()), c[1].as_bool().unwrap(), "{c}");
+        }
     }
 
     #[test]

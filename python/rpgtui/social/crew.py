@@ -419,7 +419,10 @@ def tables(root) -> str:
             continue
         lines = text.split("\n")
         ts = records.tables(text)
-        if ts:
+        if rel == "THREADS.md" and ts:   # the open rows, so the bookkeeping updates a thread this turn moves (not just the last row)
+            out.append("THREADS.md open threads (a thread this turn moves: write its row again with the new status / last_touched):\n"
+                       + threads_text(root))
+        elif ts:
             for t in ts[:3]:
                 out.append(f"{rel}{(' ' + t['section']) if t['section'] else ''}: " + lines[t["start"]].strip()
                            + (("\n  last row: " + lines[t["rows"][-1]].strip()[:300]) if t["rows"] else ""))
@@ -433,12 +436,13 @@ def tables(root) -> str:
 
 
 def intents_text(intents: list[dict]) -> str:
+    """The Scene Writer's NPC INTENTIONS. Never an NPC's `hides`: the paid run 12-16 narrated one ("He keeps his other
+    cards close: the horned beast-child caged in the Bone Kennels"); the scene cannot tell what it never reads."""
     if not intents:
         return C["no_intents"]
     return "\n".join(f"- {i['npc']}: wants {i.get('wants', '')}; does {i.get('does', '')}"
                      + (f'; says "{i["says"]}"' if i.get("says") else "") + f"; feels {i.get('feels', '')}; "
-                     f"toward the hero: {i.get('toward_hero', '')}" + (f"; keeps hidden: {i['hides']}" if i.get("hides") else "")
-                     for i in intents)
+                     f"toward the hero: {i.get('toward_hero', '')}" for i in intents)
 
 
 def scene_messages(rules: str, player: str, plan: dict, intents: list[dict], outcomes: list[dict], memory: str,
@@ -520,6 +524,23 @@ def _list_item(ln: str) -> bool:
     return 0 < k <= 2 and s[k:k + 1] in (".", ")")
 
 
+def drop_copied(scene: str, last: str) -> str:
+    """paid run 12-16 (T2 /buy copied a T1 paragraph word for word): a paragraph whose 8-word windows are at least half
+    copies of the last scene's (leakguard.shingles) goes. Short paragraphs (under 8 words) always stay. A scene that
+    is mostly a copy is kept whole (dropping would leave the player almost nothing; the turn's other guards apply).
+    Twin: rust crew::drop_copied."""
+    from ..memory import leakguard
+    if not last.strip():
+        return scene
+    seen, out = leakguard.shingles([last]), []
+    for p in scene.split("\n\n"):
+        own = leakguard.shingles([p])
+        if not own or 2 * len(own & seen) < len(own):
+            out.append(p)
+    tidy = "\n\n".join(out)
+    return tidy if 2 * len(tidy) >= len(scene) else scene
+
+
 def menu_tail(prose: str) -> bool:
     """test 1c: the scene ends on a menu: 2+ list lines at the end of the story (roll / referee lines skipped), at most
     one short line (menu_tail_words) after them ("Or something else?")."""
@@ -569,6 +590,9 @@ def scene_faults(prose: str, move: str, hero: str = "", names=()) -> list[str]:
         out.append("person")
     if menu_tail(prose):   # test 1c: a trailing option menu steers the player
         out.append("menu")
+    low = prose.lower()
+    if any(p in low for p in K["meta"]):   # notes about the instructions / the user shown as the scene (a repair leak)
+        out.append("meta")
     return out
 
 
@@ -647,6 +671,17 @@ def scope_secrets(root, it: dict | None) -> dict | None:
     return it
 
 
+def scope_plan(root, v):
+    """full-3 (engine-fixes-2026-12-15.md): the Director's plan as the Scene Writer / narrator reads it. The Director
+    reads GM_SECRET, the call the player sees never does: a plan text that gives a hidden fact away (records.secret_leak)
+    is blanked, a list item dropped; the rest of the plan stays. Twin: rust crew::scope_plan."""
+    if isinstance(v, dict):
+        return {k: scope_plan(root, x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [x for x in (scope_plan(root, y) for y in v) if x != ""]
+    return "" if isinstance(v, str) and records.secret_leak(root, v) else v
+
+
 def _intent(v, nid: str | None = None) -> dict | None:
     if not isinstance(v, dict):
         return None
@@ -710,6 +745,10 @@ def offscreen(root, present: list[str]) -> list[dict]:
     return [npc_inputs(root, n) for n in ids[:IDLE["offscreen_max"]]]
 
 
+CLOSED = re.compile(r"resolv|closed|done|retired|complete", re.I)   # a THREADS status that ends the thread
+TOUCH = C["touch"]
+
+
 def threads_text(root) -> str:
     text = _read(root, "THREADS.md")
     lines = text.split("\n")
@@ -718,11 +757,81 @@ def threads_text(root) -> str:
         if "id" not in t["head"]:
             continue
         si = t["head"].index("status") if "status" in t["head"] else None
-        rows = [lines[i] for i in t["rows"] if si is None or not re.search(
-            r"resolv|closed|done|retired|complete", (records._cells(lines[i]) + [""] * (si + 1))[si], re.I)]
+        rows = [lines[i] for i in t["rows"] if si is None or not CLOSED.search(
+            (records._cells(lines[i]) + [""] * (si + 1))[si])]
         if rows:
             out += ["| " + " | ".join(t["head"]) + " |"] + rows[-C["rows_cap"]:]
     return "\n".join(out) or "(no open threads)"
+
+
+def _plain(text: str) -> str:
+    """Lowercase a-z / 0-9 words joined by one space; anything else separates ("Tie‑gang" == "Tie Gang")."""
+    return " ".join(re.findall(r"[a-z0-9]+", (text or "").lower()))
+
+
+def _name_runs(text: str) -> list[str]:
+    """The Capitalised name runs of a thread's text, plain (_plain). A joiner (of / the / and) may sit inside a run
+    ("Tower of Nine Sorrows") but never starts or ends one ("The ..." loses it); a possessive 's is dropped;
+    punctuation, a lowercase word and an ALL-CAPS tag ("KARMA CHOICE") end a run. Twin: rust crew::name_runs."""
+    J, out, cur = TOUCH["joiners"], [], []
+    for tok in re.findall(r"[\w'’‐‑-]+|[^\w\s]", text or "") + ["."]:   # the "." closes the last run
+        w = re.sub(r"['’]s$", "", tok)
+        if (w[:1].isupper() and any(ch.islower() for ch in w)) or (cur and w.lower() in J):
+            cur.append(w)
+            continue
+        while cur and cur[-1].lower() in J:
+            cur.pop()
+        while cur and cur[0].lower() in J:
+            cur.pop(0)
+        if cur:
+            out.append(_plain(" ".join(cur)))
+        cur = []
+    return out
+
+
+def _named(scene: str, runs: list[str]) -> bool:
+    """scene (" " + _plain + " ") names the thread: a 2+ word run, or 2 consecutive words of one with no joiner in the
+    pair, or two different single-word runs of single_min+ letters (one alone is too common a word)."""
+    J, singles = TOUCH["joiners"], set()
+    for r in runs:
+        w = r.split()
+        if len(w) == 1:
+            if len(w[0]) >= TOUCH["single_min"] and f" {w[0]} " in scene:
+                singles.add(w[0])
+        elif f" {r} " in scene or any(f" {a} {b} " in scene for a, b in zip(w, w[1:]) if a not in J and b not in J):
+            return True
+    return len(singles) >= 2
+
+
+def touch_threads(root, scene: str, changes: list) -> list[dict]:
+    """Code bookkeeping (paid GUI round 1, engine-fixes-2026-12-15.md: THREADS.md never moved in a 10-turn game): each
+    open thread (latest row per id; status not CLOSED) the shown scene names (_named, from its row's text) gets its row
+    written again unchanged; records fills last_touched with this commit's turn. A thread the GM's own requests already
+    write this turn is the GM's. -> row requests for this commit. Twin: rust crew::touch_threads."""
+    s = f" {_plain(scene)} "
+    if not s.strip():
+        return []
+    gm = set()
+    for c in map(records.alias, changes or []):
+        if isinstance(c, dict) and c.get("op") == "row" and \
+                str(c.get("file") or "").replace("\\", "/").strip("/").lower() == "threads.md":
+            gm |= {str(c[k]["id"]).strip().lower() for k in ("match", "values") if isinstance(c.get(k), dict) and c[k].get("id")}
+    text = _read(root, "THREADS.md")
+    lines, out = text.split("\n"), []
+    for t in records.tables(text):
+        h = t["head"]
+        if "id" not in h or "status" not in h or not records._turn_col(h):
+            continue
+        latest = {}
+        for i in t["rows"]:
+            row = records._cells(lines[i]) + [""] * len(h)
+            latest[row[h.index("id")]] = row
+        for tid, row in latest.items():
+            if tid and tid.lower() not in gm and not CLOSED.search(row[h.index("status")]) and \
+                    _named(s, _name_runs(" | ".join(v for k, v in zip(h, row) if k not in ("id", "status")))):
+                out.append({"op": "row", "file": "THREADS.md", "match": {"id": tid}, "values": {"id": tid},
+                            "why": TOUCH["why"], **({"table": t["section"]} if t["section"] else {})})
+    return out
 
 
 def _q(root, sql: str, args=()) -> list:
@@ -873,6 +982,15 @@ def prep_text(prep: dict, due: list[tuple]) -> str:
 def check() -> None:
     from ..core import store
     assert size(type("c", (), {"crew": " Medium "})) == "medium" and size(object()) == "full"
+    # paid run 12-16: a paragraph copied from the last scene goes; a fresh one and a short echo stay (rust twin test)
+    old = "The morning market breathes around you, steam baskets hissing and a smith's hammer ringing far off."
+    new = ("You pay.\n\nFat Bao winks at you, pockets the silver with a flourish and slides the warm jade slip across "
+           "the plank, already calling to the next customer about plum silk.")
+    assert drop_copied(f"{new}\n\n{old}", f"A.\n\n{old}") == new, "copied paragraph"
+    assert drop_copied(f"You pay.\n\n{old}", f"A.\n\n{old}") == f"You pay.\n\n{old}", "a mostly copied scene stays whole"
+    assert drop_copied("Rain.\n\nRain.", "Rain.") == "Rain.\n\nRain." and drop_copied(old, "") == old
+    assert "hides" not in intents_text([{"npc": "npc:a", "wants": "x", "hides": "the cage"}]) and \
+        "the cage" not in intents_text([{"npc": "npc:a", "wants": "x", "hides": "the cage"}])
     assert parse_npc('noise {"npc":"x","wants":"gold","does":"draws","says":"","feels":"","toward_hero":"","hides":""}',
                      "npc:bo")["npc"] == "npc:bo"
     assert parse_npc('{"npc":"npc:bo"}', "npc:bo") is None, "an empty intention is no intention"
@@ -931,6 +1049,55 @@ def check() -> None:
     f = "CODE FACTS\n- time: dusk\n- npc:bo-renn owes 3 coins\n- Bo Renn's shop is shut\n- hero skill: blade\n- Bobby sings"
     assert npc_facts(f, [("npc:bo-renn", "Bo Renn")]) == "CODE FACTS\n- time: dusk\n- npc:bo-renn owes 3 coins\n- Bo Renn's shop is shut"
     assert npc_facts(f, []) == "CODE FACTS\n- time: dusk" and npc_facts("", []) == ""
+    # a repair that narrates the instructions is a fault ("meta"), never the scene
+    leak = "The user is requesting a rewrite of the previous scene. It must follow PROSE, NOT FRAGMENTS and keep the rolls."
+    assert "meta" in scene_faults(leak, "") and "meta" not in scene_faults("You wave. Bo waves back at you.", "")
+    # paid GUI round 1: THREADS.md rows (from that run) the shown scene names are touched by code, nothing else is
+    assert _name_runs("KARMA CHOICE: a horned beast-child is caged in the Bone Kennels of the tower; Tie Gang will pay "
+                      "well for her. Free her (merit) or sell her (sin).") == ["bone kennels", "tie gang", "free"]
+    assert _name_runs("The Tower of Nine Sorrows waits near Emberfall: three floors, a bronze key, Wen the Ninth Sorrow "
+                      "and his inheritance.") == ["tower of nine sorrows", "emberfall", "wen the ninth sorrow"]
+    with store.tempdir() as d:
+        p = Path(d)
+        (p / "THREADS.md").write_text(
+            "# THREADS   (open narrative loops; always loaded; latest row per id wins)\n"
+            "| id | status | opened | owed / payoff (what still has to happen) | last_touched |\n|---|---|---|---|---|\n"
+            "| thread:cloudpeak-trial | open | T0000 | The Cloudpeak entrance trial opens in nine days at the Cloudpeak Martial"
+            " Hall: five stages; outer / inner / core places. | T0000 |\n"
+            "| thread:nine-sorrows | open | T0000 | The Tower of Nine Sorrows waits near Emberfall: three floors, a bronze "
+            "key, Wen the Ninth Sorrow and his inheritance. | T0000 |\n"
+            "| thread:reedmoor-debt | open | T0000 | KARMA CHOICE: Reedmoor owes Qu Bai 300 taels by the harvest festival. "
+            "Pay or fight for the village (merit), or take Qu Bai's coin to collect it (sin). | T0000 |\n"
+            "| thread:caged-beast-child | open | T0000 | KARMA CHOICE: a horned beast-child is caged in the Bone Kennels of "
+            "the tower; Tie Gang will pay well for her. Free her (merit) or sell her (sin). | T0000 |\n"
+            "| thread:gang-war | open | T0000 | The Red Lotus Knives and the Azure Fang fight over Lowstack; each wants "
+            "the hero inked or on their payroll. | T0000 |\n"
+            "| thread:moonwell-lotus | open | T0000 | Physician Lan Yue needs a Moonwell Lotus from Moonwell Marsh: the only"
+            " cure for deep corruption (quest cure). | T0000 |\n"
+            "| thread:missing-prince | open | T0000 | The Ninth Prince vanished last year; the Emperor offers a marquisate. "
+            "| T0000 |\n| thread:oath | open | T0000 | Bram swore an oath to Hask. | T0000 |\n"
+            "| thread:oath | resolved | T0000 | Bram swore an oath to Hask. | T0002 |\n\n"
+            "## Resolved  (retired threads — one line each, kept for continuity)\n| id | opened | resolved | outcome |\n"
+            "|---|---|---|---|\n", encoding="utf-8")
+        s29 = ("“Move sharp! Marquis Tie‑gang wants the gate clear before sundown.” ... a distant tower that rises against "
+               "the skyline—the Tower of Nine Sorrows.\n\nYou remember what’s whispered in the taverns: the Tower holds a "
+               "sword‑saint’s inheritance, and Marquis Tie‑gang—the Mayor of Emberfall—has been gathering sellswords.")
+        s37 = ("“Seen ’em before,” Dun rumbles, his voice like stone grinding stone. “They hire out of the Red Lotus for "
+               "picking off runners. Cheap knives, cheaper morals.”")
+        ids = lambda scene, ch=(): [o["match"]["id"] for o in touch_threads(p, scene, list(ch))]   # noqa: E731
+        assert ids(s29) == ["thread:nine-sorrows", "thread:caged-beast-child"], ids(s29)
+        assert ids(s37) == ["thread:gang-war"], ids(s37)
+        assert ids("The road runs on toward Emberfall.") == [] and ids("") == []
+        assert ids("Hask waits; Bram does not come.") == [], "a resolved thread (latest row) is never touched"
+        assert ids(s37, [{"op": "thread", "values": {"id": "thread:gang-war", "status": "advancing"}}]) == [], "the GM's"
+        assert ids("Lowstack burns while Ninth Prince rumours spread; Cloudpeak waits.") == ["thread:missing-prince"]
+        assert touch_threads(p, s37, [])[0] == {"op": "row", "file": "THREADS.md", "match": {"id": "thread:gang-war"},
+                                                "values": {"id": "thread:gang-war"}, "why": TOUCH["why"]}
+        (p / "STATE.md").write_text("| field | value |\n|---|---|\n| last_turn | T0011 |\n", encoding="utf-8")
+        rep = records.apply(p, touch_threads(p, s29, []), {"player_input": "I look up."})
+        assert not rep["rejected"], rep["rejected"]
+        t = (p / "THREADS.md").read_text(encoding="utf-8")
+        assert "a bronze key, Wen the Ninth Sorrow and his inheritance. | T0012 |" in t and t.count("| T0012 |") == 2, t
     print("crew ok")
 
 

@@ -412,26 +412,35 @@ pub fn study(root: &Path, c: &Value, cursor: Option<u32>, seed: Option<u32>, lev
     let lv = level.unwrap_or_else(|| crate::world::difficulty::read(root));
     let cal = crate::core::clock::calendar(root);
     let dur = sv(&c["duration"]).trim().to_string();
-    let Some(want) = (if dur.is_empty() { None } else { crate::core::clock::parse_duration(&dur, &cal) }) else {
+    let want = if dur.is_empty() { None } else { crate::core::clock::parse_duration(&dur, &cal) };
+    // live 12-16: no duration = the time this turn already passed (engine "spent"); python learning.study
+    let spent = if want.is_none() { c["spent"].as_i64().filter(|x| *x > 0).unwrap_or(0) } else { 0 };
+    if want.is_none() && spent == 0 {
         return err(t("no_duration"));
-    };
+    }
     let sm = ci("session_minutes");
-    if want < sm {
+    if want.unwrap_or(spent) < sm {
         return err(fill(&t("short"), &[("mins", sm.to_string())]));
     }
-    let t0 = crate::core::clock::now(root);
-    let res = match crate::core::clock::pass_time(root, &((want / sm).min(ci("max_sessions")) * sm).to_string(), "timeskip") {
-        Ok(p) => p,
-        Err(e) => return err(e),
+    let (minutes, stopped, whys, mut ops): (i64, bool, Vec<String>, Vec<Value>) = if spent > 0 {
+        // the turn's clock already moved and ticked the needs: count its sessions, pass nothing again
+        ((spent / sm).min(ci("max_sessions")) * sm, false, vec![], vec![])
+    } else {
+        let t0 = crate::core::clock::now(root);
+        let res = match crate::core::clock::pass_time(root, &((want.unwrap_or(0) / sm).min(ci("max_sessions")) * sm).to_string(), "timeskip") {
+            Ok(p) => p,
+            Err(e) => return err(e),
+        };
+        let t1 = t0 + res.minutes;
+        crate::world::needs::tick(root, t0, t1);
+        let ops = crate::world::needs::effects(root, Some(lv), Some((t0, t1)))["ops"].as_array().cloned().unwrap_or_default();
+        (res.minutes, res.stopped, res.due.iter().map(|e| e.4.clone()).collect(), ops)
     };
-    let t1 = t0 + res.minutes;
-    crate::world::needs::tick(root, t0, t1);
-    let mut ops: Vec<Value> = crate::world::needs::effects(root, Some(lv), Some((t0, t1)))["ops"].as_array().cloned().unwrap_or_default();
     let (seed, cursor) = ascend::seed_cursor(root, seed, cursor);
     let cap = mind_cap(root);
     let tg = crate::world::difficulty::adjust_target(li("target", gi(&r)), lv);
     let (mut rolls, mut cc, mut prog, mut said) = (vec![], cursor, 0, vec![]);
-    for _ in 0..res.minutes / sm {
+    for _ in 0..minutes / sm {
         let o = roll("comprehension", cap, tg, seed, cc);
         prog += d()["progress"][g(&o, "degree").as_str()].as_i64().unwrap_or(0);
         said.push(fill(&t("session"), &[("total", o["total"].to_string()), ("target", tg.to_string()), ("degree", g(&o, "degree"))]));
@@ -440,11 +449,11 @@ pub fn study(root: &Path, c: &Value, cursor: Option<u32>, seed: Option<u32>, lev
     }
     let need = num(&g(&r, "need"));
     let have = need.min(num(&g(&r, "sessions")) + prog);
-    let spent = crate::core::clock::span_text(res.minutes, &cal);
+    let spent = crate::core::clock::span_text(minutes, &cal);
     let mut note = fill(&t("study"), &[("item", item.clone()), ("spent", spent.clone()), ("n", rolls.len().to_string()),
         ("rolls", if said.is_empty() { "-".into() } else { said.join("; ") }), ("have", have.to_string()), ("need", need.to_string())]);
-    if res.stopped {
-        let w: Vec<String> = res.due.iter().map(|e| e.4.clone()).collect();
+    if stopped {
+        let w = whys;
         let why = if w.is_empty() { "a timed event".to_string() } else { w.join("; ") };
         note += &format!(" {}", fill(&t("interrupted"), &[("item", item.clone()), ("spent", spent), ("why", why)]));
     }

@@ -22,7 +22,6 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
-import struct
 from pathlib import Path
 
 MAGIC = b"RPS2"                                  # RpgPack v2; v1 was raw XOR (no magic)
@@ -44,20 +43,12 @@ def _xor(a: bytes, b: bytes) -> bytes:
 
 
 def _keystream(k_enc: bytes, nonce: bytes, n: int) -> bytes:
-    """HMAC-SHA256 in counter mode — n bytes of pseudorandom keystream."""
-    # HMAC with the key pads hashed once (k_enc is a 32-byte digest, < the 64-byte block): half the SHA-256 work
-    # of hmac.digest per block, same bytes (render-performance.md: this unpack froze the UI at game start)
-    assert len(k_enc) <= 64
-    key = k_enc.ljust(64, b"\0")
-    ipad, opad = hashlib.sha256(bytes(x ^ 0x36 for x in key)), hashlib.sha256(bytes(x ^ 0x5C for x in key))
-    out = []
-    for i in range(-(-n // 32)):
-        h = ipad.copy()
-        h.update(nonce + struct.pack(">I", i))
-        o = opad.copy()
-        o.update(h.digest())
-        out.append(o.digest())
-    return b"".join(out)[:n]
+    """HMAC-SHA256 in counter mode — n bytes of pseudorandom keystream: block i = HMAC(k_enc, nonce || u32be(i)).
+    Blocks 1.. are exactly PBKDF2-HMAC-SHA256(k_enc, salt=nonce, 1 iteration): its T_i = HMAC(P, S || u32be(i)) from
+    i = 1. So OpenSSL makes them in C, the same bytes as securepack.rs. The per-block Python loop took ~13 s on the
+    48 MB asset pack and stalled every game start (render-performance.md)."""
+    first = _hmac(k_enc, nonce + b"\0\0\0\0")
+    return first[:n] if n <= 32 else first + hashlib.pbkdf2_hmac("sha256", k_enc, nonce, 1, n - 32)
 
 
 def ship_key() -> bytes:
@@ -125,7 +116,7 @@ def installed_salt(pkg_dir: Path) -> bytes | None:
     return p.read_bytes() if p.is_file() else None
 
 
-def bind_install(pkg_dir: Path | None = None, blob_names: tuple[str, ...] = ("skillpack.blob", "assets.blob", "prompts.blob")) -> bool:
+def bind_install(pkg_dir: Path | None = None, blob_names: tuple[str, ...] = ("skillpack.blob", "prompts.blob")) -> bool:
     """Installer step (run once at install time): machine-lock the ship-sealed blobs.
 
     Generates a random per-install salt, rewraps each blob from the ship key to the
@@ -184,6 +175,12 @@ def _demo() -> None:
 
     # not a repeating-XOR: two seals of the same text differ (random nonce)
     assert seal(msg, key) != seal(msg, key), "nonce randomizes ciphertext"
+
+    # the C keystream (PBKDF2 blocks 1..) is byte-identical to the per-block HMAC counter definition (securepack.rs)
+    k, nonce = os.urandom(32), os.urandom(16)
+    for n in (0, 1, 31, 32, 33, 64, 1000):
+        ref = b"".join(_hmac(k, nonce + i.to_bytes(4, "big")) for i in range(-(-n // 32)))[:n]
+        assert _keystream(k, nonce, n) == ref, f"keystream n={n}"
 
     # keystream is not the old 32-byte-repeating XOR: ct has no period-32 structure
     ct = seal(b"A" * 128, key)[4 + 16:-32]

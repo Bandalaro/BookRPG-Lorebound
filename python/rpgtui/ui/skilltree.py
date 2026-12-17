@@ -4,8 +4,10 @@ Twin: rust/src/ui/skilltree.rs (PENDING PORT; round-4 build log in the design do
 Three panels (160 cols): HERO | SKILL TREE or GRIMOIRE | NODE + FUSION PREVIEW.
   HERO     the hero's LPC figure (stage.look_spec, the band's spec) acting out the focused skill: the LPC row of
            power/skillview.cast(atoms), 2 ticks per frame at 8 fps, then 1 s standing, then again; on frames >= 2 the
-           skill's fx clip (assets/fx) is drawn over it at native size, CUT to the window (never scaled; alpha cut
-           128). Under it: POOLS bars (the focused skill's cost dimmed on its pool), USES, REALM, scale.
+           skill's fx clip (ui/fx.py, drawn by the sprite engine) is drawn over it at native size, CUT to the window
+           (never scaled; alpha cut 128): a beam / arc / bolt leaves the casting hand (`hand`: the engine's weapon
+           anchors for that frame), any other fx sits by the body. Under it: POOLS bars (the focused skill's cost
+           dimmed on its pool), USES, REALM, scale.
   TREE     one box per skill CHAIN (nodes sharing an id before '@': "Cloudstep Sword" T3 + "@5" = one box), the
            full name on up to 2 lines, 5 rank pips + rank name (owned) or the DP cost, the pool tag on the top
            border. Lanes = branches, rows = the chains' entry tiers, edges as the old tree (met = accent-dim).
@@ -27,6 +29,7 @@ decides. Check: python -m rpgtui.ui.skilltree  (fixture save, layout, chains, ca
 from __future__ import annotations
 
 import json
+import math
 import textwrap
 from functools import lru_cache
 
@@ -39,7 +42,7 @@ from textual.screen import Screen
 from textual.widget import Widget
 from textual.widgets import Static
 
-from ..art import assetui, lpc
+from ..art import assetui, engine, lpc
 from ..core.store import P
 from ..items import charsheet
 from ..power import skillview
@@ -51,10 +54,11 @@ from .views import (BANNER_CSS, GRIM_LEGEND, LEGEND, _banner, _fit, _keys, find_
 FRAME = 64                 # LPC frame px
 FEET_UP = 2                # art_standard.json cast_view.feet_up: feet 2 px above the window bottom
 FX_MAX = 40                # at most 40 x 40 px of an fx frame, around its centre
+KEEP = 8                   # px of a hand-cast fx kept inside the window when the hand is past its right edge
 DRAW_S = 0.125             # 8 fps (DRAW_MS 125)
 TICKS_PER_FRAME = 2        # LPC frame every 2 ticks
 IDLE_TICKS = 8             # 1 s standing between loops
-FX_MS = 33                 # an fx clip frame lasts 33 ms (pixelfx sheets)
+FX_MS = 100                # an fx clip frame lasts 100 ms (sprite-engine effects, fx.FPS 10)
 CAST_ROWS_MAX = 26         # 160x48: 26 rows = 52 px (art_standard cast_view w160x48 = 42 x 52)
 HERO_W = (44, 40)          # HERO panel cols at >= 120 / 100..119
 SIDE_W = 32                # NODE + FUSION column at >= 120
@@ -280,14 +284,14 @@ def tree_grid(chs: list[dict], lay: dict, focus: int | None, src: int | None = N
 
 # ---------------------------------------------------------------- the cast window (CastView)
 def spec_key(spec: dict) -> str:
-    return json.dumps({k: spec[k] for k in ("body_type", "parts")}, sort_keys=True)
+    return json.dumps({k: spec[k] for k in ("body_type", "parts", "engine") if k in spec}, sort_keys=True)
 
 
 @lru_cache(maxsize=256)
 def frame_px(key: str, row: str, direction: str, col: int) -> tuple:
     """One LPC frame of the spec as rows of (r, g, b) | None (alpha >= 128). A row the body has no art for (an
     empty frame) falls back to standing: walk, col 0."""
-    f = lpc.frame(json.loads(key), row, direction, col, FRAME)
+    f = engine.frame(json.loads(key), row, direction, col, FRAME)
     px = tuple(tuple(c[:3] if c[3] >= 128 else None for c in r) for r in f)
     if row != "walk" and not any(c for r in px for c in r):
         return frame_px(key, "walk", direction, 0)
@@ -319,10 +323,16 @@ def _clip(clip: str):
     return _CLIPS[clip]
 
 
+class FxPx(tuple):
+    """fx_px's rows (rgb | None) + launch: the (x, y) in them that leaves the casting hand (None: placed by the body)."""
+    launch = None
+
+
 @lru_cache(maxsize=256)
-def fx_px(clip: str, i: int) -> tuple | None:
-    """Frame i of an fx clip: its opaque bounding box (alpha >= 128), then at most FX_MAX x FX_MAX px around the
-    centre of it. Native size, never scaled."""
+def fx_px(clip: str, i: int) -> FxPx | None:
+    """Frame i of an fx clip (alpha >= 128). One cast from a hand (fx.LAUNCHED: a launch point) is the whole frame;
+    any other is cut to its opaque box, then to at most FX_MAX x FX_MAX px around its centre. Native size, never
+    scaled."""
     c = _clip(clip)
     if not c or not c.frames:
         return None
@@ -334,6 +344,10 @@ def fx_px(clip: str, i: int) -> tuple | None:
     xs = [x for r in px for x, p in enumerate(r) if p]
     if not xs:
         return None
+    if c.launch:
+        out = FxPx(tuple(r) for r in px)
+        out.launch = c.launch
+        return out
     x0, x1, y0, y1 = min(xs), max(xs) + 1, min(ys), max(ys) + 1
     if x1 - x0 > FX_MAX:
         x0 += (x1 - x0 - FX_MAX) // 2
@@ -341,7 +355,7 @@ def fx_px(clip: str, i: int) -> tuple | None:
     if y1 - y0 > FX_MAX:
         y0 += (y1 - y0 - FX_MAX) // 2
         y1 = y0 + FX_MAX
-    return tuple(tuple(r[x0:x1]) for r in px[y0:y1])
+    return FxPx(tuple(r[x0:x1]) for r in px[y0:y1])
 
 
 def place(key: str, ph: int) -> int:
@@ -354,14 +368,36 @@ def place(key: str, ph: int) -> int:
     return ph - (y1 + 1) if ph >= bh else -y0
 
 
+def hand(row: str, direction: str, col: int) -> tuple[float, float] | None:
+    """The casting hand in the 64 px frame, from the engine's weapon anchors (spritegen anchors.json, weapon.anchor):
+    the sword hand; the bow hand on shoot; on spellcast (no weapon template) the shield arm's hand, mirrored facing
+    down / up so it is the hand on the right, where every fx clip flies. None = no anchor for the pose (run)."""
+    from . import fx
+    if not fx._engine():
+        return None
+    import weapon  # noqa: PLC0415  (spritegen's, on the path once fx loaded the engine)
+    grip = "bow" if row == "shoot" else "off" if row == "spellcast" else "hand"
+    an = weapon.anchor(row, direction, col, grip)[0]
+    if an is None:
+        return None
+    return (FRAME - an["x"] if grip == "off" and direction in ("down", "up") else an["x"]), an["y"]
+
+
 def cast_grid(key: str, row: str, direction: str, col: int, fx: tuple | None, pw: int, ph: int) -> list[list]:
     """One HERO window frame, pw x ph px (rgb | None, ph even): the 64 px LPC frame centred, placed by `place`, 1x;
-    the fx frame (fx_px) over it, its centre at 3/4 of the body's width and 2/5 of its height; all cut to the window."""
+    the fx frame (fx_px) over it: a hand-cast fx's launch point on the casting hand (`hand`; at most pw - 1 - KEEP
+    across, so some of it shows when the hand is past the edge), any other fx (or a pose without a hand anchor)
+    centred at 3/4 of the body's width and 2/5 of its height; all cut to the window."""
     out = [[None] * pw for _ in range(ph)]
     x0, y0, x1, y1 = body_box(key)
     ox, oy = (pw - FRAME) // 2, place(key, ph)
     layers = [(frame_px(key, row, direction, col), ox, oy)]
-    if fx:
+    at = getattr(fx, "launch", None) if fx else None
+    h = hand(row, direction, col) if at else None
+    if h:
+        ax, ay = min(ox + math.floor(h[0]), pw - 1 - KEEP), oy + math.floor(h[1])
+        layers.append((fx, ax - at[0], ay - at[1]))
+    elif fx:
         ax, ay = ox + x0 + (x1 - x0 + 1) * 3 // 4, oy + y0 + (y1 - y0 + 1) * 2 // 5
         layers.append((fx, ax - len(fx[0]) // 2, ay - len(fx) // 2))
     for px, lx, ly in layers:
@@ -1147,6 +1183,12 @@ def check() -> None:
             for row in ("slash", "spellcast", "thrust"):
                 gr = cast_grid(k, row, "right", 3, fx_px("moves/sword-combo", 5), 42, 52)
                 assert len(gr) == 52 and len(gr[0]) == 42
+            cl = fx_px("chain-lightning", 5)                  # a hand-cast fx: its launch point on the hand
+            hx, hy = hand("slash", "right", 3)
+            ax, ay = min((42 - FRAME) // 2 + math.floor(hx), 42 - 1 - KEEP), place(k, 52) + math.floor(hy)
+            gr = cast_grid(k, "slash", "right", 3, cl, 42, 52)
+            assert cl.launch and gr[ay][ax] == cl[cl.launch[1]][cl.launch[0]] is not None
+            assert all(hand("spellcast", "down", c)[0] > FRAME / 2 for c in range(7)), "the hand on the right"
             short = cast_grid(k, "walk", "down", 0, None, 38, 38)
             assert any(short[0]) and place(k, 38) == -body_box(k)[1], "head-down: the head on the top row"
             x0, y0, x1, y1 = body_box(k)

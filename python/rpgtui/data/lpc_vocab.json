@@ -1323,6 +1323,7 @@
   "shaven",
   "shorn"
  ],
+ "species_mod": ["amulet", "armor", "armour", "bane", "banner", "blood", "bone", "bones", "boots", "brand", "cape", "charm", "charms", "claw", "claws", "cloak", "coat", "costume", "crest", "doll", "ear", "ears", "emblem", "embroidery", "eye", "eyes", "fang", "fangs", "feather", "feathers", "figurine", "fur", "furs", "gloves", "hair", "helm", "helmet", "hide", "hides", "hood", "horn", "horns", "hunter", "hunters", "ink", "killer", "leather", "mail", "mark", "marks", "mask", "masks", "motif", "necklace", "pattern", "pelt", "pelts", "pendant", "print", "puppet", "rider", "riders", "robe", "rune", "runes", "scale", "scales", "shield", "sigil", "silk", "skin", "skins", "skull", "skulls", "slayer", "slayers", "statue", "stitching", "tail", "tails", "tamer", "tamers", "tattoo", "tattoos", "teeth", "thread", "threads", "tooth", "totem", "totems", "trophy", "whisker", "whiskers", "whisperer", "wing", "wings"],
  "species": {
   "human": {
    "head": "human"

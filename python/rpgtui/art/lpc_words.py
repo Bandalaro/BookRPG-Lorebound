@@ -24,7 +24,7 @@ import json
 import re
 from pathlib import Path
 
-from . import lpc, pixelup, wordread as WR
+from . import engine, lpc, pixelup, wordread as WR
 from .looks import toks
 
 VOCAB = Path(__file__).resolve().parent.parent / "data" / "lpc_vocab.json"
@@ -143,6 +143,19 @@ def spec(world_key, npc_id, npc_text=(), faction_id=None, faction_text=(), world
                  rating or "teen")
 
 
+def _species_word(look: list[str]) -> str | None:
+    """The first species word of the look lines. A species word is only a modifier (no species) when it is the
+    first part of a hyphenated word ("ghost-thread"; "half-elf" = elf) or the next word in the same phrase is a
+    `species_mod` noun ("wolf pelt", "fox mask", "dragon slayer")."""
+    for x in look:
+        for ph in re.split(r"[,.;:!?()]", x):
+            ws = toks(" ".join(p.rsplit("-", 1)[-1] for p in ph.split()))
+            for i, w in enumerate(ws):
+                if w in V["species"] and not (i + 1 < len(ws) and ws[i + 1] in V["species_mod"]):
+                    return w
+    return None
+
+
 @functools.lru_cache(maxsize=256)
 def _spec(world_key, npc_id, npc_text, faction_id, faction_text, world_text, lens, equip, rating):
     _load()
@@ -153,7 +166,8 @@ def _spec(world_key, npc_id, npc_text, faction_id, faction_text, world_text, len
     lt, wt = [toks(x) for x in look], [w for x in who for w in toks(x)]
     lw = {w for ws in lt for w in ws}
     # ---- who: species, gender, age, build
-    sp_word = next((w for ws in lt for w in ws if w in V["species"]), None)
+    # in a hyphenated word only the head (last part) names a species: "half-elf" = elf, "ghost-thread" = no species
+    sp_word = _species_word(look)
     sp = V["species"].get(sp_word) if sp_word else V["species"]["human"]
     if sp is False:
         return {"lpc": False, "species": sp_word, "seed": seed}
@@ -407,8 +421,10 @@ def _spec(world_key, npc_id, npc_text, faction_id, faction_text, world_text, len
                 next((k for k in cand if k in vs), None) or \
                 pick(seed, s + "#v", [v for v in vs if v in seedc.get(s, ())] or vs)
         out.append(sel)
+    from .engine import npc_tags                       # the v2 engine's own tags: build, height, eyes, scars
     return {"lpc": True, "body_type": bt, "parts": out, "why": {s: why[s] for s in V["order"] if s in why},
-            "g": g, "age": age, "species": sp_word or "human", "seed": seed, **({"g_guess": guess} if guess else {})}
+            "g": g, "age": age, "species": sp_word or "human", "seed": seed, "engine": npc_tags(look, seed, build),
+            **({"g_guess": guess} if guess else {})}
 
 
 NO_FILL = frozenset(("body", "head", "ears", "horns", "tail", "wings", "beard", "mustache", "hair"))
@@ -464,23 +480,28 @@ def _rows(px, d: int = 1) -> list:
                                               for row in px[:h - pad]]
 
 
+def _drawn(sp: dict) -> dict:
+    """What a figure is drawn from (its cache key): the LPC parts + the engine's own tags."""
+    return {k: sp[k] for k in ("body_type", "parts", "engine") if k in sp}
+
+
 def drawable(sp: dict, row: str) -> bool:
     return all(lpc.has_row(lpc.part(s["item"]), row) for s in sp["parts"])
 
 
 def figure(sp: dict, row: str = "walk", direction: str = "down") -> Fig:
-    return _figure(json.dumps({k: sp[k] for k in ("body_type", "parts")}, sort_keys=True), row, direction)
+    return _figure(json.dumps(_drawn(sp), sort_keys=True), row, direction)
 
 
 @functools.lru_cache(maxsize=128)
 def _figure(key: str, row: str, direction: str) -> Fig:
     sp = json.loads(key)
     row = row if drawable(sp, row) else "walk"
-    stand = lpc.frame(sp, row, direction, 0)
+    stand = engine.frame(sp, row, direction, 0)
     if row == "walk":                                   # breathing: idle frame 1 when every part has an idle row
-        down = lpc.frame(sp, "idle", direction, 1) if drawable(sp, "idle") else stand
+        down = engine.frame(sp, "idle", direction, 1) if drawable(sp, "idle") else stand
     else:
-        down = lpc.frame(sp, row, direction, 1) if row == "combat_idle" else stand
+        down = engine.frame(sp, row, direction, 1) if row == "combat_idle" else stand
     f = Fig(_rows(stand))
     f.down = f if down is stand else _rows(down)
     f.spec, f.row, f._rgba, f._hi = sp, row, (stand, down), {}
@@ -495,12 +516,12 @@ ROW_FRAMES = {"spellcast": 7, "thrust": 8, "walk": 9, "slash": 6, "shoot": 13, "
 @functools.lru_cache(maxsize=64)
 def _action(key: str, row: str, direction: str) -> tuple:
     sp = json.loads(key)
-    return tuple(_rows(lpc.frame(sp, row, direction, c)) for c in range(ROW_FRAMES.get(row, 1)))
+    return tuple(_rows(engine.frame(sp, row, direction, c)) for c in range(ROW_FRAMES.get(row, 1)))
 
 
 def action(fig: Fig, direction: str = "down") -> tuple:
     """Every frame of the figure's own row (its scene row: slash, spellcast, hurt, sit ...) as 64x96 rows."""
-    return _action(json.dumps({k: fig.spec[k] for k in ("body_type", "parts")}, sort_keys=True), fig.row, direction)
+    return _action(json.dumps(_drawn(fig.spec), sort_keys=True), fig.row, direction)
 
 
 # ---------------------------------------------------------------- the worlds' own heroes (lpc-everywhere.md)

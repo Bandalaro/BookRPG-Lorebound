@@ -56,8 +56,9 @@ def _fill(s: str, v: dict) -> str:
 
 
 def _has(text: str, words: list) -> bool:
-    """Any word / phrase of `words` in text, on whole lowercase ASCII-alnum tokens."""
-    t = " " + " ".join(re.findall(r"[a-z0-9]+", text.lower())) + " "
+    """Any word / phrase of `words` in text, on whole lowercase ASCII-alnum tokens; a hyphen compound is one token
+    (live 12-16: "rice-paper manual" is no rice). Twin: rust needs::has."""
+    t = " " + " ".join(x.strip("-") for x in re.sub(r"[^a-z0-9-]+", " ", text.lower()).split() if x.strip("-")) + " "
     return any(f" {w} " in t for w in words)
 
 
@@ -201,13 +202,21 @@ def guard(changes: list, root) -> list[list]:
 def code_coin_guard(changes: list, root) -> list[list]:
     """B4: a code command already moved the purse this turn (/buy, /sell, /eat ...: its note is the turn's text), so
     the AI's own stat ops on the money resource would charge it again (a 78-tael slip took 156). Refused: any stat op
-    on the money key. -> [[request json, why]]. Twin: rust needs::code_coin_guard."""
-    key, _have = _coins(_st(root))
+    on the money key, and a STATE resources rewrite that changes it (live 12-16: "resources -> taels=24" after a 78-tael
+    /buy). -> [[request json, why]]. Twin: rust needs::code_coin_guard."""
+    key, have = _coins(_st(root))
     if not key:
         return []
+
+    def moves(c: dict) -> bool:
+        k = str(c.get("key") or "").strip().lower()
+        if c.get("op") == "stat":
+            return k == key.lower()
+        return c.get("op") == "field" and k == "resources" and \
+            str(c.get("file") or "STATE.md").replace("\\", "/").rsplit("/", 1)[-1] == "STATE.md" and \
+            dict(_kv(str(c.get("value", "")))).get(key.lower()) != have
     return [[json.dumps(c, ensure_ascii=False, sort_keys=True), "code already moved the purse this command"]
-            for c in changes or [] if isinstance(c, dict) and c.get("op") == "stat"
-            and str(c.get("key") or "").strip().lower() == key.lower()]
+            for c in changes or [] if isinstance(c, dict) and moves(c)]
 
 
 def _wares_here(root, st: dict) -> dict:
@@ -675,6 +684,13 @@ def check(regen: bool = False) -> None:
     assert got["penalty_before_facts"] == 0 and got["penalty_same_turn"] == 0 and got["penalty_next_turn"] > 0
     assert got["effects"]["ops"] == [] and got["effects2"]["ops"], "starvation harm only after its warning"
     assert got["eat_bad"].get("error") and got["sleep_broke"].get("error")
+    from ..core import store   # live 12-16: after a code /buy the GM may not charge the purse again (stat or field)
+    with store.tempdir() as d:
+        (Path(d) / "STATE.md").write_text("| field | value |\n|---|---|\n| resources | taels=102 |\n", encoding="utf-8")
+        ch = [{"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=24"},
+              {"op": "stat", "key": "taels", "delta": -78},
+              {"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=102, jade=1"}]
+        assert len(code_coin_guard(ch, Path(d))) == 2, code_coin_guard(ch, Path(d))
     print("needs check ok")
 
 

@@ -313,7 +313,7 @@ pub fn tree_grid(chs: &[Chain], lay: &Layout, focus: Option<usize>, src: Option<
 
 
 // ---------------------------------------------------------------- CAST window (python skilltree.py cast_grid / cast_at)
-use crate::art::{assetui, lpc, pixel_scene::Px};
+use crate::art::{assetui, pixel_scene::Px};
 use crate::power::skillview;
 use crate::ui::fx;
 use ratatui::buffer::Buffer;
@@ -324,10 +324,11 @@ use std::rc::Rc;
 pub const FRAME: usize = 64; // LPC frame px
 pub const FEET_UP: i64 = 2; // art_standard.json cast_view.feet_up
 pub const FX_MAX: usize = 40; // at most 40 x 40 px of an fx frame, around its centre
+pub const KEEP: i64 = 8; // px of a hand-cast fx kept inside the window when the hand is past its right edge
 pub const DRAW_MS: i64 = 125; // 8 fps: Screen::draw sets CastView::tick = elapsed / DRAW_MS
 pub const TICKS_PER_FRAME: i64 = 2;
 pub const IDLE_TICKS: i64 = 8; // 1 s standing between loops
-pub const FX_MS: i64 = 33; // one fx clip frame
+pub const FX_MS: i64 = 100; // one fx clip frame (sprite-engine effects, fx::FPS 10)
 pub const CAST_ROWS_MAX: u16 = 26;
 pub const HERO_W: (u16, u16) = (44, 40); // HERO panel cols at >= 120 / 100..119
 pub const ANIM_ROWS: [&str; 4] = ["slash", "thrust", "spellcast", "shoot"]; // `a` steps the skill's own row, then these
@@ -338,13 +339,13 @@ pub type Pix = Vec<Vec<Px>>;
 thread_local! {
     static FRAMES: RefCell<HashMap<(String, String, String, usize), Pix>> = RefCell::new(HashMap::new());
     static CLIPS: RefCell<HashMap<String, Option<Rc<fx::Clip>>>> = RefCell::new(HashMap::new());
-    static FXPX: RefCell<HashMap<(String, usize), Option<Pix>>> = RefCell::new(HashMap::new());
+    static FXPX: RefCell<HashMap<(String, usize), Option<FxPx>>> = RefCell::new(HashMap::new());
 }
 
 /// The spec's body_type + parts as a cache key (and what frame_px parses back).
 pub fn spec_key(spec: &Value) -> String {
     let mut m = serde_json::Map::new();
-    for k in ["body_type", "parts"] {
+    for k in ["body_type", "parts", "engine"] {
         if let Some(v) = spec.get(k).filter(|v| !v.is_null()) { m.insert(k.into(), v.clone()); }
     }
     Value::Object(m).to_string()
@@ -354,8 +355,8 @@ pub fn spec_key(spec: &Value) -> String {
 pub fn frame_px(key: &str, row: &str, dir: &str, col: usize) -> Pix {
     let k = (key.to_string(), row.to_string(), dir.to_string(), col);
     if let Some(g) = FRAMES.with(|c| c.borrow().get(&k).cloned()) { return g; }
-    let g: Pix = match serde_json::from_str::<lpc::Spec>(key) {
-        Ok(sp) => lpc::frame(&sp, row, dir, col).chunks(FRAME)
+    let g: Pix = match serde_json::from_str::<Value>(key) {
+        Ok(sp) => crate::art::engine::frame(&sp, row, dir, col).chunks(FRAME)
             .map(|r| r.iter().map(|p| (p[3] >= 128).then_some((p[0], p[1], p[2]))).collect()).collect(),
         Err(_) => vec![vec![None; FRAME]; FRAME],
     };
@@ -386,8 +387,16 @@ fn clip(id: &str) -> Option<Rc<fx::Clip>> {
 
 pub fn fx_frames(id: &str) -> usize { clip(id).map_or(0, |c| c.frame_count()) }
 
-/// Frame i of an fx clip: its opaque box (alpha >= 128), then at most FX_MAX x FX_MAX px around its centre. Never scaled.
-pub fn fx_px(id: &str, i: usize) -> Option<Pix> {
+/// fx_px's rows + launch: the (x, y) in them that leaves the casting hand (None: placed by the body).
+#[derive(Clone)]
+pub struct FxPx {
+    pub px: Pix,
+    pub launch: Option<(i64, i64)>,
+}
+
+/// Frame i of an fx clip (alpha >= 128). One cast from a hand (a launch point) is the whole frame; any other is cut to
+/// its opaque box, then to at most FX_MAX x FX_MAX px around its centre. Never scaled.
+pub fn fx_px(id: &str, i: usize) -> Option<FxPx> {
     let k = (id.to_string(), i);
     if let Some(g) = FXPX.with(|c| c.borrow().get(&k).cloned()) { return g; }
     let g = clip(id).and_then(|c| {
@@ -399,10 +408,11 @@ pub fn fx_px(id: &str, i: usize) -> Option<Pix> {
         let ys: Vec<usize> = (0..px.len()).filter(|&y| px[y].iter().any(|p| p.is_some())).collect();
         let xs: Vec<usize> = px.iter().flat_map(|r| r.iter().enumerate().filter(|p| p.1.is_some()).map(|p| p.0)).collect();
         let (mut x0, mut x1) = (*xs.iter().min()?, xs.iter().max()? + 1);
+        if c.launch.is_some() { return Some(FxPx { px, launch: c.launch }); }
         let (mut y0, mut y1) = (ys[0], ys[ys.len() - 1] + 1);
         if x1 - x0 > FX_MAX { x0 += (x1 - x0 - FX_MAX) / 2; x1 = x0 + FX_MAX; }
         if y1 - y0 > FX_MAX { y0 += (y1 - y0 - FX_MAX) / 2; y1 = y0 + FX_MAX; }
-        Some(px[y0..y1].iter().map(|r| r[x0..x1].to_vec()).collect())
+        Some(FxPx { px: px[y0..y1].iter().map(|r| r[x0..x1].to_vec()).collect(), launch: None })
     });
     FXPX.with(|c| c.borrow_mut().insert(k, g.clone()));
     g
@@ -416,17 +426,36 @@ pub fn place(key: &str, ph: i64) -> i64 {
     if ph >= bh + FEET_UP { ph - FEET_UP - (y1 + 1) } else if ph >= bh { ph - (y1 + 1) } else { -y0 }
 }
 
-/// One HERO window frame, pw x ph px: the 64 px LPC frame centred, placed by `place`, 1x; the fx frame over it, its
-/// centre at 3/4 of the body's width and 2/5 of its height; all cut to the window.
-pub fn cast_grid(key: &str, row: &str, dir: &str, col: usize, fx: Option<&Pix>, pw: usize, ph: usize) -> Pix {
+/// The casting hand in the 64 px frame, from the engine's weapon anchors (spritegen anchors.json, weapon::anchor): the
+/// sword hand; the bow hand on shoot; on spellcast (no weapon template) the shield arm's hand, mirrored facing down /
+/// up so it is the hand on the right, where every fx clip flies. None = no anchor for the pose (run).
+pub fn hand(row: &str, dir: &str, col: usize) -> Option<(f64, f64)> {
+    let grip = match row { "shoot" => "bow", "spellcast" => "off", _ => "hand" };
+    let an = spritegen::weapon::anchor(row, dir, col, grip).0?;
+    Some((if grip == "off" && (dir == "down" || dir == "up") { FRAME as f64 - an.x } else { an.x }, an.y))
+}
+
+/// One HERO window frame, pw x ph px: the 64 px LPC frame centred, placed by `place`, 1x; the fx frame over it: a
+/// hand-cast fx's launch point on the casting hand (`hand`; at most pw - 1 - KEEP across, so some of it shows when the
+/// hand is past the edge), any other fx (or a pose without a hand anchor) centred at 3/4 of the body's width and 2/5
+/// of its height; all cut to the window.
+pub fn cast_grid(key: &str, row: &str, dir: &str, col: usize, fx: Option<&FxPx>, pw: usize, ph: usize) -> Pix {
     let mut out: Pix = vec![vec![None; pw]; ph];
     let (x0, y0, x1, y1) = body_box(key);
     let (ox, oy) = ((pw as i64 - FRAME as i64).div_euclid(2), place(key, ph as i64));
     let body = frame_px(key, row, dir, col);
     let mut layers: Vec<(&Pix, i64, i64)> = vec![(&body, ox, oy)];
-    if let Some(f) = fx.filter(|f| !f.is_empty()) {
-        let (ax, ay) = (ox + x0 + (x1 - x0 + 1) * 3 / 4, oy + y0 + (y1 - y0 + 1) * 2 / 5);
-        layers.push((f, ax - f[0].len() as i64 / 2, ay - f.len() as i64 / 2));
+    if let Some(f) = fx.filter(|f| !f.px.is_empty()) {
+        match (f.launch, f.launch.and_then(|_| hand(row, dir, col))) {
+            (Some((lx, ly)), Some((hx, hy))) => {
+                let (ax, ay) = ((ox + hx.floor() as i64).min(pw as i64 - 1 - KEEP), oy + hy.floor() as i64);
+                layers.push((&f.px, ax - lx, ay - ly));
+            }
+            _ => {
+                let (ax, ay) = (ox + x0 + (x1 - x0 + 1) * 3 / 4, oy + y0 + (y1 - y0 + 1) * 2 / 5);
+                layers.push((&f.px, ax - f.px[0].len() as i64 / 2, ay - f.px.len() as i64 / 2));
+            }
+        }
     }
     for (px, lx, ly) in layers {
         for (j, r) in px.iter().enumerate() {

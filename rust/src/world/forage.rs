@@ -239,6 +239,20 @@ pub fn forage(root: &Path, p: &Value, seed: Option<u32>, cursor: Option<u32>, no
            "note": note, "minutes": n("minutes")})
 }
 
+/// engine-fixes-2026-12-15.md (paid GUI round 1): a /forage find -> {op: the code-made loot request (<rarity> <the
+/// focus's plain item>, data fallback), line: the shown line}; None = no count or no fallback (clues are never an item).
+/// engine queues it (CMD_FINDS) for the turn that narrates the find. Twin: python forage.fallback.
+pub fn fallback(find: &Value) -> Option<Value> {
+    if !crate::core::records::J::from(&find["count"]).truthy() {
+        return None;
+    }
+    let fb = d()["fallback"].get(find["focus"].as_str()?)?;
+    let name = format!("{} {}", sv(find, "rarity"), sv(fb, "item"));
+    let line = fill(&t("found_code"), &[("count", find["count"].to_string()), ("name", name.clone())]);
+    Some(json!({"op": {"op": "loot", "name": name, "kind": fb["kind"], "rarity": find["rarity"], "qty": find["count"],
+                       "why": "forage find (code)"}, "line": line}))
+}
+
 static DONE: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 /// engine dispatch: the AI's {op: forage, ...}; one per turn (a second in the same turn is refused).
@@ -327,6 +341,15 @@ mod tests {
             let dice: Vec<i64> = c[1].as_array().unwrap().iter().map(i).collect();
             assert_eq!(outcome(c[0].as_str().unwrap(), &dice, i(&c[2])), *want, "{c}");
         }
+    }
+
+    #[test]
+    fn forage_fallback() { // python forage.check has the same cases
+        let fb = fallback(&json!({"focus": "herbs", "category": "x", "rarity": "uncommon", "count": 2})).unwrap();
+        assert_eq!(fb["op"], json!({"op": "loot", "name": "uncommon herbs", "kind": "consumable", "rarity": "uncommon", "qty": 2,
+                                    "why": "forage find (code)"}));
+        assert_eq!(fb["line"], "Found (code): 2 x uncommon herbs");
+        assert!(fallback(&json!({"focus": "clues", "rarity": "common", "count": 1})).is_none() && fallback(&Value::Null).is_none());
     }
 
     #[test]

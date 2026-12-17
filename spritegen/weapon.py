@@ -643,6 +643,22 @@ def anchor(row: str, direction: str, col: int, grip: str = "hand") -> tuple[dict
     return cur, (ln[col - 1] if col > 0 and row in ("slash", "backslash", "halfslash") else None)
 
 
+UPRIGHT = {"staff", "crook"}                                  # carried upright like a walking stick, not levelled
+CARRY = {"walk", "idle", "combat_idle"}
+GROUND = 60.0                                                 # the feet's row in the 64 px body frame
+
+
+def held(spec: dict, row: str, direction: str, col: int) -> tuple[dict | None, dict | None]:
+    """anchor() for the main hand's weapon. A staff or crook is carried upright while walking / standing (the templates
+    are a levelled spear and a sword): in the swinging (sword) hand, shaft straight up, the butt on the ground."""
+    an, prev = anchor(row, direction, col, spec.get("set", "hand"))
+    if an and spec.get("kind") in UPRIGHT and row in CARRY:
+        ref = anchor("walk", direction, col if row == "walk" else 0, "hand")[0] or an   # the sword hand: no shaft
+        x = ref["x"]
+        an = {**an, "x": x, "y": GROUND, "a": 270.0, "o": "butt", "b": ref["b"]}
+    return an, prev
+
+
 def off_anchor(spec: dict, row: str, direction: str, col: int) -> dict | None:
     """Where the off hand holds `spec`: a shield fills the measured shield box; a weapon sits at that box's middle
     at the main hand's rest angle (mirrored when the character faces us or away), since LPC drew no off-hand weapons."""
@@ -669,10 +685,10 @@ def frame(body: dict, spec: dict | None, row: str = "walk", direction: str = "do
     weapon). body = an LPC spec WITHOUT a weapon part."""
     base = lpc.frame(body, row, direction, col, size)
     behind, front = [], []
-    held = [(spec, *anchor(row, direction, col, spec.get("set", "hand")))] if spec else []
+    held_ = [(spec, *held(spec, row, direction, col))] if spec else []
     if off:
-        held.insert(0, (off, off_anchor(off, row, direction, col), None))
-    for sp, an, prev in held:
+        held_.insert(0, (off, off_anchor(off, row, direction, col), None))
+    for sp, an, prev in held_:
         if an is None:
             continue
         px, blade, grip = raster(sp, an, size)

@@ -130,7 +130,7 @@ fn sources(game_dir: &Path) -> Vec<(PathBuf, Option<i64>)> {
             out.push((p, None));
         }
     }
-    out.sort_by(|a, b| rel(game_dir, &a.0).cmp(&rel(game_dir, &b.0)));
+    out.sort_by_cached_key(|a| rel(game_dir, &a.0)); // one rel per file (a comparator rel was most of a no-change sync)
     out
 }
 
@@ -160,7 +160,7 @@ fn delete_file(con: &Connection, rel_path: &str) -> rusqlite::Result<()> {
 }
 
 /// Twin: ftsindex.py _turn_body. Lines carrying GM-secret text are dropped at index time (player-facing search/recall).
-const SECRET_MARKS: [&str; 2] = ["gm-secret", "not revealed in play"];
+pub(crate) const SECRET_MARKS: [&str; 2] = ["gm-secret", "not revealed in play"];
 
 fn turn_body(text: &str) -> String {
     text.split('\n')
@@ -202,7 +202,7 @@ fn rebuild_nodes(con: &Connection) -> rusqlite::Result<()> {
     let mut labels: HashMap<String, String> = HashMap::new();
     {
         let mut stmt = con.prepare(
-            "SELECT dst, label FROM edges WHERE type='knows' AND label IS NOT NULL")?;
+            "SELECT dst, label FROM edges WHERE type='knows' AND label IS NOT NULL ORDER BY id")?;
         let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
         for row in rows {
             let (d, l) = row?;
@@ -275,8 +275,21 @@ pub struct Counts {
 /// Incremental sync. sha256 is authoritative (a same-mtime+size edit must still re-index —
 /// mtime alone is NOT sufficient). mtime+size only lets us refresh manifest metadata without
 /// a reindex when content is unchanged. Unchanged files write nothing.
+/// A file modified this close to (or after) the last sync is hashed even when mtime+size match. Twin: python RACY_S.
+const RACY_S: f64 = 2.0;
+/// index.db -> wall time this process's last completed sync started. Twin: python _SYNCED.
+static SYNCED: std::sync::OnceLock<std::sync::Mutex<HashMap<PathBuf, f64>>> = std::sync::OnceLock::new();
+
+/// One sync at a time per process (python _SYNC_LOCK): two racing syncs replayed the FTS 'delete' of one old row
+/// and corrupted the external-content index.
+static SYNC_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 pub fn ensure_index(game_dir: &Path) -> rusqlite::Result<Counts> {
+    let _one = SYNC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let con = connect(game_dir)?;
+    let synced = SYNCED.get_or_init(Default::default);
+    let started = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0);
+    let last = synced.lock().unwrap_or_else(|e| e.into_inner()).get(&db_path(game_dir)).copied();
     // phase6-robustness.md: ONE transaction per sync (python's implicit one). Autocommit made every row its own
     // commit + fsync: 500 turns = 15.6 s cold / 3.9 s warm (every recall and turn prompt). An Err drops the connection
     // = rollback.
@@ -303,12 +316,22 @@ pub fn ensure_index(game_dir: &Path) -> rusqlite::Result<Counts> {
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
             .map(|d| d.as_secs_f64())
             .unwrap_or(0.0);
+        let prev = manifest.get(&r);
+        // fts-traversal-2026-12.md: the hash is skipped only for a file whose mtime+size match the manifest AND whose
+        // mtime is older than this process's previous sync by RACY_S (git's racy-clean rule: every write since that
+        // sync, or in the same clock tick as it, is hashed). Hashing every file was 1.27 s per turn at 2,000 turns.
+        // The first sync of a process hashes everything. Twin: python ensure_index.
+        if let (Some((pm, ps, _)), Some(last)) = (prev, last) {
+            if *pm == mtime && *ps == size && mtime < last - RACY_S {
+                c.unchanged += 1;
+                continue;
+            }
+        }
         let bytes = match crate::core::store::read(&path) {
             Ok(b) => b,
             Err(_) => continue,
         };
         let digest = sha256(&bytes);
-        let prev = manifest.get(&r);
         if let Some((pm, ps, psha)) = prev {
             if *psha == digest {
                 if *pm != mtime || *ps != size {
@@ -339,9 +362,21 @@ pub fn ensure_index(game_dir: &Path) -> rusqlite::Result<Counts> {
         con.execute("DELETE FROM files WHERE path = ?1", params![r])?;
         c.removed += 1;
     }
-    rebuild_nodes(&con)?;
+    let mut dirty = c.added + c.changed + c.removed > 0;
+    if dirty { rebuild_nodes(&con)?; } // nodes derive from the edges alone
     sync_looks(&con, game_dir)?;
+    // fts-traversal-2026-12.md k + d + y: composite edge indexes, docs(turn), and planner statistics. Never the indexes
+    // without ANALYZE (a measured regression). Twin: python ensure_index.
+    let has: Option<i64> = con.query_row("SELECT 1 FROM sqlite_master WHERE name='edges_tsd'", [], |r| r.get(0)).optional()?;
+    if has.is_none() {
+        con.execute_batch("CREATE INDEX edges_tsd ON edges(type, src, dst);
+                           CREATE INDEX edges_tds ON edges(type, dst, src);
+                           CREATE INDEX IF NOT EXISTS docs_turn ON docs(turn);")?;
+        dirty = true;
+    }
+    if dirty { con.execute_batch("ANALYZE")?; }
     con.execute_batch("COMMIT")?;
+    synced.lock().unwrap_or_else(|e| e.into_inner()).insert(db_path(game_dir), started);
     Ok(c)
 }
 
@@ -386,9 +421,23 @@ pub fn search(game_dir: &Path, query: &str, limit: i64) -> rusqlite::Result<Vec<
             score,
         }))).collect()
     };
-    match run(q) {
+    // an FTS rowid with no doc (QueryReturnedNoRows: an index damaged by an older racing sync) -> rebuild docs_fts
+    // from docs once and ask again. Twin: python _ranked_healed.
+    let healed = |m: &str| -> rusqlite::Result<Vec<Hit>> {
+        match run(m) {
+            Err(rusqlite::Error::QueryReturnedNoRows) => {
+                {
+                    let _one = SYNC_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+                    con.execute("INSERT INTO docs_fts(docs_fts) VALUES('rebuild')", [])?;
+                }
+                run(m)
+            }
+            r => r,
+        }
+    };
+    match healed(q) {
         Ok(v) => Ok(v),
-        Err(_) => run(&format!("\"{}\"", q.replace('"', ""))),
+        Err(_) => healed(&format!("\"{}\"", q.replace('"', ""))),
     }
 }
 
@@ -448,17 +497,17 @@ pub struct Neighbors {
 pub fn neighbors(game_dir: &Path, node: &str, limit: i64) -> rusqlite::Result<Neighbors> {
     let con = connect(game_dir)?;
     let mut s1 = con.prepare(
-        "SELECT dst, attrs, turn FROM edges WHERE src=?1 AND type='social' ORDER BY dst LIMIT ?2")?;
+        "SELECT dst, attrs, turn FROM edges WHERE src=?1 AND type='social' ORDER BY dst, id LIMIT ?2")?;
     let social_out: Vec<Neighbor> = s1.query_map(params![node, limit], |r| Ok(Neighbor {
         other: r.get(0)?, attrs: r.get(1)?, turn: r.get(2)? }))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut s2 = con.prepare(
-        "SELECT src, attrs, turn FROM edges WHERE dst=?1 AND type='social' ORDER BY src LIMIT ?2")?;
+        "SELECT src, attrs, turn FROM edges WHERE dst=?1 AND type='social' ORDER BY src, id LIMIT ?2")?;
     let social_in: Vec<Neighbor> = s2.query_map(params![node, limit], |r| Ok(Neighbor {
         other: r.get(0)?, attrs: r.get(1)?, turn: r.get(2)? }))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut s3 = con.prepare(
-        "SELECT label, turn FROM edges WHERE src=?1 AND type='knows' ORDER BY turn, dst LIMIT ?2")?;
+        "SELECT label, turn FROM edges WHERE src=?1 AND type='knows' ORDER BY turn, dst, id LIMIT ?2")?;
     let knows: Vec<(String, Option<i64>)> = s3.query_map(params![node, limit],
         |r| Ok((r.get::<_, Option<String>>(0)?.unwrap_or_default(), r.get(1)?)))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
@@ -502,20 +551,166 @@ pub struct Recall {
     pub relationships: Vec<RelRow>,
 }
 
-/// Labels of every committed fact recall's class filter denies (gm-secret, actor-known, unclassed): the MEMORY scene
-/// snippets never quote a sentence holding one (memory::scenes). Sorted, deduped. Twin: python denied_facts.
-pub(crate) fn denied_facts(game_dir: &Path) -> rusqlite::Result<Vec<String>> {
-    let con = connect(game_dir)?;
-    let mut st = con.prepare("SELECT src, label, cls FROM edges WHERE type='knows'")?;
-    let rows = st.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?, r.get::<_, Option<String>>(2)?)))?;
-    let mut out = std::collections::BTreeSet::new();
-    for r in rows {
-        let (src, label, cls) = r?;
-        if let Some(l) = label.filter(|l| !l.is_empty()) {
-            if !class_ok(cls.as_deref(), DEFAULT_ALLOWED, None, &src) { out.insert(l); }
+/// One 'knows' row: its stems as stored at index time and its class normalised once (fts-traversal-2026-12.md x).
+pub(crate) struct Fact {
+    src: String,
+    dst: String,
+    label: Option<String>,
+    cls: Option<String>,
+    turn: Option<i64>,
+    fs: HashSet<String>,
+    cn: String,
+}
+
+impl Fact {
+    /// class_ok on the normalised class.
+    fn ok(&self, allowed: &[&str], actor: Option<&str>) -> bool {
+        match self.cn.as_str() {
+            "gm-secret" => false,
+            "actor-known" => actor == Some(self.src.as_str()),
+            other => allowed.contains(&other),
         }
     }
-    Ok(out.into_iter().collect())
+    fn known(&self) -> Known {
+        Known { holder: self.src.clone(), fact: self.label.clone().unwrap_or_default(), class: self.cls.clone(),
+                turn: self.turn }
+    }
+}
+
+/// The index's edges in memory (fts-traversal-2026-12.md a + b): adjacency lists in edge-id order, every 'knows' row
+/// once, and a stem -> fact inverted index. Loaded once per index generation (graph()). Twin: python _Graph.
+/// ponytail: a full reload per changed index (~tens of ms at 2,000 turns); apply the commit's file delta if that shows.
+#[derive(Default)]
+pub(crate) struct Graph {
+    so: HashMap<String, Vec<String>>,
+    si: HashMap<String, Vec<String>>,
+    rel: HashMap<String, Vec<(String, String, Option<String>, Option<i64>)>>,
+    ms: HashMap<String, Vec<String>>,
+    md: HashMap<String, Vec<String>>,
+    kn: HashMap<String, Vec<usize>>,
+    kd: HashMap<String, Vec<usize>>,
+    turns: HashMap<String, std::collections::BTreeSet<i64>>,
+    rows: Vec<Fact>,
+    inv: HashMap<String, Vec<usize>>,
+    denied: std::sync::OnceLock<Vec<String>>,
+    denied_toks: std::sync::OnceLock<Vec<String>>,
+}
+
+impl Graph {
+    fn load(con: &Connection) -> rusqlite::Result<Graph> {
+        let mut g = Graph::default();
+        let mut st = con.prepare("SELECT src, dst, type, turn, cls, attrs, label, stems FROM edges ORDER BY id")?;
+        let mut rows = st.query([])?;
+        while let Some(r) = rows.next()? {
+            let (src, dst, typ, turn): (String, String, String, Option<i64>) = (r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?);
+            match typ.as_str() {
+                "social" => {
+                    g.so.entry(src.clone()).or_default().push(dst.clone());
+                    g.si.entry(dst.clone()).or_default().push(src.clone());
+                    g.rel.entry(src.clone()).or_default().push((src, dst, r.get(5)?, turn));
+                }
+                "mentions" => {
+                    if let (Some(t), true) = (turn, src.starts_with("turn:")) {
+                        g.turns.entry(dst.clone()).or_default().insert(t);
+                    }
+                    g.md.entry(dst.clone()).or_default().push(src.clone());
+                    g.ms.entry(src).or_default().push(dst);
+                }
+                "knows" => {
+                    let cls: Option<String> = r.get(4)?;
+                    let lc = cls.as_deref().unwrap_or("").to_lowercase();
+                    let cn = if graph::KNOWN_CLASS.contains(&lc.as_str()) { lc } else { "gm-secret".to_string() };
+                    let i = g.rows.len();
+                    let f = Fact { src, dst, label: r.get(6)?, cls, turn, fs: stored(r.get(7)?), cn };
+                    for s in &f.fs { g.inv.entry(s.clone()).or_default().push(i); }
+                    g.kn.entry(f.src.clone()).or_default().push(i);
+                    g.kd.entry(f.dst.clone()).or_default().push(i);
+                    g.rows.push(f);
+                }
+                _ => {}
+            }
+        }
+        Ok(g)
+    }
+
+    fn social(&self, e: &str) -> Vec<String> {
+        self.so.get(e).into_iter().chain(self.si.get(e)).flatten().cloned().collect()
+    }
+
+    /// Entities sharing a doc with e (not hubs; e itself included, callers drop it).
+    fn comen(&self, e: &str) -> std::collections::BTreeSet<String> {
+        self.md.get(e).into_iter().flatten().flat_map(|s| self.ms.get(s).into_iter().flatten())
+            .filter(|n| is_entity_kind(graph::node_kind(n)) && !is_hub(n)).cloned().collect()
+    }
+
+    fn mentioning(&self, e: &str) -> Vec<usize> {
+        self.md.get(e).into_iter().flatten().flat_map(|s| self.kd.get(s).into_iter().flatten().copied()).collect()
+    }
+
+    /// The facts holding any of these stems, id order (b: the word lanes never scan every fact).
+    fn with_stems(&self, stems: &HashSet<String>) -> Vec<&Fact> {
+        let ids: std::collections::BTreeSet<usize> =
+            stems.iter().flat_map(|s| self.inv.get(s).into_iter().flatten().copied()).collect();
+        ids.into_iter().map(|i| &self.rows[i]).collect()
+    }
+
+    fn df(&self, s: &str) -> usize {
+        self.inv.get(s).map_or(0, Vec::len)
+    }
+}
+
+type Gen = Option<(u128, u64, [u8; 4])>;
+
+/// The index file's generation: mtime, size and SQLite's file change counter (header bytes 24-27, bumped by every
+/// committed write in rollback-journal mode, whichever process or connection made it). Twin: python _gen.
+fn generation(p: &Path) -> Gen {
+    use std::io::Read;
+    let m = std::fs::metadata(p).ok()?;
+    let t = m.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok()?.as_nanos();
+    let mut h = [0u8; 28];
+    std::fs::File::open(p).ok()?.read_exact(&mut h).ok()?;
+    Some((t, m.len(), [h[24], h[25], h[26], h[27]]))
+}
+
+static SESS: std::sync::OnceLock<std::sync::Mutex<HashMap<PathBuf, (Gen, std::sync::Arc<Graph>)>>> =
+    std::sync::OnceLock::new();
+
+/// The in-memory graph of this index generation (loaded on first use after any write). Twin: python _graph.
+pub(crate) fn graph(game_dir: &Path) -> rusqlite::Result<std::sync::Arc<Graph>> {
+    let p = db_path(game_dir);
+    let gen = generation(&p);
+    let mut m = SESS.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((g, gr)) = m.get(&p) {
+        if gen.is_some() && *g == gen { return Ok(gr.clone()); }
+    }
+    let gr = std::sync::Arc::new(Graph::load(&connect(game_dir)?)?);
+    m.insert(p, (gen, gr.clone()));
+    Ok(gr)
+}
+
+fn denied_of(g: &Graph) -> &Vec<String> {
+    g.denied.get_or_init(|| {
+        let s: std::collections::BTreeSet<String> = g.rows.iter()
+            .filter(|k| !k.ok(DEFAULT_ALLOWED, None))
+            .filter_map(|k| k.label.clone().filter(|l| !l.is_empty())).collect();
+        s.into_iter().collect()
+    })
+}
+
+/// Labels of every committed fact recall's class filter denies (gm-secret, actor-known, unclassed): the MEMORY scene
+/// snippets never quote a sentence holding one (memory::scenes). Sorted, deduped, once per index generation. Twin:
+/// python denied_facts.
+pub(crate) fn denied_facts(game_dir: &Path) -> rusqlite::Result<Vec<String>> {
+    let g = graph(game_dir)?;
+    Ok(denied_of(&g).clone())
+}
+
+/// denied_facts as memory::scenes matches them (" " + wordread::toks joined), tokenised once per index generation
+/// (fts-traversal-2026-12.md j). Twin: python denied_tokens.
+pub(crate) fn denied_tokens(game_dir: &Path) -> rusqlite::Result<Vec<String>> {
+    let g = graph(game_dir)?;
+    Ok(g.denied_toks.get_or_init(|| denied_of(&g).iter()
+        .map(|d| format!(" {}", crate::art::wordread::toks(d).join(" "))).collect()).clone())
 }
 
 /// {turn: indexed text} of those turns (one file per turn; by path order the last wins). Twin: python turn_bodies.
@@ -607,11 +802,13 @@ const BF_HITS: usize = 3; // top fused turns whose entities become seeds
 /// the facts that mention it (not through a hub), its social neighbours and (not a hub) its co-mentioned entities, up to
 /// BF_DEPTH hops. Ties: score, then newer turn, then key, then shallower. A fact failing the class filter is never
 /// pushed, whichever route reached it; nor is one sharing no stem with the terms, unless a named / present seed holds
-/// it (scores inherit, so without this a named seed's neighbours' unrelated facts flooded in). Twin: python _best_first.
+/// it (scores inherit, so without this a named seed's neighbours' unrelated facts flooded in). An entity pushes only its
+/// best BF_BUDGET unseen facts (fts-traversal-2026-12.md x: at most BF_BUDGET pops in all, so the rest could never pop;
+/// exact). Twin: python _best_first.
 #[allow(clippy::too_many_arguments)]
-fn best_first(con: &Connection, aliases: &Aliases, seeds: &std::collections::BTreeSet<String>,
+fn best_first(g: &Graph, aliases: &Aliases, seeds: &std::collections::BTreeSet<String>,
               hit_seeds: &std::collections::BTreeSet<String>, terms: &HashSet<String>, allowed: &[&str],
-              actor: Option<&str>) -> rusqlite::Result<Vec<Known>> {
+              actor: Option<&str>) -> Vec<Known> {
     use std::cmp::Reverse;
     use std::collections::BinaryHeap;
     let mut forms: HashMap<String, HashSet<String>> = HashMap::new();
@@ -643,46 +840,40 @@ fn best_first(con: &Connection, aliases: &Aliases, seeds: &std::collections::BTr
     let mut seen: HashSet<String> = HashSet::new();
     let mut out: Vec<Known> = Vec::new();
     let mut pops = 0usize;
-    let row = |r: &rusqlite::Row| -> rusqlite::Result<(String, String, Known, HashSet<String>)> {
-        let src: String = r.get(0)?;
-        Ok((src.clone(), r.get(1)?, Known { holder: src, fact: r.get::<_, Option<String>>(2)?.unwrap_or_default(),
-            class: r.get(3)?, turn: r.get(4)? }, stored(r.get(5)?)))
-    };
     while pops < BF_BUDGET {
         let Some((sc, _, Reverse(key), Reverse(depth), Reverse(t))) = heap.pop() else { break };
         if !seen.insert(key.clone()) { continue; }
         pops += 1;
         if let Some(Some(k)) = data.remove(&t) { out.push(k); continue; }
         let e = key[2..].to_string();
-        let mut facts: Vec<(i64, (String, String, Known, HashSet<String>))> = Vec::new();
-        let mut st = con.prepare("SELECT src, dst, label, cls, turn, stems FROM edges WHERE type='knows' AND src=?1")?;
-        for r in st.query_map(params![e], row)? { facts.push((W_HELD, r?)); }
+        let mut facts: Vec<(i64, bool, usize)> =
+            g.kn.get(&e).into_iter().flatten().map(|&i| (W_HELD, true, i)).collect();
         if !is_hub(&e) {
-            let mut st = con.prepare("SELECT k.src, k.dst, k.label, k.cls, k.turn, k.stems FROM edges m JOIN edges k \
-                ON k.dst=m.src AND k.type='knows' WHERE m.dst=?1 AND m.type='mentions'")?;
-            for r in st.query_map(params![e], row)? { facts.push((W_MENTION, r?)); }
+            facts.extend(g.mentioning(&e).into_iter().map(|i| (W_MENTION, false, i)));
         }
-        for (w, (src, dst, k, fs)) in facts {
-            if !class_ok(k.class.as_deref(), allowed, actor, &src) { continue; }
-            let m = fs.intersection(terms).count() as i64;
-            if m > 0 || (w == W_HELD && seeds.contains(&e)) {
-                let turn = k.turn.unwrap_or(0);
-                push(&mut heap, &mut data, 4 * m + w + sc.div_euclid(2), turn, format!("f:{src} {dst}"), 0, Some(k));
+        let mut cand: Vec<(i64, i64, String, usize)> = Vec::new();
+        for (w, held, i) in facts {
+            let f = &g.rows[i];
+            if !f.ok(allowed, actor) { continue; }
+            let m = f.fs.intersection(terms).count() as i64;
+            let fk = format!("f:{} {}", f.src, f.dst);
+            if (m > 0 || (held && seeds.contains(&e))) && !seen.contains(&fk) {
+                cand.push((4 * m + w + sc.div_euclid(2), f.turn.unwrap_or(0), fk, i));
+            }
+        }
+        // stable = the heap's order (push order breaks the last tie); first per key = the push that would pop
+        cand.sort_by(|a, b| b.0.cmp(&a.0).then(b.1.cmp(&a.1)).then_with(|| a.2.cmp(&b.2)));
+        let mut kept: HashSet<String> = HashSet::new();
+        for (score, turn, fk, i) in cand {
+            if kept.len() >= BF_BUDGET { break; }
+            if kept.insert(fk.clone()) {
+                push(&mut heap, &mut data, score, turn, fk, 0, Some(g.rows[i].known()));
             }
         }
         if depth >= BF_DEPTH { continue; }
-        let mut nb: Vec<(i64, String)> = Vec::new();
-        let mut st = con.prepare("SELECT dst FROM edges WHERE src=?1 AND type='social'")?;
-        for r in st.query_map(params![e], |r| r.get::<_, String>(0))? { nb.push((W_SOCIAL, r?)); }
-        let mut st = con.prepare("SELECT src FROM edges WHERE dst=?1 AND type='social'")?;
-        for r in st.query_map(params![e], |r| r.get::<_, String>(0))? { nb.push((W_SOCIAL, r?)); }
+        let mut nb: Vec<(i64, String)> = g.social(&e).into_iter().map(|n| (W_SOCIAL, n)).collect();
         if !is_hub(&e) {
-            let mut st = con.prepare("SELECT DISTINCT e2.dst FROM edges e1 JOIN edges e2 ON e1.src=e2.src \
-                WHERE e1.dst=?1 AND e1.type='mentions' AND e2.type='mentions'")?;
-            for r in st.query_map(params![e], |r| r.get::<_, String>(0))? {
-                let d = r?;
-                if is_entity_kind(graph::node_kind(&d)) && !is_hub(&d) { nb.push((W_COMENTION, d)); }
-            }
+            nb.extend(g.comen(&e).into_iter().map(|n| (W_COMENTION, n)));
         }
         for (w, n) in nb {
             let k = format!("e:{n}");
@@ -691,7 +882,7 @@ fn best_first(con: &Connection, aliases: &Aliases, seeds: &std::collections::BTr
             }
         }
     }
-    Ok(out)
+    out
 }
 
 /// MEMORY's fact rules (retrieval-precision.md); the default is all off, so /recall is unchanged. terms = the stems of
@@ -745,26 +936,16 @@ pub fn recall_r(game_dir: &Path, query: &str, limit: i64, hops: i64, allowed: &[
     words.extend(forms.into_iter().cloned());
     let q = or_query(&format!("{query} {}", words.join(" ")));
     let hits = if q.is_empty() { Vec::new() } else { search(game_dir, &q, limit * 2)? };
-    let con = connect(game_dir)?;
+    // the graph walks run on the in-memory graph (fts-traversal-2026-12.md); only the text search is SQL
+    let g = graph(game_dir)?;
 
     let mut reached = seeds.clone();
     let mut frontier: Vec<String> = seeds.iter().cloned().collect();
     for _ in 0..hops.max(0) {
         let mut nxt: std::collections::BTreeSet<String> = Default::default();
         for n in &frontier {
-            let mut so = con.prepare("SELECT dst FROM edges WHERE src=?1 AND type='social'")?;
-            for r in so.query_map(params![n], |r| r.get::<_, String>(0))? { nxt.insert(r?); }
-            let mut si = con.prepare("SELECT src FROM edges WHERE dst=?1 AND type='social'")?;
-            for r in si.query_map(params![n], |r| r.get::<_, String>(0))? { nxt.insert(r?); }
-            if !is_hub(n) {
-                let mut cm = con.prepare(
-                    "SELECT DISTINCT e2.dst FROM edges e1 JOIN edges e2 ON e1.src=e2.src \
-                     WHERE e1.dst=?1 AND e1.type='mentions' AND e2.type='mentions'")?;
-                for r in cm.query_map(params![n], |r| r.get::<_, String>(0))? {
-                    let d = r?;
-                    if is_entity_kind(graph::node_kind(&d)) && !is_hub(&d) { nxt.insert(d); }
-                }
-            }
+            nxt.extend(g.social(n));
+            if !is_hub(n) { nxt.extend(g.comen(n)); }
         }
         let new: Vec<String> = nxt.into_iter().filter(|x| !reached.contains(x)).collect();
         for x in &new { reached.insert(x.clone()); }
@@ -778,54 +959,39 @@ pub fn recall_r(game_dir: &Path, query: &str, limit: i64, hops: i64, allowed: &[
     let mut known_total = 0usize;
     let mut relationships: Vec<RelRow> = Vec::new();
     if !rl.is_empty() {
-        let ph = vec!["?"; rl.len()].join(",");
-        let sql = format!(
-            "SELECT turn, COUNT(DISTINCT dst) c FROM edges WHERE type='mentions' \
-             AND src LIKE 'turn:%' AND dst IN ({ph}) AND turn IS NOT NULL \
-             GROUP BY turn ORDER BY c DESC, turn DESC");
-        let mut st = con.prepare(&sql)?;
-        for r in st.query_map(rusqlite::params_from_iter(rl.iter()), |r| r.get::<_, i64>(0))? {
-            graph_turns.push(r?);
+        // graph-ranked turns: # distinct reached entities each turn mentions, most then newest
+        let mut c: HashMap<i64, usize> = HashMap::new();
+        for e in &rl {
+            for t in g.turns.get(e).into_iter().flatten() { *c.entry(*t).or_default() += 1; }
         }
+        let mut gt: Vec<(i64, usize)> = c.into_iter().collect();
+        gt.sort_by(|a, b| b.1.cmp(&a.1).then(b.0.cmp(&a.0)));
+        graph_turns = gt.into_iter().map(|(t, _)| t).collect();
         // who-knows subgraph: class-filter, then rank (queried cast first, recent first), cap.
-        let sqlk = format!("SELECT src, label, cls, turn, stems FROM edges WHERE type='knows' AND src IN ({ph})");
-        let mut stk = con.prepare(&sqlk)?;
-        let mut kr: Vec<(Known, HashSet<String>)> = stk.query_map(rusqlite::params_from_iter(rl.iter()), |r| Ok((Known {
-            holder: r.get(0)?, fact: r.get::<_, Option<String>>(1)?.unwrap_or_default(),
-            class: r.get(2)?, turn: r.get(3)?,
-        }, stored(r.get(4)?))))?.collect::<rusqlite::Result<Vec<_>>>()?;
+        let mut kr: Vec<&Fact> = rl.iter().flat_map(|e| g.kn.get(e).into_iter().flatten().map(|&i| &g.rows[i])).collect();
         let hits_terms = |fs: &HashSet<String>| !rules.floor || fs.iter().any(|s| rules.terms.contains(s));
-        kr.retain(|(k, fs)| class_ok(k.class.as_deref(), allowed, actor, &k.holder)
-            && (!rules.seeds_only || seeds.contains(&k.holder))
-            && (seeds.contains(&k.holder) || hits_terms(fs)));
+        kr.retain(|k| k.ok(allowed, actor)
+            && (!rules.seeds_only || seeds.contains(&k.src))
+            && (seeds.contains(&k.src) || hits_terms(&k.fs)));
         known_total = kr.len();
-        kr.sort_by_cached_key(|(k, fs)| (if hits_terms(fs) { 0 } else { 1 }, if seeds.contains(&k.holder) { 0 } else { 1 },
-                                   -k.turn.unwrap_or(0), k.holder.clone()));
+        kr.sort_by_cached_key(|k| (if hits_terms(&k.fs) { 0 } else { 1 }, if seeds.contains(&k.src) { 0 } else { 1 },
+                                   -k.turn.unwrap_or(0), k.src.clone()));
         kr.truncate(known_limit);
-        known = kr.into_iter().map(|(k, _)| k).collect();
-        let sqlr = format!(
-            "SELECT src, dst, attrs, turn FROM edges WHERE type='social' \
-             AND src IN ({ph}) AND dst IN ({ph}) ORDER BY src, dst");
-        let mut str_ = con.prepare(&sqlr)?;
-        let both = rl.iter().chain(rl.iter());
-        for r in str_.query_map(rusqlite::params_from_iter(both), |r| Ok(RelRow {
-            from: r.get(0)?, to: r.get(1)?, attrs: r.get(2)?, turn: r.get(3)? }))? {
-            relationships.push(r?);
-        }
+        known = kr.into_iter().map(Fact::known).collect();
+        let mut rs: Vec<&(String, String, Option<String>, Option<i64>)> = rl.iter()
+            .flat_map(|e| g.rel.get(e).into_iter().flatten()).filter(|r| reached.contains(&r.1)).collect();
+        rs.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1))); // stable: edge-id order within a pair
+        relationships = rs.into_iter().map(|(f, t, a, tn)| RelRow { from: f.clone(), to: t.clone(), attrs: a.clone(),
+                                                                    turn: *tn }).collect();
     }
 
     let fts_turns: Vec<i64> = hits.iter().filter_map(|h| h.turn).take(limit.max(0) as usize).collect();
     let fused = rrf(&[fts_turns, graph_turns], 60.0);
     if rules.best_first {
-        let mut hit_seeds: std::collections::BTreeSet<String> = Default::default();
-        let mut st = con.prepare("SELECT dst FROM edges WHERE src=?1 AND type='mentions'")?;
-        for t in fused.iter().take(BF_HITS) {
-            for r in st.query_map(params![format!("turn:{t:04}")], |r| r.get::<_, String>(0))? {
-                let d = r?;
-                if is_entity_kind(graph::node_kind(&d)) { hit_seeds.insert(d); }
-            }
-        }
-        let bf = best_first(&con, &aliases, &seeds, &hit_seeds, &rules.terms, allowed, actor)?;
+        let hit_seeds: std::collections::BTreeSet<String> = fused.iter().take(BF_HITS)
+            .flat_map(|t| g.ms.get(&format!("turn:{t:04}")).into_iter().flatten())
+            .filter(|d| is_entity_kind(graph::node_kind(d))).cloned().collect();
+        let bf = best_first(&g, &aliases, &seeds, &hit_seeds, &rules.terms, allowed, actor);
         // the named / present cast's own facts first (stable), the rest in pop order: without it one present
         // character's fact lost its line to walk facts on the replay (retrieval-precision.md part B). Twin: python.
         let (mut bf, rest): (Vec<Known>, Vec<Known>) = bf.into_iter().partition(|k| seeds.contains(&k.holder));
@@ -836,45 +1002,40 @@ pub fn recall_r(game_dir: &Path, query: &str, limit: i64, hops: i64, allowed: &[
     }
 
     // word match: facts sharing >= 2 query words (1 for a one-word query) first, most shared then newest. Reaches a
-    // lore name no entity carries and the hero's own facts (@protagonist is never a seed). Twin: python recall.
+    // lore name no entity carries and the hero's own facts (@protagonist is never a seed). Only the facts holding a
+    // query / term stem can match: the inverted index hands exactly those over (b). Twin: python recall.
     let qs = stems(query);
-    let rows: Vec<(Known, HashSet<String>)> = if !qs.is_empty() || (rules.hero && !rules.terms.is_empty()) {
-        // stems stored at index time (part A): no re-tokenising of every fact per call
-        let mut st = con.prepare("SELECT src, label, cls, turn, stems FROM edges WHERE type='knows'")?;
-        let v = st.query_map([], |r| Ok((Known {
-            holder: r.get(0)?, fact: r.get::<_, Option<String>>(1)?.unwrap_or_default(),
-            class: r.get(2)?, turn: r.get(3)?,
-        }, stored(r.get(4)?))))?.collect::<rusqlite::Result<Vec<_>>>()?;
-        v
+    let rows: Vec<&Fact> = if !qs.is_empty() || (rules.hero && !rules.terms.is_empty()) {
+        g.with_stems(&qs.union(&rules.terms).cloned().collect())
     } else { Vec::new() };
-    // rare-word weights (integers only, so both apps agree): df = facts holding the stem, of rows.len(); a stem in more
+    // rare-word weights (integers only, so both apps agree): df = facts holding the stem, of all facts; a stem in more
     // than 1/common of them is "common" and weighs 1, any other 2. Only the query's / terms' stems are counted.
     let common: HashSet<String> = if rules.common == 0 { HashSet::new() } else {
-        qs.union(&rules.terms).filter(|s| rows.iter().filter(|(_, fs)| fs.contains(*s)).count() * rules.common > rows.len())
-            .cloned().collect()
+        qs.union(&rules.terms).filter(|s| g.df(s) * rules.common > g.rows.len()).cloned().collect()
     };
     let weight = |s: &String| if common.contains(s) { 1usize } else { 2 };
     let mut hero: Vec<Known> = Vec::new();
     if rules.hero && !rules.terms.is_empty() { // the hero lane: one shared term that is not common is enough
-        let mut hl: Vec<(usize, &Known)> = rows.iter().filter_map(|(k, fs)| {
-            let sh: Vec<&String> = rules.terms.intersection(fs).collect();
-            (k.holder == "@protagonist" && sh.iter().any(|s| !common.contains(*s))
-                && class_ok(k.class.as_deref(), allowed, actor, &k.holder)).then(|| (sh.into_iter().map(weight).sum(), k))
+        let mut hl: Vec<(usize, &Fact)> = rows.iter().filter_map(|k| {
+            let sh: Vec<&String> = rules.terms.intersection(&k.fs).collect();
+            (k.src == "@protagonist" && sh.iter().any(|s| !common.contains(*s))
+                && k.ok(allowed, actor)).then(|| (sh.into_iter().map(weight).sum(), *k))
         }).collect();
+        let fact = |k: &Fact| k.label.clone().unwrap_or_default();
         hl.sort_by(|(na, a), (nb, b)| nb.cmp(na).then(b.turn.unwrap_or(0).cmp(&a.turn.unwrap_or(0)))
-            .then_with(|| a.fact.cmp(&b.fact))
-            .then_with(|| a.class.clone().unwrap_or_default().cmp(&b.class.clone().unwrap_or_default())));
-        hero = hl.into_iter().take(known_limit).map(|(_, k)| Known { holder: k.holder.clone(), fact: k.fact.clone(),
-            class: k.class.clone(), turn: k.turn }).collect();
+            .then_with(|| fact(a).cmp(&fact(b)))
+            .then_with(|| a.cls.clone().unwrap_or_default().cmp(&b.cls.clone().unwrap_or_default())));
+        hero = hl.into_iter().take(known_limit).map(|(_, k)| k.known()).collect();
     }
     if !qs.is_empty() {
         let need = 2 * qs.len().min(2); // in weight units: a plain shared stem weighs 2
         let have: HashSet<(String, String)> = known.iter().map(|k| (k.holder.clone(), k.fact.clone())).collect();
         let mut wr: Vec<(usize, Known)> = rows.into_iter()
-            .filter_map(|(k, fs)| {
-                let n: usize = qs.intersection(&fs).map(|s| if rules.rare { weight(s) } else { 2 }).sum();
-                (n >= need && !have.contains(&(k.holder.clone(), k.fact.clone()))
-                    && class_ok(k.class.as_deref(), allowed, actor, &k.holder)).then_some((n, k))
+            .filter_map(|f| {
+                let n: usize = qs.intersection(&f.fs).map(|s| if rules.rare { weight(s) } else { 2 }).sum();
+                let k = f.known();
+                (n >= need && !have.contains(&(k.holder.clone(), k.fact.clone())) && f.ok(allowed, actor))
+                    .then_some((n, k))
             }).collect();
         wr.sort_by(|(na, a), (nb, b)| nb.cmp(na).then(b.turn.unwrap_or(0).cmp(&a.turn.unwrap_or(0)))
             .then_with(|| a.holder.cmp(&b.holder)).then_with(|| a.fact.cmp(&b.fact))
@@ -1382,6 +1543,10 @@ mod tests {
         let c = ensure_index(&d).unwrap();
         assert_eq!((c.added, c.changed, c.removed), (0, 0, 0), "no-op sync writes nothing: {c:?}");
         assert!(c.unchanged > 0, "files accounted as unchanged");
+        // a no-change sync commits nothing, so the index generation (and the session graph) stays
+        let g0 = generation(&db_path(&d));
+        ensure_index(&d).unwrap();
+        assert!(g0.is_some() && generation(&db_path(&d)) == g0, "no-op sync keeps the generation");
     }
 
     // --- removed file drops from index ---
@@ -1437,5 +1602,59 @@ mod tests {
         std::fs::remove_file(db_path(&d)).unwrap();
         rebuild(&d).unwrap();
         assert_eq!(snapshot(&d), before, "graph rebuild is byte-identical");
+    }
+
+    /// tests/live/research/fts/ship_check.py's Rust side: gather + recall per scripted move on every save of
+    /// LB_SHIP_IN (moves.json), written to LB_SHIP_OUT; then gather timings. Run by hand (ignored).
+    #[test]
+    #[ignore]
+    fn ship_dump() {
+        use serde_json::{json, Value};
+        let (Ok(inp), Ok(out)) = (std::env::var("LB_SHIP_IN"), std::env::var("LB_SHIP_OUT")) else { return };
+        let saves: Value = serde_json::from_str(&std::fs::read_to_string(inp).unwrap()).unwrap();
+        let k = |v: &[Known]| -> Value { v.iter().map(|k| json!({"holder": k.holder, "fact": k.fact, "class": k.class,
+            "turn": k.turn})).collect() };
+        let rc = |r: &Recall| json!({"seeds": r.seeds, "reached": r.reached,
+            "turns": r.turns.iter().map(|t| json!({"turn": t.turn, "snippet": t.snippet})).collect::<Vec<_>>(),
+            "known": k(&r.known), "known_total": r.known_total, "hero": k(&r.hero),
+            "relationships": r.relationships.iter().map(|x| json!({"from": x.from, "to": x.to, "turn": x.turn}))
+                .collect::<Vec<_>>()});
+        let mut res = Vec::new();
+        let mut times = Vec::new();
+        for s in saves.as_array().unwrap() {
+            let g = PathBuf::from(s["dir"].as_str().unwrap());
+            ensure_index(&g).unwrap();
+            let moves: Vec<(String, Vec<String>, String)> = s["moves"].as_array().unwrap().iter().map(|m| (
+                m["player"].as_str().unwrap().to_string(),
+                m["present"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect(),
+                m["position"].as_str().unwrap().to_string())).collect();
+            let mut rows = Vec::new();
+            for (p, present, pos) in &moves {
+                let (facts, sc) = crate::memory::memory::gather(&g, p, present, pos, crate::memory::memory::MEM_MAX, &[], "");
+                let ex = expand_terms(&g, present);
+                rows.push(json!({"facts": k(&facts),
+                    "scenes": sc.iter().map(|s| json!({"turn": s.turn, "text": s.text})).collect::<Vec<_>>(),
+                    "rx": rc(&recall_x(&g, p, 8, 1, DEFAULT_ALLOWED, None, 30, 60, &ex).unwrap()),
+                    "r": rc(&recall(&g, p, 8, 1, DEFAULT_ALLOWED, None, 30, 60).unwrap())}));
+            }
+            res.push(json!({"dir": s["dir"], "rows": rows}));
+            let t0 = std::time::Instant::now();
+            ensure_index(&g).unwrap();
+            let sync = t0.elapsed().as_secs_f64() * 1000.0;
+            let mut ms = Vec::new();
+            for _ in 0..3 {
+                for (p, present, pos) in &moves {
+                    let t0 = std::time::Instant::now();
+                    crate::memory::memory::gather(&g, p, present, pos, crate::memory::memory::MEM_MAX, &[], "");
+                    ms.push(t0.elapsed().as_secs_f64() * 1000.0);
+                }
+            }
+            ms.sort_by(|a, b| a.partial_cmp(b).unwrap());
+            times.push(json!({"dir": s["dir"], "gather_median_incl_sync": ms[ms.len() / 2],
+                              "gather_p95_incl_sync": ms[(ms.len() - 1) * 95 / 100], "sync_nochange": sync}));
+        }
+        std::fs::write(&out, serde_json::to_string_pretty(&res).unwrap()).unwrap();
+        std::fs::write(format!("{out}.times.json"), serde_json::to_string_pretty(&times).unwrap()).unwrap();
+        println!("{}", serde_json::to_string_pretty(&times).unwrap());
     }
 }

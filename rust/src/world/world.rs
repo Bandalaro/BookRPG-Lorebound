@@ -765,7 +765,7 @@ pub fn fill_stub(save: &Save, pid: &str, data: &Value, turn: u32) -> Res<Vec<Str
 
 // ---------------------------------------------------------------- queries
 
-fn chain_rows(save: &Save, pid: &str) -> Vec<Place> {
+pub(crate) fn chain_rows(save: &Save, pid: &str) -> Vec<Place> {
     let mut out: Vec<Place> = Vec::new();
     let mut r = place(save, pid);
     while let Some(p) = r {

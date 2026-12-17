@@ -174,7 +174,12 @@ def _derive(sheet: dict) -> list[dict]:
 
 def parse(campaign_dir) -> dict:
     d = P(campaign_dir)
-    ch, st, cp = (_read(d / n) for n in ("CHARACTER.md", "STATE.md", "CAMPAIGN.md"))
+    return parse_text(*(_read(d / n) for n in ("CHARACTER.md", "STATE.md", "CAMPAIGN.md")))
+
+
+def parse_text(ch: str, st: str, cp: str) -> dict:
+    """parse() over the CHARACTER / STATE / CAMPAIGN text already in hand (st "" = the sheet alone: worldpack.claim).
+    Twin: rust charsheet::parse_text."""
     secs = split_sections(ch)
 
     def rows(prefix: str, key: str) -> list[dict]:

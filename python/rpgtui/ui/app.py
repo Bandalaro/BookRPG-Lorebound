@@ -29,7 +29,7 @@ from ..core.engine import CODE_CMDS, GAME_ASKS, HOME_ASKS, PREPARING, READ_ONLY,
 from .loader import COLS as LOADER_COLS, Loader, mood
 from ..core import store
 from ..memory import guard as cguard   # content guard v1 (content-guard.md)
-from ..art import assetlib, assetpack, assetui, lookui, lpc_look, lpc_words, sixel
+from ..art import assetlib, assetui, lookui, lpc_look, lpc_words, sixel
 from . import fx, gmtext, hud, pointer, sceneview, stage, theme, views
 from ..core import engine_native
 from ..pack import export, worldpack
@@ -274,8 +274,6 @@ class RPGApp(pointer.PointerApp):
         self.on_resize()
         self.set_interval(1 / 20, self._flush_gm)
         self.set_interval(1 / FPS, self._tick)
-        # unpack the fx asset pack off-thread so the first {{fx}} / crit burst doesn't freeze the UI
-        threading.Thread(target=assetpack.load, daemon=True).start()
         if self.start and self.start[0] == "load" and self.game_dir is not None:
             try:   # lpc-everywhere.md bug 6: the last scene at once; the resume turn streams under it later
                 recap = export.last_scene(self.game_dir)
@@ -715,17 +713,18 @@ class RPGApp(pointer.PointerApp):
         fxo = self.query_one("#fxo", Static)
         while self.fx_clip is None and self.fx_queue:
             self.fx_clip = fx.load_clip(self.fx_queue.pop(0))
-            self.fx_t0 = now = time.monotonic()   # the first load unpacks the asset pack (slow)
+            self.fx_t0 = now = time.monotonic()   # a new effect is drawn by the sprite engine (~10-70 ms)
         clip = self.fx_clip
         if clip is None:
             fxo.display = False
             return
         i = int((now - self.fx_t0) * max(clip.fps, 10))
-        if i >= min(len(clip.frames), max(clip.fps * 2, 16)):   # ~2 s or the whole clip
+        if i >= (max(clip.fps * 2, 16) if clip.loop else len(clip.frames)):   # a loop ~2 s, else the clip once
             self.fx_clip = None
             return
         r = self.query_one("#transcript").content_region
-        art = Text.from_ansi(clip.halfblock(i, max_w=min(44, r.width), max_rows=min(18, r.height)))
+        # the engine's 64 px frame fits whole; never shrunk (fx._fit grows small effects, cuts on a small pane)
+        art = Text.from_ansi(clip.halfblock(i, max_w=min(64, r.width), max_rows=min(32, r.height)))
         w = max((ln.cell_len for ln in art.split()), default=0)
         fxo.update(art)
         fxo.styles.offset = (r.x + max(0, (r.width - w) // 2), r.y)
@@ -858,7 +857,7 @@ class RPGApp(pointer.PointerApp):
 
     def _p5_why(self, turn: int | None) -> None:
         """/why [turn]: the ripples the hero knows of that started at that turn (none = the last 5) + the skill
-        precedents stored that turn (none = the last 5)."""
+        precedents stored that turn (none = the last 5) + the travel time code added that turn (none = the last turn)."""
         game = self._current_campaign()
         if game is None or not (game / "STATE.md").is_file():
             return
@@ -868,8 +867,11 @@ class RPGApp(pointer.PointerApp):
         rs = [j["text"] for j in ripple.journal(game) if key in (None, j["cause"])][-5:]
         ps = [f"{c.get('skill', '')}: {c.get('situation', '')} -> {c.get('shape', '')}"
               for c in skillfx._tables(game)["prec"] if key in (None, c.get("turn"))][-5:]
+        from ..world import explore   # the travel-time floor's clock rows of that turn (none = the last turn)
+        ts = explore.floor_lines(game, turn)
         out = (["**/why — ripples**", ""] + [f"- {x}" for x in rs] if rs else []) + \
-            (([""] if rs else []) + ["**/why — skill precedents**", ""] + [f"- {x}" for x in ps] if ps else [])
+            (([""] if rs else []) + ["**/why — skill precedents**", ""] + [f"- {x}" for x in ps] if ps else []) + \
+            (([""] if rs or ps else []) + ["**/why — travel time**", ""] + [f"- {x}" for x in ts] if ts else [])
         if out:
             self._add_gm("\n".join(out))
 

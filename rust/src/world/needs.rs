@@ -56,7 +56,9 @@ fn fill(t: &str, v: &[(&str, String)]) -> String {
 /// Any word / phrase of `words` in text, on whole lowercase ASCII-alnum tokens.
 fn has(text: &str, words: &[String]) -> bool {
     let low = text.to_lowercase();
-    let toks: Vec<&str> = low.split(|c: char| !c.is_ascii_alphanumeric()).filter(|t| !t.is_empty()).collect();
+    // a hyphen compound is one token (live 12-16: "rice-paper manual" is no rice); python needs._has
+    let toks: Vec<&str> = low.split(|c: char| !(c.is_ascii_alphanumeric() || c == '-')).map(|t| t.trim_matches('-'))
+        .filter(|t| !t.is_empty()).collect();
     let t = format!(" {} ", toks.join(" "));
     words.iter().any(|w| t.contains(&format!(" {w} ")))
 }
@@ -488,12 +490,23 @@ pub fn gear_of(root: &Path) -> Vec<String> {
 /// again. Twin: python needs.code_coin_guard.
 pub fn code_coin_guard(changes: &[crate::core::records::J], root: &Path) -> Vec<(String, String)> {
     use crate::core::records::{py_dumps, py_str, J};
-    let (key, _) = coins(&st(root));
+    let (key, have) = coins(&st(root));
     if key.is_empty() {
         return vec![];
     }
     let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
-    changes.iter().filter(|c| gs(c, "op") == "stat" && gs(c, "key").trim().to_lowercase() == key)
+    let moves = |c: &J| {   // a stat op on the money key, or a STATE resources rewrite that changes it (live 12-16)
+        let k = gs(c, "key").trim().to_lowercase();
+        let file = gs(c, "file").replace('\\', "/");
+        let file = if file.is_empty() { "STATE.md" } else { file.rsplit('/').next().unwrap_or("") };
+        match gs(c, "op").as_str() {
+            "stat" => k == key,
+            "field" => k == "resources" && file == "STATE.md"
+                && kv(&c.get("value").map(py_str).unwrap_or_default()).into_iter().find(|(n, _)| *n == key).and_then(|x| x.1) != have,
+            _ => false,
+        }
+    };
+    changes.iter().filter(|c| moves(c))
         .map(|c| (py_dumps(c), "code already moved the purse this command".to_string())).collect()
 }
 
@@ -748,6 +761,13 @@ mod tests {
         assert_eq!(r.len(), 3);
         assert_eq!(r[0].1, "not enough taels: 259 needed, 38 carried");
         assert!(funds_guard(&ch[1..2], &d).is_empty());
+        // live 12-16: after a code /buy the GM may not charge the purse again (stat or field); python needs.check twin
+        std::fs::write(d.join("STATE.md"), "| field | value |\n|---|---|\n| resources | taels=102 |\n").unwrap();
+        let ch: Vec<J> = [serde_json::json!({"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=24"}),
+                          serde_json::json!({"op": "stat", "key": "taels", "delta": -78}),
+                          serde_json::json!({"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=102, jade=1"})]
+            .iter().map(J::from).collect();
+        assert_eq!(code_coin_guard(&ch, &d).len(), 2);
         let _ = std::fs::remove_dir_all(&d);
     }
 

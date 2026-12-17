@@ -498,7 +498,12 @@ pub fn add_route(root: &Path, p: &Value) -> Value {
 
 /// Where a trip starts: the world place here, or the dungeon's entrance when the hero is in one of its rooms.
 pub(crate) fn origin(root: &Path) -> String {
-    let h = pos(root).0;
+    origin_at(root, None)
+}
+
+/// origin at `position` (a STATE position text; None = the hero's own). Twin: python explore._origin(root, position).
+pub(crate) fn origin_at(root: &Path, position: Option<&str>) -> String {
+    let h = position.map_or_else(|| pos(root).0, crate::world::world::here);
     if h.starts_with("room:") {
         if let Some(r) = room(root, &h) {
             return dungeon(root, &text_of(&r["dungeon"])).map(|x| text_of(&x["place"])).unwrap_or_default();
@@ -547,9 +552,23 @@ pub fn note_visit(root: &Path) {
     }
 }
 
-/// Shortest route chain a -> b (Dijkstra by minutes; ties: lower place id first). [] = unreachable.
+/// Shortest route chain a -> b (Dijkstra by minutes; ties: lower place id first). [] = unreachable. A place inside
+/// another uses the roads of the places around it, at both ends and any depth: a free step up the place tree, never up
+/// to a place holding both ends (a road is still needed). Only real routes come back (the free steps are not legs).
+/// Twin: python explore._path.
 fn path(root: &Path, a: &str, b: &str) -> Vec<Value> {
-    let rs = rows(root, "route", "", &[]);
+    let chain = |x: &str| -> Vec<String> {
+        let c: Vec<String> = crate::core::store::save_of(root)
+            .map(|sv| crate::world::world::chain_rows(&sv, x).into_iter().map(|p| p.id).collect()).unwrap_or_default();
+        if c.is_empty() { vec![x.to_string()] } else { c }
+    };
+    let (ca, cb) = (chain(a), chain(b));
+    let mut rs = rows(root, "route", "", &[]);
+    for (c, o) in [(&ca, &cb), (&cb, &ca)] {
+        for w in c.windows(2).filter(|w| !o.contains(&w[1])) {
+            rs.push(json!({"a": w[0], "b": w[1], "minutes": 0, "up": 1}));
+        }
+    }
     let mut nodes: BTreeSet<String> = rs.iter().flat_map(|r| [text_of(&r["a"]), text_of(&r["b"])]).collect();
     nodes.insert(a.to_string());
     let (mut dist, mut prev, mut done) = (BTreeMap::from([(a.to_string(), 0i64)]), BTreeMap::<String, (String, Value)>::new(), BTreeSet::new());
@@ -579,13 +598,54 @@ fn path(root: &Path, a: &str, b: &str) -> Vec<Value> {
     }
     let (mut out, mut at) = (vec![], b.to_string());
     while let Some((cur, r)) = prev.get(&at) {
-        let mut leg = r.clone();
-        leg["from"] = json!(cur);
-        leg["to"] = json!(at);
-        out.insert(0, leg);
+        if r.get("up").is_none() {
+            let mut leg = r.clone();
+            leg["from"] = json!(cur);
+            leg["to"] = json!(at);
+            out.insert(0, leg);
+        }
         at = cur.clone();
     }
     if at == a && b != a { out } else { vec![] }
+}
+
+/// A leg's road minutes; the first leg toward road0 (STATE position road=: the hero stopped on it) is half done.
+/// Shared by travel and road_minutes. Twin: python explore._left.
+fn left(r: &Value, i: usize, road0: &str) -> i64 {
+    let m = r["minutes"].as_i64().unwrap_or(0);
+    if i == 0 && r["to"] == road0 { m / 2 } else { m }
+}
+
+/// Travel time a -> b along known roads (path legs, travel's per-leg rounding at the clamped speed); 0 = no road.
+/// road0 = the road the hero stopped on (left: half done, as travel). engine's travel-time floor: a saved move between
+/// two places a road joins takes at least this long. Twin: python explore.road_minutes.
+pub fn road_minutes(root: &Path, a: &str, b: &str, speed_pct: i64, road0: &str) -> i64 {
+    if a.is_empty() || b.is_empty() || a == b {
+        return 0;
+    }
+    let fx = |h: &str, b: i64| crate::power::skillfx::vali(root, h, b, None);
+    let speed = speed_pct.min(fx("explore.speed_max", n("speed_max"))).max(fx("explore.speed_min", n("speed_min")));
+    path(root, a, b).iter().enumerate().map(|(i, r)| ((left(r, i, road0) * 100 + speed - 1) / speed).max(1)).sum()
+}
+
+/// The travel-time floor's line (shown after the scene, the turn's clock row, the next CODE FACTS): road = the road's
+/// minutes a -> b, spent = what the turn itself took; the clock already moved on. Twin: python explore.floor_note.
+pub fn floor_note(root: &Path, a: &str, b: &str, road: i64, spent: i64) -> String {
+    let cal = crate::core::clock::calendar(root);
+    let span = |m: i64| crate::core::clock::span_text(m, &cal);
+    fill(&s("floor_note"), &[("tag", s("floor_tag")), ("from", name(root, a)), ("to", name(root, b)), ("road", span(road)),
+        ("spent", span(spent)), ("added", span(road - spent)),
+        ("date", crate::core::clock::render(crate::core::clock::now(root), &cal))])
+}
+
+/// /why: the travel-time floor lines code recorded in a turn file's deltas (default: the last turn). Twin: python
+/// explore.floor_lines.
+pub fn floor_lines(root: &Path, turn: Option<i64>) -> Vec<String> {
+    let n = turn.unwrap_or_else(|| crate::core::records::turn_no(&state(root)) as i64);
+    let rd = |p: String| crate::core::store::read_to_string(&root.join(p)).unwrap_or_default();
+    let text = Some(rd(format!("TURNS/{n:04}.md"))).filter(|t| !t.is_empty()).unwrap_or_else(|| rd(format!("TURNS/T{n:04}.md")));
+    let tag = s("floor_tag");
+    text.split('\n').map(crate::core::records::cells).filter(|c| c.len() > 2 && c[2].starts_with(&tag)).map(|c| c[2].clone()).collect()
 }
 
 fn seed_cursor(root: &Path, seed: Option<u32>, cursor: Option<u32>) -> (u32, u32) {
@@ -652,9 +712,7 @@ pub fn travel(root: &Path, to: &str, speed_pct: i64, seed: Option<u32>, cursor: 
     let (mut legs, mut rolls, mut cum, mut stop, mut enc): (Vec<Value>, Vec<Value>, i64, Option<i64>, String) = (vec![], vec![], 0, None, String::new());
     let road0 = pos(root).1;
     for (i, r) in pth.iter().enumerate() {
-        let rm = r["minutes"].as_i64().unwrap_or(0);
-        let m = if i == 0 && r["to"] == road0.as_str() { rm / 2 } else { rm }; // going on after a stop: half done
-        let lm = ((m * 100 + speed - 1) / speed).max(1);
+        let lm = ((left(r, i, &road0) * 100 + speed - 1) / speed).max(1); // going on after a stop: half done
         let dg = r["danger"].as_i64().unwrap_or(0);
         let mut result = String::new();
         if dg > 0 {
@@ -698,6 +756,9 @@ pub fn travel(root: &Path, to: &str, speed_pct: i64, seed: Option<u32>, cursor: 
             break;
         }
     }
+    if road.is_empty() { // every road walked: the steps down the place tree to the goal are free
+        at = b.clone();
+    }
     let mut want = used.div_euclid(fx("explore.ration_every", n("ration_every")).max(1));
     want -= want * crate::power::ladder::efficiency(root, d()["skills"]["travel"]["rations"].as_str().unwrap_or(""), "") / 100;   // skill-ladder.md: survive
     let (eaten, rops) = rations(root, want);
@@ -718,7 +779,8 @@ pub fn travel(root: &Path, to: &str, speed_pct: i64, seed: Option<u32>, cursor: 
         ("spent", crate::core::clock::span_text(used, &cal)),
         ("mode", if speed != 100 { fill(&s("mode"), &[("speed", speed.to_string())]) } else { String::new() }),
         ("where", fill(&s(if road.is_empty() { "arrived" } else { "on_road" }), &[("at", name(root, &at)), ("road", name(root, &road))])),
-        ("enc", encn), ("rations", rn), ("hunger", v.hunger.to_string()), ("fatigue", v.fatigue.to_string())]) + "\n" + &res.note;
+        ("enc", encn), ("rations", rn), ("hunger", crate::world::needs::stage_name("hunger", v.hunger)),
+        ("fatigue", crate::world::needs::stage_name("fatigue", v.fatigue))]) + "\n" + &res.note; // live 12-16: words, never meter numbers
     let posv = if road.is_empty() { format!("location={at}") } else { format!("location={at}, road={road}") };
     let drawn = crate::core::pipeline::drawn(&rolls);
     let mut ops = vec![json!({"op": "field", "file": "STATE.md", "key": "position", "value": posv})];
@@ -983,6 +1045,12 @@ mod tests {
             trips.push(r);
         }
         chk("trips", json!(trips));
+        // the travel-time floor's road time (engine-fixes-2026-12-15.md): places inside places use the roads around them
+        // [a, b, speed(, road0)]: a stop on the road (position road=) leaves its first leg half done
+        chk("road_minutes", json!(sc["road_minutes"].as_array().unwrap().iter()
+            .map(|r| road_minutes(&dir, r[0].as_str().unwrap(), r[1].as_str().unwrap(), r[2].as_i64().unwrap(), r[3].as_str().unwrap_or("")))
+            .collect::<Vec<_>>()));
+        chk("floor_note", json!(floor_note(&dir, "loc:greyhold-gate", "village:fenwick", w["road_minutes"][0].as_i64().unwrap(), 15)));
         chk("known", json!(known(&dir)));
         chk("facts1", json!(facts_lines(&dir)));
         let mut stirs = vec![];

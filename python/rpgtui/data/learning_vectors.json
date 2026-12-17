@@ -119,6 +119,14 @@
       "fn": "study",
       "args": {
        "item": "Cloud Step Slip",
+       "spent": 480,
+       "cursor": 30
+      }
+     },
+     {
+      "fn": "study",
+      "args": {
+       "item": "Cloud Step Slip",
        "duration": "1 day",
        "cursor": 0
       }
@@ -301,6 +309,72 @@
     },
     {
      "error": "learning: study needs a duration (e.g. \"a day\", \"8 hours\")"
+    },
+    {
+     "ops": [
+      {
+       "op": "row",
+       "file": "LEARNING.md",
+       "values": {
+        "sessions": "2",
+        "state": "studying"
+       },
+       "why": "learning (code)",
+       "match": {
+        "item": "Cloud Step Slip",
+        "n": "1"
+       }
+      }
+     ],
+     "note": "Studied Cloud Step Slip for 8 hours (2 session(s)): 11 vs 9 full success; 12 vs 9 full success. Progress 2/3.",
+     "rolls": [
+      [
+       30,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         5,
+         2
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 11,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 2,
+        "degree": "full success"
+       },
+       32
+      ],
+      [
+       32,
+       {
+        "actor": "hero",
+        "action": "comprehension",
+        "stakes": "learning",
+        "dice": [
+         5,
+         3
+        ],
+        "capability": 4,
+        "situational": 0,
+        "target": 9,
+        "total": 12,
+        "opposed_by": "",
+        "opp_dice": [],
+        "opp_total": 0,
+        "margin": 3,
+        "degree": "full success"
+       },
+       34
+      ]
+     ],
+     "cursor": 34,
+     "fx": []
     },
     {
      "ops": [

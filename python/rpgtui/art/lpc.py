@@ -19,6 +19,7 @@ from __future__ import annotations
 import functools
 import json
 import os
+import sys
 from pathlib import Path
 
 FRAME = 64
@@ -35,9 +36,18 @@ OVERSIZE = {"walk_128": ("walk", 128), "slash_128": ("slash", 128), "backslash_1
 
 
 def art_dir() -> Path:
-    """assets/lpc next to the apps: RPGTUI_ART overrides; else <repo or install root>/assets/lpc."""
+    """assets/lpc, which never ships inside a built app: RPGTUI_ART overrides; else beside the exe or above it (an
+    install root, or the repo when a built exe runs from its build folder: as gui/rust main.rs find_up); else the
+    repo's (from source)."""
     env = os.environ.get("RPGTUI_ART")
-    return Path(env) if env else Path(__file__).resolve().parents[3] / "assets" / "lpc"
+    return Path(env) if env else _art_found()
+
+
+@functools.lru_cache(maxsize=1)
+def _art_found() -> Path:
+    exe = Path(sys.executable).resolve().parent
+    return next((d / "assets" / "lpc" for d in (exe, *exe.parents) if (d / "assets" / "lpc" / "index.json").is_file()),
+                Path(__file__).resolve().parents[3] / "assets" / "lpc")
 
 
 @functools.lru_cache(maxsize=1)

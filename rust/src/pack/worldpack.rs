@@ -293,6 +293,74 @@ pub fn unpack(path: &Path, games_dir: &Path) -> Result<PathBuf, String> {
     Ok(dst)
 }
 
+/// The value cell of a `| field | value |` row (quotes trimmed); "" when absent.
+fn cell(text: &str, field: &str) -> String {
+    text.lines().find_map(|l| {
+        let c: Vec<&str> = l.trim().strip_prefix('|')?.split('|').collect();
+        (c.len() >= 2 && c[0].trim() == field).then(|| c[1].trim().trim_matches('"').to_string())
+    }).unwrap_or_default()
+}
+
+fn has_row(text: &str, key: &str) -> bool {
+    text.lines().any(|l| l.trim_start().strip_prefix('|').is_some_and(|r| r.split('|').next().is_some_and(|c| c.trim() == key)))
+}
+
+/// group1 (paid run 12-16: a 395 s pack start where the GM re-wrote every world file twice): the Pack-start re-init is
+/// code's, before the GM call. The world files stay exactly as the pack holds them; code marks PACK.md claimed, names
+/// the new hero on WORLD.md's @protagonist row and makes the former hero an ordinary NPC (a WORLD row + an NPCS card).
+/// The GM writes only the new hero (CHARACTER.md + STATE.md hero rows) and the opening scene. Idempotent. -> the files
+/// changed. Twin: python worldpack.claim.
+pub fn claim(game: &Path, hero: &str) -> Vec<String> {
+    use crate::core::tools::patch_row;
+    let mut done = Vec::new();
+    let mut edit = |name: &str, f: &dyn Fn(&str) -> String| {
+        let p = game.join(name);
+        if !store::is_file(&p) { return; }
+        let old = read_lossy(&p);
+        let new = f(&old);
+        if new != old && store::write(&p, &new).is_ok() { done.push(name.to_string()); }
+    };
+    edit("PACK.md", &|t| patch_row(t, "status", "claimed"));
+    let ft = read_lossy(&game.join("FORMER_HERO.md"));
+    let fname = cell(&ft, "name");
+    let fid = if fname.is_empty() || slug(&fname) == slug(hero) { String::new() } else { format!("npc:{}", slug(&fname)) };
+    let prof = cell(&ft, "profession");
+    edit("WORLD.md", &|t| {
+        let mut t = if hero.is_empty() { t.to_string() } else { patch_row(t, "@protagonist", &format!("{hero} | T0000")) };
+        if !fid.is_empty() && !has_row(&t, &fid) {
+            t = patch_row(&t, &fid, &format!("{fname}, {}: the world's former hero, now an ordinary NPC | T0000",
+                if prof.is_empty() { "a wanderer" } else { &prof }));
+        }
+        t
+    });
+    if !fid.is_empty() {
+        let age = cell(&ft, "age");
+        let look = ft.lines().find_map(|l| l.strip_prefix("look:")).map(|s| format!("look: {}\n", s.trim())).unwrap_or_default();
+        let card = format!("\n## {fid}  [T0000]\nidentity: {fname}, {}, {}; the world's former hero, now an ordinary NPC of this \
+            world (old sheet: FORMER_HERO.md)\n{look}", if age.is_empty() { "?" } else { &age }, if prof.is_empty() { "wanderer" } else { &prof });
+        let head = format!("## {fid}");
+        edit("NPCS.md", &|t| if t.lines().any(|l| l == head || l.starts_with(&format!("{head} ")) || l.starts_with(&format!("{head}\t"))) {
+            t.to_string() } else { format!("{}\n{card}", t.trim_end_matches('\n')) });
+    }
+    done
+}
+
+/// What a pack start still lacks before play: the new hero's CHARACTER.md, STATE.md's hero rows. Empty = ready. The
+/// setup nudge asks for exactly these (never a second full pass). Twin: python worldpack.missing.
+pub fn missing(game: &Path) -> Vec<String> {
+    let name = fname(game);
+    let mut out = Vec::new();
+    if !store::is_file(&game.join("CHARACTER.md")) {
+        out.push(format!("{name}/CHARACTER.md (the new hero's whole sheet, LOCKED: true)"));
+    }
+    let id = cell(&read_lossy(&game.join("STATE.md")), "character_id");
+    if id.is_empty() || id == HERO_ROWS[0].1 {
+        let rows: Vec<&str> = HERO_ROWS.iter().map(|(f, _)| *f).collect();
+        out.push(format!("@@ROW {name}/STATE.md (the new hero's rows: {}, tracks, open_decision)", rows.join(", ")));
+    }
+    out
+}
+
 pub fn list_packs(games_dir: &Path) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = fs::read_dir(games_dir.join("packs")).map(|r| r.flatten().map(|e| e.path())
         .filter(|p| p.extension().map_or(false, |e| e == "lbworld")).collect()).unwrap_or_default();
@@ -339,6 +407,20 @@ mod tests {
         assert!(st.contains("| resources | none |") && st.contains("| character_id | unclaimed |") && !st.contains("jian"), "{st}");
         assert!(st.contains("| position | location=x |") && !st.contains("hero_age"), "{st}");
         assert!(b.join("PACK.md").is_file() && b.join("TURNS").is_dir());
+        // group1: the pack-start re-init is code's; the GM is asked only for what is missing (python twin selftest)
+        fs::write(b.join("FORMER_HERO.md"), "# CHARACTER — Shen Wuyan\n| field | value |\n|---|---|\n| name | Shen Wuyan |\n| age | 22 |\nlook: lean, scarred brow\n").unwrap();
+        fs::write(b.join("WORLD.md"), "# WORLD\n| id | description | since |\n|---|---|---|\n| @protagonist | Shen Wuyan | T0000 |\n| npc:x | y | T0000 |\n\n## Lore\n| class | fact |\n|---|---|\n").unwrap();
+        fs::write(b.join("NPCS.md"), "# NPCS\n## npc:x [T0000]\nidentity: x\n").unwrap();
+        assert!(missing(&b).len() == 2 && missing(&b)[0].contains("CHARACTER.md"));
+        assert_eq!(claim(&b, "Qin Shou"), ["PACK.md", "WORLD.md", "NPCS.md"]);
+        assert!(claim(&b, "Qin Shou").is_empty());
+        let w = read_lossy(&b.join("WORLD.md"));
+        assert!(w.contains("| @protagonist | Qin Shou | T0000 |\n| npc:x | y | T0000 |\n| npc:shen-wuyan | Shen Wuyan, a wanderer"), "{w}");
+        assert!(read_lossy(&b.join("NPCS.md")).contains("## npc:shen-wuyan  [T0000]\nidentity: Shen Wuyan, 22,"));
+        assert!(read_lossy(&b.join("PACK.md")).contains("| status | claimed |"));
+        fs::write(b.join("CHARACTER.md"), "# CHARACTER — Qin Shou\n").unwrap();
+        fs::write(b.join("STATE.md"), st.replace("| character_id | unclaimed |", "| character_id | qin-shou |")).unwrap();
+        assert!(missing(&b).is_empty(), "{:?}", missing(&b));
         assert_eq!(fname(&unpack(&p, &root).unwrap()), "ash-ember-2");
         let mut raw = fs::read(&p).unwrap();
         *raw.last_mut().unwrap() ^= 1;

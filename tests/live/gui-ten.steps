@@ -1,0 +1,92 @@
+# GUI 10-turn smoke (docs/features/gui-tests.md): New Game from the test pack with a NEW hero (Qin Shou), the opening
+# and the 10 typed turns of the ten-turn round (score_game.py's price + recall checks read their exact words), then the
+# upgraded retrieval (T10 recall, /recall, /search, the Why view), the views with a shot each, /validate, /doctor, and
+# a gear change the sprite engine redraws. Covers: shop, study, haggle (binding price), travel, a new NPC, combat,
+# forage, NPC memory, recall of T1 + T4 at T10.
+#   py -3.12 tests\live\gui_run.py --gui py --steps tests\live\gui-ten.steps --tag ds-ten --provider bedrock --model deepseek.v3.2 --region us-east-1
+#   py -3.12 tests\live\research\local-models\score_game.py ds-ten
+# Turns start with a capital or "/" and carry no apostrophes or quotes.
+wait 3
+shot title
+newgame world=pack;pack=lorebound-test-world
+wait 1
+shot world-pack
+newgame step=2;hero-name=Qin Shou;hero-role=outer disciple who has trained Cloudstep Sword to its very peak, one step from Qi Condensation;hero-age=20;hero-look=wiry, cropped black hair, ink stains on the fingers, a frayed grey road robe;hero-personality=patient, curious, keeps every promise
+wait 2
+shot hero
+newgame step=3
+shot begin
+newgame begin=1
+wait 2
+shot t00-opening
+
+turn I greet Fat Bao, browse his wares and ask him what he knows about the lotus mark.
+shot t01-lotus
+turn /buy Cloudstep Jade Slip
+shot t02-buy
+turn I sit on a crate behind the stall and study the Cloudstep Jade Slip for a four-hour session.
+shot t03-study
+turn I try to haggle with Fat Bao for the brocade court robe. I offer him exactly three silver, not a coin more.
+shot t04-haggle
+view inventory
+wait 2
+shot inv
+view skills
+wait 2
+shot skills
+close
+
+turn /travel Emberfall
+shot t05-travel
+turn I walk into the forge of Grizzled Dun and look over the masterwork glaive.
+shot t06-dun
+turn A cloaked man draws a knife on me outside the forge. I draw my sword and fight him, aiming to cripple his knife arm.
+shot t07-fight
+turn /forage herbs
+shot t08-forage
+turn I go back to Grizzled Dun, tell him about the cloaked man and ask if he has seen him before.
+shot t09-dun-memory
+turn What exactly did Fat Bao tell me about the lotus mark, and what price did I offer for the brocade court robe?
+shot t10-recall
+
+# the upgraded retrieval: T10 above, the code tools (no GM turn), the Why view of T10
+turn /recall lotus mark
+shot recall-tool
+turn /search three silver
+shot search-tool
+view why
+wait 2
+shot why
+view journal
+wait 2
+shot journal
+turn /validate
+shot validate
+turn /doctor
+shot doctor
+
+# the hero views: the TUI's own screens hosted in the window, painted cell by cell
+view grimoire
+wait 2
+shot grimoire
+view look
+wait 2
+shot look
+view wardrobe
+wait 2
+shot wardrobe
+close
+wait 1
+shot hero-before
+
+# sprite engine: a gear change. u in the inventory moves the first worn piece to the pack and writes the save at once
+# (charsheet.equip); the hero pane + scene band redraw from the save when the view closes (reload_view, ~1 s on a
+# thread), so the shot comes after close + wait. Last on purpose: the GM would hear the change with the next move.
+view inventory
+key u
+wait 1
+shot inv-unequipped
+close
+wait 2
+shot hero-redrawn
+quit

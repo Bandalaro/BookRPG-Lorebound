@@ -26,6 +26,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import threading
 from pathlib import Path
 from ..core.store import P, is_save
 
@@ -180,18 +181,19 @@ def _turn_body(text: str) -> str:
     return "\n".join(ln for ln in (text or "").split("\n") if not any(m in ln.lower() for m in SECRET_MARKS))
 
 
-def _sources(game_dir: Path) -> list[tuple[Path, int | None]]:
-    """(path, turn|None) for every doc to index: each turn file + each state file."""
-    out: list[tuple[Path, int | None]] = []
+def _sources(game_dir: Path) -> list[tuple[Path, int | None, str]]:
+    """(path, turn|None, rel) for every doc to index: each turn file + each state file (rel computed once: pathlib's
+    relative_to was most of a no-change sync at 2,000 turns)."""
+    out: list[tuple[Path, int | None, str]] = []
     for t in engine_native.list_turn_files(game_dir):
         if t["num"] > 0 and not t["misnamed"]:
-            out.append((t["path"], t["num"]))
+            out.append((t["path"], t["num"], _rel(game_dir, t["path"])))
     for name in STATE_FILES:
         p = game_dir / name
         if p.is_file():
-            out.append((p, None))
+            out.append((p, None, _rel(game_dir, p)))
     # deterministic order: by path string
-    out.sort(key=lambda x: _rel(game_dir, x[0]))
+    out.sort(key=lambda x: x[2])
     return out
 
 
@@ -243,7 +245,7 @@ def _rebuild_nodes(con: sqlite3.Connection) -> None:
     con.execute("DELETE FROM nodes")
     labels: dict[str, str] = {}
     for r in con.execute(
-        "SELECT dst, label FROM edges WHERE type='knows' AND label IS NOT NULL"
+        "SELECT dst, label FROM edges WHERE type='knows' AND label IS NOT NULL ORDER BY id"
     ):
         labels.setdefault(r["dst"], r["label"])
     ids = {r[0] for r in con.execute("SELECT src FROM edges UNION SELECT dst FROM edges")}
@@ -278,19 +280,37 @@ def _sync_looks(con: sqlite3.Connection, game_dir: Path) -> bool:
 
 # --- public API ---
 
+RACY_S = 2.0              # a file modified this close to (or after) the last sync is hashed even when mtime+size match
+_SYNCED: dict[str, float] = {}   # index.db -> wall time this process's last completed sync started
+
+
+_SYNC_LOCK = threading.Lock()   # one sync at a time per process (turn thread + idle wave raced: FTS corruption)
+
+
 def ensure_index(game_dir: str | Path) -> dict:
+    """Serialised _ensure_index: two threads re-indexing the same changed file both replayed the FTS 'delete' for the
+    old row, and an external-content FTS5 'delete' of a row already gone corrupts the index (stale rowids, then
+    snippet() rows with no doc). Twin: rust ftsindex::ensure_index (SYNC_LOCK)."""
+    with _SYNC_LOCK:
+        return _ensure_index(game_dir)
+
+
+def _ensure_index(game_dir: str | Path) -> dict:
     """Incremental sync. Tiered: mtime+size fast filter, then sha256 content hash
     (mtime alone is not sufficient — same-size/mtime edits must still re-index).
-    Unchanged files write nothing; changed files do one DELETE+INSERT. Returns counts."""
+    Unchanged files write nothing (no commit: the index generation stays, so the session caches do too); changed files
+    do one DELETE+INSERT. Returns counts."""
+    import time
     game_dir = P(game_dir)
     con = _connect(game_dir)
+    key = str(_db_path(game_dir))
+    started, last = time.time(), _SYNCED.get(key)
     try:
         aliases = graph.load_aliases(game_dir)  # once per sync; derives mention canon
         manifest = {r["path"]: r for r in con.execute("SELECT * FROM files")}
         seen: set[str] = set()
         added = changed = unchanged = removed = 0
-        for path, turn in _sources(game_dir):
-            rel = _rel(game_dir, path)
+        for path, turn, rel in _sources(game_dir):
             seen.add(rel)
             try:
                 st = path.stat()
@@ -299,8 +319,14 @@ def ensure_index(game_dir: str | Path) -> dict:
             prev = manifest.get(rel)
             # Tiered, but correctness-first: a same-mtime+size edit must still be caught
             # (mtime alone is NOT sufficient — a refuted claim), so the sha256 is the
-            # authority. The mtime+size pre-check only lets us skip the hash-vs-reindex
-            # bookkeeping when nothing changed; the hash still runs and decides.
+            # authority. fts-traversal-2026-12.md: the hash is skipped only for a file whose mtime+size match the
+            # manifest AND whose mtime is older than this process's previous sync by RACY_S (git's racy-clean rule:
+            # every write since that sync, or in the same clock tick as it, is hashed). Hashing every file was 1.27 s
+            # per turn at 2,000 turns. The first sync of a process hashes everything.
+            if (prev and last is not None and prev["mtime"] == st.st_mtime and prev["size"] == st.st_size
+                    and st.st_mtime < last - RACY_S):
+                unchanged += 1
+                continue
             digest = _sha256(path.read_bytes())
             if prev and prev["sha256"] == digest:
                 if prev["mtime"] != st.st_mtime or prev["size"] != st.st_size:
@@ -328,9 +354,21 @@ def ensure_index(game_dir: str | Path) -> dict:
                 _delete_file(con, rel)
                 con.execute("DELETE FROM files WHERE path = ?", (rel,))
                 removed += 1
-        _rebuild_nodes(con)
+        dirty = bool(added or changed or removed)
+        if dirty:   # nodes derive from the edges alone
+            _rebuild_nodes(con)
         _sync_looks(con, game_dir)
+        # fts-traversal-2026-12.md k + d + y: composite edge indexes, docs(turn), and planner statistics. Never the
+        # indexes without ANALYZE (a measured regression: the planner drove the self-join from the wrong side).
+        if con.execute("SELECT 1 FROM sqlite_master WHERE name='edges_tsd'").fetchone() is None:
+            con.execute("CREATE INDEX edges_tsd ON edges(type, src, dst)")
+            con.execute("CREATE INDEX edges_tds ON edges(type, dst, src)")
+            con.execute("CREATE INDEX IF NOT EXISTS docs_turn ON docs(turn)")
+            dirty = True
+        if dirty:
+            con.execute("ANALYZE")
         con.commit()
+        _SYNCED[key] = started
         return {"added": added, "changed": changed, "unchanged": unchanged,
                 "removed": removed, "backend": "fts5" if FTS5 else "like"}
     finally:
@@ -360,8 +398,25 @@ def _ranked(con: sqlite3.Connection, m: str, limit: int) -> list[dict]:
         r = con.execute("SELECT d.turn, d.path, snippet(docs_fts, 0, '[', ']', ' … ', 12) FROM docs_fts "
                         "JOIN docs d ON d.id = docs_fts.rowid WHERE docs_fts MATCH ? AND docs_fts.rowid = ?",
                         (m, rid)).fetchone()
+        if r is None:   # an FTS rowid with no doc: the index is damaged (an older racing sync) -> heal it, ask again
+            raise _Stale()
         out.append({"turn": r[0], "path": r[1], "snippet": r[2], "score": score})
     return out
+
+
+class _Stale(Exception):
+    pass
+
+
+def _ranked_healed(con: sqlite3.Connection, m: str, limit: int) -> list[dict]:
+    """_ranked; on a stale FTS row, rebuild docs_fts from the docs table once (FTS5 'rebuild') and ask again."""
+    try:
+        return _ranked(con, m, limit)
+    except _Stale:
+        with _SYNC_LOCK:
+            con.execute("INSERT INTO docs_fts(docs_fts) VALUES('rebuild')")
+            con.commit()
+        return _ranked(con, m, limit)
 
 
 def search(game_dir: str | Path, query: str, limit: int = 8) -> list[dict]:
@@ -374,10 +429,10 @@ def search(game_dir: str | Path, query: str, limit: int = 8) -> list[dict]:
     try:
         if FTS5:
             try:
-                rows = _ranked(con, q, limit)
+                rows = _ranked_healed(con, q, limit)
             except sqlite3.OperationalError:
                 # malformed MATCH (e.g. stray quotes) -> treat as a quoted phrase
-                rows = _ranked(con, '"' + q.replace('"', '') + '"', limit)
+                rows = _ranked_healed(con, '"' + q.replace('"', '') + '"', limit)
         else:
             like = f"%{_escape_like(q)}%"
             rows = con.execute(
@@ -590,13 +645,13 @@ def neighbors(game_dir: str | Path, node: str, limit: int = 40) -> dict:
     try:
         social_out = [dict(r) for r in con.execute(
             "SELECT dst, attrs, turn FROM edges WHERE src=? AND type='social' "
-            "ORDER BY dst LIMIT ?", (node, limit))]
+            "ORDER BY dst, id LIMIT ?", (node, limit))]
         social_in = [dict(r) for r in con.execute(
             "SELECT src, attrs, turn FROM edges WHERE dst=? AND type='social' "
-            "ORDER BY src LIMIT ?", (node, limit))]
+            "ORDER BY src, id LIMIT ?", (node, limit))]
         knows = [dict(r) for r in con.execute(
             "SELECT dst, label, cls, turn FROM edges WHERE src=? AND type='knows' "
-            "ORDER BY turn, dst LIMIT ?", (node, limit))]
+            "ORDER BY turn, dst, id LIMIT ?", (node, limit))]
         comention = [r[0] for r in con.execute(
             "SELECT DISTINCT e2.dst FROM edges e1 JOIN edges e2 ON e1.src=e2.src "
             "WHERE e1.dst=? AND e1.type='mentions' AND e2.type='mentions' AND e2.dst<>? "
@@ -624,9 +679,106 @@ def _stems(text: str) -> set[str]:
     return {w[:5] for w in looks.tokenize(text)}
 
 
-def _fs(r) -> set[str]:
-    """A knows row's stems as stored at index time (= _stems(label))."""
-    return set((r["stems"] or "").split())
+class _Fact:
+    """One 'knows' row: its stems as stored at index time (= _stems(label)) and its class normalised once
+    (fts-traversal-2026-12.md x)."""
+    __slots__ = ("src", "dst", "label", "cls", "turn", "fs", "cn")
+
+    def __init__(self, src, dst, label, cls, turn, stems):
+        self.src, self.dst, self.label, self.cls, self.turn = src, dst, label, cls, turn
+        self.fs = frozenset((stems or "").split())
+        c = (cls or "").lower()
+        self.cn = c if c in graph.KNOWN_CLASS else "gm-secret"
+
+    def ok(self, allowed, actor) -> bool:
+        """_class_ok on the normalised class."""
+        if self.cn == "gm-secret":
+            return False
+        if self.cn == "actor-known":
+            return actor is not None and self.src == actor
+        return self.cn in allowed
+
+    def row(self) -> dict:
+        return {"holder": self.src, "fact": self.label, "class": self.cls, "turn": self.turn}
+
+
+class _Graph:
+    """The index's edges in memory (fts-traversal-2026-12.md a + b): adjacency lists in edge-id order, every 'knows' row
+    once, and a stem -> fact inverted index. Loaded once per index generation (_session). Twin: ftsindex::Graph.
+    ponytail: a full reload per changed index (~0.1 s at 2,000 turns); apply the commit's file delta if that shows."""
+
+    def __init__(self, con: sqlite3.Connection):
+        self.so, self.si, self.rel = {}, {}, {}       # social: out / in neighbours, (src, dst, attrs, turn) rows by src
+        self.ms, self.md = {}, {}                     # mentions: dst by src, src by dst
+        self.kn, self.kd = {}, {}                     # knows: facts by holder, facts by fact node
+        self.turns: dict[str, set[int]] = {}          # entity -> turns whose turn: doc mentions it
+        self.rows: list[_Fact] = []                   # every 'knows' row, id order
+        self.inv: dict[str, list[int]] = {}           # stem -> indexes into rows
+        self._co: dict[str, list[str]] = {}
+        for src, dst, typ, turn, cls, attrs, label, stems in con.execute(
+                "SELECT src, dst, type, turn, cls, attrs, label, stems FROM edges ORDER BY id"):
+            if typ == "social":
+                self.so.setdefault(src, []).append(dst)
+                self.si.setdefault(dst, []).append(src)
+                self.rel.setdefault(src, []).append((src, dst, attrs, turn))
+            elif typ == "mentions":
+                self.ms.setdefault(src, []).append(dst)
+                self.md.setdefault(dst, []).append(src)
+                if turn is not None and src.startswith("turn:"):
+                    self.turns.setdefault(dst, set()).add(turn)
+            elif typ == "knows":
+                k = _Fact(src, dst, label, cls, turn, stems)
+                self.kn.setdefault(src, []).append(k)
+                self.kd.setdefault(dst, []).append(k)
+                for s in k.fs:
+                    self.inv.setdefault(s, []).append(len(self.rows))
+                self.rows.append(k)
+        self.denied: list[str] | None = None          # denied_facts(DEFAULT_ALLOWED), then its tokens (scenes)
+        self.denied_toks: list[str] | None = None
+
+    def social(self, e: str) -> list[str]:
+        return self.so.get(e, []) + self.si.get(e, [])
+
+    def comen(self, e: str) -> list[str]:
+        """Entities sharing a doc with e (not hubs; e itself included, callers drop it)."""
+        if e not in self._co:
+            out = {n for s in self.md.get(e, ()) for n in self.ms[s]}
+            self._co[e] = sorted(n for n in out if graph.node_kind(n) in _ENTITY_KINDS and not _is_hub(n))
+        return self._co[e]
+
+    def mentioning(self, e: str) -> list[_Fact]:
+        return [k for s in self.md.get(e, ()) for k in self.kd.get(s, ())]
+
+    def with_stems(self, stems: set[str]) -> list[_Fact]:
+        """The facts holding any of these stems, id order (b: the word lanes never scan every fact)."""
+        return [self.rows[i] for i in sorted({i for s in stems for i in self.inv.get(s, ())})]
+
+
+_SESS: dict[str, dict] = {}   # per index.db: {"gen": ..., "graph": _Graph}; a new generation drops the rest
+
+
+def _gen(p: Path):
+    """The index file's generation: mtime_ns, size and SQLite's file change counter (header bytes 24-27, bumped by every
+    committed write in rollback-journal mode, whichever process or connection made it). None: no file."""
+    try:
+        st = p.stat()
+        with open(p, "rb") as f:
+            return st.st_mtime_ns, st.st_size, f.read(28)[24:28]
+    except OSError:
+        return None
+
+
+def _graph(game_dir: Path) -> _Graph:
+    p = _db_path(game_dir)
+    gen = _gen(p)
+    s = _SESS.get(str(p))
+    if s is None or s["gen"] != gen or gen is None:
+        con = _connect(game_dir)
+        try:
+            s = _SESS[str(p)] = {"gen": gen, "graph": _Graph(con)}
+        finally:
+            con.close()
+    return s["graph"]
 
 
 def or_query(text: str) -> str:
@@ -655,13 +807,15 @@ BF_DEPTH = 2     # entity hops from a seed
 BF_HITS = 3      # top fused turns whose entities become seeds
 
 
-def _best_first(con, aliases: dict, seeds: set[str], hit_seeds: set[str], terms: set[str], allowed, actor) -> list[dict]:
+def _best_first(G: _Graph, aliases: dict, seeds: set[str], hit_seeds: set[str], terms: set[str], allowed,
+                actor) -> list[dict]:
     """Facts in pop order of a best-first walk from the seeds: pop the best node; an entity pushes its own facts
     ('held'), the facts that mention it ('mention'; not through a hub), its social neighbours and (not a hub) its
     co-mentioned entities, up to BF_DEPTH hops. Ties: score, then newer turn, then key, then shallower. A fact failing the class filter
     is never pushed, whichever route reached it; nor is one sharing no stem with the terms, unless a named / present
-    seed holds it (scores inherit, so without this a named seed's neighbours' unrelated facts flooded in). Twin:
-    ftsindex::best_first."""
+    seed holds it (scores inherit, so without this a named seed's neighbours' unrelated facts flooded in). An entity
+    pushes only its best BF_BUDGET unseen facts (fts-traversal-2026-12.md x: at most BF_BUDGET pops in all, so the rest
+    could never pop; exact). Twin: ftsindex::best_first."""
     import heapq
     import itertools
     forms: dict[str, set[str]] = {}
@@ -691,31 +845,31 @@ def _best_first(con, aliases: dict, seeds: set[str], hit_seeds: set[str], terms:
             continue
         _, e, depth = item
         sc = -nsc
-        facts = [("held", r) for r in con.execute(
-            "SELECT src, dst, label, cls, turn, stems FROM edges WHERE type='knows' AND src=?", (e,))]
+        facts = [(BF_W["held"], True, k) for k in G.kn.get(e, ())]
         if not _is_hub(e):
-            facts += [("mention", r) for r in con.execute(
-                "SELECT k.src, k.dst, k.label, k.cls, k.turn, k.stems FROM edges m JOIN edges k "
-                "ON k.dst=m.src AND k.type='knows' WHERE m.dst=? AND m.type='mentions'", (e,))]
-        for how, r in facts:
-            if not _class_ok(r["cls"], allowed, actor, r["src"]):
+            facts += [(BF_W["mention"], False, k) for k in G.mentioning(e)]
+        cand = []
+        for w, held, k in facts:
+            if not k.ok(allowed, actor):
                 continue
-            m = len(terms & _fs(r))
-            if m or (how == "held" and e in seeds):
-                push(4 * m + BF_W[how] + sc // 2, r["turn"] or 0, f"f:{r['src']} {r['dst']}", 0,
-                     ("f", {"holder": r["src"], "fact": r["label"], "class": r["cls"], "turn": r["turn"]}))
+            m = len(terms & k.fs)
+            key = f"f:{k.src} {k.dst}"
+            if (m or (held and e in seeds)) and key not in seen:
+                cand.append((4 * m + w + sc // 2, k.turn or 0, key, k))
+        cand.sort(key=lambda c: (-c[0], -c[1], c[2]))   # stable = the heap's order (push order breaks the last tie)
+        kept: set[str] = set()
+        for score, turn, key, k in cand:
+            if key not in kept and len(kept) < BF_BUDGET:   # first per key = the push that would pop
+                kept.add(key)
+                push(score, turn, key, 0, ("f", k.row()))
         if depth >= BF_DEPTH:
             continue
-        nb = [("social", r[0]) for r in con.execute("SELECT dst FROM edges WHERE src=? AND type='social'", (e,))]
-        nb += [("social", r[0]) for r in con.execute("SELECT src FROM edges WHERE dst=? AND type='social'", (e,))]
+        nb = [(BF_W["social"], n) for n in G.social(e)]
         if not _is_hub(e):
-            nb += [("comention", r[0]) for r in con.execute(
-                "SELECT DISTINCT e2.dst FROM edges e1 JOIN edges e2 ON e1.src=e2.src "
-                "WHERE e1.dst=? AND e1.type='mentions' AND e2.type='mentions'", (e,))
-                if graph.node_kind(r[0]) in _ENTITY_KINDS and not _is_hub(r[0])]
-        for how, n in nb:
+            nb += [(BF_W["comention"], n) for n in G.comen(e)]
+        for w, n in nb:
             if n != e and "e:" + n not in seen:
-                push(4 * len(terms & ename(n)) + BF_W[how] + sc // 2, 0, "e:" + n, depth + 1, ("e", n, depth + 1))
+                push(4 * len(terms & ename(n)) + w + sc // 2, 0, "e:" + n, depth + 1, ("e", n, depth + 1))
     return out
 
 
@@ -735,7 +889,8 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
     (neither present nor named) that shares none is dropped. seeds_only: graph-route facts come from the seeds' rows, not
     every reached holder. Weights (common > 0): a stem in more than 1/common of all facts weighs 1, any other 2; rare
     applies them to the word match. hero: rc["hero"] = the hero's facts sharing a term of weight 2, most weight then
-    newest (MEMORY reserves slots for them: the hero is never a seed)."""
+    newest (MEMORY reserves slots for them: the hero is never a seed).
+    The graph walks run on the in-memory graph (_graph, fts-traversal-2026-12.md); only the text search is SQL."""
     game_dir = P(game_dir)
     aliases = graph.load_aliases(game_dir)
     # seeds = the entities the QUERY itself names (id tokens + alias/name resolution) + expansion ids, minus the PC.
@@ -754,131 +909,116 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
     words += sorted(a for a, i in aliases["names"].items() if i in seeds)   # surface forms of the seeds
     q = or_query(" ".join([query, *words]))
     hits = search(game_dir, q, limit * 2) if q else []   # x2: state files take FTS slots too
-    con = _connect(game_dir)
-    try:
+    G = _graph(game_dir)
+    terms = terms or set()
 
-        # bounded expand: social neighbors always; co-mention only through non-hub pivots
-        # (the PC/places co-occur with everything, so they'd pull the whole cast in).
-        reached = set(seeds)
-        frontier = set(seeds)
-        for _ in range(max(0, hops)):
-            nxt: set[str] = set()
-            for n in frontier:
-                for r in con.execute(
-                    "SELECT dst FROM edges WHERE src=? AND type='social'", (n,)):
-                    nxt.add(r[0])
-                for r in con.execute(
-                    "SELECT src FROM edges WHERE dst=? AND type='social'", (n,)):
-                    nxt.add(r[0])
-                if not _is_hub(n):
-                    for r in con.execute(
-                        "SELECT DISTINCT e2.dst FROM edges e1 JOIN edges e2 ON e1.src=e2.src "
-                        "WHERE e1.dst=? AND e1.type='mentions' AND e2.type='mentions'", (n,)):
-                        if graph.node_kind(r[0]) in _ENTITY_KINDS and not _is_hub(r[0]):
-                            nxt.add(r[0])
-            nxt -= reached
-            reached |= nxt
-            frontier = nxt
-            if len(reached) >= max_reached or not frontier:
-                break
+    # bounded expand: social neighbors always; co-mention only through non-hub pivots
+    # (the PC/places co-occur with everything, so they'd pull the whole cast in).
+    reached = set(seeds)
+    frontier = set(seeds)
+    for _ in range(max(0, hops)):
+        nxt: set[str] = set()
+        for n in frontier:
+            nxt.update(G.social(n))
+            if not _is_hub(n):
+                nxt.update(G.comen(n))
+        nxt -= reached
+        reached |= nxt
+        frontier = nxt
+        if len(reached) >= max_reached or not frontier:
+            break
 
-        # graph-ranked turns: # distinct reached entities each turn mentions
-        graph_turns: list[int] = []
-        known: list[dict] = []
-        known_total = 0
-        rels: list[dict] = []
-        if reached:
-            ph = ",".join("?" * len(reached))
-            rl = list(reached)
-            for r in con.execute(
-                f"SELECT turn, COUNT(DISTINCT dst) c FROM edges WHERE type='mentions' "
-                f"AND src LIKE 'turn:%' AND dst IN ({ph}) AND turn IS NOT NULL "
-                f"GROUP BY turn ORDER BY c DESC, turn DESC", rl):
-                graph_turns.append(r["turn"])
-            # who-knows subgraph, class-filtered then ranked (queried cast first, recent first)
-            # and capped — a seed like @protagonist owns hundreds of facts and would flood.
-            kr = [r for r in con.execute(
-                f"SELECT src holder, label fact, cls, turn, stems FROM edges "
-                f"WHERE type='knows' AND src IN ({ph})", rl)
-                if _class_ok(r["cls"], allowed, actor, r["holder"])
-                and (not seeds_only or r["holder"] in seeds)
-                and (not floor or r["holder"] in seeds or (terms or set()) & _fs(r))]
-            known_total = len(kr)
-            kr.sort(key=lambda r: (0 if not floor or (terms or set()) & _fs(r) else 1,
-                                   0 if r["holder"] in seeds else 1, -(r["turn"] or 0), r["holder"]))
-            known = [{"holder": r["holder"], "fact": r["fact"],
-                      "class": r["cls"], "turn": r["turn"]} for r in kr[:known_limit]]
-            for r in con.execute(
-                f"SELECT src, dst, attrs, turn FROM edges WHERE type='social' "
-                f"AND src IN ({ph}) AND dst IN ({ph}) ORDER BY src, dst", rl + rl):
-                rels.append({"from": r["src"], "to": r["dst"],
-                             "attrs": json.loads(r["attrs"]) if r["attrs"] else {},
-                             "turn": r["turn"]})
+    # graph-ranked turns: # distinct reached entities each turn mentions
+    graph_turns: list[int] = []
+    known: list[dict] = []
+    known_total = 0
+    rels: list[dict] = []
+    if reached:
+        c: dict[int, int] = {}
+        for e in reached:
+            for t in G.turns.get(e, ()):
+                c[t] = c.get(t, 0) + 1
+        graph_turns = sorted(c, key=lambda t: (-c[t], -t))
+        # who-knows subgraph, class-filtered then ranked (queried cast first, recent first)
+        # and capped — a seed like @protagonist owns hundreds of facts and would flood.
+        kr = [k for e in sorted(reached) for k in G.kn.get(e, ())
+              if k.ok(allowed, actor) and (not seeds_only or k.src in seeds)
+              and (not floor or k.src in seeds or terms & k.fs)]
+        known_total = len(kr)
+        kr.sort(key=lambda k: (0 if not floor or terms & k.fs else 1, 0 if k.src in seeds else 1, -(k.turn or 0), k.src))
+        known = [k.row() for k in kr[:known_limit]]
+        for a, b, at, t in sorted((r for e in reached for r in G.rel.get(e, ()) if r[1] in reached),
+                                  key=lambda r: (r[0], r[1])):
+            rels.append({"from": a, "to": b, "attrs": json.loads(at) if at else {}, "turn": t})
 
-        fts_turns = [h["turn"] for h in hits if h["turn"]][:limit]
-        fused = _rrf([fts_turns, graph_turns])
-        if best_first:   # part B: the graph route is the best-first walk (seeds + the top fused turns' entities + hero)
-            hit_seeds = {r[0] for t in fused[:BF_HITS] for r in con.execute(
-                "SELECT dst FROM edges WHERE src=? AND type='mentions'", (f"turn:{t:04d}",))
-                if graph.node_kind(r[0]) in _ENTITY_KINDS}
-            bf = _best_first(con, aliases, seeds, hit_seeds, terms or set(), allowed, actor)
-            # the named / present cast's own facts first (stable), the rest in pop order: without it one present
-            # character's fact lost its line to walk facts on the replay (retrieval-precision.md part B)
-            bf = [f for f in bf if f["holder"] in seeds] + [f for f in bf if f["holder"] not in seeds]
-            known, known_total = bf[:known_limit], len(bf)
+    fts_turns = [h["turn"] for h in hits if h["turn"]][:limit]
+    fused = _rrf([fts_turns, graph_turns])
+    if best_first:   # part B: the graph route is the best-first walk (seeds + the top fused turns' entities + hero)
+        hit_seeds = {e for t in fused[:BF_HITS] for e in G.ms.get(f"turn:{t:04d}", ())
+                     if graph.node_kind(e) in _ENTITY_KINDS}
+        bf = _best_first(G, aliases, seeds, hit_seeds, terms, allowed, actor)
+        # the named / present cast's own facts first (stable), the rest in pop order: without it one present
+        # character's fact lost its line to walk facts on the replay (retrieval-precision.md part B)
+        bf = [f for f in bf if f["holder"] in seeds] + [f for f in bf if f["holder"] not in seeds]
+        known, known_total = bf[:known_limit], len(bf)
 
-        # word match: facts sharing >= 2 query words (1 for a one-word query) come first, most shared then newest.
-        # Reaches what no seed does: a lore name no entity carries ("Sunken Sect") and the hero's own facts ("my
-        # taels": @protagonist is never a seed, it would flood). research-pilot.md: without it MEMORY was empty.
-        qs = _stems(query)
-        lane: list[dict] = []
-        rows = [(r, _fs(r)) for r in con.execute(   # stems stored at index time (part A): no re-tokenising here
-            "SELECT src holder, label fact, cls, turn, stems FROM edges WHERE type='knows'")] if qs or (hero and terms) else []
-        # rare-word weights (integers only, so both apps agree): df = facts holding the stem, of len(rows); a stem in
-        # more than 1/common of them is "common" and weighs 1, any other 2. Only the query's / terms' stems are counted.
-        common_set = {s for s in qs | (terms or set()) if common and sum(s in fs for _, fs in rows) * common > len(rows)}
-        if hero and terms:   # the hero lane: one shared term that is not common is enough
-            hl = []
-            for r, fs in rows:
-                sh = terms & fs
-                if r["holder"] == "@protagonist" and sh - common_set and _class_ok(r["cls"], allowed, actor, r["holder"]):
-                    hl.append((sum(1 if s in common_set else 2 for s in sh), r))
-            hl.sort(key=lambda x: (-x[0], -(x[1]["turn"] or 0), x[1]["fact"] or "", x[1]["cls"] or ""))
-            lane = [{"holder": r["holder"], "fact": r["fact"], "class": r["cls"], "turn": r["turn"]}
-                    for _, r in hl[:known_limit]]
-        if qs:
-            need = 2 * min(2, len(qs))   # in weight units: a plain shared stem weighs 2
-            have = {(k["holder"], k["fact"]) for k in known}
-            wr = []
-            for r, fs in rows:
-                n = sum(1 if rare and s in common_set else 2 for s in qs & fs)
-                if n >= need and (r["holder"], r["fact"]) not in have and _class_ok(r["cls"], allowed, actor, r["holder"]):
-                    wr.append((n, r))
-            wr.sort(key=lambda x: (-x[0], -(x[1]["turn"] or 0), x[1]["holder"], x[1]["fact"] or "", x[1]["cls"] or ""))
-            known_total += len(wr)
-            known = ([{"holder": r["holder"], "fact": r["fact"], "class": r["cls"], "turn": r["turn"]}
-                      for _, r in wr] + known)[:known_limit]
+    # word match: facts sharing >= 2 query words (1 for a one-word query) come first, most shared then newest.
+    # Reaches what no seed does: a lore name no entity carries ("Sunken Sect") and the hero's own facts ("my
+    # taels": @protagonist is never a seed, it would flood). research-pilot.md: without it MEMORY was empty.
+    # Only the facts holding a query / term stem can match: the inverted index hands exactly those over (b).
+    qs = _stems(query)
+    lane: list[dict] = []
+    rows = G.with_stems(qs | terms) if qs or (hero and terms) else []
+    # rare-word weights (integers only, so both apps agree): df = facts holding the stem, of all facts; a stem in
+    # more than 1/common of them is "common" and weighs 1, any other 2. Only the query's / terms' stems are counted.
+    common_set = {s for s in qs | terms if common and len(G.inv.get(s, ())) * common > len(G.rows)}
+    if hero and terms:   # the hero lane: one shared term that is not common is enough
+        hl = []
+        for k in rows:
+            sh = terms & k.fs
+            if k.src == "@protagonist" and sh - common_set and k.ok(allowed, actor):
+                hl.append((sum(1 if s in common_set else 2 for s in sh), k))
+        hl.sort(key=lambda x: (-x[0], -(x[1].turn or 0), x[1].label or "", x[1].cls or ""))
+        lane = [k.row() for _, k in hl[:known_limit]]
+    if qs:
+        need = 2 * min(2, len(qs))   # in weight units: a plain shared stem weighs 2
+        have = {(k["holder"], k["fact"]) for k in known}
+        wr = []
+        for k in rows:
+            n = sum(1 if rare and s in common_set else 2 for s in qs & k.fs)
+            if n >= need and (k.src, k.label) not in have and k.ok(allowed, actor):
+                wr.append((n, k))
+        wr.sort(key=lambda x: (-x[0], -(x[1].turn or 0), x[1].src, x[1].label or "", x[1].cls or ""))
+        known_total += len(wr)
+        known = ([k.row() for _, k in wr] + known)[:known_limit]
 
-        # RRF fuse the FTS turn order and the graph turn order (above)
-        snippet = {h["turn"]: h["snippet"] for h in hits if h["turn"]}
-        turns = [{"turn": t, "snippet": snippet.get(t, "")} for t in fused]
+    # RRF fuse the FTS turn order and the graph turn order (above)
+    snippet = {h["turn"]: h["snippet"] for h in hits if h["turn"]}
+    turns = [{"turn": t, "snippet": snippet.get(t, "")} for t in fused]
 
-        return {"query": query, "seeds": sorted(seeds), "reached": sorted(reached), "hero": lane,
-                "turns": turns, "known": known, "known_total": known_total,
-                "relationships": rels, "fts_only": [h for h in hits if not h["turn"]][:limit]}
-    finally:
-        con.close()
+    return {"query": query, "seeds": sorted(seeds), "reached": sorted(reached), "hero": lane,
+            "turns": turns, "known": known, "known_total": known_total,
+            "relationships": rels, "fts_only": [h for h in hits if not h["turn"]][:limit]}
 
 
 def denied_facts(game_dir: str | Path, allowed=DEFAULT_ALLOWED) -> list[str]:
     """Labels of every committed fact recall's class filter denies (gm-secret, actor-known, unclassed): the MEMORY
     scene snippets never quote a sentence holding one (memory.scenes). Sorted, deduped. Twin: ftsindex::denied_facts."""
-    con = _connect(P(game_dir))
-    try:
-        return sorted({r["label"] for r in con.execute("SELECT src, label, cls FROM edges WHERE type='knows'")
-                       if r["label"] and not _class_ok(r["cls"], allowed, None, r["src"])})
-    finally:
-        con.close()
+    G = _graph(P(game_dir))
+    if allowed != DEFAULT_ALLOWED:
+        return sorted({k.label for k in G.rows if k.label and not k.ok(allowed, None)})
+    if G.denied is None:   # j: once per index generation
+        G.denied = sorted({k.label for k in G.rows if k.label and not k.ok(allowed, None)})
+    return G.denied
+
+
+def denied_tokens(game_dir: str | Path) -> list[str]:
+    """denied_facts as memory.scenes matches them (" " + looks.toks joined), tokenised once per index generation
+    (fts-traversal-2026-12.md j: it was ~23% of a gather). Twin: ftsindex::denied_tokens."""
+    G = _graph(P(game_dir))
+    if G.denied_toks is None:
+        G.denied_toks = [" " + " ".join(looks.toks(d)) for d in denied_facts(game_dir)]
+    return G.denied_toks
 
 
 def turn_bodies(game_dir: str | Path, turns: list[int]) -> dict[int, str]:
@@ -1007,6 +1147,9 @@ def demo() -> None:
         assert r2["added"] == 0 and r2["changed"] == 0 and r2["removed"] == 0, \
             f"no-op sync writes nothing: {r2}"
         assert r2["unchanged"] > 0, "files accounted as unchanged"
+        g0 = _gen(_db_path(game))
+        ensure_index(game)
+        assert g0 is not None and _gen(_db_path(game)) == g0, "a no-op sync commits nothing (the session graph stays)"
 
         # --- removed file drops from index ---
         (game / "KNOWLEDGE.md").unlink()

@@ -54,22 +54,46 @@ def secret_leak(root, text: str) -> str:
     """full-3: the GM_SECRET hidden fact a text gives away ('' = none): it names two of the fact's name phrases (one
     phrase inside the other counts). A row of the hidden-facts table whose cells say "revealed" is out in play. Twin:
     rust records::secret_leak."""
-    have = _names(text)
+    have = _leak_names(text)
     if len(have) < 2:
         return ""
-    for t in tables(_read(root, "GM_SECRET.md")):
+    gm = _read(root, "GM_SECRET.md")
+    lines, words = gm.split(chr(10)), _gist(text)
+    for t in tables(gm):
         if "fact" not in t["head"]:
             continue
-        lines = _read(root, "GM_SECRET.md").split(chr(10))
         for i in t["rows"]:
             cells = _cells(lines[i])
             fact = cells[t["head"].index("fact")] if t["head"].index("fact") < len(cells) else ""
             if any("revealed" in c.lower() for c in cells):
                 continue
-            hit = [n for n in _names(fact) if any(n in h or h in n for h in have)]
-            if len(hit) >= 2:
+            names = _leak_names(fact, ordered=True)
+            hit = [n for n in names if any(f" {n} " in f" {h} " or f" {h} " in f" {n} " for h in have)]
+            # the fact's subject (its first name run, "Fat Bao's Cloudstep Jade Slip") is public in play: it plus one
+            # more name leaks only with the fact's own content ("stolen", "informant"); two other names always do
+            own = _gist(fact) - _gist(" ".join(names))
+            if len(hit) >= 2 and (len([n for n in hit if n != names[0]]) >= 2 or words & own):
                 return fact
     return ""
+
+
+_LEAK_STOP = {"i", "year", "month", "day", "week", "morning", "noon", "evening", "night", "today", "tomorrow"}
+
+
+def _leak_names(text: str, ordered: bool = False):
+    """secret_leak's name phrases: _names minus tiny tokens ("I"), stamps ("T0003", "Year 1207"), calendar words; a
+    possessive run stays one name ("Fat Bao's Cloudstep Jade Slip" = the fact's subject). ponytail: a word heuristic,
+    a paraphrased leak without the fact's names or words passes."""
+    out = []
+    for m in _NAME.findall(text or ""):
+        w = [x for x in re.sub(r"['’]s\b", "", m).lower().split() if not any(ch.isdigit() for ch in x)]
+        while w and (w[0] in _NOT_NAME or w[0] in _LEAK_STOP):
+            w = w[1:]
+        if len(w) == 1 and len(w[0]) < 3:
+            continue
+        if w and " ".join(w) not in out:
+            out.append(" ".join(w))
+    return out if ordered else set(out)
 _NUMW = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
                                       "fifteen sixteen seventeen eighteen nineteen twenty".split())}
 _UNITS = {"day", "night", "week", "month", "year", "hour", "season", "century", "generation", "league", "mile", "li"}
@@ -239,6 +263,9 @@ def _stat(root, c: dict, turn: str) -> tuple[str, str]:
         raise Reject("stat: no key")
     if "delta" not in c and "set" not in c:
         raise Reject(f"stat {key}: needs delta or set")
+    rel = re.fullmatch(rf"\s*{re.escape(key)}\s*([+-])\s*(\d+(?:\.\d+)?)\s*", str(c.get("set", "")), re.I)
+    if rel and "delta" not in c:   # small models write "set": "coins - 3" for a spend: that is delta -3. Twin: rust stat
+        c = {k: v for k, v in c.items() if k != "set"} | {"delta": float(rel.group(2)) * (-1 if rel.group(1) == "-" else 1)}
     try:
         delta = float(c["delta"]) if "delta" in c else None
         setv = float(c["set"]) if "set" in c else None
@@ -388,8 +415,14 @@ def _row(root, c: dict, turn: str, ctx: dict | None = None) -> tuple[str, str, s
         raise Reject(f"row {rel}: no values")
     if "class" in values:
         values["class"] = CLASS_ALIAS.get(str(values["class"]).strip().lower(), str(values["class"]).strip())
+        if values["class"] not in CLASSES:   # a made-up class ("merchant-info") lost the fact: keep it, never leak it
+            low = values["class"].lower()
+            values["class"] = "gm-secret" if any(w in low for w in ("secret", "gm", "hidden")) else "character-known"
     if "class" in values and values["class"] not in CLASSES:
         raise Reject(f"row {rel}: class must be one of {', '.join(CLASSES)}")
+    leak = secret_leak(root, " ".join(str(v) for v in values.values())) if rel == "JOURNAL.md" else ""
+    if leak:   # full-3: a journal kept as a table holds no hidden fact either (_append)
+        raise Reject(f"row {rel}: that is a gm-secret not revealed in play ({leak[:60]})")
     if rel == "KNOWLEDGE.md" and values.get("class") != "gm-secret" and             str(values.get("owner") or "@protagonist").strip() in HERO_IDS:
         leak = secret_leak(root, " ".join(str(v) for v in values.values()))
         if leak:   # full-3: the hero learns a hidden fact only when play reveals it, never by a write
@@ -483,6 +516,9 @@ def _append(root, c: dict) -> tuple[str, str, str]:
     add = str(c.get("text", ""))
     if not add.strip():
         raise Reject(f"append {rel}: empty text")
+    leak = secret_leak(root, add) if rel == "JOURNAL.md" else ""
+    if leak:   # full-3: the hero's journal holds what play revealed, never a GM_SECRET hidden fact (as KNOWLEDGE rows)
+        raise Reject(f"append {rel}: that is a gm-secret not revealed in play ({leak[:60]})")
     old = _read(root, rel)
     # JOURNAL's line is what MEMORY quotes as a scene: at 120 it lost "...reburied under the old well" (research-pilot.md)
     cap = 400 if rel == "JOURNAL.md" else 120
@@ -506,7 +542,11 @@ def _item(root, c: dict, turn: str) -> tuple[str, str, str]:
         qty = _num(c.get("qty", 1))
         if qty is None or qty <= 0:
             raise Reject(f"item {name}: a new item needs qty >= 1")
-        row = {"item": name, "qty": _fmt(qty), "kind": c.get("kind", "misc"), "slot": c.get("slot", "pack"),
+        from .engine_native import ITEM_KINDS   # live 12-16: an unknown kind ("manual") maps (trade item_kinds) or is misc
+        from ..social.trade import D as TD
+        kind = str(c.get("kind", "misc")).strip().lower()
+        kind = kind if kind in ITEM_KINDS else TD["item_kinds"].get(kind, "misc")
+        row = {"item": name, "qty": _fmt(qty), "kind": kind, "slot": c.get("slot", "pack"),
                "note": c.get("note", "")}
         at = t["rows"][-1] + 1 if t["rows"] else t["start"] + 2
         lines.insert(at, _row_line(t["head"], row))
@@ -797,6 +837,20 @@ def run_vectors(regen: bool = False) -> int:
     return n
 
 
+_LEAK_GM = ("## Hidden facts\n| fact | turn |\n|---|---|\n"
+            "| Lady Qiao Wen is the Hollow Saint's informant; her plum silk hides a grey ash brand on her wrist. | T0000 |\n"
+            "| Fat Bao's Cloudstep Jade Slip is real, stolen from Cloudpeak's library by Whisper Li two years ago. | T0000 |\n"
+            "| The Sunken Sect did not drown by accident: in Year 977 Sect Mistress Lan Shui cracked the Nine Sorrows seal "
+            "to steal its power. | T0000 |\n")
+_LEAK_OK = ("T0003 · Year 1207 · 1/1 · 08:20 - Bought the Cloudstep Jade Slip from merchant Fat Bao for 78 taels; I learned "
+            "it is a Cloudpeak Sect breathing manual.",
+            "T0005 - Offered three silver for the brocade court robe; Fat Bao refused and revealed its purpose for Lord "
+            "Qiao Wen's reception. I left.",
+            "T0006 · Year 1207 · 1/3 · 12:20 · Arrived in Emberfall after two hungry days on the Cinder Road; the Tower of "
+            "Nine Sorrows' third floor is sealed.",
+            "[T0009] A cloaked knife-fighter ambushed me outside the forge. I fought to disarm him but failed, taking a graze.")
+
+
 def _check() -> None:
     from . import store
     assert [t["head"] for t in tables("x\n| a | b |\n|---|---|\n| 1 | 2 |\n\n## H\n| c |\n|---|\n")] == [["a", "b"], ["c"]]
@@ -813,6 +867,20 @@ def _check() -> None:
                               {"op": "stat", "key": "mp", "set": 1, "new": True, "max": "lots"},
                               {"op": "stat", "key": "hp", "delta": 1}], {})
         assert len(rep["rejected"]) == 2 and rep["applied"] == [{"op": "stat", "key": "hp", "delta": 1}], rep
+        # full-3 (engine-fixes-2026-12-15.md): a JOURNAL line / row giving a GM_SECRET hidden fact away is refused
+        (Path(d) / "GM_SECRET.md").write_text("## Hidden facts\n| fact | turn |\n|---|---|\n| Fat Bao's Cloudstep Jade Slip is "
+                                              "real, stolen from Cloudpeak's library by Whisper Li. | T0000 |\n", encoding="utf-8")
+        leak = "Studied the Cloudstep Jade Slip, stolen from Cloudpeak's library by the thief Whisper Li."
+        rep = apply(Path(d), [{"op": "append", "file": "JOURNAL.md", "text": leak},
+                              {"op": "row", "file": "JOURNAL.md", "values": {"line": leak}},
+                              {"op": "append", "file": "JOURNAL.md", "text": "Bought the Cloudstep Jade Slip from Fat Bao."}], {})
+        assert [r[1].split(":")[0] for r in rep["rejected"]] == ["append JOURNAL.md", "row JOURNAL.md"], rep
+        assert "Whisper" not in (Path(d) / "JOURNAL.md").read_text(encoding="utf-8") and len(rep["applied"]) == 1, rep
+        # live 2026-12-16: ordinary lines are no leak ("I", "Year 1207", the public Fat Bao + slip); a real one is
+        (Path(d) / "GM_SECRET.md").write_text(_LEAK_GM, encoding="utf-8")
+        for line in _LEAK_OK:
+            assert secret_leak(Path(d), line) == "", line
+        assert secret_leak(Path(d), "Lady Qiao Wen is the Hollow Saint's informant, I am sure.").startswith("Lady Qiao")
     # a broken list keeps the objects that decode (a missing comma, a cut-off last item)
     assert parse_changes('@@CHANGES\n[{"op":"stat","key":"hp","delta":-1} {"op":"append","file":"J.md","text":"x"},'
                          '{"op":"row","file":"K.md","values":{"a":"1"}},{"op":"item","na')[0] == [

@@ -422,6 +422,11 @@ impl Sandbox {
             if let Some(r) = self.genesis(&parts, content) {
                 return r;
             }
+            // group1: a rewrite (whole file, @@SECTION, @@ROW) never drops or renames a table's columns
+            if let Some(lost) = store::read(&p).ok().and_then(|b| lost_columns(&String::from_utf8_lossy(&b), content)) {
+                return format!("ERROR: {path}: {lost}. Keep every column of the existing table (add columns, never drop or \
+                    rename one); to change rows, send only those rows with @@ROW or the section with @@SECTION");
+            }
         }
         if parts.len() >= 3 {
             crate::pack::worldpack::snapshot_before_write(&self.games_dir.join(&parts[0]), &parts[1..].join("/"));
@@ -442,6 +447,23 @@ impl Sandbox {
             Err(e) => format!("ERROR: {e}"),
         }
     }
+}
+
+/// group1 (paid run 12-16: a setup rewrite of KNOWLEDGE.md swapped `class` for `source_location`, every fact went
+/// default-deny and recall found nothing): each table of `old` whose first column still heads a table in `new` must
+/// keep all its columns there (adding is fine; a table `new` no longer has is not judged). -> what was lost. Twin:
+/// python tools.lost_columns.
+pub fn lost_columns(old: &str, new: &str) -> Option<String> {
+    let heads: Vec<Vec<String>> = crate::core::records::tables(new).into_iter().map(|t| t.head).collect();
+    for t in crate::core::records::tables(old) {
+        let Some(first) = t.head.first() else { continue };
+        let same: Vec<&Vec<String>> = heads.iter().filter(|h| h.first() == Some(first)).collect();
+        if !same.is_empty() && !same.iter().any(|h| t.head.iter().all(|c| h.contains(c))) {
+            let gone: Vec<&str> = t.head.iter().filter(|c| !same[0].contains(c)).map(|c| c.as_str()).collect();
+            return Some(format!("the table '| {} |' would lose column(s) {}", t.head.join(" | "), gone.join(", ")));
+        }
+    }
+    None
 }
 
 fn shrink() -> &'static str {
@@ -669,6 +691,14 @@ pub fn selftest() {
     let (n0, camp) = (full.writes(), full.campaign());
     assert!(full.save(&json!([{"path": "g/TURNS", "content": "dir, not a file"}]), None).starts_with("ERROR"));
     assert!(full.writes() == n0 && full.campaign() == camp, "a failed write is not counted");
+    // group1: a rewrite never drops / renames a table's columns (the 12-16 setup swapped KNOWLEDGE class away)
+    let kn = "# KNOWLEDGE\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @p | known | x | y | character-known | T0000 |\n";
+    full.save(&json!([{"path": "g/KNOWLEDGE.md", "content": kn}]), None);
+    let more = format!("{}| @p | rumor | z | w | actor-known | T0000 | n |\n", kn.replace("| turn |\n", "| turn | note |\n"));
+    let r: Vec<String> = full.save(&json!([{"path": "g/KNOWLEDGE.md", "content": kn.replace("| class |", "| source_location |")},
+        {"path": "g/KNOWLEDGE.md", "content": more}]), None).lines().map(String::from).collect();
+    assert!(r[0].starts_with("ERROR") && r[0].contains("lose column(s) class") && !r[1].starts_with("ERROR"), "{r:?}");
+    assert!(lost_columns("| a | b |\n|---|---|\n", "| c | d |\n|---|---|\n").is_none(), "another table is not judged");
     store::close_under(&tmp);
     let _ = fs::remove_dir_all(&tmp);
     println!("rust sandbox+rules selftest ok");

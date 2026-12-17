@@ -223,12 +223,14 @@ pub fn scenes(game_dir: &Path, player_text: &str, expand: &[String], limit: usiz
     parts.extend(al.names.iter().filter(|(_, i)| rc.seeds.contains(i)).map(|(a, _)| a.as_str()));
     let q = stems(&parts.join(" "));
     let norm = |s: &str| crate::art::wordread::toks(s).join(" ");
-    let denied: Vec<String> = ftsindex::denied_facts(game_dir).unwrap_or_default().iter().map(|d| format!(" {}", norm(d))).collect();
+    let denied: Vec<String> = ftsindex::denied_tokens(game_dir).unwrap_or_default(); // tokenised once per index generation
     let bodies = ftsindex::turn_bodies(game_dir, &turns).unwrap_or_default();
     let mut out = Vec::new();
     for t in turns {
         let (mut best, mut score) = (String::new(), 0usize);
-        for s in sentences(bodies.get(&t).map(String::as_str).unwrap_or("")) {
+        let body = bodies.get(&t).map(String::as_str).unwrap_or("");
+        // the player's own words (an exact offer, a promise) live in a table row sentences skip; last: strictly better wins
+        for s in sentences(body).into_iter().chain(said(body)) {
             let n = stems(&s).intersection(&q).count();
             let padded = format!(" {} ", norm(&s));
             if n > score && !denied.iter().any(|d| !d.trim().is_empty() && padded.contains(d.as_str())) {
@@ -243,6 +245,14 @@ pub fn scenes(game_dir: &Path, player_text: &str, expand: &[String], limit: usiz
         }
     }
     out
+}
+
+/// The turn envelope's player_input as a MEMORY candidate ("you said: ..."). Twin: python _said.
+fn said(body: &str) -> Option<String> {
+    let ln = body.split('\n').find(|l| l.starts_with("| player_input |"))?;
+    let rest = &ln["| player_input |".len()..];
+    let v = rest.rsplit_once('|').map_or(rest, |(a, _)| a).trim().trim_matches('"').trim();
+    (!v.is_empty()).then(|| format!("you said: {v}"))
 }
 
 pub fn scene_line(s: &Scene) -> String {
@@ -339,6 +349,13 @@ pub fn files_section(game_dir: &Path, present: &[String], which: &str) -> String
     files_section_with(game_dir, present, which, None, &[])
 }
 
+/// An NPC card line's field name ("current_emotion: {...}", "| plan | ... |", "- **drives:** ..."), lowercased.
+/// Twin: python memory.card_key.
+pub fn card_key(ln: &str) -> String {
+    let s = ln.trim().trim_start_matches(['|', '-', '*', ' ']);
+    s.split([':', '|']).next().unwrap_or("").trim_matches(['*', '_', ' ']).to_lowercase()
+}
+
 /// files_section with a local profile's cap and the entries its shared prefix already holds (CAMPAIGN.md).
 pub fn files_section_with(game_dir: &Path, present: &[String], which: &str, cap: Option<usize>, skip: &[&str]) -> String {
     let spec = &app()[which];
@@ -363,6 +380,14 @@ pub fn files_section_with(game_dir: &Path, present: &[String], which: &str, cap:
             let text = if item == "STATE.md" { // STATE gets 2/3 of the cap, lines in order (token-cuts.md cut 5: every tier)
                 let lines: Vec<String> = text.trim_end().split('\n').map(str::to_string).collect();
                 crate::ai::lowend::pick(&lines, cap * 2 / 3, &Default::default(), 0, 1).join("\n")
+            } else if which == "scene_files" && item.starts_with("TURNS@") { // full-3: the Scene Writer reads no secret line
+                text.split('\n').filter(|ln| { // (a refused hidden fact's request, a gm-secret row)
+                    let low = ln.to_lowercase();
+                    !crate::memory::ftsindex::SECRET_MARKS.iter().any(|m| low.contains(m))
+                }).collect::<Vec<_>>().join("\n")
+            } else if item == "NPCS@present" && spec["private"].is_array() { // an NPC's inner state is never narratable
+                let private: Vec<&str> = spec["private"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+                text.split('\n').filter(|ln| !private.contains(&card_key(ln).as_str())).collect::<Vec<_>>().join("\n")
             } else { text };
             let e = if item == "NPCS@present" { format!("----- {label} -----\n{}", text.trim_end()) }
                     else { format!("----- {slug}/{label} -----\n{}", text.trim_end()) };
@@ -376,15 +401,20 @@ pub fn files_section_with(game_dir: &Path, present: &[String], which: &str, cap:
     std::iter::once(head.to_string()).chain(out).collect::<Vec<_>>().join("\n")
 }
 
-/// test 1b: a world-pack start brief ("Game folder: games/<slug>/") -> the unpacked folder's FILES section
-/// (app_turn.json pack_files), so setup reads them in one round, not ~15 one-file rounds. "" for any other text.
-/// Twin: python memory.pack_files.
-pub fn pack_files(games_dir: &Path, brief: &str) -> String {
-    if !brief.starts_with("[NEW CAMPAIGN FROM A WORLD PACK") { return String::new(); }
+/// A world-pack start brief ("Game folder: games/<slug>/", "- name: <hero>") -> (slug, hero name); empty for any
+/// other text. Twin: python memory.pack_game.
+pub fn pack_game(brief: &str) -> (String, String) {
+    if !brief.starts_with("[NEW CAMPAIGN FROM A WORLD PACK") { return Default::default(); }
     let slug = brief.split_once("Game folder: games/").map(|(_, r)| r.split('/').next().unwrap_or("").trim()).unwrap_or("");
-    let g = games_dir.join(slug);
-    if slug.is_empty() || !g.join("PACK.md").is_file() { return String::new(); }
-    files_section(&g, &[], "pack_files")
+    let hero = if slug.is_empty() { "" } else { brief.lines().find_map(|l| l.strip_prefix("- name: ")).unwrap_or("").trim() };
+    (slug.to_string(), hero.to_string())
+}
+
+/// test 1b: the unpacked pack folder -> its FILES section (app_turn.json pack_files), so setup reads them in one
+/// round, not ~15 one-file rounds. "" without PACK.md. Twin: python memory.pack_files.
+pub fn pack_files(game: &Path) -> String {
+    if !crate::core::store::is_file(&game.join("PACK.md")) { return String::new(); }
+    files_section(game, &[], "pack_files")
 }
 
 /// Captions of player-imported art bound to what is present now (python memory.assets_section): the place
@@ -466,15 +496,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn scene_card_private_keys() { // paid run 12-16: the Scene Writer's NPC card never holds its inner state
+        let got: Vec<String> = ["current_emotion: {a}", "| plan | x |", "- **drives:** y", "look: z"].iter().map(|l| card_key(l)).collect();
+        assert_eq!(got, ["current_emotion", "plan", "drives", "look"]);
+        assert!(app()["scene_files"]["private"].as_array().unwrap().iter().any(|v| v == "plan"));
+    }
+
+    #[test]
     fn pack_start_files() { // test 1b: a pack start brief carries the unpacked folder's files (one setup round)
         let g = std::env::temp_dir().join(format!("lbpackf-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&g);
         std::fs::create_dir_all(g.join("w")).unwrap();
         std::fs::write(g.join("w/PACK.md"), "# PACK\n").unwrap();
         std::fs::write(g.join("w/CAMPAIGN.md"), "| field | value |\n").unwrap();
-        let brief = "[NEW CAMPAIGN FROM A WORLD PACK — x]\nGame folder: games/w/ (already created; read its PACK.md first)";
-        assert_eq!(attached(&pack_files(&g, brief)), ["w/pack.md", "w/campaign.md"]);
-        assert!(pack_files(&g, "[NEW CAMPAIGN — x]\nGame folder: games/w/").is_empty());
+        let brief = "[NEW CAMPAIGN FROM A WORLD PACK — x]\nGame folder: games/w/ (already created; read its PACK.md first)\n- name: Qin Shou";
+        assert_eq!(pack_game(brief), ("w".to_string(), "Qin Shou".to_string()));
+        assert_eq!(attached(&pack_files(&g.join(pack_game(brief).0))), ["w/pack.md", "w/campaign.md"]);
+        assert_eq!(pack_game("[NEW CAMPAIGN — x]\nGame folder: games/w/"), Default::default());
+        assert!(pack_files(&g.join("v")).is_empty());
         let _ = std::fs::remove_dir_all(&g);
     }
 

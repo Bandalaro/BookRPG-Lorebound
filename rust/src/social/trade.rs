@@ -541,19 +541,28 @@ pub fn buy(root: &Path, mid: &str, ware: &str, qty: i64, now: Option<i64>) -> Va
     if let Some(hv) = have.filter(|hv| !key.is_empty() && *hv < total) {
         return json!({"error": fill(&s("err_coins"), &[("coin", coin), ("total", total.to_string()), ("have", hv.to_string())]), "short": total});
     }
+    // a ware named like the era's learning item: the GM must register what it teaches
+    let word = crate::power::learning::era(root)["manual"].as_str().unwrap_or("").to_string();
+    let learns = !word.is_empty() && wname.to_lowercase().contains(&word);
+    let kind = if learns { s("learn_kind") } else {
+        d()["item_kinds"][w["class"].as_str().unwrap_or("")].as_str().unwrap_or("misc").to_string()
+    };
     let mut ops = vec![];
     if !key.is_empty() {
         ops.push(json!({"op": "stat", "key": key, "delta": -total, "why": "bought (trade, code)"}));
     }
-    ops.push(json!({"op": "item", "name": wname, "qty": qty, "new": true, "kind": w["class"], "why": "bought (trade, code)"}));
+    ops.push(json!({"op": "item", "name": wname, "qty": qty, "new": true, "kind": kind, "why": "bought (trade, code)"}));
     let _ = save.tx(|c| {
         let e = |x: rusqlite::Error| x.to_string();
         c.execute("UPDATE ware SET qty=qty-?1 WHERE merchant=?2 AND name=?3", params![qty, mid, wname]).map_err(e)?;
         c.execute("DELETE FROM haggle WHERE merchant=?1 AND ware=?2", [mid, &wname]).map_err(e)?;
         save_doc(c)
     });
-    let note = fill(&s("buy_note"), &[("qty", qty.to_string()), ("ware", wname.clone()), ("name", m.name.clone()),
+    let mut note = fill(&s("buy_note"), &[("qty", qty.to_string()), ("ware", wname.clone()), ("name", m.name.clone()),
         ("total", total.to_string()), ("coin", coin), ("price", price.to_string())]);
+    if learns {
+        note += &fill(&s("learn_note"), &[("ware", wname.clone()), ("word", word)]);
+    }
     json!({"merchant": mid, "ware": wname, "qty": qty, "price": price, "total": total, "coin": key, "ops": ops, "note": note})
 }
 
@@ -609,8 +618,12 @@ pub fn sell_offer(root: &Path, mid: &str, item: &str, kind: &str, now: Option<i6
     }
     let wares = stock(root, mid, now);
     let same = wares.iter().find(|w| w["name"].as_str().unwrap_or("").to_lowercase() == item.to_lowercase());
+    // a bought item sells at its ware class (any merchant's ware of that name)
+    let seen: Option<String> = save.con()
+        .query_row("SELECT class FROM ware WHERE lower(name)=?1", [item.to_lowercase()], |r| r.get(0)).optional().ok().flatten();
     let cls = match same {
         Some(w) => w["class"].as_str().unwrap_or("").to_string(),
+        None if seen.is_some() => seen.unwrap_or_default(),
         None if d()["classes"].get(kind).is_some() => kind.to_string(),
         None => s("default_class"),
     };
@@ -658,6 +671,42 @@ pub fn facts_lines(root: &Path, now: Option<i64>) -> String {
         lines.push(fill(&s("facts_merchant"), &v));
     }
     lines.join("\n")
+}
+
+/// CODE FACTS: today's price (haggled if haggled) of each ware the move text names, at the merchants here. Twin: python price_lines.
+pub fn price_lines(root: &Path, text: &str, now: Option<i64>) -> String {
+    let low = text.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ");
+    let Some(save) = db(root) else { return String::new() };
+    if low.is_empty() { return String::new(); }
+    let pid = crate::world::world::find(&save, &crate::world::world::here(&sget(&state(root), "position")));
+    let (mut out, mut shelf) = (vec![], vec![]);
+    for mid in merchants_at(root, &pid) {
+        let Some(m) = merchant(&save, &mid) else { continue };
+        if !allowed(root, &m.faction, &m.min_tier) { continue; }
+        let mut wares = vec![];
+        for w in stock(root, &mid, now) {
+            let wn = w["name"].as_str().unwrap_or("");
+            let h: Option<(i64, i64)> = save.con()
+                .query_row("SELECT day, price FROM haggle WHERE merchant=?1 AND ware=?2", [&mid, wn], |r| Ok((r.get(0)?, r.get(1)?)))
+                .optional().ok().flatten();
+            let ask = w["price"].as_i64().unwrap_or(1);
+            let (price, hag) = match h { Some((hd, p)) if hd == day(root, now) => (p, true), _ => (ask, false) };
+            if w["qty"].as_i64().unwrap_or(0) != 0 { wares.push(format!("{wn} {price}")); }
+            if !low.contains(&wn.to_lowercase()) { continue; }
+            let how = if hag && price != ask { fill(&s("price_haggled"), &[("ask", ask.to_string())]) } else { String::new() };
+            out.push(format!("- {}", fill(&s("price_line"), &[("ware", wn.into()), ("name", m.name.clone()),
+                ("price", price.to_string()), ("coin", coin_name(&save)), ("how", how)])));
+        }
+        if !wares.is_empty() {
+            shelf.push(format!("- {}", fill(&s("price_list"), &[("name", m.name.clone()), ("coin", coin_name(&save)), ("wares", wares.join(", "))])));
+        }
+    }
+    // live 12-16: "browse his wares" names no ware and the GM made up 200 taels: a browse / haggle move gets the shelf
+    let words: Vec<&str> = d()["browse_words"].as_array().map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+    if out.is_empty() && low.split(|c: char| !c.is_ascii_lowercase()).any(|w| words.contains(&w)) {
+        return shelf.join("\n");
+    }
+    out.join("\n")
 }
 
 // ---------------------------------------------------------------- tests (parity with trade.py)
@@ -711,6 +760,8 @@ mod tests {
         chk("restocked", json!(stock(&dir, "npc:hilda", Some(t + 4 * 1440))));
         chk("merchants_here", json!(merchants_at(&dir, "loc:tankard")));
         chk("facts", json!(facts_lines(&dir, Some(t + 4 * 1440))));
+        chk("price_lines", json!(price_lines(&dir, "I want to haggle over the lantern and buy bread", Some(t + 4 * 1440))));
+        chk("price_browse", json!(price_lines(&dir, "I browse her wares", Some(t + 4 * 1440))));
         // TRADE.md round trip: the tables rebuilt from the .md copy (an import) trade the same
         save.tx(|c| {
             save_doc(c)?;

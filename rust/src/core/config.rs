@@ -105,7 +105,7 @@ impl Default for Config {
 }
 
 /// The user's home, as python Path.home() reads it: USERPROFILE on Windows, HOME elsewhere, else the OS profile
-/// folder. A test run (tests/live/run-test.cmd) sets USERPROFILE so it never touches the real ~/.rpgtui.
+/// folder. A GUI test run (tests/live/gui_run.py) sets USERPROFILE so it never touches the real ~/.rpgtui.
 pub fn user_home() -> Option<PathBuf> {
     home_from(std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }))
 }

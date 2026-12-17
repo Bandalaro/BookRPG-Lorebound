@@ -1802,6 +1802,372 @@
      "moved": "0"
     }
    }
+  },
+  {
+   "name": "stranger-met-this-turn",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "scene": "Mira Sol waves at the gate. Rain.",
+    "changes": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "present",
+      "value": "@protagonist,npc:mira-sol"
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "field",
+      "file": "STATE.md",
+      "key": "present",
+      "value": "@protagonist,npc:mira-sol"
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "-",
+       "effort": "0",
+       "fix": "-",
+       "gain": "0",
+       "moved": "0"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [],
+    "nudges": [],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "-",
+     "effort": "0",
+     "fix": "-",
+     "gain": "0",
+     "moved": "0"
+    }
+   }
+  },
+  {
+   "name": "stranger-known-this-turn",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "scene": "Mira Sol waves at the gate. Rain.",
+    "changes": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "content": "Mira Sol keeps the gate."
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "content": "Mira Sol keeps the gate."
+      }
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "-",
+       "effort": "0",
+       "fix": "-",
+       "gain": "0",
+       "moved": "1"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [],
+    "nudges": [],
+    "say": "",
+    "note": "",
+    "row": {
+     "catches": "-",
+     "effort": "0",
+     "fix": "-",
+     "gain": "0",
+     "moved": "1"
+    }
+   }
+  },
+  {
+   "name": "stranger-secret-row",
+   "level": "fair",
+   "facts": {
+    "hero": "Kael",
+    "tracks": {
+     "health": [
+      5,
+      5
+     ],
+     "stress": [
+      1,
+      6
+     ]
+    },
+    "clock": {
+     "absolute_day": 12
+    },
+    "items": [
+     "rope",
+     "lamp"
+    ],
+    "npcs": [
+     {
+      "id": "npc:ann-vey",
+      "name": "Ann Vey",
+      "dead": false,
+      "known": true
+     },
+     {
+      "id": "npc:marcen",
+      "name": "Marcen",
+      "dead": true,
+      "known": true
+     },
+     {
+      "id": "npc:mira-sol",
+      "name": "Mira Sol",
+      "dead": false,
+      "known": false
+     }
+    ],
+    "arc_turn": null,
+    "history": [],
+    "proper": [
+     "vale",
+     "harrow"
+    ],
+    "know": [
+     {
+      "owner": "@protagonist",
+      "cls": "gm-secret",
+      "keys": [
+       "buried",
+       "cellar",
+       "ledger",
+       "vault"
+      ]
+     },
+     {
+      "owner": "npc:mira-sol",
+      "cls": "actor-known",
+      "keys": [
+       "bribed",
+       "guard",
+       "harbour"
+      ]
+     }
+    ]
+   },
+   "turn": {
+    "turn": 6,
+    "scene": "Mira Sol waves at the gate. Rain.",
+    "changes": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "content": "Mira Sol keeps the gate.",
+       "class": "gm-secret"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "@protagonist",
+       "content": "Mira Sol keeps the gate.",
+       "class": "gm-secret"
+      }
+     },
+     {
+      "op": "row",
+      "file": "REFEREE.md",
+      "values": {
+       "catches": "wrong-info",
+       "effort": "0",
+       "fix": "-",
+       "gain": "0",
+       "moved": "1"
+      },
+      "why": "referee"
+     }
+    ],
+    "rejected": [],
+    "findings": [
+     {
+      "kind": "wrong-info",
+      "detail": "narration names npc:mira-sol, whom the hero never met"
+     }
+    ],
+    "nudges": [],
+    "say": "A correction to the last scene: the hero never learned that name — to you, Mira Sol is still a stranger.",
+    "note": "",
+    "row": {
+     "catches": "wrong-info",
+     "effort": "0",
+     "fix": "-",
+     "gain": "0",
+     "moved": "1"
+    }
+   }
   }
  ],
  "speed": {

@@ -1,0 +1,41 @@
+# GUI parity gaps (docs/features/gui-commands.md "Known limits", fixed 2026-12-17): a fake-GM round that walks each
+# TUI behaviour the GUIs now mirror. The fake GM's switches ([fake:<name>] in a move, gui/ui/fake_gm.json) script the
+# turns: slow (an esc lands mid-stream), fail (HTTP 400), title (a title request -> TITLE EARNED), die (the hero dies).
+#   py -3.12 tests\live\gui_run.py --gui py --fake --steps tests\live\gui-gaps.steps --tag gaps-py --set feedback_fx=on
+#   py -3.12 tests\live\gui_run.py --gui rs --fake --steps tests\live\gui-gaps.steps --tag gaps-rs --set feedback_fx=on
+# Expected: the fail step and its shot carry the 400 (" ⚠ ..."), every other step "ok" / "idle after".
+wait 2
+newgame world=wuxia;hero-name=Lian Mei;ironman=1;step=3
+shot ironman
+newgame begin=1
+shot t00-opening
+
+# script mode: a dialog stays off the desktop with the window ("⚠ on a display" when not)
+view settings
+shot settings
+close
+view import
+shot import
+close
+
+# esc cancels a running turn: nothing is saved, the move goes back in the bar
+send I wait and listen at the door [fake:slow]
+key {ESC}
+shot cancelled
+
+# a failed turn (the provider answers 400) puts the move back in the bar
+turn I reach for the map [fake:fail]
+shot failed
+
+# a title request: the feedback FX plays over the story (TITLE EARNED)
+send I take the river road [fake:title]
+fx
+shot title-fx
+
+# an Ironman death ends the game: THE END, then esc -> the title
+turn I draw my blade and stand my ground [fake:die]
+shot the-end
+key {ESC}
+wait 1
+shot title
+quit

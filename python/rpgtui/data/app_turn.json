@@ -3,6 +3,10 @@
   "wrapper": "@prompt:app/wrapper",
   "setup": "@prompt:app/setup",
   "setup_nudge": "@prompt:app/setup-nudge",
+  "pack_nudge": "@prompt:app/pack-nudge",
+  "_opening": "engine-fixes-2026-12-15.md (paid GUI round 1): a setup turn that saved the campaign (STATE.md) but left fewer than opening_min chars on screen (a plan line + save blocks) gets one more round: the plan line is discarded, opening asks for the opening scene, any blocks it writes are saved.",
+  "opening": "@prompt:app/opening",
+  "opening_min": 400,
   "nudge": "@prompt:app/nudge",
   "tools": [
     "read_file",
@@ -100,7 +104,8 @@
       "CHARACTER.md",
       "CAMPAIGN.md"
     ],
-    "_doc": "agent-crew.md: the Scene Writer's files. No GM_SECRET (the one call the player sees never holds a secret), no chronicle / threads / old turns (the Director already planned with them)."
+    "private": ["current_emotion", "plan", "drives", "hides", "secret", "secrets"],
+    "_doc": "agent-crew.md: the Scene Writer's files. No GM_SECRET (the one call the player sees never holds a secret), no chronicle / threads / old turns (the Director already planned with them). private: NPC card lines the Scene Writer never reads (an NPC's inner state; the paid run 12-16 narrated Dun's current_emotion 'craving for the tower's bronze'); the NPC's own intention carries what it shows."
   },
   "pack_files": {
     "cap": 48000,

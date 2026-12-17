@@ -1,4 +1,4 @@
-//! 5x7 pixel font, the BOOKRPG logo, the drop cap and the parchment "book page" (Game UI v2 §2.1 / §2.3) — twin of
+//! 5x7 pixel font, the BOOKRPG: LOREBOUND logo, the drop cap and the parchment "book page" (Game UI v2 §2.1 / §2.3) — twin of
 //! python rpgtui/ui/pixfont.py. Used by the title (logo, chapter page) and reused by stage 3 pages.
 //! lpc-everywhere.md: the 3x5 font could not draw N / B / D cleanly; the logo sits on a dark plaque.
 use crate::art::pixel_scene::{render_grid, Px};
@@ -20,6 +20,7 @@ pub fn glyph(c: char) -> [&'static str; 7] {
         'K' => ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
         'P' => ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
         'G' => ["01110", "10001", "10000", "10111", "10001", "10001", "01111"],
+        ':' => ["00000", "01100", "01100", "00000", "01100", "01100", "00000"],
         _ => ["00000"; 7],
     }
 }
@@ -30,7 +31,8 @@ pub fn seal_l() -> [&'static str; 5] { ["100", "100", "100", "100", "111"] }
 pub const GW: usize = 5;
 pub const GH: usize = 7;
 const SHADOW: Rgb = (0x12, 0x0b, 0x10);
-pub const LOGO: &str = "BOOKRPG";
+/// The logo, two lines (one would be 107 px at 1x: wider than the HD title's ~100 px art).
+pub const LOGO: [&str; 2] = ["BOOKRPG:", "LOREBOUND"];
 const CREAM: Rgb = (0xf3, 0xe9, 0xd2);
 const SHIMMER: Rgb = (0xff, 0xf7, 0xe0);
 /// the logo's backing (lpc-everywhere.md: busy LPC places garbled the bare letters)
@@ -43,10 +45,10 @@ pub fn lerp(a: Rgb, b: Rgb, t: f64) -> Rgb {
     (m(a.0, b.0), m(a.1, b.1), m(a.2, b.2))
 }
 
-/// Logo size in px at `scale`: the letters + gaps, + the 1-px drop shadow below.
+/// Logo size in px at `scale`: the widest line, lines 2 px x scale apart, + the 1-px drop shadow below.
 pub fn logo_size(scale: usize) -> (usize, usize) {
-    let n = LOGO.len();
-    (n * GW * scale + (n - 1) * scale, GH * scale + 1)
+    let n = LOGO.iter().map(|l| l.len()).max().unwrap_or(0);
+    (n * GW * scale + n.saturating_sub(1) * scale, LOGO.len() * (GH + 2) * scale - 2 * scale + 1)
 }
 
 /// The logo (LOGO) at (x0, y0) in the 5x7 font on a dark plaque (85% ink over the scene, 2 px margin, 1-px border in
@@ -64,11 +66,15 @@ pub fn draw_logo(px: &mut [Vec<Px>], x0: i64, y0: i64, scale: usize, accent: Rgb
         }
     }
     let shim = (frame % 80) as usize;
-    let n = LOGO.len();
     let mut lit: Vec<((i64, i64), Rgb)> = vec![]; // insertion order, later wins (python dict)
-    for (i, ch) in LOGO.chars().enumerate() {
-        let col = lerp(accent, CREAM, i as f64 / (n - 1) as f64);
-        let lx = i * (GW + 1) * scale;
+    // (glyph, x, y, colour): each line centred, its own accent->cream gradient
+    let lw = lw as usize;
+    let glyphs: Vec<(char, usize, usize, Rgb)> = LOGO.into_iter().enumerate().flat_map(|(li, line)| {
+        let n = line.len();
+        let lx0 = (lw - (n * (GW + 1) * scale - scale)) / 2;
+        line.chars().enumerate().map(move |(i, ch)| (ch, lx0 + i * (GW + 1) * scale, li * (GH + 2) * scale, lerp(accent, CREAM, i as f64 / (n - 1) as f64)))
+    }).collect();
+    for (ch, lx, ly, col) in glyphs {
         for (r, row) in glyph(ch).iter().enumerate() {
             for (c, bit) in row.bytes().enumerate() {
                 if bit != b'1' { continue; }
@@ -76,7 +82,7 @@ pub fn draw_logo(px: &mut [Vec<Px>], x0: i64, y0: i64, scale: usize, accent: Rgb
                     for dx in 0..scale {
                         let ox = lx + c * scale + dx;
                         let p = if shim <= ox && ox < shim + 3 { lerp(col, SHIMMER, 0.5) } else { col };
-                        lit.push(((x0 + ox as i64, y0 + (r * scale + dy) as i64), p));
+                        lit.push(((x0 + ox as i64, y0 + (ly + r * scale + dy) as i64), p));
                     }
                 }
             }
@@ -197,12 +203,12 @@ mod tests {
     /// python pixfont.demo twin.
     #[test]
     fn logo_cap_page() {
-        assert_eq!((logo_size(2), logo_size(1)), ((82, 15), (41, 8)));
-        let mut px: Vec<Vec<Px>> = vec![vec![None; 110]; 18];
+        assert_eq!((logo_size(2), logo_size(1)), ((106, 33), (53, 17)));
+        let mut px: Vec<Vec<Px>> = vec![vec![None; 112]; 40];
         draw_logo(&mut px, 2, 1, 2, (255, 0, 0), 200);
         let edge = lerp(PLAQUE, (255, 0, 0), 0.4);
         let lit = px.iter().flatten().filter(|p| !matches!(p, None) && **p != Some(SHADOW) && **p != Some(PLAQUE) && **p != Some(edge)).count();
-        let ones: usize = LOGO.chars().map(|c| glyph(c).iter().map(|r| r.matches('1').count()).sum::<usize>()).sum();
+        let ones: usize = LOGO.concat().chars().map(|c| glyph(c).iter().map(|r| r.matches('1').count()).sum::<usize>()).sum();
         assert!(lit == 4 * ones && px.iter().flatten().any(|p| *p == Some(SHADOW)));
         let cap = drop_cap(2);
         assert!((cap[0].len(), cap.len()) == (10, 14) && cap[0][0] == Some(RED) && cap[0][2].is_none() && cap[13][9] == Some(RED));

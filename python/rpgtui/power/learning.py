@@ -317,18 +317,22 @@ def study(root, c: dict, cursor=None, seed=None, level=None) -> dict:
     cal = clock.calendar(root)
     dur = str(c.get("duration") or "").strip()
     want = clock.parse_duration(dur, cal) if dur else None
-    if want is None:
+    spent = c.get("spent") if want is None and isinstance(c.get("spent"), int) and c["spent"] > 0 else 0
+    if want is None and not spent:   # live 12-16: no duration = the time this turn already passed (engine "spent")
         return {"error": T["no_duration"]}
     sm = D["session_minutes"]
-    if want < sm:
+    if (want or spent) < sm:
         return {"error": _fill(T["short"], mins=sm)}
     t0 = clock.now(root)
-    res = clock.pass_time(root, min(want // sm, D["max_sessions"]) * sm, "timeskip")
-    if "error" in res:
-        return {"error": res["error"]}
-    t1 = t0 + res["minutes"]
-    needs.tick(root, t0, t1)
-    ops = list(needs.effects(root, lv, t0, t1)["ops"])
+    if spent:   # the turn's clock already moved and ticked the needs: count its sessions, pass nothing again
+        res, ops = {"minutes": min(spent // sm, D["max_sessions"]) * sm, "stopped": False, "due": []}, []
+    else:
+        res = clock.pass_time(root, min(want // sm, D["max_sessions"]) * sm, "timeskip")
+        if "error" in res:
+            return {"error": res["error"]}
+        t1 = t0 + res["minutes"]
+        needs.tick(root, t0, t1)
+        ops = list(needs.effects(root, lv, t0, t1)["ops"])
     seed, cursor = ascend.seed_cursor(root, seed, cursor)
     a = ascend.attrs(root, power.profile_of(root))
     cap = skillatoms.capability(int(a.get("mind", 0)), int(a.get("spirit", 0)))

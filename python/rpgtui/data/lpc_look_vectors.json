@@ -58,7 +58,12 @@
    "g": "f",
    "age": "adult",
    "species": "human",
-   "seed": 845707460
+   "seed": 845707460,
+   "engine": [
+    "build:thin",
+    "height:tall",
+    "weapon:katana"
+   ]
   },
   "old_wizard": {
    "lpc": true,
@@ -118,7 +123,13 @@
    "g": "m",
    "age": "elder",
    "species": "human",
-   "seed": 845707460
+   "seed": 845707460,
+   "engine": [
+    "build:thin",
+    "height:short",
+    "wrinkles",
+    "weapon:staff"
+   ]
   },
   "rogue": {
    "lpc": true,
@@ -178,7 +189,12 @@
    "g": "m",
    "age": "adult",
    "species": "human",
-   "seed": 845707460
+   "seed": 845707460,
+   "engine": [
+    "build:thin",
+    "height:short",
+    "weapon:two daggers"
+   ]
   }
  },
  "items": [
@@ -963,7 +979,12 @@
    "g": "f",
    "age": "adult",
    "species": "human",
-   "seed": 845707460
+   "seed": 845707460,
+   "engine": [
+    "build:thin",
+    "height:tall",
+    "weapon:katana"
+   ]
   },
   "gear": [
    {
@@ -1052,7 +1073,11 @@
    "g": "f",
    "age": "adult",
    "species": "human",
-   "seed": 845707460
+   "seed": 845707460,
+   "engine": [
+    "build:thin",
+    "height:tall"
+   ]
   }
  },
  "md": "# LOOK\n\nThe LPC look set in the app (/look, imported pictures); presentation only. Slots not listed follow the description and the gear.\n\n| who | slot | item | color |\n|---|---|---|---|\n| hero | hair | hair_braid | - |\n| hero | outer | none | - |\n| hero | torso | - | maroon |\n| hero | item:moon-blade | weapon_sword_saber | - |\n| npc:ann-vey | torso | - | red |\n",
@@ -1060,43 +1085,43 @@
   "red_samurai": [
    [
     "front",
-    "a6f16add5b766170"
+    "9d92fb12d91d031e"
    ],
    [
     "side",
-    "424b1f2b5efdd05e"
+    "62f92e6342132106"
    ],
    [
     "attack",
-    "02fe5bb7ecc997b0"
+    "b719e5949caa8152"
    ]
   ],
   "old_wizard": [
    [
     "front",
-    "b2b13e52e2b3ebde"
+    "a23291b6f9beb45a"
    ],
    [
     "side",
-    "407597efefef5931"
+    "e4fd0ec496a0b311"
    ],
    [
     "attack",
-    "175b4ab6130e7d2d"
+    "0a680d0fd75ba2e8"
    ]
   ],
   "rogue": [
    [
     "front",
-    "effb8af90360fb65"
+    "3bb4c44445dca3fc"
    ],
    [
     "side",
-    "87511c0d8d29ff06"
+    "58ea22d6c1e74fa3"
    ],
    [
     "attack",
-    "370985c95a2fb254"
+    "aaf08290501b075e"
    ]
   ]
  }

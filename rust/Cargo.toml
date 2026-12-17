@@ -23,6 +23,8 @@ hex = "0.4"
 flate2 = "1"
 # derived FTS5 full-text index (static SQLite -> single zero-install exe; FTS5 is on by default)
 rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+# v2 sprite engine: characters generated from tags (docs/features/sprite-engine-in-apps.md)
+spritegen = { path = "../spritegen/rust", default-features = false }
 
 [build-dependencies]
 # embeds the .exe icon (../assets/icons/app-icon.ico) on Windows; works for msvc + gnu

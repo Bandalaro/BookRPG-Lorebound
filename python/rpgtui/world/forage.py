@@ -221,6 +221,19 @@ def forage(root, p, seed: int | None = None, cursor: int | None = None, now: int
             "deed": deed, "ops": ops, "note": note, "minutes": D["minutes"]}
 
 
+def fallback(find: dict | None) -> dict | None:
+    """engine-fixes-2026-12-15.md (paid GUI round 1): a /forage find -> {op: the code-made loot request
+    (<rarity> <the focus's plain item>, data fallback), line: the shown line}; None = no count or no fallback (clues are
+    never an item). engine queues it (CMD_FINDS) for the turn that narrates the find. Twin: rust forage::fallback."""
+    fb = D["fallback"].get(find["focus"]) if find and find.get("count") else None
+    if not fb:
+        return None
+    name = f"{find['rarity']} {fb['item']}"
+    return {"op": {"op": "loot", "name": name, "kind": fb["kind"], "rarity": find["rarity"], "qty": find["count"],
+                   "why": "forage find (code)"},
+            "line": _fill(T["found_code"], {"count": find["count"], "name": name})}
+
+
 def run(root, c: dict, cursor=None) -> dict:
     """engine dispatch: the AI's {op: forage, ...}; one per turn (a second in the same turn is refused)."""
     from ..core.engine_native import state_map
@@ -324,6 +337,13 @@ def check(regen: bool = False) -> None:
     assert any(r.get("find") for r in runs) and runs[-1].get("error"), runs[-1]   # the last try is refused: clean
     assert any(r.get("piece") for r in runs) and "picked clean" in got["facts1"] and "Forage here" in got["facts2"]
     assert cap(3, 10, "brutal") == 4 and cap(0, 0, "fair") == 1 and odds(0, 9)[0] < odds(3, 9)[0]
+    # the code fallback item (paid GUI round 1): kinds charsheet knows, rarities loot.add takes, never for clues
+    from ..items import charsheet
+    assert all(f["kind"] in charsheet.KINDS for f in D["fallback"].values()) and "clues" not in D["fallback"]
+    fb = fallback({"focus": "herbs", "category": "x", "rarity": "uncommon", "count": 2})
+    assert fb["op"] == {"op": "loot", "name": "uncommon herbs", "kind": "consumable", "rarity": "uncommon", "qty": 2,
+                        "why": "forage find (code)"} and fb["line"] == "Found (code): 2 x uncommon herbs", fb
+    assert fallback({"focus": "clues", "rarity": "common", "count": 1}) is None and fallback(None) is None
     print("forage check ok")
 
 

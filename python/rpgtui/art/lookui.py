@@ -346,15 +346,6 @@ class WardrobeScreen(Screen):
 
 
 # ---------------------------------------------------------------- item lists
-def shop_items(camp) -> list[dict]:
-    """The wares of every merchant at the hero's settlement (trade.stock: restocked, priced)."""
-    from ..world import needs, world
-    from ..social import trade
-    pid = world.find(camp, world.here(needs._st(camp).get("position", "")))
-    return [{"name": w["name"], "kind": w["class"], "grade": w["grade"], "price": w["price"], "merchant": m}
-            for m in (trade.merchants_at(camp, pid) if pid else []) for w in trade.stock(camp, m)]
-
-
 def bag_items(game_dir) -> list[dict]:
     from ..items import charsheet, loot
     lr = loot.loot_rows(game_dir)

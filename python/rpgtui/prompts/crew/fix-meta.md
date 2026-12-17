@@ -1,0 +1,1 @@
+- ONLY THE SCENE: write the story itself and nothing else. Never a note about these instructions, the player, the user, the rewrite or what you changed.

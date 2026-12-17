@@ -826,7 +826,7 @@ pub fn wipe(buf: &mut Buffer, r: Rect, a: f64, panel: Color) {
 pub fn wipe_progress(j: &Juice) -> Option<f64> { age(&j.wipe, WIPE_MS) }
 
 /// pixelfx burst played on a critical / natural-max roll
-pub const CRIT_FX: &str = "holy/sunburst";
+pub const CRIT_FX: &str = "sunburst"; // data/fx_tags.json name
 
 /// A dice line that is a critical, or whose total is the natural max of its NdS formula.
 pub fn crit_roll(text: &str) -> bool {
@@ -997,4 +997,97 @@ mod tests {
         assert!(j.track("health").unwrap().1 && !j.track("stress").unwrap().1);
         assert!(j.shake.is_some() && j.sparks.is_some() && j.wipe.is_none() && j.active());
     }
+}
+
+// ===================================================================== VITALS text (python hud.vitals_text)
+/// Python round(): halves to even.
+fn round_half_even(x: f64) -> i64 {
+    let r = x.round();
+    if (x - x.trunc()).abs() == 0.5 && (r as i64) % 2 != 0 { (r - x.signum()) as i64 } else { r as i64 }
+}
+
+/// Twin of python hud.gauge: █ full, ▌ half, ░ empty (frame colour); ghost = old value in GHOST colour.
+fn gauge_py(t: &Track, width: usize, ghost: Option<f64>, th: &Theme) -> Vec<Span<'static>> {
+    let frac = |v: f64| match t.max { Some(m) if m != 0.0 => (v / m).clamp(0.0, 1.0), _ => 1.0 };
+    let (c0, c1) = gradient(&t.name, th);
+    let halves = round_half_even(frac(t.value.unwrap_or(0.0)) * width as f64 * 2.0);
+    let ghalves = ghost.map_or(0, |g| round_half_even(frac(g) * width as f64 * 2.0));
+    let lerp_py = |t: f64| { let m = |x: u8, y: u8| round_half_even(x as f64 + (y as f64 - x as f64) * t) as u8; (m(c0.0, c1.0), m(c0.1, c1.1), m(c0.2, c1.2)) };
+    (0..width as i64).map(|i| {
+        let c = col(lerp_py(i as f64 / (width as i64 - 1).max(1) as f64));
+        let h = halves - 2 * i;
+        let g = ghalves - 2 * i;
+        if h >= 2 { Span::styled("█", Style::default().fg(c)) }
+        else if h == 1 { Span::styled("▌", if g >= 2 { Style::default().fg(c).bg(col(GHOST)) } else { Style::default().fg(c) }) }
+        else if g >= 2 { Span::styled("█", Style::default().fg(col(GHOST))) }
+        else if g == 1 { Span::styled("▌", Style::default().fg(col(GHOST))) }
+        else { Span::styled("░", Style::default().fg(th.frame)) }
+    }).collect()
+}
+
+/// Twin of python hud.chips(entries, width, rows, style=...): ` c ` chips wrapped into at most `rows` lines.
+fn chips_py(entries: &[String], width: usize, rows: usize, st: Style) -> Vec<Line<'static>> {
+    let mut lines: Vec<Vec<String>> = vec![vec![]];
+    for e in entries {
+        let n = e.chars().count();
+        let e = if n + 2 <= width { e.clone() } else { e.chars().take(width.saturating_sub(3)).collect::<String>() + "…" };
+        let last = lines.last().unwrap();
+        let used: usize = last.iter().map(|c| c.chars().count() + 2).sum::<usize>() + last.len();
+        if !last.is_empty() && used + e.chars().count() + 3 > width {
+            if lines.len() == rows { break; }
+            lines.push(vec![]);
+        }
+        lines.last_mut().unwrap().push(e);
+    }
+    lines.into_iter().map(|ln| {
+        let mut sp = vec![];
+        for (j, c) in ln.into_iter().enumerate() {
+            if j > 0 { sp.push(Span::raw(" ")); }
+            sp.push(Span::styled(format!(" {c} "), st));
+        }
+        Line::from(sp)
+    }).collect()
+}
+
+/// Twin of python hud.vitals_text(h, width, juice): the VITALS block, one Line per row.
+/// juice: track name -> (drop?, old value, progress 0..1).
+pub fn vitals_text(h: &Hud, width: usize, juice: &[(String, bool, f64, f64)], th: &Theme) -> Vec<Line<'static>> {
+    let mut out: Vec<Line<'static>> = vec![];
+    let num: Vec<&Track> = h.tracks.iter().filter(|t| t.value.is_some()).collect();
+    let vm = |t: &Track| fmt_num(t.value.unwrap()) + &match t.max { Some(m) if m != 0.0 => format!("/{}", fmt_num(m)), _ => String::new() };
+    let vw = num.iter().map(|t| vm(t).chars().count()).max().unwrap_or(0);
+    let text = Style::default().fg(th.text);
+    for t in &num {
+        let fx = juice.iter().find(|j| j.0 == t.name);
+        let ghost = fx.filter(|j| j.1).map(|j| j.2 + (t.value.unwrap() - j.2) * j.3);
+        let name: String = t.name.chars().take(6).collect::<String>().to_uppercase();
+        let mut sp = vec![Span::styled(format!("{name:<6} "), text.add_modifier(Modifier::BOLD)), Span::styled("▕", Style::default().fg(th.frame))];
+        sp.extend(gauge_py(t, width.saturating_sub(6 + 1 + 2 + 1 + vw).max(1), ghost, th));
+        sp.push(Span::styled("▏", Style::default().fg(th.frame)));
+        sp.push(Span::styled(format!(" {:>vw$}", vm(t)), text));
+        if let Some(j) = fx {
+            let bg = if j.1 { FLASH_RED } else { PULSE_GREEN };
+            for s in sp.iter_mut() { s.style = s.style.bg(bg); }
+        }
+        out.push(Line::from(sp));
+    }
+    if let Some(p) = h.tracks.iter().find(|t| t.value.is_none() && !t.raw.is_empty()) {
+        let cs: Vec<String> = p.raw.split(';').map(str::trim).filter(|c| !c.is_empty()).map(String::from).collect();
+        out.extend(chips_py(&cs, width, 2, Style::default().fg(th.muted).bg(th.panel_hi)));
+    }
+    let muted = Style::default().fg(th.muted);
+    if let Some(dp) = h.dp {
+        out.push(Line::from(vec![Span::styled("◆ DP ", Style::default().fg(th.accent).add_modifier(Modifier::BOLD)), Span::styled(fmt_num(dp), text)]));
+    }
+    for (k, v) in &h.resources {
+        out.push(Line::from(vec![Span::styled(humanise(k) + " ", muted), Span::styled(fmt_num(*v), text)]));
+    }
+    let item = &h.in_hand;
+    out.push(if item.is_empty() {
+        Line::from(vec![Span::styled("◈ ", muted), Span::styled("empty hands", muted.add_modifier(Modifier::ITALIC))])
+    } else {
+        let it = if item.chars().count() > width.saturating_sub(10) { item.chars().take(width.saturating_sub(11)).collect::<String>() + "…" } else { item.clone() };
+        Line::from(vec![Span::styled("◈ in hand ", muted), Span::styled(it, Style::default().fg(th.accent).add_modifier(Modifier::BOLD))])
+    });
+    out
 }

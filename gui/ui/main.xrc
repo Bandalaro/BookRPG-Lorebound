@@ -1,0 +1,872 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lorebound desktop GUI: the ONE layout both front ends load (gui/rust via wxDragon, gui/python via wxPython,
+     both on wxWidgets 3.3.4). Code only docks these panels with wxAUI, colours them from skin.json, and draws
+     what XRC cannot hold (the hero sprite, the property grid). Icon paths are relative to this file. -->
+<resource xmlns="http://www.wxwidgets.org/wxxrc" version="2.5.3.0">
+
+  <object class="wxFrame" name="main_frame">
+    <title>Lorebound</title>
+    <size>1280,820</size>
+    <style>wxDEFAULT_FRAME_STYLE</style>
+    <object class="wxMenuBar" name="menubar">
+      <object class="wxMenu" name="menu_game">
+        <label>&amp;Game</label>
+        <object class="wxMenuItem" name="title_new">
+          <label>&amp;New Game</label>
+          <accel>Ctrl+N</accel>
+          <help>The character forge: make a new campaign</help>
+        </object>
+        <object class="wxMenuItem" name="menu_title">
+          <label>&amp;Title Screen</label>
+          <accel>Ctrl+T</accel>
+          <help>Back to the title</help>
+        </object>
+        <object class="separator"/>
+        <object class="wxMenuItem" name="menu_open">
+          <label>&amp;Open Save</label>
+          <accel>Ctrl+O</accel>
+          <help>Open the save selected on the shelf</help>
+        </object>
+        <object class="wxMenuItem" name="menu_refresh">
+          <label>&amp;Refresh Shelf</label>
+          <accel>F5</accel>
+          <help>Scan the games folder again</help>
+        </object>
+        <object class="wxMenuItem" name="menu_settings">
+          <label>&amp;Settings...</label>
+          <accel>Ctrl+S</accel>
+          <help>Storyteller, model, keys, saves folder, turn engine, local profile (the TUI's ~/.rpgtui/config.json)</help>
+        </object>
+        <object class="separator"/>
+        <object class="wxMenuItem" name="menu_quit">
+          <label>&amp;Quit</label>
+          <accel>Ctrl+Q</accel>
+          <help>Leave Lorebound</help>
+        </object>
+      </object>
+      <object class="wxMenu" name="menu_view">
+        <label>&amp;View</label>
+        <object class="wxMenuItem" name="view_shelf">
+          <label>&amp;Save Shelf</label>
+          <accel>F2</accel>
+          <checkable>1</checkable>
+          <checked>1</checked>
+        </object>
+        <object class="wxMenuItem" name="view_hero">
+          <label>&amp;Hero</label>
+          <accel>F3</accel>
+          <checkable>1</checkable>
+          <checked>1</checked>
+        </object>
+        <object class="separator"/>
+        <object class="wxMenuItem" name="view_fullscreen">
+          <label>&amp;Full Screen</label>
+          <accel>F11</accel>
+          <extra-accels>
+            <accel>Alt+Enter</accel>
+          </extra-accels>
+          <checkable>1</checkable>
+          <help>Full screen on / off (remembered in ~/.rpgtui/gui.json)</help>
+        </object>
+      </object>
+      <object class="wxMenu" name="menu_hero">
+        <label>H&amp;ero</label>
+        <object class="wxMenuItem" name="view_inventory">
+          <label>&amp;Inventory</label>
+          <accel>Ctrl+I</accel>
+          <help>The bag and what the hero wears: equip / unequip (the GM hears it with your next move)</help>
+        </object>
+        <object class="wxMenuItem" name="view_skills">
+          <label>&amp;Skill Tree</label>
+          <accel>Ctrl+K</accel>
+          <help>The GM's skill tree: owned, can buy, need DP, locked</help>
+        </object>
+        <object class="wxMenuItem" name="view_look">
+          <label>&amp;Look &amp;&amp; Wardrobe</label>
+          <accel>Ctrl+L</accel>
+          <help>The LPC hero: parts and colours per slot, try on the bag</help>
+        </object>
+        <object class="wxMenuItem" name="view_journal">
+          <label>&amp;Journal</label>
+          <accel>Ctrl+J</accel>
+          <help>Quests, board, party, calendar, codex, home, roads, ripples, standing, learning (left / right: tabs)</help>
+        </object>
+        <object class="wxMenuItem" name="view_why">
+          <label>&amp;Why</label>
+          <accel>Ctrl+W</accel>
+          <help>Why did the GM say that? What the GM was given and what each NPC knew, per turn (left / right: turns)</help>
+        </object>
+        <object class="separator"/>
+        <object class="wxMenuItem" name="menu_import">
+          <label>Import &amp;Picture...</label>
+          <accel>Ctrl+P</accel>
+          <help>A picture -> pixel art (or an LPC look) for this campaign</help>
+        </object>
+      </object>
+      <object class="wxMenu" name="menu_help">
+        <label>&amp;Help</label>
+        <object class="wxMenuItem" name="menu_about">
+          <label>&amp;About Lorebound</label>
+        </object>
+      </object>
+    </object>
+    <object class="wxToolBar" name="toolbar">
+      <style>wxTB_FLAT|wxTB_HORIZONTAL|wxTB_TEXT</style>
+      <bitmapsize>32,32</bitmapsize>
+      <object class="tool" name="menu_open">
+        <label>Open</label>
+        <bitmap>icons/book.png</bitmap>
+        <tooltip>Open the selected save</tooltip>
+      </object>
+      <object class="tool" name="menu_refresh">
+        <label>Shelf</label>
+        <bitmap>icons/scroll.png</bitmap>
+        <tooltip>Scan the games folder again</tooltip>
+      </object>
+      <object class="separator"/>
+      <object class="tool" name="view_hero">
+        <label>Hero</label>
+        <bitmap>icons/sword.png</bitmap>
+        <tooltip>Show or hide the hero pane</tooltip>
+      </object>
+      <object class="tool" name="view_inventory">
+        <label>Bag</label>
+        <bitmap>icons/bag.png</bitmap>
+        <tooltip>Inventory: equip and unequip</tooltip>
+      </object>
+      <object class="tool" name="act">
+        <label>Act</label>
+        <bitmap>icons/quill.png</bitmap>
+        <tooltip>Send your move to the GM</tooltip>
+      </object>
+    </object>
+    <object class="wxStatusBar" name="statusbar">
+      <fields>3</fields>
+      <widths>-1,340,260</widths>
+    </object>
+  </object>
+
+  <!-- left dock -->
+  <object class="wxPanel" name="shelf_pane">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND|wxALL</flag>
+        <border>4</border>
+        <object class="wxListCtrl" name="save_list">
+          <style>wxLC_REPORT|wxLC_SINGLE_SEL</style>
+          <object class="listcol">
+            <text>Campaign</text>
+            <width>120</width>
+          </object>
+          <object class="listcol">
+            <text>Hero</text>
+            <width>90</width>
+          </object>
+          <object class="listcol">
+            <text>Turn</text>
+            <width>60</width>
+          </object>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <flag>wxEXPAND|wxLEFT|wxRIGHT|wxBOTTOM</flag>
+        <border>4</border>
+        <object class="wxButton" name="open_button">
+          <label>Open Save</label>
+        </object>
+      </object>
+    </object>
+  </object>
+
+  <!-- centre -->
+  <object class="wxPanel" name="story_pane">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <!-- the story's chat window (chat.py / chat.rs, owner-drawn) is created from code -->
+        <object class="wxPanel" name="story_host"/>
+      </object>
+    </object>
+  </object>
+
+  <!-- centre top (the TUI's theatre band): the stage backdrop of the hero's real place + the cast, from
+       stage.resolve + stage.Stage.grid, drawn from code at an integer zoom; refreshed after every turn -->
+  <object class="wxPanel" name="scene_pane">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <object class="wxPanel" name="scene_art"/>
+      </object>
+    </object>
+  </object>
+
+  <!-- right dock: hero_art + hero_props are filled from code (pixel sprite, wxPropertyGrid) -->
+  <object class="wxPanel" name="hero_pane">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <flag>wxEXPAND|wxALL</flag>
+        <border>4</border>
+        <object class="wxPanel" name="hero_art">
+          <size>-1,308</size>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <flag>wxALIGN_CENTER_HORIZONTAL|wxLEFT|wxRIGHT</flag>
+        <border>4</border>
+        <object class="wxStaticText" name="hero_name">
+          <label>No save open</label>
+          <style>wxALIGN_CENTRE_HORIZONTAL</style>
+          <font>
+            <size>12</size>
+            <weight>bold</weight>
+          </font>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <flag>wxALIGN_CENTER_HORIZONTAL|wxLEFT|wxRIGHT|wxBOTTOM</flag>
+        <border>4</border>
+        <object class="wxStaticText" name="hero_info">
+          <label>Pick a save on the shelf</label>
+          <style>wxALIGN_CENTRE_HORIZONTAL</style>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+        <border>4</border>
+        <object class="wxPanel" name="hero_vitals">
+          <size>-1,0</size>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND|wxALL</flag>
+        <border>4</border>
+        <object class="wxPanel" name="hero_props"/>
+      </object>
+    </object>
+  </object>
+
+  <!-- bottom dock (was gui-spike/rust/ui/move_bar.xrc) -->
+  <object class="wxPanel" name="move_bar">
+    <object class="wxBoxSizer">
+      <orient>wxHORIZONTAL</orient>
+      <object class="sizeritem">
+        <flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+        <border>6</border>
+        <object class="wxStaticText" name="move_label">
+          <label>Your move:</label>
+          <font>
+            <weight>bold</weight>
+          </font>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+        <border>6</border>
+        <object class="wxTextCtrl" name="move_input">
+          <style>wxTE_PROCESS_ENTER</style>
+          <tooltip>Type what your hero does, then press Enter</tooltip>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+        <border>6</border>
+        <object class="wxButton" name="act_button">
+          <label>Act</label>
+        </object>
+      </object>
+    </object>
+  </object>
+  <!-- Title (the TUI's title.py / title.rs): ONE pixel picture drawn from code - the world's LPC place + hero, the logo,
+       the menu (NEW GAME / LOAD GAME / SETTINGS / QUIT) and the world switch drawn INTO the scene in gui/ui/font5x7.json;
+       integer zoom, nearest, letterboxed in the scene's own colour. Keys: up/down/enter, left/right; mouse: hover + click. -->
+  <object class="wxPanel" name="title_pane">
+    <object class="wxBoxSizer">
+      <orient>wxVERTICAL</orient>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <object class="wxPanel" name="title_art">
+          <style>wxWANTS_CHARS</style>
+        </object>
+      </object>
+    </object>
+  </object>
+
+  <!-- New Game (the TUI's Character Forge, python screens.NewGameScreen / rust screens::NewGame): YOUR HERO on the
+       left, the four steps right (only one page shown), Back / Next at the bottom. Field ids = suggest.FIELDS. -->
+  <object class="wxPanel" name="newgame_pane">
+    <object class="wxBoxSizer">
+      <orient>wxHORIZONTAL</orient>
+      <object class="sizeritem">
+        <flag>wxEXPAND|wxALL</flag>
+        <border>4</border>
+        <object class="wxPanel" name="ng_hero">
+          <size>300,-1</size>
+          <object class="wxBoxSizer">
+            <orient>wxVERTICAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxEXPAND</flag>
+              <object class="wxPanel" name="ng_hero_art"/>
+            </object>
+            <object class="sizeritem">
+              <flag>wxALIGN_CENTER_HORIZONTAL|wxTOP</flag>
+              <border>4</border>
+              <object class="wxStaticText" name="ng_hero_name">
+                <label>YOUR HERO</label>
+                <style>wxALIGN_CENTRE_HORIZONTAL</style>
+                <font><size>12</size><weight>bold</weight></font>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxALIGN_CENTER_HORIZONTAL|wxBOTTOM</flag>
+              <border>8</border>
+              <object class="wxStaticText" name="ng_hero_role">
+                <label> </label>
+                <style>wxALIGN_CENTRE_HORIZONTAL</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxALIGN_CENTER_HORIZONTAL|wxBOTTOM</flag>
+              <border>8</border>
+              <object class="wxBoxSizer">
+                <orient>wxHORIZONTAL</orient>
+                <object class="sizeritem">
+                  <flag>wxRIGHT|wxALIGN_CENTER_VERTICAL</flag>
+                  <border>6</border>
+                  <object class="wxStaticText" name="l_cloak"><label>Cloak</label></object>
+                </object>
+                <object class="sizeritem">
+                  <flag>wxALIGN_CENTER_VERTICAL</flag>
+                  <object class="wxChoice" name="ng_cloak">
+                    <tooltip>Recolour the hero's cloak (cosmetic; the GM hears it)</tooltip>
+                  </object>
+                </object>
+              </object>
+            </object>
+          </object>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND|wxALL</flag>
+        <border>4</border>
+        <object class="wxBoxSizer">
+          <orient>wxVERTICAL</orient>
+          <object class="sizeritem">
+            <flag>wxALL</flag>
+            <border>6</border>
+            <object class="wxStaticText" name="ng_steps">
+              <label>STEP</label>
+              <font><size>11</size><weight>bold</weight></font>
+            </object>
+          </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <object class="wxPanel" name="p_world">
+      <object class="wxBoxSizer">
+        <orient>wxVERTICAL</orient>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxListBox" name="ng_worlds">
+            <size>-1,250</size>
+            <style>wxLB_SINGLE</style>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxALL</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxStaticText" name="ng_hint"><label>-</label></object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxButton" name="d_world"><label>&#x2684; random world</label></object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND</flag>
+          <object class="wxPanel" name="ng_own_row">
+            <object class="wxBoxSizer">
+              <orient>wxVERTICAL</orient>
+        <object class="sizeritem">
+              <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+              <border>6</border>
+              <object class="wxBoxSizer">
+                <orient>wxHORIZONTAL</orient>
+                <object class="sizeritem">
+                  <option>1</option>
+                  <flag>wxALIGN_CENTER_VERTICAL</flag>
+                  <object class="wxTextCtrl" name="f_own-genre">
+                    <hint>Describe your world's genre (e.g. steampunk heist)</hint>
+                    <style>wxTE_PROCESS_ENTER</style>
+                  </object>
+                </object>
+                <object class="sizeritem">
+                  <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+                  <border>4</border>
+                  <object class="wxButton" name="d_own-genre">
+                    <label>&#x2684;</label>
+                    <style>wxBU_EXACTFIT</style>
+                    <tooltip>Roll an idea for this field</tooltip>
+                  </object>
+                </object>
+              </object>
+            </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxALL</flag>
+          <border>6</border>
+          <object class="wxListBox" name="ng_genres">
+            <size>-1,220</size>
+            <style>wxLB_SINGLE</style>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxALL</flag>
+          <border>6</border>
+          <object class="wxChoice" name="ng_edu">
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxALL</flag>
+          <border>6</border>
+          <object class="wxListBox" name="ng_packs">
+            <size>-1,140</size>
+            <style>wxLB_SINGLE</style>
+          </object>
+        </object>
+      </object>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <object class="wxPanel" name="p_campaign">
+      <object class="wxBoxSizer">
+        <orient>wxVERTICAL</orient>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_camp">
+            <label>Campaign name</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_camp-name">
+                <hint>e.g. The Ember Road  (blank: decided during setup)</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_camp-name">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_rating">
+            <label>Content rating</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxChoice" name="ng_rating"/>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_rating"><label>&#x2684;</label><style>wxBU_EXACTFIT</style></object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_difficulty">
+            <label>Difficulty (locked for the campaign)</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxChoice" name="ng_difficulty">
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxALL</flag>
+          <border>6</border>
+          <object class="wxCheckBox" name="ng_ironman">
+            <label>Ironman (permadeath): one save, death is final, the run is sealed</label>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_pitch">
+            <label>Story pitch</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_pitch">
+                <hint>One line: what is this story about?</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_pitch">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+      </object>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <object class="wxPanel" name="p_hero">
+      <object class="wxBoxSizer">
+        <orient>wxVERTICAL</orient>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hname">
+            <label>Hero name</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_hero-name">
+                <hint>blank: decided during setup</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_hero-name">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hrole">
+            <label>Role / archetype</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_hero-role">
+                <hint>e.g. disgraced swordsman, rookie hacker</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_hero-role">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hclass">
+            <label>Class (optional)</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxChoice" name="ng_class">
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hage">
+            <label>Age</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_hero-age">
+                <hint>e.g. 27, ageless, mid-forties</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_hero-age">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hlook">
+            <label>Look</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_hero-look">
+                <hint>e.g. scarred, tall, ink-stained fingers</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_hero-look">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hpers">
+            <label>Personality</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_hero-personality">
+                <hint>e.g. quiet, stubborn, secretly kind</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_hero-personality">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag>
+          <border>6</border>
+          <object class="wxStaticText" name="l_hgoal">
+            <label>What do they want?</label>
+          <font><weight>bold</weight></font>
+          </object>
+        </object>
+        <object class="sizeritem">
+          <flag>wxEXPAND|wxLEFT|wxRIGHT</flag>
+          <border>6</border>
+          <object class="wxBoxSizer">
+            <orient>wxHORIZONTAL</orient>
+            <object class="sizeritem">
+              <option>1</option>
+              <flag>wxALIGN_CENTER_VERTICAL</flag>
+              <object class="wxTextCtrl" name="f_hero-goal">
+                <hint>e.g. clear their master's name</hint>
+                <style>wxTE_PROCESS_ENTER</style>
+              </object>
+            </object>
+            <object class="sizeritem">
+              <flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
+              <border>4</border>
+              <object class="wxButton" name="d_hero-goal">
+                <label>&#x2684;</label>
+                <style>wxBU_EXACTFIT</style>
+                <tooltip>Roll an idea for this field</tooltip>
+              </object>
+            </object>
+          </object>
+        </object>
+      </object>
+        </object>
+      </object>
+      <object class="sizeritem">
+        <option>1</option>
+        <flag>wxEXPAND</flag>
+        <object class="wxPanel" name="p_ready">
+      <object class="wxBoxSizer">
+        <orient>wxVERTICAL</orient>
+        <object class="sizeritem">
+          <option>1</option>
+          <flag>wxEXPAND|wxALL</flag>
+          <border>6</border>
+          <object class="wxListCtrl" name="ng_card">
+            <style>wxLC_REPORT|wxLC_SINGLE_SEL|wxLC_NO_HEADER</style>
+          </object>
+        </object>
+      </object>
+        </object>
+      </object>
+          <object class="sizeritem">
+            <flag>wxEXPAND|wxALL</flag>
+            <border>6</border>
+            <object class="wxBoxSizer">
+              <orient>wxHORIZONTAL</orient>
+              <object class="sizeritem">
+                <option>1</option>
+                <flag>wxALIGN_CENTER_VERTICAL</flag>
+                <object class="wxStaticText" name="ng_msg"><label> </label></object>
+              </object>
+              <object class="sizeritem">
+                <flag>wxLEFT</flag>
+                <border>6</border>
+                <object class="wxButton" name="ng_back"><label>Back</label></object>
+              </object>
+              <object class="sizeritem">
+                <flag>wxLEFT</flag>
+                <border>6</border>
+                <object class="wxButton" name="ng_next"><label>Next</label></object>
+              </object>
+            </object>
+          </object>
+        </object>
+      </object>
+    </object>
+  </object>
+
+  <!-- Settings (the TUI's ctrl+s, python ui/screens.SettingsScreen / rust ui/screens.rs Settings): the same fields and
+       the same Config.save (~/.rpgtui/config.json, keys sealed with DPAPI as the TUI does). The terminal-only rows
+       (pixels, pixel detail, mouse) are left as they are. -->
+  <object class="wxDialog" name="settings_dlg">
+    <title>Settings</title>
+    <style>wxDEFAULT_DIALOG_STYLE</style>
+    <object class="wxBoxSizer"><orient>wxVERTICAL</orient>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxPanel" name="st_main"><object class="wxFlexGridSizer"><cols>2</cols><growablecols>1</growablecols><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_provider"><size>170,-1</size><label>Storyteller</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_provider"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_model"><size>170,-1</size><label>Model</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_model"><size>380,-1</size></object></object></object></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxPanel" name="st_p_anthropic"><object class="wxFlexGridSizer"><cols>2</cols><growablecols>1</growablecols><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_api_key"><size>170,-1</size><label>Anthropic API key</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_api_key"><size>380,-1</size><style>wxTE_PASSWORD</style></object></object></object></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxPanel" name="st_p_bedrock"><object class="wxFlexGridSizer"><cols>2</cols><growablecols>1</growablecols><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_region"><size>170,-1</size><label>AWS region</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_aws_region"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_aws_key"><size>170,-1</size><label>AWS access key id</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_aws_key"><size>380,-1</size><style>wxTE_PASSWORD</style></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_aws_secret"><size>170,-1</size><label>AWS secret access key</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_aws_secret"><size>380,-1</size><style>wxTE_PASSWORD</style></object></object></object></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxPanel" name="st_p_openai"><object class="wxFlexGridSizer"><cols>2</cols><growablecols>1</growablecols><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_preset"><size>170,-1</size><label>Preset</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_preset"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_base_url"><size>170,-1</size><label>Base URL</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_base_url"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_openai_key"><size>170,-1</size><label>API key</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_openai_key"><size>380,-1</size><style>wxTE_PASSWORD</style></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_ollama_ctx"><size>170,-1</size><label>Ollama context</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_ollama_ctx"><size>380,-1</size></object></object></object></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxPanel" name="st_rest"><object class="wxFlexGridSizer"><cols>2</cols><growablecols>1</growablecols><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_games"><size>170,-1</size><label>Saves folder</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_games"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_turn"><size>170,-1</size><label>Turn engine</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_turn"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_crew"><size>170,-1</size><label>Crew</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_crew"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_len"><size>170,-1</size><label>Scene length</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_len"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_json_model"><size>170,-1</size><label>JSON model</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_json_model"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_alias"><size>170,-1</size><label>Player alias</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="st_alias"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_ffx"><size>170,-1</size><label>Feedback FX</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_ffx"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_st_profile"><size>170,-1</size><label>Local profile</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="st_profile"><size>380,-1</size></object></object></object></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag><border>8</border><object class="wxStaticText" name="st_profile_line"><label> </label></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT|wxTOP</flag><border>8</border><object class="wxStaticText" name="st_msg"><label> </label></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>4</border><object class="wxBoxSizer"><orient>wxHORIZONTAL</orient><object class="spacer"><option>1</option></object><object class="sizeritem"><flag>wxLEFT</flag><border>4</border><object class="wxButton" name="st_cancel"><label>Cancel</label></object></object><object class="sizeritem"><flag>wxLEFT</flag><border>4</border><object class="wxButton" name="st_save"><label>Save</label></object></object></object></object>
+    </object>
+  </object>
+
+  <!-- Import picture (the TUI's pin / ctrl+o, python art/assetui.ImportDialog / rust art/assetui.rs ArtDlg): a file,
+       a link or the clipboard -> pixelate (or LPC look rows for hero / npc / outfit) -> preview -> Accept writes this
+       campaign's art library (assetlib). Nothing leaves the PC except a link the player typed. -->
+  <object class="wxDialog" name="import_dlg">
+    <title>Import picture</title>
+    <style>wxDEFAULT_DIALOG_STYLE</style>
+    <object class="wxBoxSizer"><orient>wxVERTICAL</orient>
+      <object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>4</border><object class="wxBoxSizer"><orient>wxHORIZONTAL</orient><object class="sizeritem"><option>1</option><flag>wxEXPAND|wxRIGHT</flag><border>4</border><object class="wxTextCtrl" name="imp_src"><hint>a picture file path or an http(s) image link, then Enter</hint><style>wxTE_PROCESS_ENTER</style></object></object><object class="sizeritem"><flag>wxRIGHT</flag><border>4</border><object class="wxButton" name="imp_browse"><label>Browse...</label></object></object><object class="sizeritem"><flag>wxRIGHT</flag><border>0</border><object class="wxButton" name="imp_paste"><label>Paste Image</label></object></object></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxStaticText" name="imp_msg"><label>Pick a picture: it is pixelated here, on this PC.</label></object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>4</border><object class="wxBoxSizer"><orient>wxHORIZONTAL</orient>
+        <object class="sizeritem"><flag>wxEXPAND|wxLEFT|wxRIGHT</flag><border>8</border><object class="wxPanel" name="imp_fields"><object class="wxFlexGridSizer"><cols>2</cols><growablecols>1</growablecols><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_imp_tag"><label>Tag</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxChoice" name="imp_tag"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_imp_target"><label>For</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="imp_target"><size>380,-1</size></object></object><object class="sizeritem"><flag>wxALIGN_CENTER_VERTICAL|wxALL</flag><border>3</border><object class="wxStaticText" name="l_imp_caption"><label>Caption</label></object></object><object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>3</border><object class="wxTextCtrl" name="imp_caption"><size>380,-1</size></object></object></object></object></object>
+        <object class="sizeritem"><option>0</option><flag>wxEXPAND|wxALL</flag><border>4</border><object class="wxPanel" name="imp_preview"><size>264,176</size></object></object>
+      </object></object>
+      <object class="sizeritem"><flag>wxEXPAND|wxALL</flag><border>4</border><object class="wxBoxSizer"><orient>wxHORIZONTAL</orient><object class="spacer"><option>1</option></object><object class="sizeritem"><flag>wxLEFT</flag><border>4</border><object class="wxButton" name="imp_remove"><label>Remove</label></object></object><object class="sizeritem"><flag>wxLEFT</flag><border>4</border><object class="wxButton" name="imp_cancel"><label>Cancel</label></object></object><object class="sizeritem"><flag>wxLEFT</flag><border>4</border><object class="wxButton" name="imp_accept"><label>Accept</label></object></object></object></object>
+    </object>
+  </object>
+</resource>

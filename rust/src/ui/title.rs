@@ -276,7 +276,7 @@ fn hero_px(world: &str, row: &'static str, col: usize) -> Option<std::sync::Arc<
     let key = (world.to_string(), row, col);
     let c = C.get_or_init(Default::default);
     if let Some(f) = c.lock().unwrap_or_else(|e| e.into_inner()).get(&key) { return Some(f.clone()); }
-    let f = Arc::new(crate::art::lpc::frame(&crate::art::lpc_words::hero_spec(world)?, row, "down", col));
+    let f = Arc::new(crate::art::engine::frame(&crate::art::lpc_words::hero_spec_value(world)?, row, "down", col));
     let mut g = c.lock().unwrap_or_else(|e| e.into_inner());
     if g.len() >= 512 { g.clear(); }
     g.insert(key, f.clone());
@@ -1213,8 +1213,9 @@ mod render_tests {
                 assert!(if holes.contains(&(x as u16, y as u16)) { open } else { near || img[y * 20 + 10][x * 10 + 5].is_some() }, "cell {x},{y}");
             }
         }
-        let line: String = (0..94).map(|x| b1[(x, 6)].symbol().to_string()).collect(); // under the scale-1 logo
-        assert!(line.contains('\u{201c}') && line.contains('\u{201d}'), "hero line whole, not typed: {line}");
+        let rows: Vec<String> = (0..39).map(|y| (0..94).map(|x| b1[(x, y)].symbol().to_string()).collect()).collect();
+        let row = rows.iter().position(|l| l.contains('\u{201c}') && l.contains('\u{201d}'));
+        assert_eq!(row, Some(5), "hero line whole, not typed, just under the HD logo (2x, 33 art px at 2 px)");
         if let Ok(dir) = std::env::var("SIXEL_PROOF_DIR") {
             let flat: Vec<u8> = img.iter().flatten().flat_map(|p| { let (r, g, b) = p.unwrap_or((255, 0, 255)); [r, g, b] }).collect();
             image::save_buffer(format!("{dir}/rs_title_hd.png"), &flat, 940, 780, image::ColorType::Rgb8).unwrap();
@@ -1290,7 +1291,7 @@ mod render_tests {
     /// LB_SHOTS=<dir>: every world's title at 160x48 as HTML (title_lpc_<world>.html).
     #[test]
     fn lpc_title() {
-        assert_eq!((logo_scale(160, 92), logo_scale(120, 76), logo_scale(90, 44), logo_scale(100, usize::MAX / 2)), (2, 1, 0, 2));  // BOOKRPG (7 letters) fits 2x at 100 cols
+        assert_eq!((logo_scale(160, 100), logo_scale(120, 84), logo_scale(90, 44), logo_scale(112, usize::MAX / 2)), (2, 1, 0, 2));  // BOOKRPG: / LOREBOUND (9 letters wide) fits 2x at 112 cols
         assert_eq!((view_foot(92), view_foot(76), view_foot(44)), (76, 60, 52));
         assert_eq!(crate::art::lpc_words::heroes().len(), 10);
         for id in world_ids() {

@@ -243,6 +243,68 @@ def unpack(path: Path, games_dir: Path) -> Path:
     return dst
 
 
+def _cell(text: str, field: str) -> str:
+    m = re.search(rf"^\|\s*{re.escape(field)}\s*\|\s*([^|\n]*?)\s*\|", text, re.M)
+    return m.group(1).strip().strip('"') if m else ""
+
+
+def claim(game, hero: str) -> list[str]:
+    """group1 (paid run 12-16: a 395 s pack start where the GM re-wrote every world file twice): the Pack-start re-init
+    is code's, before the GM call. The world files stay exactly as the pack holds them; code marks PACK.md claimed,
+    names the new hero on WORLD.md's @protagonist row and makes the former hero an ordinary NPC (a WORLD row + an
+    NPCS card). The GM writes only the new hero (CHARACTER.md + STATE.md hero rows) and the opening scene.
+    Idempotent. -> the files changed. Twin: rust worldpack::claim."""
+    from ..core.tools import patch_row
+    game, done = P(game), []
+
+    def edit(name: str, fn) -> None:
+        f = game / name
+        if f.is_file():
+            old = f.read_text(encoding="utf-8", errors="replace")
+            new = fn(old)
+            if new != old:
+                f.write_text(new, encoding="utf-8")
+                done.append(name)
+
+    edit("PACK.md", lambda t: patch_row(t, "status", "claimed"))
+    fh = game / "FORMER_HERO.md"
+    ft = fh.read_text(encoding="utf-8", errors="replace") if fh.is_file() else ""
+    fname = _cell(ft, "name")
+    fid = "npc:" + slug(fname) if fname else ""
+    if fid and slug(fname) == slug(hero):   # the same name again: the old hero keeps no separate NPC
+        fid = ""
+
+    def world(t: str) -> str:
+        if hero:
+            t = patch_row(t, "@protagonist", f"{hero} | T0000")
+        if fid and not re.search(rf"^\|\s*{re.escape(fid)}\s*\|", t, re.M):
+            t = patch_row(t, fid, f"{fname}, {_cell(ft, 'profession') or 'a wanderer'}: the world's former hero, "
+                                  "now an ordinary NPC | T0000")
+        return t
+
+    edit("WORLD.md", world)
+    look = re.search(r"^look:\s*(.+)$", ft, re.M)
+    card = (f"\n## {fid}  [T0000]\nidentity: {fname}, {_cell(ft, 'age') or '?'}, {_cell(ft, 'profession') or 'wanderer'}; "
+            "the world's former hero, now an ordinary NPC of this world (old sheet: FORMER_HERO.md)\n"
+            + (f"look: {look.group(1).strip()}\n" if look else ""))
+    if fid:
+        edit("NPCS.md", lambda t: t if re.search(rf"^## {re.escape(fid)}(?:[ \t]|$)", t, re.M) else t.rstrip("\n") + "\n" + card)
+    return done
+
+
+def missing(game) -> list[str]:
+    """What a pack start still lacks before play: the new hero's CHARACTER.md, STATE.md's hero rows. [] = ready.
+    The setup nudge asks for exactly these (never a second full pass). Twin: rust worldpack::missing."""
+    game = P(game)
+    out = []
+    if not (game / "CHARACTER.md").is_file():
+        out.append(f"{game.name}/CHARACTER.md (the new hero's whole sheet, LOCKED: true)")
+    st = game / "STATE.md"
+    if _cell(st.read_text(encoding="utf-8", errors="replace") if st.is_file() else "", "character_id") in ("", HERO_ROWS["character_id"]):
+        out.append(f"@@ROW {game.name}/STATE.md (the new hero's rows: " + ", ".join(HERO_ROWS) + ", tracks, open_decision)")
+    return out
+
+
 def list_packs(games_dir: Path) -> list[Path]:
     d = Path(games_dir) / "packs"
     return sorted(d.glob("*.lbworld")) if d.is_dir() else []
@@ -280,6 +342,21 @@ def _selftest() -> None:
         st = (b / "STATE.md").read_text(encoding="utf-8")   # the former hero's kit stays behind (pack start)
         assert "| resources | none |" in st and "| character_id | unclaimed |" in st and "jian" not in st, st
         assert "| position | location=x |" in st and "hero_age" not in st, st
+        # group1: the pack-start re-init is code's; the GM is asked only for what is missing
+        (b / "FORMER_HERO.md").write_text("# CHARACTER — Shen Wuyan\n| field | value |\n|---|---|\n| name | Shen Wuyan |\n"
+                                          "| age | 22 |\nlook: lean, scarred brow\n", encoding="utf-8")
+        (b / "WORLD.md").write_text("# WORLD\n| id | description | since |\n|---|---|---|\n| @protagonist | Shen Wuyan | T0000 |\n"
+                                    "| npc:x | y | T0000 |\n\n## Lore\n| class | fact |\n|---|---|\n", encoding="utf-8")
+        (b / "NPCS.md").write_text("# NPCS\n## npc:x [T0000]\nidentity: x\n", encoding="utf-8")
+        assert len(missing(b)) == 2 and "CHARACTER.md" in missing(b)[0]
+        assert claim(b, "Qin Shou") == ["PACK.md", "WORLD.md", "NPCS.md"] and claim(b, "Qin Shou") == []
+        w = (b / "WORLD.md").read_text(encoding="utf-8")
+        assert "| @protagonist | Qin Shou | T0000 |\n| npc:x | y | T0000 |\n| npc:shen-wuyan | Shen Wuyan, a wanderer" in w, w
+        assert "## npc:shen-wuyan  [T0000]\nidentity: Shen Wuyan, 22," in (b / "NPCS.md").read_text(encoding="utf-8")
+        assert "| status | claimed |" in (b / "PACK.md").read_text(encoding="utf-8")
+        (b / "CHARACTER.md").write_text("# CHARACTER — Qin Shou\n", encoding="utf-8")
+        (b / "STATE.md").write_text(st.replace("| character_id | unclaimed |", "| character_id | qin-shou |"), encoding="utf-8")
+        assert missing(b) == [], missing(b)
         assert unpack(p, root).name == "ash-ember-2"       # never overwrites
         bad = root / "bad.lbworld"
         raw = p.read_bytes()

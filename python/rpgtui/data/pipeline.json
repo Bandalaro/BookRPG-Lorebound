@@ -413,5 +413,14 @@
   "last_scene": "@prompt:pipeline/last-scene",
   "last_scene_cap": 6000,
   "saved": "[saved: {paths}]",
-  "bookkeep_error": "⚠ The GM could not save this turn ({error}). The scene stands; the save may be one turn behind."
+  "bookkeep_error": "⚠ The GM could not save this turn ({error}). The scene stands; the save may be one turn behind.",
+  "recall": {
+    "_doc": "is_recall (engine-fixes-2026-12-15.md, paid GUI round 1): a question about the hero's own past is memory, never a roll. Word sets only (rust regex has no lookarounds): the move ends with ?, holds no quote mark, its first word is in starts, it holds a past word and a self word and no other word. engine._dice drops the plan's checks; _code_prep adds fact to CODE FACTS.",
+    "starts": ["what", "who", "where", "when", "which", "why", "how"],
+    "past": ["did", "was", "were", "had", "said", "told"],
+    "self": ["i", "me", "my"],
+    "other": ["you", "your"],
+    "quotes": ["\"", "“", "”"],
+    "fact": "- RECALL (code): the player asks what the hero remembers of their own past: plain memory, no roll, no haze, no invented detail; answer exactly from MEMORY and the turn log."
+  }
 }

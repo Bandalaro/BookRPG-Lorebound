@@ -1,0 +1,1241 @@
+{
+ "_doc": "Written by python/make_fx_vectors.py (python ui/fx.py, the reference); rust ui/fx.rs tests must match: per effect name its frames, loop, shared box [x0, y0, x1, y1], launch [x, y] | null and frame digests.",
+ "fps": 10,
+ "cases": [
+  {
+   "name": "sword-combo",
+   "tags": [
+    "slash"
+   ],
+   "frames": 6,
+   "loop": false,
+   "box": [
+    17,
+    22,
+    45,
+    47
+   ],
+   "launch": null,
+   "digests": [
+    "9f502b65aa63eb22",
+    "a5ffac68241dfb0a",
+    "4b31afb21059ad04",
+    "962a94b4c82c14e6",
+    "4c5ca704fe301873",
+    "34ead7c5524fd04e"
+   ]
+  },
+  {
+   "name": "dash-strike",
+   "tags": [
+    "impact"
+   ],
+   "frames": 6,
+   "loop": false,
+   "box": [
+    23,
+    22,
+    44,
+    47
+   ],
+   "launch": null,
+   "digests": [
+    "229e05884bd48392",
+    "a3c5fa887d3f77b9",
+    "e45774d76e95aee2",
+    "f049f52591f494ff",
+    "e9443e51435b32ae",
+    "ecbbbdcd05fa8181"
+   ]
+  },
+  {
+   "name": "spell-charge",
+   "tags": [
+    "orb",
+    "arcane",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    30,
+    25,
+    51,
+    39
+   ],
+   "launch": null,
+   "digests": [
+    "00adc467e3275250",
+    "9da9498594f351c5",
+    "062a2e2c7f3d5492",
+    "1cc201b0375962fb",
+    "c5cb43b277b7b6e6",
+    "a7302340ba1c9635",
+    "2601430ef1f39a96",
+    "9be2b0195c9aef3f"
+   ]
+  },
+  {
+   "name": "qi-charge",
+   "tags": [
+    "orb",
+    "wind",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    28,
+    25,
+    51,
+    39
+   ],
+   "launch": null,
+   "digests": [
+    "ffa81ce268fb7034",
+    "f3dbfd02f0a4fdb5",
+    "04335a26c8e8f9eb",
+    "f3dbfd02f0a4fdb5",
+    "df6a5d93244ac6bb",
+    "016637bbf16f80ab",
+    "336afa86c483c389",
+    "016637bbf16f80ab"
+   ]
+  },
+  {
+   "name": "fireball",
+   "tags": [
+    "orb",
+    "fire",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    30,
+    24,
+    51,
+    39
+   ],
+   "launch": null,
+   "digests": [
+    "243e5a04670cb814",
+    "7dd5d9f4583f6077",
+    "3a68d7a2d4c5d0b6",
+    "41cc822817cbc425",
+    "485ef54ab0a88e3b",
+    "5049ab8abf017aa7",
+    "e9d8167906c8bc75",
+    "c7c8fba390e5658a"
+   ]
+  },
+  {
+   "name": "ice-lance",
+   "tags": [
+    "bolt",
+    "frost",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    16,
+    26,
+    47,
+    39
+   ],
+   "launch": [
+    24,
+    6
+   ],
+   "digests": [
+    "eeda9deb67363d41",
+    "69ac1bf16b4ce0f8",
+    "23b9f915cf87f224",
+    "ea76461fe5fe9d2f",
+    "466dacdadf7e66c8",
+    "b511e520a5739f3d",
+    "415c89c0e2bf96eb",
+    "beb3b0c7538a7d69"
+   ]
+  },
+  {
+   "name": "chain-lightning",
+   "tags": [
+    "arc",
+    "lightning"
+   ],
+   "frames": 10,
+   "loop": false,
+   "box": [
+    0,
+    20,
+    64,
+    45
+   ],
+   "launch": [
+    3,
+    12
+   ],
+   "digests": [
+    "dcb9ec4048ba3c69",
+    "17bbdf0314772b6a",
+    "cf9099812350d586",
+    "a55b5dfcc2b8818b",
+    "f34a87b7b085ef84",
+    "30277f1ee31e862c",
+    "2228bd9372c59042",
+    "89d63fcfd69f7995",
+    "b344ff4f6297e414",
+    "81310731c7432294"
+   ]
+  },
+  {
+   "name": "heal",
+   "tags": [
+    "heal",
+    "holy"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    20,
+    6,
+    43,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "e5ad54b8fd9ad5c5",
+    "afe2111f587ba3d0",
+    "d614c3073277b70d",
+    "a433f8c0ab05be4d",
+    "b3fbdf9f842d67d4",
+    "7cb1c18b57996153",
+    "04225191e578e538",
+    "58e59f17dfcab4d9",
+    "92d82e552b665ef7",
+    "34c661b25d3e3564",
+    "4d7bf8d610985de5",
+    "54151b884daaf97f"
+   ]
+  },
+  {
+   "name": "void-orb",
+   "tags": [
+    "orb",
+    "shadow",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    30,
+    25,
+    51,
+    39
+   ],
+   "launch": null,
+   "digests": [
+    "6b972cfc10fd68db",
+    "96e38f26c057d3fe",
+    "d1ce7d0bbe5cbd1d",
+    "dd161c80be6c81d2",
+    "d7ba580fc66d0269",
+    "74666f408ae93939",
+    "45995ba553ba2101",
+    "c7a4cb5959deb6f9"
+   ]
+  },
+  {
+   "name": "earth-spike",
+   "tags": [
+    "pillar",
+    "earth"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    18,
+    1,
+    46,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "4711bbaeae61bc26",
+    "5348fe0e312b6174",
+    "eb9314a29ca66696",
+    "14eb4db7a7f184df",
+    "13e1549e0e607907",
+    "ca2cf401a230364a",
+    "a614152b0d935434",
+    "1cc2fc9bad5f88cb",
+    "c26efd171a342f96",
+    "4a1d4816b0e6a9bc",
+    "09583a5b22500c73",
+    "87cb0d173dee29b5"
+   ]
+  },
+  {
+   "name": "water-jet",
+   "tags": [
+    "beam",
+    "water"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    0,
+    26,
+    64,
+    38
+   ],
+   "launch": [
+    3,
+    6
+   ],
+   "digests": [
+    "b0fa528e969dc851",
+    "03a3f58d695cc70e",
+    "419b9a17c4f917f2",
+    "d2da1658fc9d0311",
+    "8b3817ea5d93029b",
+    "3e4e4047c6f9c009",
+    "9a0f32dae2f39d97",
+    "695d67ff27aa7ebd",
+    "42f0783387168c2d",
+    "3a6dca75b3dff59f",
+    "4d0e6c2a1abcf4f5",
+    "d5d83eaaf7c4d3fd"
+   ]
+  },
+  {
+   "name": "sunburst",
+   "tags": [
+    "crit"
+   ],
+   "frames": 7,
+   "loop": false,
+   "box": [
+    16,
+    14,
+    49,
+    49
+   ],
+   "launch": null,
+   "digests": [
+    "69e3c2372dbdd10a",
+    "4718f7c11dbd09ba",
+    "e5941087bb735a26",
+    "f52cae57893aaa01",
+    "18d6697799b5b1a9",
+    "7663314b6c020feb",
+    "fefa05081cc675bc"
+   ]
+  },
+  {
+   "name": "lightning-strike",
+   "tags": [
+    "pillar",
+    "lightning"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    21,
+    1,
+    46,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "893c1a23261eca97",
+    "f87d7f81793182e9",
+    "f641c63214e7bd84",
+    "92920ec9f16958cd",
+    "524beb6d08dffe60",
+    "f853a082db8b4680",
+    "8da51a9f33ab51f3",
+    "21e47891e9c2391d",
+    "f1b17653c986aca5",
+    "b27dfd8f9336b627",
+    "e3bd03ce219057c7",
+    "c6d15e851721428a"
+   ]
+  },
+  {
+   "name": "fire-breath",
+   "tags": [
+    "beam",
+    "fire"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    0,
+    26,
+    64,
+    38
+   ],
+   "launch": [
+    3,
+    6
+   ],
+   "digests": [
+    "29fd6bd04cfa26ba",
+    "25495178d86c8be5",
+    "45b3e59c619eeeb0",
+    "c1cc7af0c6009a4b",
+    "da2c1b97a400ad75",
+    "5968e5c53444964e",
+    "7ee61b31817f2ca2",
+    "7bfedc7ce915e242",
+    "34020f3e03ad6f5a",
+    "06dda3b46dbb4074",
+    "a5412bdcea34f54f",
+    "4d12672c98eea4b7"
+   ]
+  },
+  {
+   "name": "flame-pillar",
+   "tags": [
+    "pillar",
+    "fire"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    22,
+    1,
+    46,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "ec0a459c07913ddf",
+    "321a9e0044879eae",
+    "4f1893a2da405a35",
+    "8f16c355d1fb8895",
+    "7ae764d1bc8b6e1a",
+    "989bdccebc98d826",
+    "5cf15a265098b433",
+    "a16ccff7d67fe676",
+    "8d1eca76489bd267",
+    "59dc233834d29d92",
+    "18aaeac979caa1f9",
+    "a56c3f5b302c9c79"
+   ]
+  },
+  {
+   "name": "meteor",
+   "tags": [
+    "explosion",
+    "fire",
+    "large"
+   ],
+   "frames": 10,
+   "loop": false,
+   "box": [
+    16,
+    12,
+    48,
+    49
+   ],
+   "launch": null,
+   "digests": [
+    "977029b288bb4236",
+    "e778af0eb5ddfa0a",
+    "6dca9d066f0684af",
+    "66ec6d97ed91214d",
+    "ed60a000c4cc3a3c",
+    "5c17f390ade4ae6d",
+    "536d6a0b605e1710",
+    "521bae16f55aecb2",
+    "c78cbfe8a12bd075",
+    "d48521a07a0a59c7"
+   ]
+  },
+  {
+   "name": "small-explosion",
+   "tags": [
+    "explosion",
+    "fire",
+    "small"
+   ],
+   "frames": 10,
+   "loop": false,
+   "box": [
+    24,
+    21,
+    40,
+    43
+   ],
+   "launch": null,
+   "digests": [
+    "b30c4b2f6e0a3bc6",
+    "3ac684e4c45214e5",
+    "47ba9dc25ba23a26",
+    "f1b0b1731f8b8ea0",
+    "a2fdc3675d8ab404",
+    "ac7ec849b8a5283a",
+    "553e2294d4014eb8",
+    "5b32a6a2d3635daa",
+    "9ea5d0c7e3aa375a",
+    "5b37ed25c248fe1a"
+   ]
+  },
+  {
+   "name": "plasma-explosion",
+   "tags": [
+    "explosion",
+    "lightning"
+   ],
+   "frames": 10,
+   "loop": false,
+   "box": [
+    18,
+    16,
+    44,
+    43
+   ],
+   "launch": null,
+   "digests": [
+    "348841f4888d9335",
+    "2cb48ef6f46738f3",
+    "b636eedbf80edde1",
+    "be2866fa95395045",
+    "05c93ede14a42e8c",
+    "976aadaf599404c3",
+    "8596b4ce91908cd3",
+    "ef891d04dee1ce7c",
+    "354b24919a7fd863",
+    "a9dc3d0f9e20e2c7"
+   ]
+  },
+  {
+   "name": "frost-nova",
+   "tags": [
+    "nova",
+    "frost"
+   ],
+   "frames": 9,
+   "loop": false,
+   "box": [
+    10,
+    8,
+    54,
+    54
+   ],
+   "launch": null,
+   "digests": [
+    "b08dd6a6f0270f15",
+    "4caa0ebcc733a91a",
+    "c281a20a170ae1a5",
+    "c4df08322a777188",
+    "c9fdc47f0525bc47",
+    "98a1237f0d78ccbf",
+    "4eb1a6c2d2bfe87f",
+    "f6066a2e624425f0",
+    "009008cb476ff0f7"
+   ]
+  },
+  {
+   "name": "freeze",
+   "tags": [
+    "shield",
+    "frost"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    20,
+    9,
+    44,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "f4bfadaab4198008",
+    "972ac6c88ccd1236",
+    "8ddfbd0713767921",
+    "9b8e0629a36fe895",
+    "c9ff7d9a4fc3894e",
+    "bcab4c18cda83fe5",
+    "192dcbe43dd0b718",
+    "398f488b6b833e6f"
+   ]
+  },
+  {
+   "name": "splash",
+   "tags": [
+    "splat",
+    "water"
+   ],
+   "frames": 7,
+   "loop": false,
+   "box": [
+    19,
+    26,
+    46,
+    46
+   ],
+   "launch": null,
+   "digests": [
+    "140ad95d12a0f4fa",
+    "7353b2657ee4f658",
+    "78b943b2bb1d6171",
+    "f4ab3add2d0d2c9f",
+    "98d71d45eb834695",
+    "d9e4a5564a37b9fa",
+    "09b0d3e526fdcfa1"
+   ]
+  },
+  {
+   "name": "storm",
+   "tags": [
+    "rain",
+    "water"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    13,
+    11,
+    46,
+    59
+   ],
+   "launch": null,
+   "digests": [
+    "bad221c68e8b1cbf",
+    "8471aa8a05878b89",
+    "0cf55077eb208864",
+    "7f95c6996c69e5b0",
+    "26855751b15b73c6",
+    "b069a51e0edb2505",
+    "71c6743f08eeb69a",
+    "8fafdf0571535a8a"
+   ]
+  },
+  {
+   "name": "quake",
+   "tags": [
+    "shockwave",
+    "earth"
+   ],
+   "frames": 8,
+   "loop": false,
+   "box": [
+    10,
+    43,
+    54,
+    61
+   ],
+   "launch": null,
+   "digests": [
+    "98c87f2e8ed0d35a",
+    "f75acd54cd94b9bb",
+    "7de1579298c34e34",
+    "a706c6ece50d58e0",
+    "6fa0c6a3723b13ad",
+    "23d948df65b24406",
+    "99953eee6799168f",
+    "251a829ca5d8ac8e"
+   ]
+  },
+  {
+   "name": "boulder",
+   "tags": [
+    "orb",
+    "earth",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    30,
+    25,
+    51,
+    40
+   ],
+   "launch": null,
+   "digests": [
+    "bf2d2aaeed0e7a6e",
+    "b6192dc370b73a29",
+    "2df3222f5f783746",
+    "70e9800d36b3fea8",
+    "6bd3adb82973bbd5",
+    "aaf5dc5d94d9aad3",
+    "dd6bc0d4ae4fe7bf",
+    "f14afbe27412f5cc"
+   ]
+  },
+  {
+   "name": "ball-lightning",
+   "tags": [
+    "orb",
+    "lightning",
+    "large"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    29,
+    25,
+    51,
+    39
+   ],
+   "launch": null,
+   "digests": [
+    "06fc866fbef2e004",
+    "144eb5bc1eb3ec0b",
+    "865e7f84ba2b562f",
+    "3ff8f338c8c9476d",
+    "06054b00cefed419",
+    "dccaeb7a8488946b",
+    "a969373c20109b86",
+    "abdbed456e8db6f4"
+   ]
+  },
+  {
+   "name": "emp-blast",
+   "tags": [
+    "nova",
+    "lightning"
+   ],
+   "frames": 9,
+   "loop": false,
+   "box": [
+    10,
+    9,
+    54,
+    53
+   ],
+   "launch": null,
+   "digests": [
+    "199a494d8c67e0ff",
+    "ef85a84bc1a629b8",
+    "d27d0badffb8f07f",
+    "028a142521b86664",
+    "347714e94fdbd089",
+    "1f04ee3874e103ad",
+    "9e7eeccdad6ec777",
+    "f161c9283c23a419",
+    "545524c973a265de"
+   ]
+  },
+  {
+   "name": "arcane-beam",
+   "tags": [
+    "beam",
+    "arcane"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    0,
+    26,
+    64,
+    38
+   ],
+   "launch": [
+    3,
+    6
+   ],
+   "digests": [
+    "f191d6730539e4a3",
+    "12a902842ea3132a",
+    "02308b3018834ee6",
+    "465da52e9cb5ecde",
+    "3b740f001643037f",
+    "21dc72dc16d555d8",
+    "eceb98c9656e584c",
+    "a6cbcf6d029d2084",
+    "7c3c05c6c9a2b401",
+    "83f097ebac8c0040",
+    "d16e30bfb01ea99f",
+    "d09949c27811752e"
+   ]
+  },
+  {
+   "name": "mana-burst",
+   "tags": [
+    "explosion",
+    "arcane"
+   ],
+   "frames": 10,
+   "loop": false,
+   "box": [
+    20,
+    17,
+    45,
+    46
+   ],
+   "launch": null,
+   "digests": [
+    "75357fd48e23eefd",
+    "3b548db531582c34",
+    "43d10f4eb0722c58",
+    "afb11ef452daf78b",
+    "c513ac7e29eccb0d",
+    "a5d7dae9f3cbf3eb",
+    "40e32fbeb95036ef",
+    "0656ffcef75f18fa",
+    "3f777eedd0d6dcdb",
+    "3a843bf09f0b3544"
+   ]
+  },
+  {
+   "name": "rune-circle",
+   "tags": [
+    "circle",
+    "arcane"
+   ],
+   "frames": 12,
+   "loop": true,
+   "box": [
+    18,
+    39,
+    46,
+    60
+   ],
+   "launch": null,
+   "digests": [
+    "d59abd027f1d49d8",
+    "cc50440c4e97dda4",
+    "f00eb0b72caebf7a",
+    "0f10c9746dff3984",
+    "3a82fadd3e573fad",
+    "8f264bb37aa657ae",
+    "956279b285b87237",
+    "0bfcf01dbe78c3a9",
+    "5d778d1324214198",
+    "b187dfe52c7b60c3",
+    "4490a37e24f9316c",
+    "9acb85bc8187a6aa"
+   ]
+  },
+  {
+   "name": "portal",
+   "tags": [
+    "portal",
+    "arcane"
+   ],
+   "frames": 14,
+   "loop": false,
+   "box": [
+    21,
+    14,
+    43,
+    48
+   ],
+   "launch": null,
+   "digests": [
+    "cda258b2a722a933",
+    "11793fab931e1c40",
+    "7cae822ba065ee0a",
+    "7e08709a1bd68658",
+    "74eb20a64f001fe0",
+    "00b6b9d582c83bcd",
+    "e6f1d7b3eb395245",
+    "b11eb9695fcab694",
+    "48dea5ab1e7c1b30",
+    "13cfdce102c2a0d6",
+    "1ffde7087469d522",
+    "0ab523e3b0535f24",
+    "443c3284308fbd08",
+    "ea272058d3ef3cd3"
+   ]
+  },
+  {
+   "name": "star-fall",
+   "tags": [
+    "rain",
+    "holy"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    13,
+    13,
+    48,
+    59
+   ],
+   "launch": null,
+   "digests": [
+    "b14c8c2c74aecbba",
+    "d5604f8ddc66beb7",
+    "ddd8aa8dec756bad",
+    "fefd86ea50d7aa94",
+    "dd4bde940d1c1ed2",
+    "384307e55dd73893",
+    "a6a0860976f15821",
+    "f6ac721a3fc36ce2"
+   ]
+  },
+  {
+   "name": "smite",
+   "tags": [
+    "pillar",
+    "holy"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    18,
+    1,
+    46,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "b6b4fc8f5e856f76",
+    "6830db7e7797dcef",
+    "d32df7c5ffce7727",
+    "bfcf602f7f94e7e6",
+    "b43060414fc1ebbe",
+    "628c070d64cc56e3",
+    "f137438133832022",
+    "1ba6d54fcb173d16",
+    "4c4b2616355f6982",
+    "6da6cb0acb184b5b",
+    "b670c584bb847a61",
+    "a91f7d7ff0c83252"
+   ]
+  },
+  {
+   "name": "divine-shield",
+   "tags": [
+    "shield",
+    "holy"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    20,
+    9,
+    44,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "9b212b3c7fd0089a",
+    "7dd62cfe0e663b69",
+    "799d5e0e21b1d703",
+    "4c13481a05f19f36",
+    "d89d4f0cdb182436",
+    "6a19bbd6812e6144",
+    "153199f61d940a50",
+    "527f81271a75fdb5"
+   ]
+  },
+  {
+   "name": "hex-sigil",
+   "tags": [
+    "circle",
+    "shadow"
+   ],
+   "frames": 12,
+   "loop": true,
+   "box": [
+    18,
+    38,
+    48,
+    59
+   ],
+   "launch": null,
+   "digests": [
+    "6e4f3fa14ac4240c",
+    "5332942ef9d51a92",
+    "d52a76b945030597",
+    "d9bd81f2eb9f72bd",
+    "dbfc830cc22135a1",
+    "a1461d9e01b77227",
+    "0a0973081a9b862f",
+    "94d89a7c7064f6bc",
+    "08eb0bfca044b733",
+    "6d79560406bed54a",
+    "7d28985e4701da04",
+    "c06305f51b589953"
+   ]
+  },
+  {
+   "name": "soul-drain",
+   "tags": [
+    "debuff",
+    "shadow"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    19,
+    6,
+    47,
+    49
+   ],
+   "launch": null,
+   "digests": [
+    "de81b1e1dd708842",
+    "d890845e5297d4d2",
+    "2de6db44536c955c",
+    "9b44e5e7643c1615",
+    "6d2b2300e2161912",
+    "18ef003de9cfcd11",
+    "2cf5bf6536448bcf",
+    "8c4f436c74037eb9",
+    "b2b665b1a5c20d4d",
+    "3fd767bb1223aa44",
+    "62ec4829ab3bfd9d",
+    "de81b1e1dd708842"
+   ]
+  },
+  {
+   "name": "shadow-chains",
+   "tags": [
+    "chains",
+    "shadow"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    20,
+    25,
+    44,
+    59
+   ],
+   "launch": null,
+   "digests": [
+    "ab6753c1f6fb2e64",
+    "d66129490bed7493",
+    "d6e568e670afef61",
+    "55e18a2f4ed1f6b9",
+    "122a245b4872ddac",
+    "ab01796400fcc308",
+    "87b3e4e5033a39af",
+    "29c20c9c9c283cc8",
+    "9fa6e69662bb6915",
+    "c2f959b5eeb1ce55",
+    "096da44e25308085",
+    "da1f3db3a11128f4"
+   ]
+  },
+  {
+   "name": "jade-burst",
+   "tags": [
+    "nova",
+    "jade"
+   ],
+   "frames": 9,
+   "loop": false,
+   "box": [
+    10,
+    10,
+    54,
+    53
+   ],
+   "launch": null,
+   "digests": [
+    "ae64ea3ba3db81e7",
+    "fda041f342ee0601",
+    "1c11fb33377ad039",
+    "0a227c312159ec44",
+    "958119ce5ba81a26",
+    "7fe0939a50985e5f",
+    "860e37919c672321",
+    "d1a86f8c513f028d",
+    "f8e37caa11744359"
+   ]
+  },
+  {
+   "name": "warp-in",
+   "tags": [
+    "teleport",
+    "cyan"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    21,
+    5,
+    43,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "57de630faea6caec",
+    "57de630faea6caec",
+    "f86a05fe1c1cc41e",
+    "1a22738390796298",
+    "25eb29414ec7ed37",
+    "3700ed791419c93a",
+    "ac128ba6ccbbe0b0",
+    "102f0c5a68cae50a",
+    "e9a9edc1cc08b677",
+    "1a22738390796298",
+    "0d761a5582140668",
+    "17a3c4ab37e75ede"
+   ]
+  },
+  {
+   "name": "petal-drift",
+   "tags": [
+    "rain",
+    "pink"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    13,
+    12,
+    46,
+    59
+   ],
+   "launch": null,
+   "digests": [
+    "ed981c598ede03c0",
+    "f79bd0e57a5c0413",
+    "4adb96527240c90d",
+    "69b0c1e2186a9b1f",
+    "2cbb5d074500cc69",
+    "ff023ceab2996590",
+    "2cb4ecef95d1d9d4",
+    "51d2c0e6fa44836d"
+   ]
+  },
+  {
+   "name": "teleport",
+   "tags": [
+    "teleport"
+   ],
+   "frames": 12,
+   "loop": false,
+   "box": [
+    21,
+    5,
+    43,
+    57
+   ],
+   "launch": null,
+   "digests": [
+    "57de630faea6caec",
+    "57de630faea6caec",
+    "4e2de593225b3af2",
+    "2b961c1f7dd030af",
+    "73917bcecc9f7e35",
+    "692ca2e06df25359",
+    "9e86a4f48a3f1cc6",
+    "663b98ff706684dc",
+    "85f08d4cbbaa1f38",
+    "2b961c1f7dd030af",
+    "3e73fa547ada2337",
+    "6d537892b10729e7"
+   ]
+  },
+  {
+   "name": "blood-splatter",
+   "tags": [
+    "splat",
+    "blood"
+   ],
+   "frames": 7,
+   "loop": false,
+   "box": [
+    19,
+    27,
+    44,
+    47
+   ],
+   "launch": null,
+   "digests": [
+    "88e939aa80df5a45",
+    "4063b839a23aaf7a",
+    "03e37de09f95b4d2",
+    "8ad2a644d991a32a",
+    "c111dda7d00dc4ac",
+    "def6ea3bbbad37d6",
+    "5e01f0ddf8d266cf"
+   ]
+  },
+  {
+   "name": "poisoned",
+   "tags": [
+    "bubbles"
+   ],
+   "frames": 10,
+   "loop": true,
+   "box": [
+    24,
+    16,
+    39,
+    30
+   ],
+   "launch": null,
+   "digests": [
+    "9df3eadf01d8168d",
+    "14050b29c8f84ef5",
+    "74b75f296f6c429c",
+    "9283a07bb7de54f8",
+    "cb94716edc7a42b5",
+    "42328d4068dc6331",
+    "a4745308ece344f3",
+    "ee207da1227d6a3c",
+    "183400892dc3563a",
+    "57c056ba8fe11ad1"
+   ]
+  },
+  {
+   "name": "sleep",
+   "tags": [
+    "sleep"
+   ],
+   "frames": 12,
+   "loop": true,
+   "box": [
+    34,
+    8,
+    46,
+    25
+   ],
+   "launch": null,
+   "digests": [
+    "6f5c9743764e48d3",
+    "4ee6c1442c4b6c19",
+    "7ab81e989ada6903",
+    "e5e03a8dbbd62e22",
+    "6f5c9743764e48d3",
+    "4ee6c1442c4b6c19",
+    "7ab81e989ada6903",
+    "e5e03a8dbbd62e22",
+    "6f5c9743764e48d3",
+    "4ee6c1442c4b6c19",
+    "7ab81e989ada6903",
+    "e5e03a8dbbd62e22"
+   ]
+  },
+  {
+   "name": "stun",
+   "tags": [
+    "stun"
+   ],
+   "frames": 8,
+   "loop": true,
+   "box": [
+    23,
+    20,
+    41,
+    29
+   ],
+   "launch": null,
+   "digests": [
+    "2aaa8807d11a85b7",
+    "21eb6d1204eb4eda",
+    "5248d807c98cc9fe",
+    "3cef1656b46d05b6",
+    "a7a9f4b76e294462",
+    "86ff4e3bf810351b",
+    "1befce1c09452ad5",
+    "009242cdfc8d20bb"
+   ]
+  }
+ ]
+}

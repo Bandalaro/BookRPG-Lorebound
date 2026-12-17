@@ -112,11 +112,34 @@ pub fn world_conflict_text(world: &str, text: &str) -> String {
     String::new()
 }
 
+const LEAK_STOP: [&str; 11] = ["i", "year", "month", "day", "week", "morning", "noon", "evening", "night", "today", "tomorrow"];
+
+/// secret_leak's name phrases: names minus tiny tokens ("I"), stamps ("T0003", "Year 1207"), calendar words; a
+/// possessive run stays one name (the fact's subject). Twin: python records._leak_names.
+fn leak_names(text: &str) -> Vec<String> {
+    let mut out: Vec<String> = vec![];
+    for n in names(text) {
+        let mut w: Vec<&str> = n.split(' ').filter(|x| !x.chars().any(|c| c.is_ascii_digit())).collect();
+        while w.first().is_some_and(|x| NOT_NAME.contains(x) || LEAK_STOP.contains(x)) {
+            w.remove(0);
+        }
+        if w.is_empty() || (w.len() == 1 && w[0].chars().count() < 3) {
+            continue;
+        }
+        let p = w.join(" ");
+        if !out.contains(&p) {
+            out.push(p);
+        }
+    }
+    out
+}
+
 pub fn secret_leak_text(gm: &str, text: &str) -> String {
-    let have = names(text);
+    let have = leak_names(text);
     if have.len() < 2 {
         return String::new();
     }
+    let words = gist(text);
     let lines: Vec<&str> = gm.split('\n').collect();
     for t in tables(gm) {
         let Some(fc) = t.col("fact") else { continue };
@@ -126,8 +149,15 @@ pub fn secret_leak_text(gm: &str, text: &str) -> String {
                 continue;
             }
             let fact = cs.get(fc).cloned().unwrap_or_default();
-            let hit = names(&fact).iter().filter(|n| have.iter().any(|h| n.contains(h.as_str()) || h.contains(n.as_str()))).count();
-            if hit >= 2 {
+            let ns = leak_names(&fact);
+            let hit: Vec<&String> = ns.iter().filter(|n| have.iter().any(|h| {
+                let (n2, h2) = (format!(" {n} "), format!(" {h} "));
+                n2.contains(&h2) || h2.contains(&n2)
+            })).collect();
+            // the fact's subject (first name run) is public in play: it plus one more name leaks only with the fact's
+            // own content words; two other names always do
+            let own: std::collections::BTreeSet<String> = gist(&fact).difference(&gist(&ns.join(" "))).cloned().collect();
+            if hit.len() >= 2 && (hit.iter().filter(|n| **n != &ns[0]).count() >= 2 || words.intersection(&own).next().is_some()) {
                 return fact;
             }
         }
@@ -471,7 +501,7 @@ fn row_line(head: &[String], get: impl Fn(&str) -> String) -> String {
     format!("| {} |", head.iter().map(|c| get(c)).collect::<Vec<_>>().join(" | "))
 }
 
-fn turn_col(head: &[String]) -> Option<String> {
+pub(crate) fn turn_col(head: &[String]) -> Option<String> {
     ["turn", "last_touched", "since"].iter().find(|c| head.iter().any(|h| h == *c)).map(|c| c.to_string())
 }
 
@@ -666,8 +696,16 @@ fn stat(f: &Files, c: &J) -> Result<(String, String), Rej> {
         return Err(format!("stat {key}: needs delta or set"));
     }
     let bad = || format!("stat {key}: delta/set must be a number");
-    let delta = match c.get("delta") { Some(v) => Some(v.float().ok_or_else(bad)?), None => None };
-    let setv = match c.get("set") { Some(v) => Some(v.float().ok_or_else(bad)?), None => None };
+    // small models write "set": "coins - 3" for a spend: that is delta -3. Twin: python _stat
+    let rel = (!c.has("delta")).then(|| c.get("set").map(py_str)).flatten().and_then(|s| {
+        let t = s.trim();
+        let rest = t.get(..key.len()).filter(|h| h.eq_ignore_ascii_case(&key)).map(|_| t[key.len()..].trim_start())?;
+        let sign = match rest.chars().next()? { '-' => -1.0, '+' => 1.0, _ => return None };
+        let n = rest[1..].trim();
+        (!n.is_empty() && n.chars().all(|ch| ch.is_ascii_digit() || ch == '.')).then(|| n.parse::<f64>().ok()).flatten().map(|v| sign * v)
+    });
+    let delta = match (rel, c.get("delta")) { (Some(d), _) => Some(d), (None, Some(v)) => Some(v.float().ok_or_else(bad)?), _ => None };
+    let setv = match c.get("set") { Some(_) if rel.is_some() => None, Some(v) => Some(v.float().ok_or_else(bad)?), None => None };
     // "grow": the bar's max rises (code ops only: a realm breakthrough, ascend.rs)
     let grow = match c.get("grow").filter(|v| v.truthy()) {
         Some(v) => v.float().ok_or_else(|| format!("stat {key}: grow must be a number"))?.max(0.0),
@@ -851,6 +889,15 @@ fn row(f: &Files, c: &J, turn: &str, player: &str) -> Result<(String, String, St
         let low = py_str(cl).trim().to_lowercase();
         if let Some((_, to)) = CLASS_ALIAS.iter().find(|(a, _)| *a == low) {
             *cl = J::Str(to.to_string());
+        } else if !CLASSES.contains(&py_str(cl).trim()) { // a made-up class lost the fact: keep it, never leak it. Twin: _row
+            let to = if ["secret", "gm", "hidden"].iter().any(|w| low.contains(w)) { "gm-secret" } else { "character-known" };
+            *cl = J::Str(to.into());
+        }
+    }
+    if rel == "JOURNAL.md" { // full-3: a journal kept as a table holds no hidden fact either (append). Twin: _row
+        let leak = secret_leak_text(&f.read("GM_SECRET.md"), &values.iter().map(|(_, v)| py_str(v)).collect::<Vec<_>>().join(" "));
+        if !leak.is_empty() {
+            return Err(format!("row {rel}: that is a gm-secret not revealed in play ({})", leak.chars().take(60).collect::<String>()));
         }
     }
     if rel == "KNOWLEDGE.md" {
@@ -1021,6 +1068,11 @@ fn append(f: &Files, c: &J) -> Result<(String, String, String), Rej> {
     if add.trim().is_empty() {
         return Err(format!("append {rel}: empty text"));
     }
+    // full-3: the hero's journal holds what play revealed, never a GM_SECRET hidden fact (as KNOWLEDGE rows). Twin: _append
+    let leak = if rel == "JOURNAL.md" { secret_leak_text(&f.read("GM_SECRET.md"), &add) } else { String::new() };
+    if !leak.is_empty() {
+        return Err(format!("append {rel}: that is a gm-secret not revealed in play ({})", leak.chars().take(60).collect::<String>()));
+    }
     let old = f.read(&rel);
     let sep = if old.is_empty() || old.ends_with('\n') { "" } else { "\n" };
     let text = format!("{old}{sep}{}\n", add.trim_end_matches('\n'));
@@ -1051,8 +1103,13 @@ fn item(f: &Files, c: &J) -> Result<(String, String, String), Rej> {
         }
         let qty = match c.get("qty") { Some(q) => numj(Some(q)), None => Some(1.0) };
         let Some(qty) = qty.filter(|q| *q > 0.0) else { return Err(format!("item {name}: a new item needs qty >= 1")) };
+        // live 12-16: an unknown kind ("manual") maps (trade item_kinds) or is misc (python records._item)
+        let kind = sval(c, "kind", "misc").trim().to_lowercase();
+        let kind = if crate::core::validate::ITEM_KINDS.contains(&kind.as_str()) { kind } else {
+            crate::social::trade::d()["item_kinds"][kind.as_str()].as_str().unwrap_or("misc").to_string()
+        };
         let row: Vec<(String, String)> = vec![
-            ("item".into(), name.clone()), ("qty".into(), fmt(qty)), ("kind".into(), sval(c, "kind", "misc")),
+            ("item".into(), name.clone()), ("qty".into(), fmt(qty)), ("kind".into(), kind),
             ("slot".into(), sval(c, "slot", "pack")), ("note".into(), sval(c, "note", "")),
         ];
         let at = t.rows.last().map_or(t.start + 2, |r| r + 1);
@@ -1457,6 +1514,16 @@ mod tests {
         assert!(!secret_leak_text(gm, "Whisper Li's rumor: the Ninth Prince may be beneath Helix Arcology's spindle").is_empty());
         assert!(secret_leak_text(gm, "The Hollow Saint wants a chip from the Helix Arcology").is_empty());
         assert!(secret_leak_text(&gm.replace("T0000", "T0040 revealed"), "the Ninth Prince is in Helix Arcology").is_empty());
+        // live 2026-12-16 (python records._check twin): ordinary lines are no leak; a real one is
+        let gm = "## Hidden facts\n| fact | turn |\n|---|---|\n| Lady Qiao Wen is the Hollow Saint's informant; her plum silk hides a grey ash brand on her wrist. | T0000 |\n| Fat Bao's Cloudstep Jade Slip is real, stolen from Cloudpeak's library by Whisper Li two years ago. | T0000 |\n| The Sunken Sect did not drown by accident: in Year 977 Sect Mistress Lan Shui cracked the Nine Sorrows seal to steal its power. | T0000 |\n";
+        for line in ["T0003 · Year 1207 · 1/1 · 08:20 - Bought the Cloudstep Jade Slip from merchant Fat Bao for 78 taels; I learned it is a Cloudpeak Sect breathing manual.",
+                     "T0005 - Offered three silver for the brocade court robe; Fat Bao refused and revealed its purpose for Lord Qiao Wen's reception. I left.",
+                     "T0006 · Year 1207 · 1/3 · 12:20 · Arrived in Emberfall after two hungry days on the Cinder Road; the Tower of Nine Sorrows' third floor is sealed.",
+                     "[T0009] A cloaked knife-fighter ambushed me outside the forge. I fought to disarm him but failed, taking a graze."] {
+            assert!(secret_leak_text(gm, line).is_empty(), "{line}");
+        }
+        assert!(secret_leak_text(gm, "Lady Qiao Wen is the Hollow Saint's informant, I am sure.").starts_with("Lady Qiao"));
+        assert!(!secret_leak_text(gm, "Studied the Cloudstep Jade Slip, stolen from Cloudpeak's library by the thief Whisper Li.").is_empty());
         assert!(parse_changes("@@CHANGES\n[1,").1.starts_with("the @@CHANGES"));
         assert_eq!(parse_changes("@@CHANGES {\"changes\": []}"), (vec![], String::new()));
         assert!(parse_changes("@@CHANGES {\"x\": 1}").1.contains("must be a JSON list"));
@@ -1483,6 +1550,23 @@ mod tests {
         assert_eq!(got, ch.replace(" (draft)", "").replace("| LOCKED | false |", "| LOCKED | true |").replace("| Martial Might | 0 |", "| Martial Might | 3 |")
             .replace("| Footwork | 0 |", "| Footwork | 2 |").replace("| Comprehension | 0 |", "| Comprehension | 1 |"));
         assert_eq!(hero_fallback(&w), "", "locked now: never twice");
+        let _ = std::fs::remove_dir_all(&w);
+    }
+
+    #[test]
+    fn records_journal_secret_guard() { // engine-fixes-2026-12-15.md (python records._check twin)
+        let w = tmp("journal");
+        std::fs::write(w.join("STATE.md"), "| field | value |\n|---|---|\n| tracks | hp=3/5 |\n").unwrap();
+        std::fs::write(w.join("GM_SECRET.md"), "## Hidden facts\n| fact | turn |\n|---|---|\n| Fat Bao's Cloudstep Jade Slip is real, stolen from Cloudpeak's library by Whisper Li. | T0000 |\n").unwrap();
+        let leak = "Studied the Cloudstep Jade Slip, stolen from Cloudpeak's library by the thief Whisper Li.";
+        let ch: Vec<J> = [serde_json::json!({"op": "append", "file": "JOURNAL.md", "text": leak}),
+                          serde_json::json!({"op": "row", "file": "JOURNAL.md", "values": {"line": leak}}),
+                          serde_json::json!({"op": "append", "file": "JOURNAL.md", "text": "Bought the Cloudstep Jade Slip from Fat Bao."})]
+            .iter().map(J::from).collect();
+        let rep = apply(&w, &ch, &serde_json::json!({})).unwrap();
+        let why: Vec<&str> = rep.rejected.iter().map(|(_, y)| y.split(':').next().unwrap_or("")).collect();
+        assert_eq!(why, vec!["append JOURNAL.md", "row JOURNAL.md"]);
+        assert!(!std::fs::read_to_string(w.join("JOURNAL.md")).unwrap().contains("Whisper") && rep.applied.len() == 1);
         let _ = std::fs::remove_dir_all(&w);
     }
 

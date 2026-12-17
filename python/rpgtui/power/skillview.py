@@ -1,5 +1,6 @@
 """Skill -> cast animation (docs/features/ui-merchant-skilltree-design.md section 3.3): which LPC row the hero acts
-out for a skill, and which fx clip (assets/fx/<id>) plays over it. Data: data/skillview.json. Twin: power/skillview.rs,
+out for a skill, and which fx clip (a data/fx_tags.json name, drawn by the sprite engine) plays over it.
+Data: data/skillview.json. Twin: power/skillview.rs,
 pinned by data/skillview_vectors.json.
 
 Check: python -m rpgtui.power.skillview  (--write regenerates the vectors)
@@ -48,12 +49,12 @@ def vectors() -> list[dict]:
 
 def check() -> None:
     assert cast(["form:blade", "+swift", "element:storm"]) == {"row": "backslash", "dir": "right", "frames": 6,
-                                                               "fx": "lightning/chain-lightning"}
-    assert cast(["element:qi"])["fx"] == "cultivation/qi-charge" and cast(["element:qi"])["row"] == "spellcast"
+                                                               "fx": "chain-lightning"}
+    assert cast(["element:qi"])["fx"] == "qi-charge" and cast(["element:qi"])["row"] == "spellcast"
     assert cast(["verb:forage"]) == D["mundane"]
-    fx_dir = DATA.parent.parent.parent / "assets" / "fx"
+    names = json.loads((DATA / "fx_tags.json").read_text(encoding="utf-8"))["fx"]
     for f in {c["want"]["fx"] for c in vectors()} - {""}:
-        assert not fx_dir.exists() or (fx_dir / f).exists(), f"fx clip missing: {f}"
+        assert f in names, f"fx not in fx_tags.json: {f}"
     got = json.loads((DATA / "skillview_vectors.json").read_text(encoding="utf-8"))
     assert got == vectors(), "skillview_vectors.json is stale: run with --write"
 

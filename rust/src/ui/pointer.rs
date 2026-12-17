@@ -72,19 +72,11 @@ pub fn capture(on: bool) -> std::io::Result<()> {
     if on { crossterm::execute!(out, EnableMouseCapture) } else { crossterm::execute!(out, DisableMouseCapture) }
 }
 
-#[cfg(test)]
-thread_local! {
-    // tests only (src/headless.rs): a step script that stands in for the keyboard, so the real title loop runs headless
-    pub static FEED: std::cell::RefCell<Option<Box<dyn FnMut(Duration) -> Vec<Event>>>> = std::cell::RefCell::new(None);
-}
-
 /// Wait up to `timeout` for input, then take everything that is already waiting. A run of mouse
 /// moves collapses into its last one, and nothing but moves waits MOVE_MS for more of them: a fast
 /// mouse costs one frame per MOVE_MS (60 a second), not one frame per report.
 pub fn read_events(timeout: Duration) -> std::io::Result<Vec<Event>> {
     const MOVE_MS: u64 = 16;
-    #[cfg(test)]
-    if let Some(v) = FEED.with(|f| f.borrow_mut().as_mut().map(|g| g(timeout))) { return Ok(v); }
     let mut out: Vec<Event> = Vec::new();
     if !event::poll(timeout)? { return Ok(out); }
     let t0 = Instant::now();

@@ -96,6 +96,29 @@ def table_rows(content: str) -> list[tuple[str, str]]:
     return out
 
 
+def lost_columns(old: str, new: str) -> str | None:
+    """group1 (paid run 12-16): a setup rewrite of KNOWLEDGE.md swapped `class` for `source_location`, so every fact
+    went default-deny and recall found nothing. A rewrite (whole file or one section) may add columns, never drop or
+    rename one: each table of the old text whose first column still heads a table in the new text must keep all its
+    columns there. A table the new text no longer has is not judged here. -> what was lost, or None. Twin: rust
+    tools::lost_columns."""
+    from .records import tables   # records imports this module: lazy
+    heads = [t["head"] for t in tables(new)]
+    for t in tables(old):
+        same = [h for h in heads if h and h[0] == t["head"][0]]
+        if same and not any(set(t["head"]) <= set(h) for h in same):
+            gone = [c for c in t["head"] if c not in same[0]]
+            return f"the table '| {' | '.join(t['head'])} |' would lose column(s) {', '.join(gone)}"
+    return None
+
+
+def _keep_columns(path: str, old: str, new: str) -> None:
+    lost = lost_columns(old, new)
+    if lost:
+        raise PermissionError(f"{path}: {lost}. Keep every column of the existing table (add columns, never drop or "
+                              "rename one); to change rows, send only those rows with @@ROW or the section with @@SECTION")
+
+
 class Sandbox:
     def __init__(self, pack: dict, games_dir: Path, reduced: bool = False):
         self.sections: dict = pack.get("sections", {})       # id -> {title, tag, text}
@@ -247,8 +270,11 @@ class Sandbox:
         done = self._genesis(p, content)
         if done is not None:
             return done
+        f = self._io(p, True)
+        if f.is_file():
+            _keep_columns(path, f.read_text(encoding="utf-8", errors="replace"), content)
         self._before_write(p)
-        self._io(p, True).write_text(content, encoding="utf-8")
+        f.write_text(content, encoding="utf-8")
         self._wrote(p)
         return f"wrote {len(content)} chars to {path}"
 
@@ -265,8 +291,10 @@ class Sandbox:
         p = self._resolve_games(path)
         f = self._io(p, True)
         old = f.read_text(encoding="utf-8", errors="replace") if f.is_file() else ""
+        new = replace_section(old, heading, content)
+        _keep_columns(path, old, new)
         self._before_write(p)
-        f.write_text(replace_section(old, heading, content), encoding="utf-8")
+        f.write_text(new, encoding="utf-8")
         self._wrote(p)
         return f"wrote section {heading.strip()} of {path}"
 
@@ -467,6 +495,13 @@ def demo() -> None:
         n0, camp = full.writes, full.campaign
         assert full.save([{"path": "g/TURNS", "content": "dir, not a file"}]).startswith("ERROR")
         assert full.writes == n0 and full.campaign == camp, "a failed write is not counted"
+        # group1: a rewrite never drops / renames a table's columns (the 12-16 setup swapped KNOWLEDGE class away)
+        kn = "# KNOWLEDGE\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @p | known | x | y | character-known | T0000 |\n"
+        full.write_file("g/KNOWLEDGE.md", kn)
+        r = full.save([{"path": "g/KNOWLEDGE.md", "content": kn.replace("| class |", "| source_location |")},
+                       {"path": "g/KNOWLEDGE.md", "content": kn.replace("| turn |\n", "| turn | note |\n") + "| @p | rumor | z | w | actor-known | T0000 | n |\n"}]).splitlines()
+        assert r[0].startswith("ERROR") and "lose column(s) class" in r[0] and not r[1].startswith("ERROR"), r
+        assert lost_columns("| a | b |\n|---|---|\n", "| c | d |\n|---|---|\n") is None, "another table is not judged"
         store.close_all()
     print("tools demo ok")
 

@@ -6,7 +6,7 @@
 //! runs them as typed and answers with `done(note)`: the screen never invents a price. 80 cols: one panel, tab cycles.
 //! Twin: python rpgtui/art/shopui.py.
 use crate::art::lookui::{FigView, Out};
-use crate::art::{assetui, lpc, lpc_look as l};
+use crate::art::{assetui, lpc_look as l};
 use crate::social::{shop, trade};
 use crate::ui::{hud, pointer, theme::Theme};
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers, MouseEvent};
@@ -54,9 +54,7 @@ pub fn band_line(floor: i64, haggled: Option<i64>, asking: i64, base: i64, n: us
 /// The keeper 1x: the frame cut to its edges, max_w wide around the centre, head kept, feet cut below max_h px
 /// (the Title surface's head-down rule; never scaled). Height made even.
 pub fn keeper_px(spec: &Value, row: &str, col: usize, max_w: usize, max_h: usize) -> Vec<Vec<l::Cell>> {
-    let sp: lpc::Spec = serde_json::from_value(json!({"body_type": spec["body_type"], "parts": spec["parts"]}))
-        .unwrap_or(lpc::Spec { body_type: "male".into(), parts: vec![] });
-    let f = lpc::frame(&sp, row, "down", col);
+    let f = crate::art::engine::frame(spec, row, "down", col);
     let rows: Vec<Vec<l::Cell>> = f.chunks(64).map(|r| r.iter().map(|c| (c[3] >= 128).then_some((c[0], c[1], c[2]))).collect()).collect();
     let mut px = l::bbox(&rows);
     if px[0].len() > max_w {

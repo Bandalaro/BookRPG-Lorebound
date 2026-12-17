@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from ..core.store import P
 
-SKIP = {"envelope", "resolution", "committed deltas", "close"}  # bookkeeping sections
+SKIP = {"envelope", "resolution", "committed deltas", "close", "rejected requests"}  # bookkeeping sections
 SILENT = {"scene"}  # kept, but the generic heading itself is not shown
 DASHES = " \t—–-:"
 

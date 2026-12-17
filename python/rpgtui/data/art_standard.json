@@ -281,14 +281,14 @@
   "fit_crisp 130x45": "3fdde3ef85740188",
   "fit 17x9": "b6b19190e358bce6",
   "fit_crisp 17x9": "9cc83f1f3a4a16b2",
-  "shop_keeper_160": "a2554b906fdee051",
-  "shop_keeper_100": "85a4989b9f24915f",
+  "shop_keeper_160": "da387f9dce32757a",
+  "shop_keeper_100": "11d91446dc5a0ff0",
   "ware_icon lamellar cuirass 16": [
-   "c79c538d18502b7c",
+   "4300becf0e671fa0",
    "lpc"
   ],
   "ware_icon masterwork glaive 16": [
-   "0a6ab3437d1bcdb0",
+   "995b34829b41b0ac",
    "lpc"
   ],
   "ware_icon iron helm 16": [
@@ -300,11 +300,11 @@
    "bag"
   ],
   "ware_icon lamellar cuirass 10": [
-   "c2e3acce06f98df4",
+   "08e53d7120f268f4",
    "lpc"
   ],
   "ware_icon masterwork glaive 10": [
-   "661927849ed6cf4a",
+   "58bdcd29dabee588",
    "lpc"
   ],
   "ware_icon iron helm 10": [
@@ -317,15 +317,15 @@
   ]
  },
  "cast_digests": {
-  "cast_slash_160": "2eccd9aab9e5cdd1",
-  "cast_spellcast_160": "cdb97eef64ce6add",
-  "cast_thrust_160": "cfeb54fce7fa203e",
-  "cast_slash_100": "88d13e95fda2db9f"
+  "cast_slash_160": "91d3fe9e5d2f8785",
+  "cast_spellcast_160": "fb34759ad63f3336",
+  "cast_thrust_160": "5def7e7f2f16b176",
+  "cast_slash_100": "8aa65c8f15223a49"
  },
  "cast_digests_rust": {
-  "cast_slash_160": "2eccd9aab9e5cdd1",
-  "cast_spellcast_160": "cdb97eef64ce6add",
-  "cast_thrust_160": "cfeb54fce7fa203e",
-  "cast_slash_100": "88d13e95fda2db9f"
+  "cast_slash_160": "91d3fe9e5d2f8785",
+  "cast_spellcast_160": "fb34759ad63f3336",
+  "cast_thrust_160": "5def7e7f2f16b176",
+  "cast_slash_100": "8aa65c8f15223a49"
  }
 }

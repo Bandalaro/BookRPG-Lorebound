@@ -1,0 +1,5025 @@
+{
+ "cases": [
+  {
+   "name": "ann-vey",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny",
+      "colors": {
+       "eyes": "lpcr.blue"
+      }
+     },
+     {
+      "item": "hair_long_messy",
+      "color": "red"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "gray"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "slate"
+     },
+     {
+      "item": "torso_clothes_blouse",
+      "variant": "gray"
+     },
+     {
+      "item": "belt_sash",
+      "variant": "charcoal"
+     },
+     {
+      "item": "torso_armour_plate",
+      "color": "all.lpcr.black"
+     },
+     {
+      "item": "weapon_sword_katana",
+      "variant": "katana"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:tall",
+     "eye:left:patch",
+     "weapon:katana"
+    ]
+   },
+   "tags": [
+    "body:female",
+    "posture:upright",
+    "skin:lpcr.tawny",
+    "head:heads_human_female",
+    "hair:long_messy:red",
+    "feet:boots:gray",
+    "bottom:skirt:slate",
+    "top:shirt:gray",
+    "sash:charcoal",
+    "armour:plate:all.lpcr.black",
+    "build:normal",
+    "height:tall",
+    "eye:left:patch",
+    "weapon:katana"
+   ],
+   "frames": [
+    "400b99f0c78ac824",
+    "a8690621e3d70d14",
+    "9d26d267d4d55dcb",
+    "f4869b84b6777d8c"
+   ],
+   "layer": "c4f0639ce8cb9137"
+  },
+  {
+   "name": "old-tom",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_male_elderly",
+      "color": "lpcr.peach",
+      "colors": {
+       "eyes": "gray"
+      }
+     },
+     {
+      "item": "beards_trimmed",
+      "color": "gray"
+     },
+     {
+      "item": "hair_plain",
+      "color": "dark_gray"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "slate"
+     },
+     {
+      "item": "legs_hose",
+      "color": "slate"
+     },
+     {
+      "item": "torso_clothes_sleeveless_laced",
+      "variant": "brown"
+     },
+     {
+      "item": "torso_aprons_apron",
+      "variant": "white"
+     }
+    ],
+    "engine": [
+     "build:heavy",
+     "height:tall",
+     "wrinkles"
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:lpcr.peach",
+    "head:heads_human_male_elderly",
+    "hair:short:dark_gray",
+    "beard:short:gray",
+    "feet:shoes:slate",
+    "bottom:pants:slate",
+    "top:shirt:brown",
+    "wear:torso_aprons_apron:white",
+    "build:heavy",
+    "height:tall",
+    "wrinkles"
+   ],
+   "frames": [
+    "f0ad20760a0f5b5a",
+    "f60dfa1dd27d5d92",
+    "57c12a63cf6a478a",
+    "a512bedb6cbb0ffd"
+   ],
+   "layer": "9a2bb99b641643c7"
+  },
+  {
+   "name": "mira",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "bronze"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "bronze",
+      "colors": {
+       "eyes": "green"
+      }
+     },
+     {
+      "item": "hair_relm_short",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "charcoal"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "walnut"
+     },
+     {
+      "item": "dress_bodice",
+      "variant": "charcoal"
+     },
+     {
+      "item": "weapon_sword_dagger",
+      "variant": "dagger"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:short",
+     "eyes:green",
+     "weapon:two daggers"
+    ]
+   },
+   "tags": [
+    "body:female",
+    "posture:upright",
+    "skin:bronze",
+    "head:heads_human_female",
+    "hair:short:black",
+    "feet:boots:black",
+    "bottom:pants:black",
+    "top:longsleeve:charcoal",
+    "belt:walnut",
+    "wear:dress_bodice:charcoal",
+    "build:normal",
+    "height:short",
+    "eyes:green",
+    "weapon:two daggers"
+   ],
+   "frames": [
+    "6c90cda5c989a588",
+    "59252d50c160e744",
+    "225758bdff04a4db",
+    "f4f4038300de9243"
+   ],
+   "layer": "ca1c6c83369273de"
+  },
+  {
+   "name": "brak",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "dark_green"
+     },
+     {
+      "item": "heads_orc_male",
+      "color": "dark_green"
+     },
+     {
+      "item": "hair_flat_top_fade",
+      "color": "sandy"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "navy"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "navy"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     },
+     {
+      "item": "torso_chainmail",
+      "color": "steel"
+     },
+     {
+      "item": "weapon_blunt_waraxe",
+      "variant": "waraxe"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:tall",
+     "scar:right",
+     "weapon:battle axe"
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:dark_green",
+    "head:heads_orc_male",
+    "hair:flattop:sandy",
+    "feet:boots:navy",
+    "bottom:pants:navy",
+    "top:longsleeve:navy",
+    "belt:brown",
+    "armour:chain:steel",
+    "build:normal",
+    "height:tall",
+    "scar:right",
+    "weapon:battle axe"
+   ],
+   "frames": [
+    "87fec11f5d092a35",
+    "10408a488f5139eb",
+    "3e91f2d33f08a5b4",
+    "033145cd0e2ae6a4"
+   ],
+   "layer": "17ab5a08f901964f"
+  },
+  {
+   "name": "sel",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_male_gaunt",
+      "color": "lpcr.peach",
+      "colors": {
+       "eyes": "blue"
+      }
+     },
+     {
+      "item": "head_ears_medium",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_flat_top_fade",
+      "color": "redhead"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "lavender"
+     },
+     {
+      "item": "legs_pants",
+      "color": "purple"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "purple"
+     },
+     {
+      "item": "belt_double",
+      "variant": "walnut"
+     },
+     {
+      "item": "weapon_magic_gnarled",
+      "variant": "iron"
+     }
+    ],
+    "engine": [
+     "build:thin",
+     "height:normal",
+     "eyes:blue:glow",
+     "weapon:gnarled staff"
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:lpcr.peach",
+    "head:heads_human_male_gaunt",
+    "hair:flattop:redhead",
+    "feet:shoes:lavender",
+    "bottom:pants:purple",
+    "top:longsleeve:purple",
+    "belt:walnut",
+    "wear:head_ears_medium:lpcr.peach",
+    "build:thin",
+    "height:normal",
+    "eyes:blue:glow",
+    "weapon:gnarled staff"
+   ],
+   "frames": [
+    "20b59a947769c793",
+    "412dcadc0aa437dc",
+    "9d1fe29e71f0fcba",
+    "f6395c0b197ff43d"
+   ],
+   "layer": "d37da5dc2d923721"
+  },
+  {
+   "name": "dovan",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "taupe",
+      "colors": {
+       "eyes": "blue"
+      }
+     },
+     {
+      "item": "beards_winter",
+      "color": "chestnut"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "walnut"
+     },
+     {
+      "item": "legs_hose",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "brown"
+     },
+     {
+      "item": "torso_aprons_apron",
+      "variant": "leather"
+     },
+     {
+      "item": "hat_hood_cloth",
+      "color": "leather"
+     },
+     {
+      "item": "weapon_blunt_mace",
+      "variant": "mace"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:normal",
+     "weapon:hammer"
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:taupe",
+    "head:heads_human_male",
+    "hair:bald",
+    "beard:long:chestnut",
+    "feet:boots:walnut",
+    "bottom:pants:brown",
+    "top:shirt:brown",
+    "hood:leather",
+    "wear:torso_aprons_apron:leather",
+    "build:normal",
+    "height:normal",
+    "weapon:hammer"
+   ],
+   "frames": [
+    "e329fc9767d0935d",
+    "523754139848c857",
+    "90df094acb333483",
+    "16bdb3618ae53be2"
+   ],
+   "layer": "f589c8a48991bfe0"
+  },
+  {
+   "name": "lia",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "black"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "black",
+      "colors": {
+       "eyes": "lpcr.hazel"
+      }
+     },
+     {
+      "item": "hair_pigtails_bangs",
+      "color": "blonde"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "slate"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "green"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "white"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "charcoal"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ]
+   },
+   "tags": [
+    "body:female",
+    "posture:upright",
+    "skin:black",
+    "head:heads_human_female",
+    "hair:pigtails:blonde",
+    "feet:sandals:slate",
+    "bottom:skirt:green",
+    "top:longsleeve:white",
+    "belt:charcoal",
+    "build:normal",
+    "height:normal"
+   ],
+   "frames": [
+    "cffaf36eeecac437",
+    "9db1939f20843612",
+    "af19521c30f1abc9",
+    "6053137a3044a89c"
+   ],
+   "layer": "c67de06dacaf62fd"
+  },
+  {
+   "name": "kesh",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.porcelain",
+      "colors": {
+       "eyes": "blue"
+      }
+     },
+     {
+      "item": "hair_spiked",
+      "color": "redhead"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "walnut"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "tan"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "brown"
+     },
+     {
+      "item": "cape_solid",
+      "color": "brown"
+     },
+     {
+      "item": "hat_hood_hijab",
+      "color": "brown"
+     },
+     {
+      "item": "quiver",
+      "variant": "quiver"
+     },
+     {
+      "item": "weapon_ranged_bow_recurve",
+      "variant": "steel"
+     }
+    ],
+    "engine": [
+     "build:thin",
+     "height:normal",
+     "weapon:recurve bow"
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:lpcr.porcelain",
+    "head:heads_human_male",
+    "hair:spiky:redhead",
+    "feet:shoes:walnut",
+    "bottom:pants:tan",
+    "top:longsleeve:charcoal",
+    "armour:leather:brown",
+    "top:cloak:brown",
+    "hood:brown",
+    "wear:quiver:quiver",
+    "build:thin",
+    "height:normal",
+    "weapon:recurve bow"
+   ],
+   "frames": [
+    "d6131a50d2181320",
+    "30cae22dab2e930e",
+    "db18b50463681114",
+    "4adc1dff73672bf4"
+   ],
+   "layer": "2c5387a149096326"
+  },
+  {
+   "name": "vara",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_female_elderly",
+      "color": "light",
+      "colors": {
+       "eyes": "brown"
+      }
+     },
+     {
+      "item": "hair_curly_long",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_robe",
+      "variant": "white"
+     },
+     {
+      "item": "belt_robe",
+      "variant": "teal"
+     },
+     {
+      "item": "weapon_magic_simple",
+      "variant": "simple"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:tall",
+     "eyes:#d8dce0:milky",
+     "wrinkles",
+     "weapon:silver crook"
+    ]
+   },
+   "tags": [
+    "body:female",
+    "posture:upright",
+    "skin:light",
+    "head:heads_human_female_elderly",
+    "hair:curly:black",
+    "feet:boots:brown",
+    "bottom:pants:white",
+    "top:robe:white",
+    "belt:teal",
+    "build:normal",
+    "height:tall",
+    "eyes:#d8dce0:milky",
+    "wrinkles",
+    "weapon:silver crook"
+   ],
+   "frames": [
+    "934cb080aabd862c",
+    "11aaed3ccaa6ff78",
+    "9c5f04763056a619",
+    "8990a8edc9ce065e"
+   ],
+   "layer": "d5095ef396a5cf15"
+  },
+  {
+   "name": "ghul",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body_skeleton",
+      "color": "orange"
+     },
+     {
+      "item": "heads_skeleton",
+      "color": "yellow"
+     },
+     {
+      "item": "feet_armour",
+      "color": "steel"
+     },
+     {
+      "item": "legs_armour",
+      "color": "steel"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "charcoal"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "charcoal"
+     },
+     {
+      "item": "torso_armour_plate",
+      "color": "steel"
+     },
+     {
+      "item": "hat_helmet_armet",
+      "color": "steel"
+     },
+     {
+      "item": "shield_round",
+      "variant": "black"
+     },
+     {
+      "item": "weapon_sword_longsword_alt",
+      "variant": "longsword_alt"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:normal",
+     "weapon:rusted longsword and round shield"
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "species:skeleton",
+    "head:heads_skeleton",
+    "hair:bald",
+    "feet:boots:steel",
+    "bottom:pants:steel",
+    "top:longsleeve:charcoal",
+    "belt:charcoal",
+    "armour:plate:steel",
+    "wear:hat_helmet_armet:steel",
+    "build:normal",
+    "height:normal",
+    "weapon:rusted longsword and round shield"
+   ],
+   "frames": [
+    "44dbb17429509146",
+    "1caf217dab0cc7c2",
+    "b841bcceab986964",
+    "612773fdcebec4bc"
+   ],
+   "layer": "5dcc389145101ce4"
+  },
+  {
+   "name": "ann-vey+gear",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny",
+      "colors": {
+       "eyes": "lpcr.blue"
+      }
+     },
+     {
+      "item": "hair_long_messy",
+      "color": "red"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "gray"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "slate"
+     },
+     {
+      "item": "torso_clothes_blouse",
+      "variant": "gray"
+     },
+     {
+      "item": "belt_sash",
+      "variant": "charcoal"
+     },
+     {
+      "item": "torso_armour_plate",
+      "color": "all.lpcr.black"
+     },
+     {
+      "item": "weapon_blunt_waraxe",
+      "variant": "waraxe"
+     },
+     {
+      "item": "hat_helmet_close",
+      "color": "iron"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     }
+    ],
+    "engine": [
+     "build:normal",
+     "height:tall",
+     "eye:left:patch"
+    ]
+   },
+   "tags": [
+    "body:female",
+    "posture:upright",
+    "skin:lpcr.tawny",
+    "head:heads_human_female",
+    "hair:long_messy:red",
+    "feet:boots:gray",
+    "bottom:skirt:slate",
+    "top:shirt:gray",
+    "sash:charcoal",
+    "armour:plate:all.lpcr.black",
+    "weapon:axe",
+    "top:cloak:red",
+    "wear:hat_helmet_close:iron",
+    "build:normal",
+    "height:tall",
+    "eye:left:patch"
+   ],
+   "frames": [
+    "b9b3de05b773e2fa",
+    "5b21f4f66dfe5624",
+    "6bce4be28b0bdad3",
+    "e7f0cb3ea73cf176"
+   ],
+   "layer": "cb5fa85e8d7dc37c"
+  },
+  {
+   "name": "hero:action_fantasy",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_parted",
+      "color": "blonde"
+     },
+     {
+      "item": "legs_armour",
+      "color": "steel"
+     },
+     {
+      "item": "feet_armour",
+      "color": "steel"
+     },
+     {
+      "item": "torso_armour_plate",
+      "color": "steel"
+     },
+     {
+      "item": "arms_armour",
+      "color": "steel"
+     },
+     {
+      "item": "shoulders_pauldrons",
+      "color": "steel"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "steel"
+     }
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:light",
+    "head:heads_human_male",
+    "hair:side_part:blonde",
+    "bottom:pants:steel",
+    "feet:boots:steel",
+    "armour:plate:steel",
+    "top:cloak:red",
+    "weapon:steel sword",
+    "wear:arms_armour:steel",
+    "wear:shoulders_pauldrons:steel"
+   ],
+   "frames": [
+    "007b88ab3716190a",
+    "5b623a1b8145c07a",
+    "e3cb043a4959efd0",
+    "dc61b433ceb5292d"
+   ],
+   "layer": "2822cfd2b4345a02"
+  },
+  {
+   "name": "hero:crime",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_buzzcut",
+      "color": "dark_brown"
+     },
+     {
+      "item": "beards_5oclock_shadow",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "gray"
+     },
+     {
+      "item": "torso_clothes_vest_open",
+      "variant": "black"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "black"
+     }
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:light",
+    "head:heads_human_male",
+    "hair:buzz:dark_brown",
+    "beard:stubble:dark_brown",
+    "feet:shoes:black",
+    "bottom:pants:navy",
+    "top:shirt:gray",
+    "top:vest:black",
+    "wear:arms_gloves:black"
+   ],
+   "frames": [
+    "c6df35cdfe1a2e02",
+    "24212885aa9f847b",
+    "9c70ed9817c3fbe3",
+    "5ce259b60a4837b7"
+   ],
+   "layer": "92fc49ee2b32c350"
+  },
+  {
+   "name": "hero:cyber_world",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "hair_bob",
+      "color": "pink"
+     },
+     {
+      "item": "facial_glasses_shades",
+      "variant": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "red"
+     },
+     {
+      "item": "legs_leggings",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_tshirt_vneck",
+      "color": "black"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "black"
+     }
+    ]
+   },
+   "tags": [
+    "body:female",
+    "posture:upright",
+    "skin:lpcr.tawny",
+    "head:heads_human_female",
+    "hair:bob:pink",
+    "feet:boots:red",
+    "bottom:pants:black",
+    "top:shirt:black",
+    "wear:facial_glasses_shades:black",
+    "wear:arms_gloves:black"
+   ],
+   "frames": [
+    "241eea236b157f64",
+    "6bb75c0009e2006f",
+    "2e6d24161be403fd",
+    "593f6a9e58b2f226"
+   ],
+   "layer": "b555285d2d3f9323"
+  },
+  {
+   "name": "hero:detective",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_parted",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "red"
+     },
+     {
+      "item": "torso_jacket_trench",
+      "variant": "gray"
+     },
+     {
+      "item": "hat_formal_bowler",
+      "variant": "brown"
+     }
+    ]
+   },
+   "tags": [
+    "body:male",
+    "posture:upright",
+    "skin:light",
+    "head:heads_human_male",
+    "hair:side_part:dark_brown",
+    "feet:shoes:black",
+    "bottom:pants:charcoal",
+    "top:longsleeve:white",
+    "top:coat:gray",
+    "wear:neck_necktie:red",
+    "wear:hat_formal_bowler:brown"
+   ],
+   "frames": [
+    "12afb142b5b0ef41",
+    "721e19d0f98bd38f",
+    "bd81472407e35b52",
+    "ea7e322944f33580"
+   ],
+   "layer": "948e69c6f97676d3"
+  }
+ ],
+ "figures": [
+  {
+   "name": "world:action_fantasy",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_parted",
+      "color": "blonde"
+     },
+     {
+      "item": "legs_armour",
+      "color": "steel"
+     },
+     {
+      "item": "feet_armour",
+      "color": "steel"
+     },
+     {
+      "item": "torso_armour_plate",
+      "color": "steel"
+     },
+     {
+      "item": "arms_armour",
+      "color": "steel"
+     },
+     {
+      "item": "shoulders_pauldrons",
+      "color": "steel"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "steel"
+     }
+    ]
+   },
+   "stand": "24359f7bd3bd18cf",
+   "down": "6b9b8e7940f4569a"
+  },
+  {
+   "name": "world:crime",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_buzzcut",
+      "color": "dark_brown"
+     },
+     {
+      "item": "beards_5oclock_shadow",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "gray"
+     },
+     {
+      "item": "torso_clothes_vest_open",
+      "variant": "black"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "black"
+     }
+    ]
+   },
+   "stand": "39a1fb620ae5fa1c",
+   "down": "63adfaf3e08227e9"
+  },
+  {
+   "name": "world:cyber_world",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "hair_bob",
+      "color": "pink"
+     },
+     {
+      "item": "facial_glasses_shades",
+      "variant": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "red"
+     },
+     {
+      "item": "legs_leggings",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_tshirt_vneck",
+      "color": "black"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "black"
+     }
+    ]
+   },
+   "stand": "02887c597081c65c",
+   "down": "ba66de156de340c4"
+  },
+  {
+   "name": "world:detective",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_parted",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "red"
+     },
+     {
+      "item": "torso_jacket_trench",
+      "variant": "gray"
+     },
+     {
+      "item": "hat_formal_bowler",
+      "variant": "brown"
+     }
+    ]
+   },
+   "stand": "386e8bf68de806ee",
+   "down": "386e8bf68de806ee"
+  },
+  {
+   "name": "world:horror",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_long_straight",
+      "color": "black"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "dress_sash",
+      "variant": "white"
+     }
+    ]
+   },
+   "stand": "336a1eb62b793321",
+   "down": "960cdc4b1c085cb7"
+  },
+  {
+   "name": "world:mafia",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "olive"
+     },
+     {
+      "item": "hair_parted2",
+      "color": "black"
+     },
+     {
+      "item": "beards_mustache",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve_formal",
+      "variant": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "red"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "black"
+     }
+    ]
+   },
+   "stand": "c35e9856f0e8748e",
+   "down": "c35e9856f0e8748e"
+  },
+  {
+   "name": "world:mystery",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_bangs_bun",
+      "color": "red"
+     },
+     {
+      "item": "facial_glasses_round",
+      "variant": "gold"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "forest"
+     }
+    ]
+   },
+   "stand": "46add963c0fcab33",
+   "down": "277f1d3858c7f27f"
+  },
+  {
+   "name": "world:regression",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_messy1",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "black"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "black"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "silver"
+     }
+    ]
+   },
+   "stand": "e9c494b0282bf50e",
+   "down": "e4de1c5e75fa41ff"
+  },
+  {
+   "name": "world:romance",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_wavy",
+      "color": "strawberry"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "rose"
+     },
+     {
+      "item": "dress_sash",
+      "variant": "lavender"
+     },
+     {
+      "item": "neck_necklace_simple",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "b30381fc97a0fecd",
+   "down": "9b4688d483140e48"
+  },
+  {
+   "name": "world:wuxia",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_topknot_long",
+      "color": "black"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "white"
+     },
+     {
+      "item": "belt_obi",
+      "variant": "navy"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "silver"
+     }
+    ]
+   },
+   "stand": "33310c2f302c0b43",
+   "down": "32e7535238a3819e"
+  },
+  {
+   "name": "lens:academy",
+   "spec": {
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_messy2",
+      "color": "lpcr.ash_brown"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "red"
+     },
+     {
+      "item": "cape_solid",
+      "color": "navy"
+     },
+     {
+      "item": "weapon_magic_simple",
+      "variant": "simple"
+     }
+    ]
+   },
+   "stand": "492871dcddf23d3a",
+   "down": "492871dcddf23d3a"
+  },
+  {
+   "name": "lens:action",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "brown"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "brown"
+     },
+     {
+      "item": "hair_flat_top_fade",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_sleeveless2",
+      "color": "gray"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "charcoal"
+     },
+     {
+      "item": "weapon_sword_dagger",
+      "variant": "dagger"
+     }
+    ]
+   },
+   "stand": "d90b2ae31b3301e7",
+   "down": "d90b2ae31b3301e7"
+  },
+  {
+   "name": "lens:adventure",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_ponytail",
+      "color": "chestnut"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_shorts",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_sleeveless2",
+      "color": "teal"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     },
+     {
+      "item": "backpack",
+      "variant": "leather"
+     },
+     {
+      "item": "backpack_straps",
+      "variant": "leather"
+     },
+     {
+      "item": "weapon_sword_dagger",
+      "variant": "dagger"
+     }
+    ]
+   },
+   "stand": "eaff33118c32dc99",
+   "down": "eaff33118c32dc99"
+  },
+  {
+   "name": "lens:afterlife-office",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body_skeleton",
+      "color": "white"
+     },
+     {
+      "item": "heads_skeleton",
+      "color": "white"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve_formal",
+      "variant": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "navy"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "charcoal"
+     },
+     {
+      "item": "facial_glasses",
+      "variant": "black"
+     }
+    ]
+   },
+   "stand": "e6059524ade12b59",
+   "down": "e6059524ade12b59"
+  },
+  {
+   "name": "lens:alt-history",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "hair_parted3",
+      "color": "dark_brown"
+     },
+     {
+      "item": "beards_mustache",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "white"
+     },
+     {
+      "item": "torso_jacket_frock",
+      "variant": "navy"
+     },
+     {
+      "item": "torso_jacket_frock_buttons",
+      "variant": "gold"
+     },
+     {
+      "item": "shoulders_epaulets",
+      "color": "yellow"
+     },
+     {
+      "item": "hat_bicorne_athwart_admiral",
+      "variant": "navy"
+     },
+     {
+      "item": "weapon_sword_saber",
+      "variant": "saber"
+     }
+    ]
+   },
+   "stand": "39e865ba409b81d9",
+   "down": "39e865ba409b81d9"
+  },
+  {
+   "name": "lens:arthurian",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_long",
+      "color": "platinum"
+     },
+     {
+      "item": "feet_armour",
+      "color": "steel"
+     },
+     {
+      "item": "legs_armour",
+      "color": "steel"
+     },
+     {
+      "item": "torso_chainmail",
+      "color": "steel"
+     },
+     {
+      "item": "torso_jacket_tabard",
+      "variant": "blue"
+     },
+     {
+      "item": "arms_armour",
+      "color": "steel"
+     },
+     {
+      "item": "shield_crusader",
+      "variant": "crusader"
+     },
+     {
+      "item": "weapon_sword_longsword",
+      "variant": "longsword"
+     }
+    ]
+   },
+   "stand": "cb0de98c5619fc22",
+   "down": "cb0de98c5619fc22"
+  },
+  {
+   "name": "lens:comedy",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male_plump",
+      "color": "light"
+     },
+     {
+      "item": "hair_balding",
+      "color": "sandy"
+     },
+     {
+      "item": "facial_glasses_nerd",
+      "variant": "black"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "brown"
+     },
+     {
+      "item": "legs_shorts",
+      "color": "red"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "yellow"
+     },
+     {
+      "item": "neck_bowtie",
+      "color": "red"
+     }
+    ]
+   },
+   "stand": "11cc84d85ff08cb1",
+   "down": "84e7a496e12053e8"
+  },
+  {
+   "name": "lens:cozy",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_bangslong",
+      "color": "ginger"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "tan"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "rose"
+     },
+     {
+      "item": "torso_aprons_apron_half",
+      "variant": "green"
+     },
+     {
+      "item": "tool_watering_can",
+      "color": "oak"
+     }
+    ]
+   },
+   "stand": "dcff56fe7e427711",
+   "down": "dcff56fe7e427711"
+  },
+  {
+   "name": "lens:crafter",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "amber"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "amber"
+     },
+     {
+      "item": "hair_buzzcut",
+      "color": "redhead"
+     },
+     {
+      "item": "beards_beard",
+      "color": "redhead"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_sleeveless1",
+      "color": "white"
+     },
+     {
+      "item": "torso_aprons_apron",
+      "variant": "leather"
+     },
+     {
+      "item": "tool_hammer",
+      "color": "iron"
+     }
+    ]
+   },
+   "stand": "a22abe2ba0b1345e",
+   "down": "a22abe2ba0b1345e"
+  },
+  {
+   "name": "lens:crime-heist",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.brown"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.brown"
+     },
+     {
+      "item": "hair_high_ponytail",
+      "color": "raven"
+     },
+     {
+      "item": "facial_mask_plain",
+      "variant": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_leggings",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_scoop",
+      "color": "charcoal"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "iron"
+     },
+     {
+      "item": "backpack",
+      "variant": "black"
+     },
+     {
+      "item": "backpack_straps",
+      "variant": "black"
+     }
+    ]
+   },
+   "stand": "e71df68aef9e370d",
+   "down": "e71df68aef9e370d"
+  },
+  {
+   "name": "lens:cyberpunk",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "olive"
+     },
+     {
+      "item": "hair_shorthawk",
+      "color": "lpcr.teal"
+     },
+     {
+      "item": "facial_glasses_sunglasses",
+      "variant": "sunglasses"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "red"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "black"
+     },
+     {
+      "item": "arms_bracers",
+      "color": "steel"
+     },
+     {
+      "item": "weapon_sword_glowsword",
+      "variant": "red"
+     }
+    ]
+   },
+   "stand": "51dfd9a6900bec3c",
+   "down": "51dfd9a6900bec3c"
+  },
+  {
+   "name": "lens:dark-lord",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lavender"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lavender"
+     },
+     {
+      "item": "head_horns_curled",
+      "color": "lavender"
+     },
+     {
+      "item": "hair_long_straight",
+      "color": "white"
+     },
+     {
+      "item": "feet_armour",
+      "color": "iron"
+     },
+     {
+      "item": "legs_armour",
+      "color": "iron"
+     },
+     {
+      "item": "torso_armour_plate",
+      "color": "iron"
+     },
+     {
+      "item": "shoulders_pauldrons",
+      "color": "black"
+     },
+     {
+      "item": "cape_solid",
+      "color": "black"
+     },
+     {
+      "item": "cape_trim",
+      "color": "maroon"
+     },
+     {
+      "item": "hat_formal_crown",
+      "variant": "crown_red"
+     },
+     {
+      "item": "weapon_magic_s",
+      "variant": "dark"
+     }
+    ]
+   },
+   "stand": "b5cb5470d2475f10",
+   "down": "b5cb5470d2475f10"
+  },
+  {
+   "name": "lens:death-game",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_bedhead",
+      "color": "black"
+     },
+     {
+      "item": "face_shock",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "black"
+     }
+    ]
+   },
+   "stand": "39096c6f14e6602a",
+   "down": "26f734e65d352657"
+  },
+  {
+   "name": "lens:detective-fiction",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_parted",
+      "color": "chestnut"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_formal_striped",
+      "color": "gray"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "white"
+     },
+     {
+      "item": "torso_jacket_iverness",
+      "variant": "black"
+     },
+     {
+      "item": "hat_formal_tophat",
+      "variant": "brown"
+     },
+     {
+      "item": "weapon_polearm_cane",
+      "variant": "cane"
+     }
+    ]
+   },
+   "stand": "fa85cb226eff4e4c",
+   "down": "fa85cb226eff4e4c"
+  },
+  {
+   "name": "lens:divine-kitchen",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "amber"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "amber"
+     },
+     {
+      "item": "hair_high_ponytail",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "white"
+     },
+     {
+      "item": "torso_aprons_apron_full",
+      "variant": "white"
+     },
+     {
+      "item": "neck_scarf",
+      "color": "red"
+     },
+     {
+      "item": "neck_charm_star",
+      "variant": "gold"
+     },
+     {
+      "item": "weapon_sword_dagger",
+      "variant": "dagger"
+     }
+    ]
+   },
+   "stand": "ca1c3c9903f1dcec",
+   "down": "ca1c3c9903f1dcec"
+  },
+  {
+   "name": "lens:dungeon-core",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_xlong",
+      "color": "lpcr.violet"
+     },
+     {
+      "item": "hat_hood_cloth",
+      "color": "purple"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_robe",
+      "variant": "purple"
+     },
+     {
+      "item": "belt_mage",
+      "variant": "gold"
+     },
+     {
+      "item": "weapon_magic_crystal",
+      "variant": "purple"
+     }
+    ]
+   },
+   "stand": "0337feb27269c916",
+   "down": "0337feb27269c916"
+  },
+  {
+   "name": "lens:dystopian",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_buzzcut",
+      "color": "dark_gray"
+     },
+     {
+      "item": "facial_mask_plain",
+      "variant": "gray"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "gray"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_aprons_overalls",
+      "variant": "gray"
+     }
+    ]
+   },
+   "stand": "2f5798ffd0bec0da",
+   "down": "124586db7fcd0762"
+  },
+  {
+   "name": "lens:educational",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.coffee"
+     },
+     {
+      "item": "hair_afro",
+      "color": "black"
+     },
+     {
+      "item": "facial_glasses_secretary",
+      "variant": "black"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "blue"
+     },
+     {
+      "item": "backpack",
+      "variant": "orange"
+     },
+     {
+      "item": "backpack_straps",
+      "variant": "orange"
+     }
+    ]
+   },
+   "stand": "61fd06eebf7a38ee",
+   "down": "61fd06eebf7a38ee"
+  },
+  {
+   "name": "lens:espionage",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_long_center_part",
+      "color": "platinum"
+     },
+     {
+      "item": "facial_glasses_sunglasses",
+      "variant": "sunglasses"
+     },
+     {
+      "item": "feet_shoes_sara",
+      "color": "black"
+     },
+     {
+      "item": "dress_slit",
+      "variant": "black"
+     },
+     {
+      "item": "facial_earrings_stud",
+      "variant": "silver"
+     },
+     {
+      "item": "weapon_sword_dagger",
+      "variant": "dagger"
+     }
+    ]
+   },
+   "stand": "b6aebb4b3527b770",
+   "down": "b6aebb4b3527b770"
+  },
+  {
+   "name": "lens:fairy-tale",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_braid",
+      "color": "blonde"
+     },
+     {
+      "item": "hat_hood_cloth",
+      "color": "red"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_blouse",
+      "variant": "navy"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "backpack_basket",
+      "variant": "round"
+     }
+    ]
+   },
+   "stand": "8440ce20a605bd70",
+   "down": "8440ce20a605bd70"
+  },
+  {
+   "name": "lens:fantasy",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "head_ears_elven",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_long",
+      "color": "lpcr.platinum"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "green"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "forest"
+     },
+     {
+      "item": "cape_solid",
+      "color": "forest"
+     },
+     {
+      "item": "quiver",
+      "variant": "quiver"
+     },
+     {
+      "item": "weapon_ranged_bow_recurve",
+      "variant": "medium"
+     }
+    ]
+   },
+   "stand": "af6bf344e7968e0c",
+   "down": "af6bf344e7968e0c"
+  },
+  {
+   "name": "lens:gate-hunter",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "amber"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "amber"
+     },
+     {
+      "item": "hair_high_ponytail",
+      "color": "lpcr.silver"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_leggings2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "navy"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "black"
+     },
+     {
+      "item": "weapon_sword_katana",
+      "variant": "katana"
+     }
+    ]
+   },
+   "stand": "82f9b5a366110bd0",
+   "down": "82f9b5a366110bd0"
+  },
+  {
+   "name": "lens:gothic",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_vampire",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_curls_large",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "black"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "black"
+     },
+     {
+      "item": "torso_clothes_corset",
+      "variant": "maroon"
+     },
+     {
+      "item": "neck_jabot",
+      "color": "white"
+     },
+     {
+      "item": "cape_solid",
+      "color": "black"
+     },
+     {
+      "item": "cape_trim",
+      "color": "maroon"
+     }
+    ]
+   },
+   "stand": "e8402b977e631b0c",
+   "down": "e8402b977e631b0c"
+  },
+  {
+   "name": "lens:grimdark",
+   "spec": {
+    "body_type": "muscular",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "taupe"
+     },
+     {
+      "item": "hair_balding",
+      "color": "gray"
+     },
+     {
+      "item": "beards_beard",
+      "color": "gray"
+     },
+     {
+      "item": "facial_eyepatch_left",
+      "variant": "black"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "shoulders_pauldrons",
+      "color": "charcoal"
+     },
+     {
+      "item": "arms_armour",
+      "color": "iron"
+     },
+     {
+      "item": "cape_tattered",
+      "color": "charcoal"
+     },
+     {
+      "item": "weapon_blunt_flail",
+      "variant": "flail"
+     }
+    ]
+   },
+   "stand": "b297727503a39a31",
+   "down": "b297727503a39a31"
+  },
+  {
+   "name": "lens:healer",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "olive"
+     },
+     {
+      "item": "hair_long_tied",
+      "color": "light_brown"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_robe",
+      "variant": "white"
+     },
+     {
+      "item": "belt_robe",
+      "variant": "white"
+     },
+     {
+      "item": "neck_amulet_cross",
+      "variant": "brass_red"
+     },
+     {
+      "item": "weapon_magic_loop",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "ef91439997da6ce7",
+   "down": "ef91439997da6ce7"
+  },
+  {
+   "name": "lens:horror",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_long_straight",
+      "color": "black"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "dress_sash",
+      "variant": "white"
+     }
+    ]
+   },
+   "stand": "336a1eb62b793321",
+   "down": "960cdc4b1c085cb7"
+  },
+  {
+   "name": "lens:idol",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "light"
+     },
+     {
+      "item": "hair_idol",
+      "color": "pink"
+     },
+     {
+      "item": "facial_earrings_princess",
+      "variant": "red"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "white"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_blouse",
+      "variant": "pink"
+     },
+     {
+      "item": "wrists_cuffs_lace",
+      "color": "white"
+     },
+     {
+      "item": "neck_bowtie2",
+      "color": "pink"
+     }
+    ]
+   },
+   "stand": "145c6ae53b7f0392",
+   "down": "145c6ae53b7f0392"
+  },
+  {
+   "name": "lens:isekai",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_bedhead",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "white"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_polo",
+      "color": "sky"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "shield_round",
+      "variant": "brown"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "iron"
+     }
+    ]
+   },
+   "stand": "f94bb01254711138",
+   "down": "f94bb01254711138"
+  },
+  {
+   "name": "lens:josei",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_lob",
+      "color": "chestnut"
+     },
+     {
+      "item": "facial_earrings_stud",
+      "variant": "silver"
+     },
+     {
+      "item": "feet_shoes_sara",
+      "color": "black"
+     },
+     {
+      "item": "legs_skirt_straight",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "lavender"
+     },
+     {
+      "item": "neck_necklace_simple",
+      "variant": "silver"
+     }
+    ]
+   },
+   "stand": "8c80d1bbe8ac31ed",
+   "down": "8c80d1bbe8ac31ed"
+  },
+  {
+   "name": "lens:kaiju",
+   "spec": {
+    "body_type": "muscular",
+    "parts": [
+     {
+      "item": "body",
+      "color": "dark_green"
+     },
+     {
+      "item": "heads_lizard_male",
+      "color": "dark_green"
+     },
+     {
+      "item": "head_horns_backwards",
+      "color": "dark_green"
+     },
+     {
+      "item": "tail_lizard",
+      "color": "dark_green"
+     },
+     {
+      "item": "feet_hoofs",
+      "color": "dark_green"
+     }
+    ]
+   },
+   "stand": "a65163cac65b20a0",
+   "down": "362efe25d61c97e0"
+  },
+  {
+   "name": "lens:kingdom-builder",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.brown"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.brown"
+     },
+     {
+      "item": "hair_parted",
+      "color": "blonde"
+     },
+     {
+      "item": "beards_trimmed",
+      "color": "blonde"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "white"
+     },
+     {
+      "item": "torso_jacket_frock",
+      "variant": "maroon"
+     },
+     {
+      "item": "torso_jacket_frock_buttons",
+      "variant": "gold"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "cape_trim",
+      "color": "yellow"
+     },
+     {
+      "item": "hat_formal_crown",
+      "variant": "crown_gold"
+     },
+     {
+      "item": "weapon_magic_diamond",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "58338bd8daa4c525",
+   "down": "58338bd8daa4c525"
+  },
+  {
+   "name": "lens:legal-drama",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "black"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "black"
+     },
+     {
+      "item": "hair_swoop_side",
+      "color": "gray"
+     },
+     {
+      "item": "facial_glasses_halfmoon",
+      "variant": "black"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve_formal_striped",
+      "variant": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "blue"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "navy"
+     }
+    ]
+   },
+   "stand": "c290e256649c67ec",
+   "down": "c290e256649c67ec"
+  },
+  {
+   "name": "lens:litrpg",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_bob_side_part",
+      "color": "lpcr.blue"
+     },
+     {
+      "item": "feet_boots_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "black"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "brown"
+     },
+     {
+      "item": "shoulders_pauldrons",
+      "color": "brown"
+     },
+     {
+      "item": "shield_heater_wood",
+      "color": "oak"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "bronze"
+     }
+    ]
+   },
+   "stand": "676edd02e1d58b70",
+   "down": "c6e327e4af9b0df5"
+  },
+  {
+   "name": "lens:mafia",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "olive"
+     },
+     {
+      "item": "hair_parted2",
+      "color": "black"
+     },
+     {
+      "item": "beards_mustache",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve_formal",
+      "variant": "white"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "red"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "black"
+     }
+    ]
+   },
+   "stand": "c35e9856f0e8748e",
+   "down": "c35e9856f0e8748e"
+  },
+  {
+   "name": "lens:magical-girl",
+   "spec": {
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_bunches",
+      "color": "pink"
+     },
+     {
+      "item": "hat_formal_tiara",
+      "variant": "tiara_gold"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "pink"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "pink"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_scoop",
+      "color": "white"
+     },
+     {
+      "item": "neck_bowtie2",
+      "color": "red"
+     },
+     {
+      "item": "wings_pixie",
+      "variant": "pixie"
+     },
+     {
+      "item": "weapon_magic_loop",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "0304795d5bd506e0",
+   "down": "0304795d5bd506e0"
+  },
+  {
+   "name": "lens:mecha",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_relm_short",
+      "color": "red"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "white"
+     },
+     {
+      "item": "legs_leggings",
+      "color": "red"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_scoop",
+      "color": "red"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "steel"
+     },
+     {
+      "item": "backpack_jetpack",
+      "variant": "steel"
+     }
+    ]
+   },
+   "stand": "4d3d73634f248b83",
+   "down": "4d3d73634f248b83"
+  },
+  {
+   "name": "lens:medical-drama",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "bronze"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "bronze"
+     },
+     {
+      "item": "hair_cowlick",
+      "color": "dark_brown"
+     },
+     {
+      "item": "facial_mask_plain",
+      "variant": "white"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "white"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "teal"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "teal"
+     }
+    ]
+   },
+   "stand": "e7edefa11161ed59",
+   "down": "e46cfb2b76b3df5d"
+  },
+  {
+   "name": "lens:military",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "black"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "black"
+     },
+     {
+      "item": "hair_high_and_tight",
+      "color": "black"
+     },
+     {
+      "item": "hat_helmet_kettle",
+      "color": "iron"
+     },
+     {
+      "item": "feet_boots_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "forest"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "green"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     },
+     {
+      "item": "backpack",
+      "variant": "forest"
+     },
+     {
+      "item": "backpack_straps",
+      "variant": "forest"
+     }
+    ]
+   },
+   "stand": "1d7a615700fe5ca3",
+   "down": "1d7a615700fe5ca3"
+  },
+  {
+   "name": "lens:monster-rebirth",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "green"
+     },
+     {
+      "item": "heads_goblin",
+      "color": "green"
+     },
+     {
+      "item": "head_ears_big",
+      "color": "green"
+     },
+     {
+      "item": "legs_shorts",
+      "color": "brown"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "leather"
+     },
+     {
+      "item": "weapon_ranged_slingshot",
+      "variant": "slingshot"
+     }
+    ]
+   },
+   "stand": "e8d593e7881b266b",
+   "down": "e8d593e7881b266b"
+  },
+  {
+   "name": "lens:mystery",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_bangs_bun",
+      "color": "red"
+     },
+     {
+      "item": "facial_glasses_round",
+      "variant": "gold"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_cardigan",
+      "color": "forest"
+     }
+    ]
+   },
+   "stand": "46add963c0fcab33",
+   "down": "277f1d3858c7f27f"
+  },
+  {
+   "name": "lens:mythic",
+   "spec": {
+    "body_type": "muscular",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_curly_short",
+      "color": "black"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirts_legion",
+      "color": "white"
+     },
+     {
+      "item": "shoulders_mantal",
+      "color": "white"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     },
+     {
+      "item": "shield_spartan",
+      "variant": "spartan"
+     },
+     {
+      "item": "weapon_polearm_spear",
+      "variant": "bronze"
+     }
+    ]
+   },
+   "stand": "10ccff1ce1a98661",
+   "down": "10ccff1ce1a98661"
+  },
+  {
+   "name": "lens:noir",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "taupe"
+     },
+     {
+      "item": "hair_swoop",
+      "color": "black"
+     },
+     {
+      "item": "beards_5oclock_shadow",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "gray"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "black"
+     },
+     {
+      "item": "torso_jacket_trench",
+      "variant": "dark gray"
+     }
+    ]
+   },
+   "stand": "f96927b4dc3be44d",
+   "down": "f96927b4dc3be44d"
+  },
+  {
+   "name": "lens:npc-hero",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_mop",
+      "color": "sandy"
+     },
+     {
+      "item": "feet_shoes_ghillies",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "tan"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "tan"
+     },
+     {
+      "item": "tool_hoe",
+      "color": "iron"
+     }
+    ]
+   },
+   "stand": "a55b057f1e0f765d",
+   "down": "a55b057f1e0f765d"
+  },
+  {
+   "name": "lens:palace-drama",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_relm_xlong",
+      "color": "black"
+     },
+     {
+      "item": "hairext_high_bun",
+      "color": "black"
+     },
+     {
+      "item": "hat_formal_tiara",
+      "variant": "tiara_gold"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "red"
+     },
+     {
+      "item": "dress_kimono",
+      "variant": "maroon"
+     },
+     {
+      "item": "dress_kimono_trim",
+      "variant": "yellow"
+     },
+     {
+      "item": "dress_kimono_longsleeve",
+      "variant": "maroon"
+     },
+     {
+      "item": "belt_obi",
+      "variant": "yellow"
+     }
+    ]
+   },
+   "stand": "6b842be8c9cea2d3",
+   "down": "1bdc39b746fa2cad"
+  },
+  {
+   "name": "lens:pirate",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.bronze"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.bronze"
+     },
+     {
+      "item": "hair_long_messy",
+      "color": "black"
+     },
+     {
+      "item": "beards_beard",
+      "color": "black"
+     },
+     {
+      "item": "facial_eyepatch_left",
+      "variant": "black"
+     },
+     {
+      "item": "hat_tricorne_captain",
+      "variant": "black"
+     },
+     {
+      "item": "hat_tricorne_captain_skull",
+      "variant": "black"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "black"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_longsleeve_laced",
+      "variant": "white"
+     },
+     {
+      "item": "torso_jacket_frock",
+      "variant": "maroon"
+     },
+     {
+      "item": "weapon_sword_saber",
+      "variant": "saber"
+     }
+    ]
+   },
+   "stand": "e76b95d03aca125b",
+   "down": "e76b95d03aca125b"
+  },
+  {
+   "name": "lens:police-procedural",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_ponytail2",
+      "color": "blonde"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "navy"
+     },
+     {
+      "item": "neck_necktie",
+      "color": "black"
+     },
+     {
+      "item": "shoulders_epaulets",
+      "color": "navy"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "charcoal"
+     }
+    ]
+   },
+   "stand": "dc82e1d98e6cc98e",
+   "down": "dc82e1d98e6cc98e"
+  },
+  {
+   "name": "lens:political-intrigue",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_long_tied",
+      "color": "white"
+     },
+     {
+      "item": "facial_monocle_left",
+      "variant": "gold"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "black"
+     },
+     {
+      "item": "neck_cravat",
+      "color": "white"
+     },
+     {
+      "item": "torso_jacket_frock",
+      "variant": "purple"
+     },
+     {
+      "item": "torso_jacket_frock_lace",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "9591632b024065c1",
+   "down": "9591632b024065c1"
+  },
+  {
+   "name": "lens:post-apocalyptic",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "brown"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "brown"
+     },
+     {
+      "item": "hair_shorthawk",
+      "color": "lpcr.red"
+     },
+     {
+      "item": "facial_mask_plain",
+      "variant": "dark"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_sleeveless2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "brown"
+     },
+     {
+      "item": "shoulders_legion",
+      "color": "iron"
+     },
+     {
+      "item": "arms_bracers",
+      "color": "iron"
+     },
+     {
+      "item": "weapon_ranged_crossbow",
+      "variant": "crossbow"
+     }
+    ]
+   },
+   "stand": "805005578c76fb2c",
+   "down": "805005578c76fb2c"
+  },
+  {
+   "name": "lens:psychological",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_male_gaunt",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_unkempt",
+      "color": "black"
+     },
+     {
+      "item": "face_sad2",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "legs_pants",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "white"
+     }
+    ]
+   },
+   "stand": "ebbca28d1765ed1d",
+   "down": "7b2c7dc5b0996083"
+  },
+  {
+   "name": "lens:pulp-adventure",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_parted",
+      "color": "dark_brown"
+     },
+     {
+      "item": "beards_5oclock_shadow",
+      "color": "dark_brown"
+     },
+     {
+      "item": "hat_cap_leather",
+      "variant": "brown"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "tan"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "tan"
+     },
+     {
+      "item": "torso_jacket_collared",
+      "variant": "leather"
+     }
+    ]
+   },
+   "stand": "978eec9cbcae17f7",
+   "down": "978eec9cbcae17f7"
+  },
+  {
+   "name": "lens:regression",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_messy1",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "black"
+     },
+     {
+      "item": "arms_gloves",
+      "color": "black"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "silver"
+     }
+    ]
+   },
+   "stand": "e9c494b0282bf50e",
+   "down": "e4de1c5e75fa41ff"
+  },
+  {
+   "name": "lens:reincarnation",
+   "spec": {
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_long",
+      "color": "lpcr.silver"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_scoop",
+      "color": "white"
+     },
+     {
+      "item": "cape_solid",
+      "color": "navy"
+     },
+     {
+      "item": "weapon_magic_crystal",
+      "variant": "blue"
+     }
+    ]
+   },
+   "stand": "885184169f39fecb",
+   "down": "885184169f39fecb"
+  },
+  {
+   "name": "lens:reverse-isekai",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "head_horns_backwards",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_spiked2",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "white"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "blue"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "white"
+     }
+    ]
+   },
+   "stand": "cea0870bf32ed794",
+   "down": "e1fd9cae71f91fe8"
+  },
+  {
+   "name": "lens:romance",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_wavy",
+      "color": "strawberry"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "rose"
+     },
+     {
+      "item": "dress_sash",
+      "variant": "lavender"
+     },
+     {
+      "item": "neck_necklace_simple",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "b30381fc97a0fecd",
+   "down": "9b4688d483140e48"
+  },
+  {
+   "name": "lens:science-fiction",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "pale_green"
+     },
+     {
+      "item": "heads_alien",
+      "color": "pale_green"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_polo",
+      "color": "red"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "charcoal"
+     }
+    ]
+   },
+   "stand": "7a1a22dcd4c4e5dd",
+   "down": "7a1a22dcd4c4e5dd"
+  },
+  {
+   "name": "lens:seinen",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_messy3",
+      "color": "gray"
+     },
+     {
+      "item": "beards_trimmed",
+      "color": "gray"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_formal",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve_formal",
+      "variant": "white"
+     },
+     {
+      "item": "torso_clothes_vest",
+      "variant": "black"
+     },
+     {
+      "item": "weapon_sword_katana",
+      "variant": "katana"
+     }
+    ]
+   },
+   "stand": "729ca28eb1e40300",
+   "down": "729ca28eb1e40300"
+  },
+  {
+   "name": "lens:shojo",
+   "spec": {
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_half_up",
+      "color": "lpcr.blonde"
+     },
+     {
+      "item": "face_blush",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "feet_socks_high",
+      "color": "white"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "black"
+     },
+     {
+      "item": "legs_skirts_plain",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_scoop",
+      "color": "white"
+     },
+     {
+      "item": "neck_bowtie2",
+      "color": "red"
+     }
+    ]
+   },
+   "stand": "e8c497db05913d8a",
+   "down": "b7d53b06393cf174"
+  },
+  {
+   "name": "lens:shonen",
+   "spec": {
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_spiked_porcupine",
+      "color": "orange"
+     },
+     {
+      "item": "hat_headband_tied",
+      "color": "navy"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "orange"
+     },
+     {
+      "item": "arms_bracers",
+      "color": "steel"
+     }
+    ]
+   },
+   "stand": "8694cb24e70f8806",
+   "down": "a1e58c2593323137"
+  },
+  {
+   "name": "lens:shopkeeper",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "olive"
+     },
+     {
+      "item": "hair_parted2",
+      "color": "chestnut"
+     },
+     {
+      "item": "beards_mustache",
+      "color": "chestnut"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_vest",
+      "variant": "green"
+     },
+     {
+      "item": "neck_necklace_chain",
+      "variant": "gold"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     }
+    ]
+   },
+   "stand": "a2555bcb51b4fce3",
+   "down": "a2555bcb51b4fce3"
+  },
+  {
+   "name": "lens:slice-of-life",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "light"
+     },
+     {
+      "item": "hair_shoulderl",
+      "color": "light_brown"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "white"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "blue"
+     },
+     {
+      "item": "torso_clothes_shortsleeve_cardigan",
+      "color": "sky"
+     }
+    ]
+   },
+   "stand": "467396504aa5a702",
+   "down": "c72041fae5958d38"
+  },
+  {
+   "name": "lens:space-opera",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.bronze"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.bronze"
+     },
+     {
+      "item": "hair_plain",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "tan"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "tan"
+     },
+     {
+      "item": "torso_jacket_tabard",
+      "variant": "walnut"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     },
+     {
+      "item": "cape_solid",
+      "color": "brown"
+     },
+     {
+      "item": "weapon_sword_glowsword",
+      "variant": "blue"
+     }
+    ]
+   },
+   "stand": "b79a3905530572c8",
+   "down": "b79a3905530572c8"
+  },
+  {
+   "name": "lens:sports",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "black"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "black"
+     },
+     {
+      "item": "hair_high_ponytail",
+      "color": "black"
+     },
+     {
+      "item": "hat_headband_thick",
+      "color": "white"
+     },
+     {
+      "item": "feet_socks_high",
+      "color": "white"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "white"
+     },
+     {
+      "item": "legs_shorts",
+      "color": "red"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "red"
+     }
+    ]
+   },
+   "stand": "9094889555932cc8",
+   "down": "303a257fed52522c"
+  },
+  {
+   "name": "lens:steampunk",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_bangs_bun",
+      "color": "chestnut"
+     },
+     {
+      "item": "hat_formal_tophat",
+      "variant": "brown"
+     },
+     {
+      "item": "facial_glasses_round",
+      "variant": "sunglasses"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_blouse_longsleeve",
+      "variant": "leather"
+     },
+     {
+      "item": "torso_clothes_corset",
+      "variant": "walnut"
+     },
+     {
+      "item": "arms_bracers",
+      "color": "brass"
+     },
+     {
+      "item": "backpack_jetpack",
+      "variant": "bronze"
+     }
+    ]
+   },
+   "stand": "dbdb9214ff11a7d5",
+   "down": "dbdb9214ff11a7d5"
+  },
+  {
+   "name": "lens:superhero",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.tan"
+     },
+     {
+      "item": "hair_swoop",
+      "color": "black"
+     },
+     {
+      "item": "facial_mask_plain",
+      "variant": "black"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "red"
+     },
+     {
+      "item": "legs_leggings",
+      "color": "blue"
+     },
+     {
+      "item": "torso_clothes_longsleeve2",
+      "color": "blue"
+     },
+     {
+      "item": "belt_sash",
+      "variant": "maroon"
+     },
+     {
+      "item": "cape_solid",
+      "color": "red"
+     }
+    ]
+   },
+   "stand": "209e504b8b13ace9",
+   "down": "209e504b8b13ace9"
+  },
+  {
+   "name": "lens:supernatural",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "olive"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "olive"
+     },
+     {
+      "item": "hair_curly_long",
+      "color": "black"
+     },
+     {
+      "item": "hat_headband_kerchief",
+      "color": "purple"
+     },
+     {
+      "item": "facial_earrings_moon",
+      "variant": "gold"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_robe",
+      "variant": "purple"
+     },
+     {
+      "item": "neck_gem_natural",
+      "variant": "purple"
+     }
+    ]
+   },
+   "stand": "ae8b69bd9cfd03b7",
+   "down": "ae8b69bd9cfd03b7"
+  },
+  {
+   "name": "lens:survival",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light"
+     },
+     {
+      "item": "hair_unkempt",
+      "color": "dark_brown"
+     },
+     {
+      "item": "beards_medium",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "red"
+     },
+     {
+      "item": "backpack",
+      "variant": "forest"
+     },
+     {
+      "item": "backpack_straps",
+      "variant": "forest"
+     },
+     {
+      "item": "tool_axe",
+      "color": "iron"
+     }
+    ]
+   },
+   "stand": "04454777c3f229a9",
+   "down": "04454777c3f229a9"
+  },
+  {
+   "name": "lens:sword-and-sorcery",
+   "spec": {
+    "body_type": "muscular",
+    "parts": [
+     {
+      "item": "body",
+      "color": "bronze"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "bronze"
+     },
+     {
+      "item": "hair_long_messy",
+      "color": "black"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "brown"
+     },
+     {
+      "item": "legs_skirts_legion",
+      "color": "leather"
+     },
+     {
+      "item": "arms_bracers",
+      "color": "bronze"
+     },
+     {
+      "item": "cape_tattered",
+      "color": "brown"
+     },
+     {
+      "item": "weapon_blunt_waraxe",
+      "variant": "waraxe"
+     }
+    ]
+   },
+   "stand": "01ab568b3a2d12c4",
+   "down": "01ab568b3a2d12c4"
+  },
+  {
+   "name": "lens:system-apocalypse",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "taupe"
+     },
+     {
+      "item": "hair_messy2",
+      "color": "light_brown"
+     },
+     {
+      "item": "face_angry",
+      "color": "taupe"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "gray"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "blue"
+     },
+     {
+      "item": "torso_clothes_tshirt",
+      "color": "gray"
+     },
+     {
+      "item": "weapon_blunt_mace",
+      "variant": "mace"
+     }
+    ]
+   },
+   "stand": "bff4fc8da342ea19",
+   "down": "bff4fc8da342ea19"
+  },
+  {
+   "name": "lens:tamer",
+   "spec": {
+    "body_type": "teen",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "head_ears_wolf",
+      "color": "ash"
+     },
+     {
+      "item": "tail_wolf",
+      "variant": "ash"
+     },
+     {
+      "item": "hair_pixie",
+      "color": "ash"
+     },
+     {
+      "item": "feet_boots_basic",
+      "color": "brown"
+     },
+     {
+      "item": "legs_shorts",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "forest"
+     },
+     {
+      "item": "torso_armour_leather",
+      "color": "brown"
+     },
+     {
+      "item": "weapon_magic_gnarled",
+      "variant": "medium"
+     }
+    ]
+   },
+   "stand": "16b9e3a54ee65538",
+   "down": "16b9e3a54ee65538"
+  },
+  {
+   "name": "lens:time-travel",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "hair_swoop_side",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "brown"
+     },
+     {
+      "item": "legs_formal_striped",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "white"
+     },
+     {
+      "item": "neck_bowtie",
+      "color": "red"
+     },
+     {
+      "item": "torso_jacket_frock",
+      "variant": "brown"
+     },
+     {
+      "item": "neck_charm_oval",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "26fa3a8fa579b7c8",
+   "down": "26fa3a8fa579b7c8"
+  },
+  {
+   "name": "lens:tower",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.tawny"
+     },
+     {
+      "item": "hair_bob",
+      "color": "lpcr.charcoal"
+     },
+     {
+      "item": "hat_headband_hairtie_rune",
+      "color": "white"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "black"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "white"
+     },
+     {
+      "item": "weapon_polearm_longspear",
+      "variant": "gold"
+     }
+    ]
+   },
+   "stand": "519b7387e5c62def",
+   "down": "519b7387e5c62def"
+  },
+  {
+   "name": "lens:transmigration",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_messy1",
+      "color": "dark_brown"
+     },
+     {
+      "item": "facial_glasses",
+      "variant": "black"
+     },
+     {
+      "item": "feet_shoes_revised",
+      "color": "black"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "white"
+     },
+     {
+      "item": "cape_solid",
+      "color": "gray"
+     },
+     {
+      "item": "weapon_sword_saber",
+      "variant": "saber"
+     }
+    ]
+   },
+   "stand": "7eea01717e5f827a",
+   "down": "7eea01717e5f827a"
+  },
+  {
+   "name": "lens:urban-fantasy",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_bob_side_part",
+      "color": "lpcr.purple"
+     },
+     {
+      "item": "feet_boots_rim",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "blue"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_vneck",
+      "color": "black"
+     },
+     {
+      "item": "weapon_magic_crystal",
+      "variant": "green"
+     }
+    ]
+   },
+   "stand": "44db4b73a89f1697",
+   "down": "44db4b73a89f1697"
+  },
+  {
+   "name": "lens:villainess",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.porcelain"
+     },
+     {
+      "item": "hair_curls_large_xlong",
+      "color": "gold"
+     },
+     {
+      "item": "hat_formal_tiara",
+      "variant": "tiara_purple"
+     },
+     {
+      "item": "facial_earrings_pear",
+      "variant": "purple"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "black"
+     },
+     {
+      "item": "legs_skirt_belle",
+      "color": "maroon"
+     },
+     {
+      "item": "dress_bodice",
+      "variant": "purple"
+     },
+     {
+      "item": "neck_gem_pearl",
+      "variant": "purple"
+     }
+    ]
+   },
+   "stand": "4411c012980ae213",
+   "down": "4411c012980ae213"
+  },
+  {
+   "name": "lens:western",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "taupe"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "taupe"
+     },
+     {
+      "item": "hair_parted2",
+      "color": "light_brown"
+     },
+     {
+      "item": "beards_horseshoe",
+      "color": "light_brown"
+     },
+     {
+      "item": "hat_formal_bowler",
+      "variant": "brown"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "blue"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "tan"
+     },
+     {
+      "item": "torso_clothes_vest",
+      "variant": "brown"
+     },
+     {
+      "item": "neck_scarf",
+      "color": "red"
+     },
+     {
+      "item": "belt_leather",
+      "variant": "brown"
+     }
+    ]
+   },
+   "stand": "82783f35289b44e0",
+   "down": "82783f35289b44e0"
+  },
+  {
+   "name": "lens:wuxia",
+   "spec": {
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_topknot_long",
+      "color": "black"
+     },
+     {
+      "item": "feet_sandals",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "white"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "white"
+     },
+     {
+      "item": "belt_obi",
+      "variant": "navy"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "silver"
+     }
+    ]
+   },
+   "stand": "33310c2f302c0b43",
+   "down": "32e7535238a3819e"
+  },
+  {
+   "name": "lens:xuanhuan",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.ivory"
+     },
+     {
+      "item": "hair_relm_xlong",
+      "color": "black"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "dress_kimono",
+      "variant": "white"
+     },
+     {
+      "item": "dress_kimono_trim",
+      "variant": "sky"
+     },
+     {
+      "item": "dress_kimono_longsleeve",
+      "variant": "white"
+     },
+     {
+      "item": "belt_obi",
+      "variant": "sky"
+     },
+     {
+      "item": "weapon_sword_arming",
+      "variant": "silver"
+     }
+    ]
+   },
+   "stand": "1d2325402c450a01",
+   "down": "07f9628e6d5d6bad"
+  },
+  {
+   "name": "lens:yokai",
+   "spec": {
+    "body_type": "female",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "heads_human_female",
+      "color": "lpcr.peach"
+     },
+     {
+      "item": "head_ears_wolf",
+      "color": "carrot"
+     },
+     {
+      "item": "tail_wolf_fluffy",
+      "variant": "carrot"
+     },
+     {
+      "item": "hair_long",
+      "color": "carrot"
+     },
+     {
+      "item": "feet_slippers",
+      "color": "white"
+     },
+     {
+      "item": "dress_kimono",
+      "variant": "red"
+     },
+     {
+      "item": "dress_kimono_trim",
+      "variant": "white"
+     },
+     {
+      "item": "belt_obi",
+      "variant": "white"
+     }
+    ]
+   },
+   "stand": "4d814735852d914d",
+   "down": "8244d4a2e9de034e"
+  }
+ ]
+}

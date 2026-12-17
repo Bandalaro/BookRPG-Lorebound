@@ -3,7 +3,7 @@
     cd D:\\TUI_Based\\python
     python ..\\tests\\live\\build_test_world.py          build tests/live/lorebound-test-world.lbworld, then check it
     python ..\\tests\\live\\build_test_world.py check    check the existing pack only
-    python ..\\tests\\live\\build_test_world.py prepare <run dir> <pack|hero|cyber>   (run-test.cmd calls this)
+    python ..\\tests\\live\\build_test_world.py prepare <run dir> <pack|hero|cyber>   (gui_run.py calls this)
 
 Build: world-src/*.md -> a temp campaign folder -> store.open_campaign (game.db) -> world.store_world (WORLDTREE.md),
 explore.add_route / discover / fill_room (EXPLORE.md), trade.add_merchant (TRADE.md) -> store.export ->
@@ -147,7 +147,7 @@ def check() -> None:
 
 
 def prepare(run: Path, mode: str) -> None:
-    """A fresh run folder for run-test.cmd: <run>/games/packs/<pack> always (New Game -> From a world pack); `hero` /
+    """A fresh run folder for gui_run.py: <run>/games/packs/<pack> always (New Game -> From a world pack); `hero` /
     `cyber` also unpack it as a ready campaign that plays the seeded hero Shen Wuyan (PACK.md dropped, FORMER_HERO.md
     back to CHARACTER.md); `cyber` flips genre_lens to cyberpunk (learning era cyber: chips + memory chips; the ladder
     stays through CAMPAIGN power_profile). <run>/home/.rpgtui/config.json = a copy of the real config with games_dir

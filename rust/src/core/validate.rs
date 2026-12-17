@@ -438,7 +438,7 @@ const HARD_SINGLE: &[&str] = &[
     "world_date", "scene", "position", "save_revision", "absolute_day", "life_state",
     "engine_version", "active_branch", "last_turn", "open_decision", "equipped",
 ];
-const ITEM_KINDS: &[&str] = &["armor", "consumable", "key", "misc", "outfit", "shield", "tool", "trinket", "weapon"];
+pub(crate) const ITEM_KINDS: &[&str] = &["armor", "consumable", "key", "misc", "outfit", "shield", "tool", "trinket", "weapon"];
 const ITEM_SLOTS: &[&str] = &["accessory", "armor", "body", "both-hands", "head", "main-hand", "off-hand", "pack"];
 const TREE_STATUS: &[&str] = &["owned", "available", "locked"];
 const DESC_MAX: usize = 120;

@@ -94,6 +94,7 @@ pub(crate) fn fact_id(content: &str) -> String {
 // aliases — npc ids + display names, for mention canonicalization
 // ---------------------------------------------------------------------------
 
+#[derive(Clone)]
 pub(crate) struct Aliases {
     pub npc_ids: std::collections::HashSet<String>,
     /// (alias_lowercased, canonical_id), longest-first
@@ -106,7 +107,38 @@ impl Aliases {
     }
 }
 
+/// What load_aliases reads. Twin: graph.py ALIAS_FILES.
+const ALIAS_FILES: [&str; 5] = ["NPCS.md", "CHARACTER.md", "TOWERS.md", "FACTIONS.md", "LINKS.md"];
+
+type AliasSig = Vec<Option<(f64, u64)>>;
+static ALIASES: std::sync::OnceLock<std::sync::Mutex<std::collections::HashMap<std::path::PathBuf, (AliasSig, f64, Aliases)>>> =
+    std::sync::OnceLock::new();
+
+fn now_secs() -> f64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0)
+}
+
+/// load_aliases_uncached, cached per game dir while its source files keep their mtime + size (fts-traversal-2026-12.md
+/// j: it was parsed 4x per MEMORY block). Trusted only once every source is older than the load by 2 s (racy-clean
+/// rule: a same-size rewrite in the same clock tick reloads). Twin: graph.py load_aliases.
 pub(crate) fn load_aliases(game_dir: &Path) -> Aliases {
+    use crate::core::store::{file_len, modified};
+    let sig: AliasSig = ALIAS_FILES.iter().map(|n| {
+        let p = game_dir.join(n);
+        let m = modified(&p)?.duration_since(std::time::UNIX_EPOCH).ok()?.as_secs_f64();
+        Some((m, file_len(&p)?))
+    }).collect();
+    let cache = ALIASES.get_or_init(Default::default);
+    if let Some((s, at, al)) = cache.lock().unwrap_or_else(|e| e.into_inner()).get(game_dir) {
+        if *s == sig && sig.iter().flatten().all(|(m, _)| *m < at - 2.0) { return al.clone(); }
+    }
+    let at = now_secs();
+    let al = load_aliases_uncached(game_dir);
+    cache.lock().unwrap_or_else(|e| e.into_inner()).insert(game_dir.to_path_buf(), (sig, at, al.clone()));
+    al
+}
+
+fn load_aliases_uncached(game_dir: &Path) -> Aliases {
     use std::collections::HashMap;
     let mut npc_ids = std::collections::HashSet::new();
     let mut full: HashMap<String, String> = HashMap::new();

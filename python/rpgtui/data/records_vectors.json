@@ -117,7 +117,7 @@
     }
    ],
    "expect_files": {
-    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n| Sword | 1 | weapon | main-hand | old |\n| Wolf pelt | 1 | trophy | pack |  |\n",
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 1 | tool | pack |  |\n| Sword | 1 | weapon | main-hand | old |\n| Wolf pelt | 1 | misc | pack |  |\n",
     "CHRONICLE.md": "Ana met the wolf.\n",
     "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n| npc:bo | known | Ana fought / the wolf | saw it | character-known | T0003 |\n",
     "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n| type | ISTP (code T0003; missing) |\n## npc:wolf [T0003]\n| voice | growl |\n| type | ESFP (code T0003; missing) |\n",
@@ -329,19 +329,28 @@
    ],
    "expect_files": {
     "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
-    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n| x |  | y |  | gm-secret | T0003 |\n",
     "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n| type | ISTP (code T0003; missing) |\n",
     "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
     "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0003 |\n| save_revision | 8 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5, focus=2/4 |\n| dp | 4 |\n| resources | coins=12, gems=3 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n",
     "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
     "TURNS/0001.md": "# T0001\n",
     "TURNS/0002.md": "# T0002\n",
-    "TURNS/0003.md": "# T0003\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"3 Frost, 09:30\" |\n| mode | PLAY |\n| player_input | \"x\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| STATE.tracks.focus | added focus=2/4 | stat |\n| STATE.resources.gems | added gems=3 | stat |\n| NPCS npc:bo.type | ISTP | code: cast diversity |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"delta\": 1, \"key\": \"luck\", \"op\": \"stat\"} | stat luck: not in STATE tracks/resources/dp (set \"new\": true to add it) |\n| {\"key\": \"health\", \"op\": \"stat\"} | stat health: needs delta or set |\n| {\"key\": \"last_turn\", \"op\": \"field\", \"value\": \"T9\"} | field: last_turn is the app's (Records keeps it) |\n| {\"file\": \"NPCS.md\", \"key\": \"a\", \"op\": \"field\", \"value\": \"b\"} | field: NPCS.md is not a field/value file (STATE.md, CAMPAIGN.md, CHARACTER.md) |\n| {\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"class\": \"secret\", \"content\": \"y\", \"owner\": \"x\"}} | row KNOWLEDGE.md: class must be one of player-visible, character-known, gm-secret |\n| {\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"nope\": \"1\"}} | row KNOWLEDGE.md: no table with columns nope |\n| {\"file\": \"THREADS.md\", \"match\": {\"id\": \"thread:none\"}, \"op\": \"row\", \"values\": {\"status\": \"x\"}} | row THREADS.md: no row matching {'id': 'thread:none'} |\n| {\"file\": \"../x.md\", \"op\": \"append\", \"text\": \"no\"} | bad path: '../x.md' |\n| {\"file\": \".genesis/W.md\", \"op\": \"append\", \"text\": \"no\"} | bad path: '.genesis/W.md' |\n| {\"file\": \"a.txt\", \"op\": \"append\", \"text\": \"no\"} | not a save file: 'a.txt' |\n| {\"name\": \"Lamp\", \"op\": \"item\", \"qty\": 1} | item Lamp: not carried (set \"new\": true to add it) |\n| {\"name\": \"Rope\", \"op\": \"item\", \"qty\": -5} | item Rope: only 2 carried, cannot use 5 |\n| {\"op\": \"teleport\"} | unknown op 'teleport' (ops: stat, field, row, section, append, item, party, link) |\n| \"junk\" | unknown op 'junk' (ops: stat, field, row, section, append, item, party, link) |\n"
+    "TURNS/0003.md": "# T0003\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"3 Frost, 09:30\" |\n| mode | PLAY |\n| player_input | \"x\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| KNOWLEDGE += | owner=x; content=y; class=gm-secret | row |\n| STATE.tracks.focus | added focus=2/4 | stat |\n| STATE.resources.gems | added gems=3 | stat |\n| NPCS npc:bo.type | ISTP | code: cast diversity |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"delta\": 1, \"key\": \"luck\", \"op\": \"stat\"} | stat luck: not in STATE tracks/resources/dp (set \"new\": true to add it) |\n| {\"key\": \"health\", \"op\": \"stat\"} | stat health: needs delta or set |\n| {\"key\": \"last_turn\", \"op\": \"field\", \"value\": \"T9\"} | field: last_turn is the app's (Records keeps it) |\n| {\"file\": \"NPCS.md\", \"key\": \"a\", \"op\": \"field\", \"value\": \"b\"} | field: NPCS.md is not a field/value file (STATE.md, CAMPAIGN.md, CHARACTER.md) |\n| {\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"nope\": \"1\"}} | row KNOWLEDGE.md: no table with columns nope |\n| {\"file\": \"THREADS.md\", \"match\": {\"id\": \"thread:none\"}, \"op\": \"row\", \"values\": {\"status\": \"x\"}} | row THREADS.md: no row matching {'id': 'thread:none'} |\n| {\"file\": \"../x.md\", \"op\": \"append\", \"text\": \"no\"} | bad path: '../x.md' |\n| {\"file\": \".genesis/W.md\", \"op\": \"append\", \"text\": \"no\"} | bad path: '.genesis/W.md' |\n| {\"file\": \"a.txt\", \"op\": \"append\", \"text\": \"no\"} | not a save file: 'a.txt' |\n| {\"name\": \"Lamp\", \"op\": \"item\", \"qty\": 1} | item Lamp: not carried (set \"new\": true to add it) |\n| {\"name\": \"Rope\", \"op\": \"item\", \"qty\": -5} | item Rope: only 2 carried, cannot use 5 |\n| {\"op\": \"teleport\"} | unknown op 'teleport' (ops: stat, field, row, section, append, item, party, link) |\n| \"junk\" | unknown op 'junk' (ops: stat, field, row, section, append, item, party, link) |\n"
    },
    "expect_report": {
     "turn": 3,
     "path": "TURNS/0003.md",
     "applied": [
+     {
+      "op": "row",
+      "file": "KNOWLEDGE.md",
+      "values": {
+       "owner": "x",
+       "content": "y",
+       "class": "secret"
+      }
+     },
      {
       "op": "stat",
       "key": "focus",
@@ -372,10 +381,6 @@
      [
       "{\"file\": \"NPCS.md\", \"key\": \"a\", \"op\": \"field\", \"value\": \"b\"}",
       "field: NPCS.md is not a field/value file (STATE.md, CAMPAIGN.md, CHARACTER.md)"
-     ],
-     [
-      "{\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"class\": \"secret\", \"content\": \"y\", \"owner\": \"x\"}}",
-      "row KNOWLEDGE.md: class must be one of player-visible, character-known, gm-secret"
      ],
      [
       "{\"file\": \"KNOWLEDGE.md\", \"op\": \"row\", \"values\": {\"nope\": \"1\"}}",

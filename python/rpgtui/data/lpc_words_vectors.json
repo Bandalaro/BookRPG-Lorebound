@@ -80,7 +80,13 @@
     "g": "m",
     "age": "adult",
     "species": "human",
-    "seed": 3907083952
+    "seed": 3907083952,
+    "engine": [
+     "build:thin",
+     "height:tall",
+     "eyes:#e0a030",
+     "scar:right"
+    ]
    }
   },
   {
@@ -154,7 +160,12 @@
     "g": "m",
     "age": "adult",
     "species": "human",
-    "seed": 2604199701
+    "seed": 2604199701,
+    "engine": [
+     "build:thin",
+     "height:tall",
+     "wrinkles"
+    ]
    }
   },
   {
@@ -224,7 +235,12 @@
     "g": "f",
     "age": "teen",
     "species": "human",
-    "seed": 2473858911
+    "seed": 2473858911,
+    "engine": [
+     "build:heavy",
+     "height:short",
+     "eyes:brown"
+    ]
    }
   },
   {
@@ -290,6 +306,10 @@
     "age": "elder",
     "species": "human",
     "seed": 1205566695,
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ],
     "g_guess": "name"
    }
   },
@@ -350,7 +370,11 @@
     "g": "f",
     "age": "child",
     "species": "human",
-    "seed": 884278036
+    "seed": 884278036,
+    "engine": [
+     "build:heavy",
+     "height:tall"
+    ]
    }
   },
   {
@@ -424,6 +448,11 @@
     "age": "adult",
     "species": "human",
     "seed": 3377941866,
+    "engine": [
+     "build:heavy",
+     "height:tall",
+     "weapon:aura blade"
+    ],
     "g_guess": "name"
    }
   },
@@ -502,7 +531,11 @@
     "g": "m",
     "age": "elder",
     "species": "human",
-    "seed": 1499545945
+    "seed": 1499545945,
+    "engine": [
+     "build:thin",
+     "height:short"
+    ]
    }
   },
   {
@@ -591,6 +624,10 @@
     "age": "adult",
     "species": "human",
     "seed": 746050414,
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ],
     "g_guess": "name"
    }
   },
@@ -655,6 +692,10 @@
     "age": "adult",
     "species": "human",
     "seed": 3470888577,
+    "engine": [
+     "build:normal",
+     "height:short"
+    ],
     "g_guess": "name"
    }
   },
@@ -738,7 +779,11 @@
     "g": "f",
     "age": "adult",
     "species": "human",
-    "seed": 232960097
+    "seed": 232960097,
+    "engine": [
+     "build:normal",
+     "height:short"
+    ]
    }
   },
   {
@@ -817,6 +862,10 @@
     "age": "adult",
     "species": "human",
     "seed": 689899700,
+    "engine": [
+     "build:heavy",
+     "height:tall"
+    ],
     "g_guess": "name"
    }
   },
@@ -886,6 +935,10 @@
     "age": "adult",
     "species": "human",
     "seed": 1221185216,
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ],
     "g_guess": "name"
    }
   },
@@ -960,6 +1013,10 @@
     "age": "adult",
     "species": "human",
     "seed": 3552774652,
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ],
     "g_guess": "name"
    }
   },
@@ -1038,7 +1095,11 @@
     "g": "f",
     "age": "adult",
     "species": "human",
-    "seed": 1079263528
+    "seed": 1079263528,
+    "engine": [
+     "build:heavy",
+     "height:normal"
+    ]
    }
   },
   {
@@ -1116,7 +1177,11 @@
     "g": "f",
     "age": "adult",
     "species": "human",
-    "seed": 2031690614
+    "seed": 2031690614,
+    "engine": [
+     "build:normal",
+     "height:short"
+    ]
    }
   },
   {
@@ -1182,7 +1247,11 @@
     "g": "m",
     "age": "elder",
     "species": "human",
-    "seed": 2019956764
+    "seed": 2019956764,
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ]
    }
   },
   {
@@ -1281,7 +1350,11 @@
     "g": "f",
     "age": "adult",
     "species": "elf",
-    "seed": 2154177716
+    "seed": 2154177716,
+    "engine": [
+     "build:thin",
+     "height:normal"
+    ]
    }
   },
   {
@@ -1339,6 +1412,11 @@
     "age": "elder",
     "species": "orc",
     "seed": 2053512002,
+    "engine": [
+     "build:heavy",
+     "height:normal",
+     "wrinkles"
+    ],
     "g_guess": "name"
    }
   },
@@ -1403,6 +1481,10 @@
     "age": "adult",
     "species": "human",
     "seed": 1734737241,
+    "engine": [
+     "build:heavy",
+     "height:tall"
+    ],
     "g_guess": "name"
    }
   },
@@ -1469,7 +1551,11 @@
     "g": "f",
     "age": "adult",
     "species": "human",
-    "seed": 4009295471
+    "seed": 4009295471,
+    "engine": [
+     "build:normal",
+     "height:short"
+    ]
    }
   },
   {
@@ -1540,6 +1626,10 @@
     "age": "adult",
     "species": "human",
     "seed": 4009295471,
+    "engine": [
+     "build:normal",
+     "height:short"
+    ],
     "g_guess": "name"
    }
   },
@@ -1606,7 +1696,11 @@
     "g": "f",
     "age": "adult",
     "species": "human",
-    "seed": 2683480896
+    "seed": 2683480896,
+    "engine": [
+     "build:thin",
+     "height:short"
+    ]
    }
   },
   {
@@ -1672,7 +1766,287 @@
     "g": "f",
     "age": "adult",
     "species": "human",
-    "seed": 4009295471
+    "seed": 4009295471,
+    "engine": [
+     "build:normal",
+     "height:short"
+    ]
+   }
+  },
+  {
+   "note": "species modifier: tattered sleeve sewn with ghost-thread, a wolf pelt cloak",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:sp24",
+    "npc_text": "tattered sleeve sewn with ghost-thread, a wolf pelt cloak"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "light"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "light",
+      "colors": {
+       "eyes": "gray"
+      }
+     },
+     {
+      "item": "hair_bedhead",
+      "color": "strawberry"
+     },
+     {
+      "item": "feet_boots_revised",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "navy"
+     },
+     {
+      "item": "torso_clothes_longsleeve",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_vest_open",
+      "variant": "blue"
+     },
+     {
+      "item": "cape_tattered",
+      "color": "blue"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "seed",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "outer": "seed",
+     "cape": "npc"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "human",
+    "seed": 3032761844,
+    "engine": [
+     "build:heavy",
+     "height:short"
+    ],
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "species modifier: fox mask, red coat, a goblin, tattered cloak",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:sp25",
+    "npc_text": "fox mask, red coat, a goblin, tattered cloak"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "green"
+     },
+     {
+      "item": "heads_goblin",
+      "color": "green"
+     },
+     {
+      "item": "hair_bangsshort",
+      "color": "dark_brown"
+     },
+     {
+      "item": "feet_boots_fold",
+      "color": "brown"
+     },
+     {
+      "item": "legs_pants",
+      "color": "brown"
+     },
+     {
+      "item": "torso_clothes_shortsleeve",
+      "color": "brown"
+     },
+     {
+      "item": "torso_jacket_trench",
+      "variant": "gray"
+     },
+     {
+      "item": "cape_tattered",
+      "color": "red"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "npc",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "outer": "npc",
+     "cape": "npc"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "goblin",
+    "seed": 3049539463,
+    "engine": [
+     "build:normal",
+     "height:tall"
+    ],
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "species modifier: a half-elf dragon slayer",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:sp26",
+    "npc_text": "a half-elf dragon slayer"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "heads_human_male",
+      "color": "lpcr.honey",
+      "colors": {
+       "eyes": "lpcr.hazel"
+      }
+     },
+     {
+      "item": "head_ears_elven",
+      "color": "lpcr.honey"
+     },
+     {
+      "item": "hair_bangsshort",
+      "color": "black"
+     },
+     {
+      "item": "feet_shoes_basic",
+      "color": "charcoal"
+     },
+     {
+      "item": "legs_pants2",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "maroon"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "charcoal"
+     },
+     {
+      "item": "hat_cap_leather",
+      "variant": "maroon"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "npc",
+     "ears": "npc",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "belt": "seed",
+     "hat": "seed"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "elf",
+    "seed": 3066317082,
+    "engine": [
+     "build:thin",
+     "height:normal"
+    ],
+    "g_guess": "name"
+   }
+  },
+  {
+   "note": "species modifier: an orc warrior with elf ears",
+   "in": {
+    "world_key": "w",
+    "npc_id": "npc:sp27",
+    "npc_text": "an orc warrior with elf ears"
+   },
+   "out": {
+    "lpc": true,
+    "body_type": "male",
+    "parts": [
+     {
+      "item": "body",
+      "color": "pale_green"
+     },
+     {
+      "item": "heads_orc_male",
+      "color": "pale_green"
+     },
+     {
+      "item": "hair_curtains",
+      "color": "strawberry"
+     },
+     {
+      "item": "feet_boots_revised",
+      "color": "slate"
+     },
+     {
+      "item": "legs_pantaloons",
+      "color": "charcoal"
+     },
+     {
+      "item": "torso_clothes_longsleeve2_buttoned",
+      "color": "charcoal"
+     },
+     {
+      "item": "belt_loose",
+      "variant": "leather"
+     },
+     {
+      "item": "torso_chainmail",
+      "color": "steel"
+     },
+     {
+      "item": "weapon_blunt_mace",
+      "variant": "mace"
+     }
+    ],
+    "why": {
+     "body": "seed",
+     "head": "npc",
+     "hair": "seed",
+     "feet": "seed",
+     "legs": "seed",
+     "torso": "seed",
+     "belt": "seed",
+     "outer": "role",
+     "weapon": "role"
+    },
+    "g": "m",
+    "age": "adult",
+    "species": "orc",
+    "seed": 3083094701,
+    "engine": [
+     "build:normal",
+     "height:normal"
+    ],
+    "g_guess": "name"
    }
   }
  ]

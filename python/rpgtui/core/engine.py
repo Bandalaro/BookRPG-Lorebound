@@ -201,6 +201,8 @@ P3 = memory.APP["phase3"]
 # Phase 3 notes for the next turn's CODE FACTS (clamps, refusals, expiries, haggle instructions); _code_prep drains it.
 # ponytail: module-level (one campaign per process), lost on restart; persist it in game.db if that ever matters.
 P3_NOTES: list[str] = []
+CMD_ROLLS: list[dict] = []   # a code command's rolls, shown as [roll N - x] lines after the next narrated turn's scene
+CMD_FINDS: list[dict] = []   # /forage finds (forage.fallback): the narrated (code) turn adds the item if its GM did not
 # token-cuts.md: the Phase 3 op names each of the last 3 phase3_ops calls committed (the request menu's safety net)
 P3_RECENT: collections.deque = collections.deque(maxlen=3)
 
@@ -266,6 +268,13 @@ def road_cap(camp) -> int:
     return best + int(party.watch(camp) or housing.pet_perk(camp)["watch"])
 
 
+def travel_speed(camp) -> int:
+    """The hero's road pace (/travel and the travel-time floor): the mount's speed_pct over the navigate skill's
+    efficiency (skill-ladder.md). Twin: rust engine::travel_speed."""
+    eff = ladder.efficiency(camp, explore.D["skills"]["travel"]["efficiency"])
+    return housing.travel_mod(camp)["speed_pct"] * 100 // (100 - eff)
+
+
 def _best_rarity(camp, names: list[str]) -> tuple[str, str]:
     """(name, rarity) of the rarest item among `names` that loot has on record (else the first one, common)."""
     rows, order = loot.loot_rows(camp), list(loot.RAR)
@@ -283,6 +292,15 @@ def fx_rank(camp, c0) -> None:
 
 def _key(c) -> str:
     return json.dumps(c, ensure_ascii=False, sort_keys=True)
+
+
+def _gives(c) -> bool:
+    """A request that hands the hero an item: a loot add (not an uncurse) or an item op with qty > 0 (an equip /
+    removal is not). The GM turned a /forage find into an item itself (no CMD_FINDS fallback). Twin: rust engine::gives."""
+    if not isinstance(c, dict):
+        return False
+    q = str(c.get("qty", "")).strip().lstrip("+")
+    return (c.get("op") == "loot" and c.get("act") != "uncurse") or (c.get("op") == "item" and q.isdigit() and int(q) > 0)
 
 
 BT_SHOWN: set = set()   # (campaign, realm) whose breakthrough risk preview the player has seen this session
@@ -783,12 +801,10 @@ def _code_command(camp, cmd: str, arg: str, text: str) -> dict:
     elif cmd == "/travel":   # dungeons-travel.md: code spends the time + rations and rolls the road; the mount sets the pace
         if not arg:
             return {"error": USAGE[cmd]}
-        eff = ladder.efficiency(camp, explore.D["skills"]["travel"]["efficiency"])   # skill-ladder.md: navigate
-        res = explore.travel(camp, arg, housing.travel_mod(camp)["speed_pct"] * 100 // (100 - eff), level=level,
-                             capability=road_cap(camp))
+        res = explore.travel(camp, arg, travel_speed(camp), level=level, capability=road_cap(camp))
         if "error" in res:
             return {"error": res["error"]}
-        ops, note = list(res["ops"]), "[travel] " + res["note"]
+        ops, note = list(res["ops"]), res["note"]   # the note carries its own [travel] tag
         rolls, cur0, end = res["rolls"], res["cursor"] - res["drawn"], res["cursor"]
     elif cmd == "/enter":   # a stub room is filled (one AI ask) before the narrated turn: RPGEngine._code_prep
         rid = _room_here(camp, arg)
@@ -859,6 +875,11 @@ def _pending_fx() -> list:
     return out
 
 
+def _shown_md(shown: list[str]) -> str:
+    """The lines shown after a scene: a code roll line stays plain (it renders as a dice badge), the rest are italic."""
+    return "\n".join(t if t.startswith("[roll ") else f"*{t}*" for t in shown)
+
+
 def _apply_cmd(camp, ops: list, cmd: str, said: str, rolls=(), cur0: int = 0, end: int = 0) -> None:
     """A code command's ops (and its seeded rolls, drawn from cur0 to end) as ONE Records apply: a COMMAND turn; the
     rolls join the dice ledger (fair-dice-ledger.md) and STATE rng_cursor = end."""
@@ -868,6 +889,7 @@ def _apply_cmd(camp, ops: list, cmd: str, said: str, rolls=(), cur0: int = 0, en
            "world_date_after": f["world_date"], "absolute_day": f["absolute_day"]}
     if rolls:
         ctx.update(rolls=crew.rolls_for_records(list(rolls)), rng_cursor=end)
+        CMD_ROLLS.extend(rolls)
     rep = records.apply(camp, ops, ctx)
     if rolls:
         diceledger.append(camp, diceledger.seed_of(camp), rep["turn"], cur0, list(rolls))
@@ -967,6 +989,9 @@ def _settle_game(camp, cmd: str, res: dict, text: str, minutes: int = 0, kind: s
     end = res.get("cursor") or 0
     if ops or rolls or minutes:   # phase6-update-audit.md #2: moved time = a commit (.md date)
         _apply_cmd(camp, ops, cmd, text, rolls, end - (res.get("drawn") or 0), end)
+    fb = forage.fallback(res.get("find"))   # paid GUI round 1: the GM narrated a fight instead and added no item
+    if fb:
+        CMD_FINDS.append(fb)
 
 
 def table_view(camp) -> dict:
@@ -1166,15 +1191,67 @@ def _could_mark(part: str) -> bool:
     return s in ("*", ">") or any(m.startswith(s) for m in MARKS)
 
 
+LEAD_MAX = 160   # a message's first paragraph up to this long, followed by a --- rule, is a planning note
+
+
+def _head_id(line: str) -> str | None:
+    """paid run 12-16: '## T0004 – A Slow Morning' -> '## A Slow Morning'; a heading that is only a turn id -> '' (the
+    line goes); any other line -> None (unchanged). The turn id is the save's bookkeeping, never the story's."""
+    s = line.lstrip(" \t")
+    h = len(s) - len(s.lstrip("#"))
+    rest = s[h:].lstrip(" \t")
+    if not h or rest[:1] not in ("T", "t") or len(rest) < 2:
+        return None
+    k = 1
+    while k < len(rest) and rest[k].isascii() and rest[k].isdigit():
+        k += 1
+    if k < 4 or rest[k:k + 1].isalnum():
+        return None
+    tail = rest[k:].lstrip(" \t-–—:·.|")
+    return s[:h] + " " + tail if tail.strip() else ""
+
+
+def _lead_note(buf: str, final: bool = False) -> str | None:
+    """paid run 12-16 ("Good, Qin Shou is ready. Now for the world.\\n\\n---\\n\\n<the opening>"): a message's first
+    paragraph, when short (LEAD_MAX) and followed by a ---/***/___ rule, is a planning note: it and the rule go.
+    -> the text to show from (buf itself when there is no note), None = undecided (wait for more; final: the message
+    ended, so decide now)."""
+    lines = buf.split("\n")
+    full, part = lines[:-1], lines[-1]
+    i = 0
+    while i < len(full) and not full[i].strip():
+        i += 1
+    j = i
+    while j < len(full) and full[j].strip():
+        j += 1
+    para = "\n".join(full[i:j])
+    if len(para) > LEAD_MAX or "@@" in para or para.lstrip().startswith("#") or j - i > 1:   # a note is ONE line
+        return buf
+    if j == len(full):   # the paragraph is still open
+        return buf if final or "@@" in part or len(para) + len(part) > LEAD_MAX else None
+    k = j
+    while k < len(full) and not full[k].strip():
+        k += 1
+    if k == len(full):   # the next line is not complete yet (a rule is short)
+        return buf if final or "@@" in part or len(part.strip()) > 8 else None
+    d = full[k].strip()
+    if len(d) >= 3 and len(set(d)) == 1 and d[0] in "-*_":
+        rest = "\n".join(lines[k + 1:]).lstrip("\r\n")
+        return rest if rest or final else None   # the blank lines after the rule go too
+    return buf
+
+
 class SaveFilter:
     """App-driven turns, stage 2: everything from a line starting with a block marker (@@SAVE, or a stray @@FILE /
     @@APPEND / @@SECTION / @@END) on is hidden from the player and kept for parse_block. A partial line that could
     still become a marker is held back, so no piece of it reaches the screen (or the corner loader) even when it is
     split across stream chunks. A code-fence line (``` / ```text) right before the block is hidden too (the one after
-    @@END is inside the captured block). Twin: rust engine::SaveFilter."""
+    @@END is inside the captured block). The story's own text is tidied too: a planning note before a --- rule at a
+    message's start goes (_lead_note), a heading loses its turn id (_head_id). Twin: rust engine::SaveFilter."""
 
     def __init__(self):
         self.hold, self.bol, self.cap = "", True, None
+        self.lead, self.lead_done = "", False   # a message's first paragraph, held until _lead_note decides
         self.blocks: list[str] = []
         self.cuts: list[bool] = []   # per block: its message was cut off by the token limit (parse it as unclosed)
 
@@ -1183,6 +1260,12 @@ class SaveFilter:
         if self.cap is not None:
             self.cap += text
             return ""
+        if not self.lead_done:
+            got = _lead_note(self.lead + text)
+            if got is None:
+                self.lead += text
+                return ""
+            self.lead, self.lead_done, text = "", True, got
         buf, self.hold, out, i = self.hold + text, "", [], 0
         while i < len(buf):
             j = buf.find("\n", i)
@@ -1203,9 +1286,14 @@ class SaveFilter:
                 if _is_mark(line):
                     self.cap = buf[i:]
                     break
-                if j < 0 and (_could_mark(line) or _fence(line, True)):
-                    self.hold = line
+                if j < 0 and (_could_mark(line) or _fence(line, True) or line.lstrip(" \t").startswith("#")):
+                    self.hold = line   # a heading waits for its whole line (_head_id)
                     break
+                h = _head_id(line)
+                if h is not None:
+                    out.append(h)
+                    i = end
+                    continue
                 if j >= 0 and _fence(line):
                     # a ``` / ```text line right before the block is part of it: wait for the next line
                     k = buf.find("\n", end)
@@ -1224,6 +1312,12 @@ class SaveFilter:
         """A message (or the turn) ended: a captured block is kept (cut = the provider stopped it at the token limit);
         a held partial marker is dropped, never shown. Returns held text that turned out to be prose (a fence line
         not followed by a block, a trailing ``` with no newline) — the caller shows it."""
+        pre = ""
+        if not self.lead_done:   # the message ended before _lead_note decided: decide now
+            self.lead_done, lead = True, _lead_note(self.lead, True)
+            self.lead = ""
+            pre = self.feed(lead)
+        self.lead_done = False   # the next message starts with its own first paragraph
         if self.cap is not None:
             self.blocks.append(self.cap)
             self.cuts.append(cut)
@@ -1231,9 +1325,10 @@ class SaveFilter:
         if "\n" in h:
             out, h = h[:h.index("\n") + 1], h[h.index("\n") + 1:]
         if h and not _could_mark(h):
-            out += h
+            t = _head_id(h) if self.bol or out else None
+            out += h if t is None else t
         self.hold, self.bol, self.cap = "", True, None
-        return out
+        return pre + out
 
 
 def parse_block(text: str, cut: bool = False) -> tuple[list[dict], list[dict]]:
@@ -1432,6 +1527,7 @@ class RPGEngine:
         self._single = bool(self._lp and self._lp["single_call"])
         self._pre = ""           # the shared prefix of the campaign being played (profile only)
         self._want: set[str] = set()   # this turn's relevance words (move + present cast + place)
+        self._move = ""          # the player's move text of the turn being played (price lines)
         self._dramatic = False   # the last plan marked its beat dramatic: this turn's NPC agents may speak long
         stages = pack.get("stages", {})
         self._s5_secs = [pack["sections"][i]["text"] for i in stages.get("s5", []) if i in pack.get("sections", {})]
@@ -1446,6 +1542,8 @@ class RPGEngine:
         self._due, self._p2, self._keep = [], None, None   # Phase 2 per turn (send resets; _app_prep fills)
         self._wear: list[str] = []   # Phase 3: skill terms of this turn's hero checks (loot.wear at the commit)
         self._outs: list[dict] = []   # wave 3: this turn's rolled outcomes (arena.score at the commit)
+        self._at0 = ""   # the world place the hero stood in when the play turn began (the travel-time floor)
+        self._road0 = ""   # ... and the road it had stopped on (STATE position road=; that road counts half done)
         self._intents, self._present, self._fired = [], [], []   # Phase 5: cast intents / ids (referee), ghost fires (ripple)
         self._prep: dict = {}   # app mode: this turn's prep rows (the referee's say)
         # phase5 gaps: plan skill acts resolved with the dice (-> commit requests), the dice ledger list (rolls +
@@ -1598,6 +1696,7 @@ class RPGEngine:
         self._m = m = metrics.Turn()   # v2-C: per-turn metrics line (never the UI)
         self._failed = False
         self._due, self._p2, self._wear, self._outs = [], None, [], []   # Phase 2: events fired this turn; the single GM's time report (play turns)
+        self._at0 = self._road0 = ""
         self._intents, self._present, self._cp, self._prep = [], [], None, None   # _cp / _prep: once per turn
         self._pre_reqs, self._ledger, self._pre_tracks, self._saved_paths = [], [], None, []
         skillfx.RULINGS.clear()
@@ -1631,19 +1730,28 @@ class RPGEngine:
                 self._want = lowend.words(user_text, " ".join(h["present"]), h["position"])
             except Exception:   # noqa: BLE001 - relevance is an extra
                 self._want = lowend.words(user_text)
+            self._move = user_text
+            self._at0 = explore._origin(camp) if store.is_save(camp) else ""   # before any save of this turn moves the hero
+            self._road0 = explore._pos(camp).get("road", "") if store.is_save(camp) else ""
         if (self.pipe or self.crew) and play:
             flt = SaveFilter()
             if (yield from (self._crew if self.crew or self._single else self._pipeline)(user_text, camp, flt, guard)):
                 yield from (("status", n) for n in ollamactl.take_notices())   # low-end-phase-CDE.md §D
                 return self._end_turn(False, writes)
             m.fallback = True   # the plan stayed bad: this turn runs in app mode (nothing was shown yet)
+        pack = None   # group1: the pack start's game.db root (the brief named the hero)
         if play:
             prompt = memory.for_turn(camp, user_text, switch_on(self.cfg.memory), True, self._b)
             self.sandbox.attached = set(memory.attached(prompt))
             prompt = self._app_prep(camp, prompt)
             yield from _say(self._prep)   # referee.md: the in-story correction first (before the GM's reply)
         elif self.app:   # test 1b: a pack start carries the unpacked folder's files (no ~15 read rounds)
-            pf = memory.pack_files(Path(self.cfg.games_dir), user_text)
+            slug, hero = memory.pack_game(user_text)
+            g = self.sandbox._camp(slug) if slug and (Path(self.cfg.games_dir) / slug / "PACK.md").is_file() else None
+            if g is not None and hero:   # group1: the re-init is code's; the GM writes only the new hero + the opening
+                pack = self._scope = g   # its blocks land in the pack's folder (a bare "STATE.md" path too)
+                m.event("pack_claim", ", ".join(worldpack.claim(g, hero)) or "-")
+            pf = memory.pack_files(g) if g is not None else ""
             self.sandbox.attached = set(memory.attached(pf))
             prompt = user_text + ("\n\n" + pf if pf else "")
         else:
@@ -1654,18 +1762,28 @@ class RPGEngine:
             prompt += memory.REMIND
         if self._hint:   # the rewrite attempt: a hidden line, never shown to the player
             prompt += "\n\n" + self._hint
-        yield from self._show(self._turn(prompt), flt, guard, user_text)
+        shown = yield from self._show(self._turn(prompt), flt, guard, user_text)
         errs = self._save_blocks(flt) if flt is not None else []
         nudge = False
         # an existing campaign (or an app-mode setup turn) that saved nothing, or a block with failed saves: one silent
         # commit round (its text is never shown; the retry lists the errors). Never after a provider error (as rust).
         setup = self.app and not play
-        if not self._failed and not (self._cw.retry and self._cw.refused) and (errs or ((self.sandbox.campaign is not None or setup)
-                                          and self.sandbox.writes == writes)):
+        # group1: a pack start nudges only while the new hero is missing, and asks for just that (the 12-16 run re-sent
+        # every world file in a second 7K-token round); a refused world-file rewrite there is a metrics note, not a retry
+        need = worldpack.missing(pack) if pack is not None else None
+        if need == [] and errs:
+            m.event("save_errors", "; ".join(errs)[:300])
+            errs = []
+        if not self._failed and not (self._cw.retry and self._cw.refused) and (need or need is None and (errs or (
+                (self.sandbox.campaign is not None or setup) and self.sandbox.writes == writes))):
             yield ("status", SAVING)
             nudge = True
             self.sandbox.unstick()
-            text = (memory.APP["retry"].replace("{errors}", "\n".join(errs)) if errs
+            m.event("nudge", ("missing: " + "; ".join(need) if need else "errors: " + "; ".join(errs) if errs
+                              else "nothing saved")[:300])   # why the extra round ran (metrics only)
+            text = (memory.APP["pack_nudge"].replace("{missing}", "\n".join("- " + x for x in need))
+                    + ("\n" + memory.APP["retry"].replace("{errors}", "\n".join(errs)) if errs else "") if need
+                    else memory.APP["retry"].replace("{errors}", "\n".join(errs)) if errs
                     else memory.APP["setup_nudge"] if setup else memory.APP["nudge"] if self.app else COMMIT_NUDGE)
             # content-guard.md: the nudge reply is never shown, but its prose goes through a Watch of its own so the
             # history keeps it cleaned (_scrub), like any model output
@@ -1687,6 +1805,17 @@ class RPGEngine:
                 errs = self._save_blocks(flt)
             nw.end()
             self._scrub(n1, nw)
+        # paid GUI round 1 (engine-fixes-2026-12-15.md): a pack start answered with one plan line + save blocks showed
+        # no scene. The campaign is saved now: drop that line, one more round writes the opening (its blocks are saved).
+        # Twin: rust Engine::send (the opening round).
+        c = self.sandbox.campaign
+        if setup and not self._failed and not self._cw.refused and not guard.blocked and c is not None \
+                and (c / "STATE.md").is_file() and len(shown.strip()) < memory.APP["opening_min"]:
+            m.event("opening", f"the setup reply showed {len(shown.strip())} chars")
+            m.event("discard", "")
+            yield ("discard", "")   # the plan line goes (the text since the last mark; both UIs start a turn at mark 0)
+            shown = yield from self._show(self._turn(memory.APP["opening"]), flt, guard, user_text)
+            errs += self._save_blocks(flt)
         if self._p2 is not None and self.sandbox.writes > writes:   # phase2-app-mode.md: the code-owned commit
             try:
                 yield from self._app_commit(camp, user_text)
@@ -1996,7 +2125,8 @@ class RPGEngine:
                 msgs[0]["content"] += "\n\n" + crew.length_note(self.cfg)
             scene = yield from self._show(self._once(msgs), flt, guard, user_text)
             flt.finish()
-            scene = yield from self._scene_fix(msgs, scene, flt, guard, user_text, prep, h0.get("hero", ""), names)
+            scene = yield from self._scene_fix(msgs, scene, flt, guard, user_text, prep, h0.get("hero", ""), names,
+                                               last=last)
             flt.blocks.clear()   # a save block NARRATE wrote anyway is never shown and never saved: BOOKKEEP owns saving
             flt.cuts.clear()
             m.roles["narrate"] = time.monotonic() - t0
@@ -2052,7 +2182,7 @@ class RPGEngine:
                         _rep, shown = self._commit2(camp, plan, user_text, p3, {}, turn_file=False, keep=keep,
                                                     seen=_seen_view(camp, pre, saved))
                         if shown:
-                            yield ("delta", "\n\n" + "\n".join(f"*{t}*" for t in shown))
+                            yield ("delta", "\n\n" + _shown_md(shown))
                         self._fill_world(camp, n_turn, metrics.Turn())
                         self._fill_phase3(camp, n_turn, metrics.Turn())
                 else:
@@ -2117,7 +2247,8 @@ class RPGEngine:
                 self._intents, self._present = intents, [i for i, _ in people]
                 # test 1c: the 1b scene checks + ONE repair on the single call too (its changes field stays)
                 scene = yield from self._scene_fix(msgs, scene, flt, guard, user_text, prep, h0.get("hero", ""),
-                                                   [n for _, n in people], [i["id"] for i in inputs])
+                                                   [n for _, n in people], [i["id"] for i in inputs],
+                                                   ["dice"] if self._clash else [], last=last)
             else:
                 npc_rules = self._role_rules("npc") if inputs else ""   # token-cuts.md cut 1: a stable system
                 # wave 1 runs beside the Director: the last plan's `dramatic` lifts the NPC reply cap (120 -> 300)
@@ -2207,12 +2338,14 @@ class RPGEngine:
                                                           [(i["id"], i["name"]) for i in ex["inputs"]])
                     splan = dict(plan, **fields)
                     slen = "\n\n".join(x for x in (slen, expressive.scene_text(ex["inputs"])) if x)
-                msgs = crew.scene_messages(self._role_rules("scene"), user_text, splan, intents, outs, smem, crew.tables(camp),
-                                           slen, crew.focus_text(camp, user_text))   # test 1b: a recall question's facts
+                # full-3: the Director read GM_SECRET; the Scene Writer gets its plan without a hidden fact (scope_plan)
+                msgs = crew.scene_messages(self._role_rules("scene"), user_text, crew.scope_plan(camp, splan), intents, outs,
+                                           smem, crew.tables(camp), slen,
+                                           crew.focus_text(camp, user_text))   # test 1b: a recall question's facts
                 scene = yield from self._show(self._once(msgs), flt, guard, user_text)
                 flt.finish(self._cut)
                 scene = yield from self._scene_fix(msgs, scene, flt, guard, user_text, prep, h0.get("hero", ""),
-                                                   [n for _, n in people])
+                                                   [n for _, n in people], last=last)
                 m.roles["scene"] = time.monotonic() - t0
                 if self._lp:
                     m.expressive = dict(expressive.check(scene), filled=ex["notes"][:20])
@@ -2263,7 +2396,7 @@ class RPGEngine:
                     crew.save_agendas(camp, intents, rep["turn"])
                     diceledger.append(camp, seed, rep["turn"], cursor, self._ledger)   # fair-dice-ledger.md: committed rolls
                 if shown:
-                    yield ("delta", "\n\n" + "\n".join(f"*{t}*" for t in shown))
+                    yield ("delta", "\n\n" + _shown_md(shown))
                 moved = hud.read(camp).get("position_raw") != h0.get("position_raw")
                 self._idle_thread = threading.Thread(
                     target=self._idle_wave, args=(camp, rep["turn"], size, moved, [i for i, _ in people], scene),
@@ -2283,14 +2416,22 @@ class RPGEngine:
         return True
 
     def _scene_fix(self, msgs: list, scene: str, flt: SaveFilter, guard, user_text: str, prep: dict, hero: str,
-                   names: list[str], single_ids: list[str] | None = None):
+                   names: list[str], single_ids: list[str] | None = None, extra: list[str] = (), last: str = ""):
         """test 1b: code checks the Scene Writer's draft (crew.scene_faults: fragments, the move ignored, the hero in
         third person). A bad draft gets ONE hidden repair ask (the draft + a short fix list); the better draft stays on
         screen (a better repair replaces the shown text). -> the scene left on screen. Metrics: scene_fix.
-        Twin: rust Engine::scene_fix."""
+        First, a paragraph copied from the last scene goes (crew.drop_copied; paid run 12-16). Twin: rust Engine::scene_fix."""
         if not scene.strip() or guard.blocked or self._cw.refused or self._failed:
             return scene
-        f1 = crew.scene_faults(scene, user_text, hero, names)
+        tidy = crew.drop_copied(scene, last)
+        if tidy.strip() and tidy != scene:   # the scene on screen loses the copy (as the dice sync re-shows it)
+            self._m.event("copied", f"{len(scene) - len(tidy)} chars")
+            self._m.event("discard", "")
+            yield ("discard", "")
+            yield from _say(prep)
+            scene = yield from self._show(iter([("delta", tidy)]), flt, guard, user_text)
+            flt.finish(self._cut)
+        f1 = crew.scene_faults(scene, user_text, hero, names) + list(extra)
         if not f1:
             return scene
         self._m.scene_fix = fx = {"faults": f1}
@@ -2307,8 +2448,12 @@ class RPGEngine:
             raw = lowend.parse_single(raw, single_ids)["story"]
         i = raw.find(records.CHANGES_MARK)
         prose = raw[:i] if i >= 0 else raw
+        if single_ids is not None:   # the repair's roll tags obey the code dice too
+            prose = pipeline.sync_rolls(prose, self._outs)[0]
+            raw = prose + ("\n" + raw[i:] if i >= 0 else "")
         fx["after"] = f2 = crew.scene_faults(prose, user_text, hero, names)
-        if not prose.strip() or (len(f2), crew.short_lines(prose)) >= (len(f1), crew.short_lines(scene)):
+        # a repair that talks about the instructions is never the scene, even with fewer other faults
+        if not prose.strip() or "meta" in f2 or (len(f2), crew.short_lines(prose)) >= (len(f1), crew.short_lines(scene)):
             fx["kept"] = "first"
             return scene
         fx["kept"] = "repair"
@@ -2372,6 +2517,17 @@ class RPGEngine:
         outs, _sit = self._dice(plan, camp, seed, cursor)
         m.single = {"json": r["json"], "notes": r["notes"][:20],
                     "dice_miss": [pipeline.dice_line(o) for o in outs if pipeline.dice_line(o) not in scene]}
+        # the code roll rules: the model's own roll tags (wrong sums on small models) become the code's lines; a tag
+        # that narrated the wrong outcome class marks a "dice" fault for the scene fix (self._clash, read by the caller)
+        fixed, self._clash = pipeline.sync_rolls(scene, outs)
+        self._outs = outs   # _scene_fix syncs its repair the same way
+        if fixed != scene.strip():
+            m.single["dice_synced"] = True
+            self._m.event("discard", "")
+            yield ("discard", "")   # back to the scene's mark, then the same scene with the app's roll lines
+            yield from _say(prep)
+            scene = yield from self._show(iter([("delta", fixed)]), flt, guard, user_text)
+            flt.finish(self._cut)
         _f, notes = expressive.fill(lowend.first_object(box["text"])[0], [(i["id"], i["name"]) for i in inputs])
         m.expressive = dict(expressive.check(scene), filled=notes[:20])   # expressive pack: metrics only, no re-ask
         m.roles["single"] = time.monotonic() - t0
@@ -2535,6 +2691,11 @@ class RPGEngine:
             P3_NOTES.clear()
         if self._b:   # a local profile: the head + time line, then the lines that matter for this move, while they fit
             facts = lowend.pick_lines(facts, self._b["facts"], self._want, 2)
+        pl = trade.price_lines(camp, self._move) if store.is_save(camp) else ""   # a ware named in the move: the code price
+        if pl:
+            facts += "\n" + pl
+        if pipeline.is_recall(self._move):   # paid GUI round 1: answered from the save, never a hazy roll (_dice)
+            facts += "\n" + pipeline.P["recall"]["fact"]
         self._cp = (facts, due)
         return self._cp
 
@@ -2618,7 +2779,7 @@ class RPGEngine:
         _rep, shown = self._commit2(camp, plan, user_text, heart + (p.get("changes") or []), {}, turn_file=False, keep=self._keep,
                                     seen=_seen_view(camp, self._pre_tracks, self._saved_paths))
         if shown:
-            yield ("delta", "\n\n" + "\n".join(f"*{t}*" for t in shown))
+            yield ("delta", "\n\n" + _shown_md(shown))
         n = records._turn_no(engine_native.state_map(camp))
         self._fill_world(camp, n, metrics.Turn())
         self._fill_phase3(camp, n, metrics.Turn())
@@ -2628,7 +2789,14 @@ class RPGEngine:
         -> hunger / fatigue (needs) -> the situation from the save (situation) -> the plan's skill acts (bonuses inside
         the gear cap) -> the 2d6 -> a skill_use re-roll of a check that went badly (drawn right after; the narrator and
         the Referee see the new result, self._ledger keeps both for the dice ledger). -> (outcomes, situation lines
-        for the narrator / Scene Writer)."""
+        for the narrator / Scene Writer). A recall question (pipeline.is_recall) rolls nothing: the Director planned a
+        memory check that failed and the scene made up wrong facts (paid GUI round 1)."""
+        if pipeline.is_recall(self._move):
+            if plan.get("checks"):
+                self._m.event("recall", f"{len(plan['checks'])} check(s) dropped: the hero's own memory is not rolled")
+            plan["checks"] = []
+        if CMD_ROLLS and self._move.lstrip().startswith(CODE_NOTES):   # live 12-16: code rolled this command (/forage,
+            plan["checks"] = []                                      # /travel, /haggle, a night roll): never twice
         skillfx.RULINGS.update({str(r["id"]): bool(r.get("applies")) for r in plan.get("rulings") or []
                                 if isinstance(r, dict) and r.get("id")})
         difficulty.apply(plan, self._level)
@@ -2760,6 +2928,10 @@ class RPGEngine:
         changes, self._pre_reqs, seen = self._pre_reqs + [c for c in changes if c not in rul], [], seen or []
         code = user_text.lstrip().startswith(CODE_NOTES)
         scene_text = str(ctx.pop("scene", "") or "")   # the story shown this turn (B4b: narrated gear is checked)
+        cmd_rolls, CMD_ROLLS[:] = list(CMD_ROLLS), []   # the command's rolls belong to its own narrated (code) turn only
+        roll_lines = [l for l in (pipeline.dice_line(o) for o in cmd_rolls) if code and l not in scene_text]
+        # paid GUI round 1: a /forage find whose narrating (code) turn gave no item itself -> code adds the plain item
+        finds, CMD_FINDS[:] = [f for f in CMD_FINDS if code and not any(_gives(c) for c in changes)], []
         kind = "none" if code or plan.get("mode", "PLAY") not in ("PLAY", "DIALOGUE") \
             else str(plan.get("action_kind") or "other")
         c0, stirs = loot.class_of(camp), []   # feedback-fx.md level_up: the class rank before this turn's practice
@@ -2770,8 +2942,9 @@ class RPGEngine:
                 needs._write(camp, *keep)
             t0 = clock.now(camp)
             used, _clamped = clock.advance(camp, plan.get("minutes") or None, kind)
-            needs.tick(camp, t0, t0 + used)
-            fx = needs.effects(camp, self._level, t0, t0 + used)
+            road = "" if code else self._road_floor(camp, changes, used)   # a code command's note: /travel already paid
+            needs.tick(camp, t0, clock.now(camp))   # practice keeps `used` (the road's floor is no practice time)
+            fx = needs.effects(camp, self._level, t0, clock.now(camp))
             gone = quests.expire(camp)["note"]   # deadlines passed by this turn's clock advance
             extra = []   # code-made requests (arena score): after the referee, routed by phase3_ops
             if store.is_save(camp):   # arena-races.md: a missed bout; this turn's exchanges scored (ops + hooks)
@@ -2782,6 +2955,7 @@ class RPGEngine:
                     gone = "\n".join(x for x in (gone, sc["note"]) if x)
                     FX_EVENTS.extend({"event": "level_up", "archetype": "Arena", "rank": h["title"]}
                                      for h in sc["hooks"] if h.get("op") == "title")
+            extra += [f["op"] for f in finds]   # forage.fallback's loot requests (-> loot.add)
             home = housing.settle(camp) if store.is_save(camp) else {}   # rent / wages / income since the last settle
             # referee.md must-fix 1: the referee sees ONLY the AI's requests; code's DP / movement come in as numbers
             # phase6-update-audit.md #1: a code command's note already logged its practice (/train, /haggle)
@@ -2805,7 +2979,11 @@ class RPGEngine:
                 held = [r["item"] for r in learning.items(camp) if r["item"].lower() in learning._carried(camp)]
                 ai += [o for o in (backstop.karma_op(plan, user_text, self._outs, ai),
                                    backstop.study_op(user_text, held, ai)) if o]
+            # live 12-16: a study op with no duration counts the time this turn already passed (the move's 4 hours)
+            ai = [dict(c, spent=int(used)) if isinstance(c, dict) and c.get("op") == "study" and not c.get("duration")
+                  and used else c for c in ai]
             changes, rej3, notes = phase3_ops(camp, ai + back + extra, stirs, ctx.get("rng_cursor"), self._outs)
+            found = [x["line"] for x in finds if _key(x["op"]) not in {r[0] for r in rej3}]   # shown only once added
             f = clock.state_fields(camp)
             au = referee.skill_audit(camp, SKILL_EVENTS, skillfx.NOTES, f["absolute_day"])   # skillfx.md must-fix 8
             skillfx.NOTES.clear()
@@ -2821,8 +2999,12 @@ class RPGEngine:
             worn = loot.wear(camp, self._wear) if self._wear else {"ops": [], "note": ""}
             rej = practice.guard(changes, camp)
             bad = {r[0] for r in rej}
+            # paid GUI round 1: open threads the shown scene names get this turn's last_touched (crew.touch_threads)
             changes = [c for c in changes if json.dumps(c, ensure_ascii=False, sort_keys=True) not in bad] + fx["ops"] \
-                + worn["ops"] + (home.get("ops") or []) + _resets(camp, t0) + _pending_fx() + au["ops"] + rw["ops"]
+                + crew.touch_threads(camp, scene_text or self._last_scene, changes) \
+                + worn["ops"] + (home.get("ops") or []) + _resets(camp, t0) + _pending_fx() + au["ops"] + rw["ops"] \
+                + ([{"op": "field", "file": "STATE.md", "key": "world_date", "value": f["world_date"], "why": road}]
+                   if road else [])   # the travel-time floor's clock row (/why reads it back)
             pr = practice.log(camp, tags, prior=changes)
             rep = records.apply(camp, changes + pr["ops"] + rf["ops"][-1:],
                                 dict(ctx, world_date_after=f["world_date"], absolute_day=f["absolute_day"],
@@ -2830,7 +3012,7 @@ class RPGEngine:
             if stirs:   # the AI's stirs were seeded rolls: into the dice ledger, STATE rng_cursor after the last one
                 diceledger.append(camp, diceledger.seed_of(camp), rep["turn"], stirs[0][0], [o for _c, o, _e in stirs])
                 self._patch_rng(camp, stirs[-1][2])
-        P3_NOTES.extend(x for x in (*notes, worn["note"], gone, home.get("note")) if x)
+        P3_NOTES.extend(x for x in (*notes, worn["note"], gone, home.get("note"), road) if x)
         P3_NOTES.extend(pipeline.fill(P3["refused"], {"op": "party", "why": why})   # the AI may retry next turn
                         for req, why in rep["rejected"] if '"op": "party"' in req)
         joined = {str(c.get("npc") or "").lower() for c in rep.get("applied") or []
@@ -2849,7 +3031,26 @@ class RPGEngine:
         referee.commit(camp, rep["turn"] + 1, rf)   # nudges + the in-story correction -> the next turn's prep
         self.pass_out = fx["note"] if fx["pass_out"] else ""   # app.py runs the forced sleep as the next turn
         skillfx.RULINGS.clear()   # rulings hold for this turn only
-        return rep, [e["text"] for e in pr["events"] if e["event"] != "practice"] + ([rf["note"]] if rf["note"] else [])
+        return rep, roll_lines + found + [e["text"] for e in pr["events"] if e["event"] != "practice"] \
+            + ([rf["note"]] if rf["note"] else []) + ([road] if road else [])
+
+    def _road_floor(self, camp, changes: list, used: int) -> str:
+        """The travel-time floor (engine-fixes-2026-12-15.md): this turn's saved state moved the hero from the place the
+        turn began in to another that known roads join (explore.road_minutes at the hero's /travel pace), in less game
+        time than the road takes -> code adds the missing minutes to the clock. The move itself always stands; no road
+        = nothing (portals, captures, story moves stay the GM's). -> the note to show / record ('' = nothing added).
+        Call inside the commit, right after clock.advance. Twin: rust engine::road_floor."""
+        pos = next((str(c.get("value") or "") for c in reversed([records.alias(c) for c in changes if isinstance(c, dict)])
+                    if c.get("op") == "field" and str(c.get("key") or "").strip().lower() == "position"
+                    and str(c.get("file") or "STATE.md").replace("\\", "/").rsplit("/", 1)[-1].lower() == "state.md"), None)
+        a = self._at0
+        b = explore._origin(camp, pos) if a and store.is_save(camp) else ""
+        # paid GUI round 1: a /travel stopped halfway (road=) already paid half its road; only the rest is owed
+        need = explore.road_minutes(camp, a, b, travel_speed(camp), self._road0) - used if b and b != a else 0
+        if need <= 0:
+            return ""
+        clock.set_now(camp, clock.now(camp) + need)
+        return explore.floor_note(camp, a, b, need + used, used)
 
     def _ripple(self, camp, rep: dict) -> list:
         """world-ripple.md must-fix 4 + 6, after ghost.tick: the turn's applied changes + this turn's skill-use subjects
@@ -3919,3 +4120,31 @@ class RPGEngine:
             if self.messages and self.messages[-1]["role"] == "user":
                 self.messages.append({"role": "assistant", "content": [{"text": STUCK}]})
             yield ("error", f"{type(e).__name__}: {e}")
+
+
+def _filter_check() -> None:
+    """SaveFilter story tidy (paid run 12-16), every chunking: a planning note before a --- rule goes, a heading loses
+    its turn id, real prose / markers unchanged. Twin: rust engine::tests::save_filter_story_tidy."""
+    cases = [("Good, Qin Shou is ready. Now for the world.\n\n---\n\nA petal drifts.\n\nMore.\n", "A petal drifts.\n\nMore.\n"),
+             ("## T0004 – A Slow Morning\n\nYou sit.\n", "## A Slow Morning\n\nYou sit.\n"),
+             ("You sit.\n\n### T0005\nRain.\n", "You sit.\n\nRain.\n"),
+             ("## T-Rex Hunt\n\nRain.\n\n---\n", "## T-Rex Hunt\n\nRain.\n\n---\n"),
+             ("Rain.\n\nThe gate opens.\n\n---\nEnd.\n", "Rain.\n\nThe gate opens.\n\n---\nEnd.\n"),
+             ("Short.\n", "Short.\n"), ("Short.", "Short."),
+             ("Done.\n@@SAVE\n@@FILE a/S.md\nb\n@@END\n", "Done.\n")]
+    for text, want in cases:
+        for cut in range(1, len(text)):
+            f = SaveFilter()
+            got = f.feed(text[:cut]) + f.feed(text[cut:]) + f.finish()
+            assert got == want, (text, cut, got)
+    for text in ("A\n```\ncode\n```\nB\n", "A\n```\n@@ talk\n", "A line.\nTalk of @@SAVE mid-line.\n"):
+        for cut in range(1, len(text)):   # prose of more than one line is never held (feed alone shows it: rust twin)
+            f = SaveFilter()
+            assert f.feed(text[:cut]) + f.feed(text[cut:]) == text, (text, cut)
+    f = SaveFilter()   # each message decides its own first paragraph
+    assert f.feed("Plan.\n\n---\n\nA.\n\nB.\n") + f.finish() + f.feed("Note.\n\n***\nC.\n") + f.finish() == "A.\n\nB.\nC.\n"
+    print("save filter tidy ok")
+
+
+if __name__ == "__main__":
+    _filter_check()

@@ -1,5 +1,5 @@
 {
- "_doc": "Search / forage finds (docs/features/forage-finds.md, power-system.md §7). Read by python forage.py and rust forage.rs (include_str!). A find roll = 2d6 + capability (the focus's two roles, skillatoms.capability via ascend.cap; trials.swap_ok lets the approach swap in another role) vs target (x the difficulty dial). degree -> [rarity step, count]; the rarity = min(step, cap), cap = danger_cap[place danger] + depth_cap steps (dungeon floor) + dial_cap; a dungeon room counts as at least dungeon_danger. tries per place per day; the last try picks it clean for restock_days. A success with doubles is a PIECE of a set (2 or 3 pieces: die >= set_three_at -> 3); the last piece completes it -> a rewards deed (set_deed by size). minutes = the time one forage takes (the /forage command spends it). The AI invents WHAT is found inside the rolled rarity / count / category.",
+ "_doc": "Search / forage finds (docs/features/forage-finds.md, power-system.md §7). Read by python forage.py and rust forage.rs (include_str!). A find roll = 2d6 + capability (the focus's two roles, skillatoms.capability via ascend.cap; trials.swap_ok lets the approach swap in another role) vs target (x the difficulty dial). degree -> [rarity step, count]; the rarity = min(step, cap), cap = danger_cap[place danger] + depth_cap steps (dungeon floor) + dial_cap; a dungeon room counts as at least dungeon_danger. tries per place per day; the last try picks it clean for restock_days. A success with doubles is a PIECE of a set (2 or 3 pieces: die >= set_three_at -> 3); the last piece completes it -> a rewards deed (set_deed by size). minutes = the time one forage takes (the /forage command spends it). The AI invents WHAT is found inside the rolled rarity / count / category. fallback = per focus the plain item code adds (<rarity> <item>, kind = a charsheet kind) when the turn that narrates a /forage find writes no loot / item op itself (engine CMD_FINDS; clues: never an item); text.found_code = its line shown after the scene.",
  "focus": {
   "herbs":   {"roles": ["vigor", "mind"],    "category": "herbs / remedies (a consumable or a material)", "words": ["herb", "herbs", "forage", "plant", "plants", "berries", "mushroom", "mushrooms", "root", "roots", "flower", "flowers", "reagent", "reagents", "gather"]},
   "game":    {"roles": ["vigor", "finesse"], "category": "game / hides / meat (food or a material)", "words": ["hunt", "game", "snare", "trap", "meat", "hide", "hides", "prey"]},
@@ -8,6 +8,12 @@
   "loot":    {"roles": ["finesse", "mind"],  "category": "loot / supplies / coin (an item; rarely a learning item)", "words": ["search", "loot", "chest", "stash", "cache", "rummage", "ruins", "pockets", "scour"]}
  },
  "focus_order": ["herbs", "game", "salvage", "clues", "loot"],
+ "fallback": {
+  "herbs":   {"item": "herbs", "kind": "consumable"},
+  "game":    {"item": "game meat", "kind": "consumable"},
+  "salvage": {"item": "salvaged parts", "kind": "misc"},
+  "loot":    {"item": "supplies", "kind": "misc"}
+ },
  "focus_default": "loot",
  "target": 9,
  "minutes": 60,
@@ -36,6 +42,7 @@
   "found": "{count} x {rarity} {category} — you invent WHAT (items via loot at most {rarity}; a clue via codex / knowledge){words}.",
   "words": " (this world's finds: {words})",
   "nothing": "nothing worth taking.",
+  "found_code": "Found (code): {count} x {name}",
   "left": "{n}/{tries} tries left here today.",
   "picked": "{place} is now picked clean (restocks {date}).",
   "swap": ", approach -> {role}",

@@ -449,9 +449,19 @@
    "err": ""
   }
  ],
+ "is_recall": [
+  ["What exactly did Fat Bao tell me about the lotus mark, and what price did I offer for the brocade court robe?", true],
+  ["I ask Dun: what did you see?", false],
+  ["I draw my sword.", false],
+  ["Who was the old mayor I met at the gate?", true],
+  ["How did I get this scar?", true],
+  ["What did you tell the guard about me?", false],
+  ["What did she mean by “the ninth sorrow”, and where was I when the bell rang?", false],
+  ["Where is the forge?", false]
+ ],
  "prompt_sha": {
-  "plan": "b648c9304d116681e7f5aec02e8f8aa49d5cdd804ec91e03f9c922a8af93a3ca",
-  "narrate": "6d381a60261d9a6a14375285d628bc67ce2f5edf7a72ce396ed3b98bc35cbe2c",
+  "plan": "ef7ed17cad4629f2d25aacacc35b32a273f5228c9d61d5762e9469d3f6a6a854",
+  "narrate": "47e64a878fbfd20d36c6f413dfd2dbe70f74414acd6785af680c70bdfb8a83c1",
   "bookkeep": "db6cf1cf047dc83e0eb0b06f82a049308883e5be7016ac7c818e14380df10c77"
  }
 }

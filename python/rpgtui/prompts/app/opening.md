@@ -1,0 +1,1 @@
+[engine] The campaign is saved, but the player has not seen an opening scene yet: your last reply was a plan and save blocks, which the player never sees. Write the opening scene now, in the GM voice: story prose only (no plan, no steps, no file names, no @@SAVE block), the hero in the starting place with its sights, sounds and people, ending on a moment the player can act on.

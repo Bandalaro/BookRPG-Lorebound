@@ -30,6 +30,8 @@ node_modules/
 .venv/
 python/.buildenv/
 python/build/
+gui/python/.buildenv/
+gui/python/build/
 rust/target*/
 rust/dist/
 npm/dist/
@@ -56,3 +58,25 @@ assets/lpc/spritesheets/
 tests/live/research/
 rust/rust/
 spritegen/out/
+spritegen/.cache/
+
+# --- model weights (hosted on Hugging Face, never in git) ---
+models/**/*.gguf
+models/**/*.safetensors
+*.gguf
+
+# --- tokens + build output anywhere (cleanup survey 12-14) ---
+hf_token*.txt
+*token*.txt
+**/target/
+**/target-*/
+gui/shots/
+
+# --- kept local, not pushed (owner 12-18) ---
+models/
+tools/model-audit/
+gui-spike/
+research/
+.nuitka-lock
+.cargo-lock
+.paid-round-lock

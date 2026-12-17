@@ -446,15 +446,20 @@ def buy(root, mid: str, ware: str, qty: int = 1, now: int | None = None) -> dict
     coin = key or _coin(save)
     if key and have is not None and have < total:
         return {"error": _fill(D["err_coins"], {"coin": coin, "total": total, "have": have}), "short": total}
+    from ..power import learning
+    word = learning.era(root)["manual"]   # a ware named like the era's learning item: the GM must register what it teaches
+    learns = bool(word) and word in w["name"].lower()
+    kind = D["learn_kind"] if learns else D["item_kinds"].get(w["class"], "misc")
     ops = ([{"op": "stat", "key": key, "delta": -total, "why": "bought (trade, code)"}] if key else []) + \
-        [{"op": "item", "name": w["name"], "qty": qty, "new": True, "kind": w["class"], "why": "bought (trade, code)"}]
+        [{"op": "item", "name": w["name"], "qty": qty, "new": True, "kind": kind, "why": "bought (trade, code)"}]
     with save.tx():
         _x(save, "UPDATE ware SET qty=qty-? WHERE merchant=? AND name=?", (qty, mid, w["name"]))
         _x(save, "DELETE FROM haggle WHERE merchant=? AND ware=?", (mid, w["name"]))
         _save_doc(save)
     return {"merchant": mid, "ware": w["name"], "qty": qty, "price": price, "total": total, "coin": key, "ops": ops,
             "note": _fill(D["buy_note"], {"qty": qty, "ware": w["name"], "name": m["name"], "total": total,
-                                          "coin": coin, "price": price})}
+                                          "coin": coin, "price": price}) +
+            (_fill(D["learn_note"], {"ware": w["name"], "word": word}) if learns else "")}
 
 
 def sell(root, mid: str, item: str, qty: int = 1, now: int | None = None) -> dict:
@@ -505,7 +510,9 @@ def sell_offer(root, mid: str, held: dict, now: int | None = None) -> dict:
         return {"error": _fill(D["err_closed"], v)}
     wares = stock(root, mid, now)
     same = next((w for w in wares if w["name"].lower() == held["item"].lower()), None)
-    cls = same["class"] if same else (held.get("kind") if held.get("kind") in D["classes"] else D["default_class"])
+    seen = _q(save, "SELECT class FROM ware WHERE lower(name)=?", (held["item"].lower(),))   # a bought item sells at its ware class
+    cls = same["class"] if same else seen[0][0] if seen else \
+        (held.get("kind") if held.get("kind") in D["classes"] else D["default_class"])
     if not any(w["class"] == cls for w in wares):
         return {"error": _fill(D["err_sell_class"], dict(v, cls=cls))}
     g = GRADES.index(same["grade"]) if same else 0
@@ -543,6 +550,38 @@ def facts_lines(root, now: int | None = None) -> str:
     return "\n".join(lines)
 
 
+def price_lines(root, text: str, now: int | None = None) -> str:
+    """CODE FACTS: today's price (haggled if haggled) of each ware the move text names, at the merchants here."""
+    save = _db(root)
+    low = " ".join(str(text or "").lower().split())
+    if save is None or not low:
+        return ""
+    pid = world.find(root, world.here(needs._st(root).get("position", "")))
+    out, shelf = [], []
+    for mid in merchants_at(root, pid):
+        m = _merchant(save, mid)
+        if not allowed(root, m["faction"], m["min_tier"]):
+            continue
+        wares = []
+        for w in stock(root, mid, now):
+            h = _q(save, "SELECT day, price FROM haggle WHERE merchant=? AND ware=?", (mid, w["name"]))
+            hag = bool(h) and h[0][0] == _day(root, now)
+            price = h[0][1] if hag else w["price"]
+            if w["qty"]:
+                wares.append(f"{w['name']} {price}")
+            if w["name"].lower() not in low:
+                continue
+            how = _fill(D["price_haggled"], {"ask": w["price"]}) if hag and price != w["price"] else ""
+            out.append("- " + _fill(D["price_line"], {"ware": w["name"], "name": m["name"], "price": price, "coin": _coin(save),
+                                                      "how": how}))
+        if wares:
+            shelf.append("- " + _fill(D["price_list"], {"name": m["name"], "coin": _coin(save), "wares": ", ".join(wares)}))
+    # live 12-16: "browse his wares" names no ware and the GM made up 200 taels: a browse / haggle move gets the shelf
+    if not out and set(re.findall(r"[a-z]+", low)) & set(D["browse_words"]):
+        return "\n".join(shelf)
+    return "\n".join(out)
+
+
 # ---------------------------------------------------------------- self-check (parity vectors)
 
 VEC = Path(__file__).parent.parent / "data" / "trade_vectors.json"
@@ -573,6 +612,8 @@ def _scenario(v: dict) -> dict:
         got["restocked"] = stock(root, "npc:hilda", t + 4 * 1440)
         got["merchants_here"] = merchants_at(root, "loc:tankard")
         got["facts"] = facts_lines(root, t + 4 * 1440)
+        got["price_lines"] = price_lines(root, "I want to haggle over the lantern and buy bread", t + 4 * 1440)
+        got["price_browse"] = price_lines(root, "I browse her wares", t + 4 * 1440)   # no ware named: the shelf
         # TRADE.md round trip: the tables rebuilt from the .md copy (an import) trade the same
         with save.tx():
             _save_doc(save)

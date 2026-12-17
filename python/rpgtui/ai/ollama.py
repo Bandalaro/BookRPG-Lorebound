@@ -302,6 +302,7 @@ def check() -> None:
 
     nd = lambda *objs: [(json.dumps(o) + "\n").encode() for o in objs]  # noqa: E731
     STATE = "| field | value |\n|---|---|\n| scene | Gate |\n"
+    FALLS = "falls.\n" * 60   # >= app_turn.json opening_min shown: no opening round (as the Rust twin)
     replies = [
         # round 1: a short note + a tool call (arguments as an object)
         nd({"message": {"role": "assistant", "content": "One moment."}, "done": False},
@@ -310,7 +311,7 @@ def check() -> None:
            {"message": {"role": "assistant", "content": ""}, "done": True, "prompt_eval_count": 30000, "eval_count": 12}),
         # round 2: the scene in pieces + the save block, server read far fewer tokens than sent -> cut notice
         nd({"message": {"role": "assistant", "content": "Rain "}, "done": False},
-           {"message": {"role": "assistant", "content": "falls.\n@@SAVE\n@@FILE vale/STATE.md\n" + STATE + "@@END\n"},
+           {"message": {"role": "assistant", "content": FALLS + "@@SAVE\n@@FILE vale/STATE.md\n" + STATE + "@@END\n"},
             "done": False},
            {"message": {"role": "assistant", "content": ""}, "done": True, "prompt_eval_count": 100, "eval_count": 40}),
         nd({"message": {"role": "assistant", "content": "Again.\n@@SAVE\n@@FILE vale/STATE.md\n" + STATE + "@@END\n"},
@@ -342,7 +343,7 @@ def check() -> None:
         # the setup system prompt alone is far over 90% of a 4096 context -> one pre-flight notice; the 2nd round
         # read 100 tokens of thousands -> one cut notice
         assert len(notes) == 2 and "Settings" in notes[0] and "cut the prompt" in notes[1], notes
-        assert shown(ev) == "Rain falls.\n", ev
+        assert shown(ev) == "Rain " + FALLS, ev
         assert (store.C(Path(d) / "games" / "vale") / "STATE.md").read_text(encoding="utf-8") == STATE
         assert eng.messages[2]["tool_calls"][0]["function"]["arguments"] == '{"path": "."}'
         rec = json.loads((Path(d) / "home" / "metrics.log").read_text(encoding="utf-8").splitlines()[-1])

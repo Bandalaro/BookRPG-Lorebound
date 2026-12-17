@@ -43,6 +43,8 @@ struct Turn {
     /// test 1b: the Scene Writer repair {faults, after, kept} (crew turns). Twin: python Turn.scene_fix
     scene_fix: Option<Value>,
     profile: String,
+    /// the engine's own notes [kind, text]: opening, recall ... (the first 20). Twin: python Turn.events
+    events: Vec<Value>,
 }
 
 thread_local! { static ROLE: RefCell<String> = RefCell::new("call".into()); }
@@ -81,6 +83,17 @@ pub fn single(v: Value) {
 
 pub fn profile(name: &str) {
     CUR.with(|c| c.borrow_mut().profile = name.trim().to_lowercase());
+}
+
+/// One engine note for the log line's events, [kind, text[:200]], the first 20 kept (paid GUI round 1: python used to
+/// drop them). Twin: python Turn.event's custom kinds.
+pub fn event(kind: &str, text: &str) {
+    CUR.with(|c| {
+        let mut c = c.borrow_mut();
+        if c.events.len() < 20 {
+            c.events.push(json!([kind, text.chars().take(200).collect::<String>()]));
+        }
+    });
 }
 
 /// The idle wave's calls (its own thread's turn): the next turn's line carries them (idle_calls).
@@ -250,7 +263,7 @@ pub fn finish(provider: &str, model: &str, nudge: bool, saved: bool, prose_chars
         "plan_error": t.plan_error, "plan_fixed": t.plan_fixed.iter().take(20).collect::<Vec<_>>(),
         "campaign": t.campaign, "tokens_in": t.tokens_in, "tokens_out": t.tokens_out, "tokens_cached": t.tokens_cached, "tok_calls": t.tok_calls,
         "calls": t.calls, "gpu": t.gpu, "idle_calls": take_idle(), "single": t.single.unwrap_or_else(|| json!({})), "expressive": t.expressive.unwrap_or_else(|| json!({})), "scene_fix": t.scene_fix.unwrap_or_else(|| json!({})),
-        "profile": t.profile,
+        "profile": t.profile, "events": t.events,
     })
     .to_string()
 }

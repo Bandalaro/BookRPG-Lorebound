@@ -406,16 +406,6 @@ impl Screen {
 }
 
 // ---------------------------------------------------------------- item lists
-/// The wares of every merchant at the hero's settlement (trade::stock: restocked, priced).
-pub fn shop_items(camp: &Path) -> Vec<Value> {
-    let st = crate::world::needs::st(camp);
-    let pos = st.iter().find(|(k, _)| k == "position").map(|(_, v)| v.clone()).unwrap_or_default();
-    let pid = crate::core::store::save_of(camp).map(|s| crate::world::world::find(&s, &crate::world::world::here(&pos))).unwrap_or_default();
-    if pid.is_empty() { return vec![]; }
-    crate::social::trade::merchants_at(camp, &pid).iter().flat_map(|m| crate::social::trade::stock(camp, m, None).into_iter()
-        .map(move |w| serde_json::json!({"name": w["name"], "kind": w["class"], "grade": w["grade"], "price": w["price"], "merchant": m}))).collect()
-}
-
 /// The bag's items with their finish facts.
 pub fn bag_items(dir: &Path) -> Vec<Value> {
     let lr = crate::items::loot::loot_rows(dir);

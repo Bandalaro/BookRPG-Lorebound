@@ -335,6 +335,45 @@ def clean_rolls(text: str) -> str:
     return "\n".join(out)
 
 
+_ROLL = re.compile(r"\[roll\s+-?\d+\s*[—–-]+\s*([^\]]*)\]", re.I)
+
+
+def _klass(degree: str) -> str:
+    d = degree.lower()
+    return "fail" if "fail" in d else "mixed" if ("partial" in d or "complication" in d) else "win"
+
+
+def sync_rolls(text: str, outcomes: list[dict]) -> tuple[str, bool]:
+    """The app's dice rule the story (the single call's model writes its own roll tags and gets the sums wrong): each
+    [roll ...] tag, in order, becomes the code roll's dice_line; tags past the code rolls go; code rolls the story never
+    tagged close it. -> (text, clash): clash = a tag whose outcome class (win / mixed / fail) differed from the code
+    roll, so the prose narrates the wrong result (the scene fix then rewrites it). Twin: rust pipeline::sync_rolls."""
+    lines, used, clash = [dice_line(o) for o in outcomes], 0, False
+
+    def sub(m):
+        nonlocal used, clash
+        if used >= len(lines):
+            return ""
+        clash = clash or _klass(m.group(1)) != _klass(outcomes[used]["degree"])
+        used += 1
+        return lines[used - 1]
+    out = _ROLL.sub(sub, text)
+    if used < len(lines):
+        out = out.rstrip() + "\n\n" + "\n".join(lines[used:])
+    return re.sub(r"\n{3,}", "\n\n", out).strip(), clash
+
+
+def is_recall(move: str) -> bool:
+    """engine-fixes-2026-12-15.md (paid GUI round 1): the move asks what the hero remembers of their own past ("What
+    exactly did Fat Bao tell me ...?"): ends with ?, no quote mark, a question word first, a past word, a self word, no
+    you / your (a question put to someone in the scene). Word sets from pipeline.json recall (rust regex: no lookarounds).
+    Twin: rust pipeline::is_recall."""
+    R, t = P["recall"], (move or "").strip()
+    w = re.findall(r"[a-z0-9]+", t.lower())
+    return (t.endswith("?") and not any(q in t for q in R["quotes"]) and bool(w) and w[0] in R["starts"]
+            and any(x in R["past"] for x in w) and any(x in R["self"] for x in w) and not any(x in R["other"] for x in w))
+
+
 def drawn(outcomes: list[dict]) -> int:
     """Dice the app drew for these outcomes (rng_cursor advances by this)."""
     return sum(len(o["dice"]) + len(o["opp_dice"]) for o in outcomes)
@@ -405,6 +444,14 @@ def check() -> None:
             "2d6 capability, situational, total: no numbers\nShe has capability 3.")
     assert clean_rolls(leak) == "a\n[roll 10 — partial success]\n[roll 12 — success]\n\nShe has capability 3.", \
         clean_rolls(leak)
+    # sync_rolls: the model's tags become the code rolls; a duplicate goes; a wrong class is a clash
+    win = {"total": 13, "degree": "full success"}
+    assert sync_rolls("A [roll 8 — failure]: b.\n[roll 8 — failure]", [win]) == ("A [roll 13 — success]: b.", True)
+    assert sync_rolls("A.", [win]) == ("A.\n\n[roll 13 — success]", False)
+    assert sync_rolls("A [roll 9 — success] b.", []) == ("A  b.", False)
+    # is_recall (paid GUI round 1): the hero's own past is memory, never a roll; a question to an NPC / a deed is not
+    for text, want in v["is_recall"]:
+        assert is_recall(text) is want, (text, want)
 
     # parse_plan
     good = json.dumps(v["plan"])

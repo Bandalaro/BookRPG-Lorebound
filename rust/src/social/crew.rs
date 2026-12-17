@@ -684,6 +684,10 @@ pub fn tables_text(root: &Path) -> String {
         }
         let lines: Vec<&str> = text.split('\n').collect();
         let ts = tables(&text);
+        if rel == "THREADS.md" && !ts.is_empty() { // the open rows, so the bookkeeping updates a thread this turn moves
+            out.push(format!("THREADS.md open threads (a thread this turn moves: write its row again with the new status / last_touched):\n{}", threads_text(root)));
+            continue;
+        }
         if ts.is_empty() {
             let last = lines.iter().rev().find(|l| !l.trim().is_empty()).copied().unwrap_or("");
             out.push(format!("{rel} (append a line in the same shape as its last line): {}", last.trim().chars().take(300).collect::<String>()));
@@ -707,8 +711,8 @@ pub fn intents_text(intents: &[Intent]) -> String {
     intents.iter().map(|i| {
         let mut s = format!("- {}: wants {}; does {}", ig(i, "npc"), ig(i, "wants"), ig(i, "does"));
         if !ig(i, "says").is_empty() { s += &format!("; says \"{}\"", ig(i, "says")); }
+        // never the NPC's `hides` (paid run 12-16 narrated one): the scene cannot tell what it never reads
         s += &format!("; feels {}; toward the hero: {}", ig(i, "feels"), ig(i, "toward_hero"));
-        if !ig(i, "hides").is_empty() { s += &format!("; keeps hidden: {}", ig(i, "hides")); }
         s
     }).collect::<Vec<_>>().join("\n")
 }
@@ -811,6 +815,22 @@ fn list_item(ln: &str) -> bool {
 
 /// test 1c: the scene ends on a menu: 2+ list lines at the end of the story (roll / referee lines skipped), at most
 /// one short line (menu_tail_words) after them. Twin: python crew.menu_tail.
+/// paid run 12-16 (T2 /buy copied a T1 paragraph word for word): a paragraph whose 8-word windows are at least half
+/// copies of the last scene's (leakguard::shingles) goes. Short paragraphs (under 8 words) always stay. A scene that is
+/// mostly a copy is kept whole (dropping would leave the player almost nothing). Twin: python crew.drop_copied.
+pub fn drop_copied(scene: &str, last: &str) -> String {
+    use crate::memory::leakguard::shingles;
+    if last.trim().is_empty() {
+        return scene.to_string();
+    }
+    let seen = shingles(std::iter::once(&last.to_string()));
+    let tidy = scene.split("\n\n").filter(|p| {
+        let own = shingles(std::iter::once(&p.to_string()));
+        own.is_empty() || 2 * own.intersection(&seen).count() < own.len()
+    }).collect::<Vec<_>>().join("\n\n");
+    if 2 * tidy.chars().count() >= scene.chars().count() { tidy } else { scene.to_string() }
+}
+
 pub fn menu_tail(prose: &str) -> bool {
     let mut lines: Vec<&str> = prose.split('\n').map(str::trim).filter(|l| !l.is_empty() && !skip_line(l)).collect();
     let tail = c()["scene_check"]["menu_tail_words"].as_u64().unwrap_or(0) as usize;
@@ -868,6 +888,11 @@ pub fn scene_faults(prose: &str, mv: &str, hero: &str, names: &[String]) -> Vec<
         out.push("person".to_string());
     }
     if menu_tail(prose) { out.push("menu".to_string()); } // test 1c: a trailing option menu steers the player
+    // notes about the instructions / the user shown as the scene (a repair leak). Twin: python scene_faults
+    let low = prose.to_lowercase();
+    if k["meta"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).any(|p| low.contains(p)) {
+        out.push("meta".to_string());
+    }
     out
 }
 
@@ -976,6 +1001,21 @@ pub fn scope_secrets(root: &Path, mut it: Intent) -> Intent {
     it
 }
 
+/// full-3 (engine-fixes-2026-12-15.md): the Director's plan as the Scene Writer / narrator reads it. The Director reads
+/// GM_SECRET, the call the player sees never does: a plan text that gives a hidden fact away (records::secret_leak_text)
+/// is blanked, a list item dropped; the rest of the plan stays. Twin: python crew.scope_plan.
+pub fn scope_plan(root: &Path, v: &Value) -> Value {
+    fn walk(gm: &str, v: &Value) -> Value {
+        match v {
+            Value::Object(o) => Value::Object(o.iter().map(|(k, x)| (k.clone(), walk(gm, x))).collect()),
+            Value::Array(a) => Value::Array(a.iter().map(|x| walk(gm, x)).filter(|x| x.as_str() != Some("")).collect()),
+            Value::String(s) if !crate::core::records::secret_leak_text(gm, s).is_empty() => Value::String(String::new()),
+            x => x.clone(),
+        }
+    }
+    walk(&read(root, "GM_SECRET.md"), v)
+}
+
 /// medium crew: {"npcs":[...]} -> intents for the NPCs asked about (others dropped), in cast order.
 pub fn parse_cast(t: &str, ids: &[String]) -> Vec<Intent> {
     let mut got: BTreeMap<String, Intent> = BTreeMap::new();
@@ -1040,6 +1080,14 @@ pub fn offscreen(root: &Path, present: &[String]) -> Vec<NpcIn> {
     ids.into_iter().take(idle_n("offscreen_max") as usize).map(|(_, n)| npc_inputs(root, &n, "")).collect()
 }
 
+/// A THREADS status that ends the thread (matched case-insensitively anywhere in the cell). Twin: python crew.CLOSED.
+const CLOSED: [&str; 5] = ["resolv", "closed", "done", "retired", "complete"];
+
+fn closed(status: &str) -> bool {
+    let s = status.to_lowercase();
+    CLOSED.iter().any(|w| s.contains(w))
+}
+
 pub fn threads_text(root: &Path) -> String {
     let text = read(root, "THREADS.md");
     let lines: Vec<&str> = text.split('\n').collect();
@@ -1049,16 +1097,126 @@ pub fn threads_text(root: &Path) -> String {
             continue;
         }
         let si = t.col("status");
-        let rows: Vec<String> = t.rows.iter().filter(|&&i| si.is_none_or(|si| {
-            let cell = cells(lines[i]).get(si).cloned().unwrap_or_default().to_lowercase();
-            !["resolv", "closed", "done", "retired", "complete"].iter().any(|w| cell.contains(w))
-        })).map(|&i| lines[i].to_string()).collect();
+        let rows: Vec<String> = t.rows.iter().filter(|&&i| si.is_none_or(|si| !closed(&cells(lines[i]).get(si).cloned().unwrap_or_default())))
+            .map(|&i| lines[i].to_string()).collect();
         if !rows.is_empty() {
             out.push(format!("| {} |", t.head.join(" | ")));
             out.extend(rows[rows.len().saturating_sub(n("rows_cap"))..].iter().cloned());
         }
     }
     if out.is_empty() { "(no open threads)".into() } else { out.join("\n") }
+}
+
+/// Lowercase a-z / 0-9 words joined by one space; anything else separates ("Tie‑gang" == "Tie Gang"). Twin: python
+/// crew._plain.
+fn plain(text: &str) -> String {
+    text.to_lowercase().split(|c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit())).filter(|w| !w.is_empty())
+        .collect::<Vec<_>>().join(" ")
+}
+
+fn joiners() -> Vec<String> {
+    c()["touch"]["joiners"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect()
+}
+
+/// The Capitalised name runs of a thread's text, plain. A joiner (of / the / and) may sit inside a run ("Tower of Nine
+/// Sorrows") but never starts or ends one ("The ..." loses it); a possessive 's is dropped; punctuation, a lowercase
+/// word and an ALL-CAPS tag ("KARMA CHOICE") end a run. Tokens as python's [\w'’‐‑-]+|[^\w\s]. Twin: python
+/// crew._name_runs.
+fn name_runs(text: &str) -> Vec<String> {
+    let j = joiners();
+    let is_j = |w: &str| j.contains(&w.to_lowercase());
+    let wordy = |ch: char| ch.is_alphanumeric() || "_'’\u{2010}\u{2011}-".contains(ch);
+    let (mut toks, mut cur) = (Vec::new(), String::new());
+    for ch in text.chars() {
+        if wordy(ch) {
+            cur.push(ch);
+            continue;
+        }
+        if !cur.is_empty() { toks.push(std::mem::take(&mut cur)); }
+        if !ch.is_whitespace() { toks.push(ch.to_string()); }
+    }
+    toks.extend([cur, ".".into()].into_iter().filter(|x| !x.is_empty())); // the "." closes the last run
+    let (mut out, mut run): (Vec<String>, Vec<String>) = (vec![], vec![]);
+    for tok in toks {
+        let w = tok.strip_suffix("'s").or_else(|| tok.strip_suffix("’s")).unwrap_or(&tok).to_string();
+        if (w.chars().next().is_some_and(char::is_uppercase) && w.chars().any(char::is_lowercase)) || (!run.is_empty() && is_j(&w)) {
+            run.push(w);
+            continue;
+        }
+        while run.last().is_some_and(|x| is_j(x)) { run.pop(); }
+        while run.first().is_some_and(|x| is_j(x)) { run.remove(0); }
+        if !run.is_empty() { out.push(plain(&run.join(" "))); }
+        run.clear();
+    }
+    out
+}
+
+/// scene (" " + plain + " ") names the thread: a 2+ word run, or 2 consecutive words of one with no joiner in the pair,
+/// or two different single-word runs of single_min+ letters (one alone is too common a word). Twin: python crew._named.
+fn named(scene: &str, runs: &[String]) -> bool {
+    let (j, min) = (joiners(), c()["touch"]["single_min"].as_u64().unwrap_or(4) as usize);
+    let mut singles = std::collections::BTreeSet::new();
+    for r in runs {
+        let w: Vec<&str> = r.split_whitespace().collect();
+        if w.len() == 1 {
+            if w[0].len() >= min && scene.contains(&format!(" {} ", w[0])) { singles.insert(w[0]); }
+        } else if scene.contains(&format!(" {r} "))
+            || w.windows(2).any(|p| !j.iter().any(|x| x == p[0] || x == p[1]) && scene.contains(&format!(" {} {} ", p[0], p[1]))) {
+            return true;
+        }
+    }
+    singles.len() >= 2
+}
+
+/// Code bookkeeping (paid GUI round 1, engine-fixes-2026-12-15.md: THREADS.md never moved in a 10-turn game): each open
+/// thread (latest row per id; status not CLOSED) the shown scene names (named, from its row's text) gets its row written
+/// again unchanged; records fills last_touched with this commit's turn. A thread the GM's own requests already write
+/// this turn is the GM's. -> row requests for this commit. Twin: python crew.touch_threads.
+pub fn touch_threads(root: &Path, scene: &str, changes: &[J]) -> Vec<J> {
+    let s = format!(" {} ", plain(scene));
+    if s.trim().is_empty() {
+        return vec![];
+    }
+    let mut gm = std::collections::BTreeSet::new();
+    for c in changes.iter().map(records::alias) {
+        let file = c.get("file").filter(|f| f.truthy()).map(py_str).unwrap_or_default().replace('\\', "/");
+        if c.get("op").map(py_str).as_deref() == Some("row") && file.trim_matches('/').to_lowercase() == "threads.md" {
+            for k in ["match", "values"] {
+                if let Some(id) = c.get(k).and_then(|x| x.get("id")).filter(|x| x.truthy()) {
+                    gm.insert(py_str(id).trim().to_lowercase());
+                }
+            }
+        }
+    }
+    let text = read(root, "THREADS.md");
+    let lines: Vec<&str> = text.split('\n').collect();
+    let mut out = Vec::new();
+    for t in tables(&text) {
+        let (Some(ii), Some(si), Some(_)) = (t.col("id"), t.col("status"), records::turn_col(&t.head)) else { continue };
+        let mut latest: Vec<(String, Vec<String>)> = Vec::new(); // python dict: first-seen order, the latest row wins
+        for &i in &t.rows {
+            let mut row = cells(lines[i]);
+            if row.len() < t.head.len() { row.resize(t.head.len(), String::new()); }
+            match latest.iter_mut().find(|(k, _)| *k == row[ii]) {
+                Some(e) => e.1 = row,
+                None => latest.push((row[ii].clone(), row)),
+            }
+        }
+        for (tid, row) in latest {
+            if tid.is_empty() || gm.contains(&tid.to_lowercase()) || closed(&row[si]) {
+                continue;
+            }
+            let body: Vec<&str> = t.head.iter().zip(&row).filter(|(k, _)| *k != "id" && *k != "status").map(|(_, v)| v.as_str()).collect();
+            if named(&s, &name_runs(&body.join(" | "))) {
+                let id = || J::Obj(vec![("id".into(), J::s(&tid))]);
+                let mut op = vec![("op".into(), J::s("row")), ("file".into(), J::s("THREADS.md")), ("match".into(), id()),
+                                  ("values".into(), id()), ("why".into(), J::from(&c()["touch"]["why"]))];
+                if !t.section.is_empty() { op.push(("table".into(), J::s(&t.section))); }
+                out.push(J::Obj(op));
+            }
+        }
+    }
+    out
 }
 
 type Ev = (String, i64, String, String, String);
@@ -1300,6 +1458,20 @@ mod tests {
     const VECTORS: &str = include_str!("../../../python/rpgtui/data/crew_vectors.json");
 
     #[test]
+    fn drop_copied_and_no_hides() {
+        // paid run 12-16, twin of python crew.check: a copied paragraph goes; a fresh one and a short echo stay
+        let old = "The morning market breathes around you, steam baskets hissing and a smith's hammer ringing far off.";
+        let new = "You pay.\n\nFat Bao winks at you, pockets the silver with a flourish and slides the warm jade slip across \
+                   the plank, already calling to the next customer about plum silk.";
+        assert_eq!(drop_copied(&format!("{new}\n\n{old}"), &format!("A.\n\n{old}")), new);
+        assert_eq!(drop_copied(&format!("You pay.\n\n{old}"), &format!("A.\n\n{old}")), format!("You pay.\n\n{old}"));
+        assert_eq!(drop_copied("Rain.\n\nRain.", "Rain."), "Rain.\n\nRain.");
+        assert_eq!(drop_copied(old, ""), old);
+        let it: Intent = [("npc", "npc:a"), ("wants", "x"), ("hides", "the cage")].into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        assert!(!intents_text(&[it]).contains("the cage"));
+    }
+
+    #[test]
     fn crew_vectors() {
         let v: Value = serde_json::from_str(VECTORS).unwrap();
         let d = std::env::temp_dir().join(format!("lbcrew-{}", std::process::id()));
@@ -1369,6 +1541,16 @@ mod tests {
         let ra: Vec<bool> = strs(&v["recall"]).iter().map(|m| recall_ask(m)).collect();
         assert_eq!(json!(ra), e["recall_ask"]);
         assert_eq!(focus_text(&d.join("focus"), v["focus_move"].as_str().unwrap()), e["focus_text"].as_str().unwrap());
+        // paid GUI round 1: open THREADS.md rows the shown scene names are touched by code (python crew.check's rows)
+        assert_eq!(name_runs("KARMA CHOICE: a horned beast-child is caged in the Bone Kennels of the tower; Tie Gang will pay \
+                              well for her. Free her (merit) or sell her (sin)."), ["bone kennels", "tie gang", "free"]);
+        assert_eq!(name_runs("The Tower of Nine Sorrows waits near Emberfall: three floors, a bronze key, Wen the Ninth Sorrow \
+                              and his inheritance."), ["tower of nine sorrows", "emberfall", "wen the ninth sorrow"]);
+        let tt: Vec<Value> = v["touch_scenes"].as_array().unwrap().iter().map(|sc| {
+            let ch: Vec<J> = sc[1].as_array().unwrap().iter().map(J::from).collect();
+            json!(touch_threads(&d.join("touch"), sc[0].as_str().unwrap(), &ch).iter().map(J::to_value).collect::<Vec<_>>())
+        }).collect();
+        assert_eq!(json!(tt), e["touch_threads"]);
         let _ = std::fs::remove_dir_all(&d);
     }
 

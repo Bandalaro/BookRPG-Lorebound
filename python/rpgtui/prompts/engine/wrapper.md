@@ -12,7 +12,7 @@ Follow the rpg-engine rules exactly. The core rules are below. The rest is serve
 {core}
 === end core rules ===
 
-OPTIONAL — PIXEL EFFECTS: this terminal can play small pixel-art animations. On a vivid beat that matches one of the available effects, you MAY place ONE marker on its own line at the END of the scene: {{{{fx:category/name}}}}. Use it sparingly, only when it genuinely fits, never forced, at most one per turn. The marker is stripped from the shown text and triggers the animation. Effects are grouped by AFFINITY — pick one that fits the moment and the world's magic system: fire, ice, water, wind, earth, lightning, arcane, holy, shadow, aether (cosmic/void), cyberpunk (scifi: glitch/hologram/emp/warp), cultivation & wuxia (qi/jade/sword arts), time and regression (time-stop, rewind/glitch wipes). Available effects: {fx_list}
+OPTIONAL — PIXEL EFFECTS: this terminal can play small pixel-art animations. On a vivid beat that matches one of the available effects, you MAY place ONE marker on its own line at the END of the scene: {{{{fx:name}}}}, with a name from the list below exactly as written. Use it sparingly, only when it genuinely fits, never forced, at most one per turn. The marker is stripped from the shown text and triggers the animation. Pick the one that fits the moment and the world's magic system: fire, frost, water, earth, lightning, arcane, holy, shadow, cultivation & wuxia (qi/jade/sword arts), sci-fi energy (plasma/emp/warp), hits, wards and status marks. Available effects: {fx_list}
 
 Begin by greeting the player as the GM and either starting a new campaign (Phase P0/P1) or resuming one (list games/ to see existing campaigns). Keep setup messages brief and in the GM voice.
 

@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
 
-const SKIP: [&str; 4] = ["envelope", "resolution", "committed deltas", "close"];
+const SKIP: [&str; 5] = ["envelope", "resolution", "committed deltas", "close", "rejected requests"];
 const SILENT: [&str; 1] = ["scene"];
 const DASHES: &str = " \t—–-:";
 

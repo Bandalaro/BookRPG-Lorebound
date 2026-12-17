@@ -12,7 +12,7 @@
   "fairness": {"window": 5, "effort": 3, "floor": 1, "floor_dp": 1},
   "harm_down": ["health", "hp", "vitality", "life", "sanity", "morale", "composure"],
   "harm_up": ["stress", "strain", "fatigue", "exhaustion", "wounds", "wound", "harm", "injury", "trauma", "corruption"],
-  "cost_tracks": ["stress", "strain", "fatigue", "health", "hp"],
+  "cost_tracks": ["stress", "strain", "stamina", "health", "hp"],
   "cost_words": ["cost", "setback", "complicat", "harm", "loss", "lost", "lose", "injur", "wound", "hurt", "damage", "price", "penalt"],
   "moved_files": ["THREADS.md", "KNOWLEDGE.md", "FRONTS.md", "CLOCKS.md", "FACTIONS.md", "GM_SECRET.md"],
   "clock_keys": ["absolute_day", "minute", "world_minute", "absolute_minute"],

@@ -385,6 +385,10 @@ fn is_cost(c: &J, tracks: &Value) -> bool {
         return false;
     }
     let op = jop(c);
+    // live 12-16: hunger / fatigue ops are refused (code-owned), never a paid cost (python _is_cost)
+    if op == "stat" && crate::world::needs::NEEDS.contains(&js(c.get("key")).trim().to_lowercase().as_str()) {
+        return false;
+    }
     harm(c, tracks).0 > 0.0
         || (op == "stat" && jn(c.get("delta")).unwrap_or(0.0) < 0.0)
         || (op == "item" && jn(c.get("qty")).unwrap_or(0.0) < 0.0)
@@ -665,10 +669,26 @@ pub fn review(turn: &Value, changes: &[J], f: &Value, lvl: &str) -> Review {
     for x in &npc_list {
         *firsts.entry(first(x)).or_default() += 1;
     }
+    // paid run 12-16: the turn that introduces an NPC also records the meeting (STATE present, a KNOWLEDGE row); the
+    // save is read before that commit, so this turn's own changes count as known (no "still a stranger" correction)
+    let mut met: Vec<String> = Vec::new();
+    for c in changes {
+        let (op, vals) = (js(c.get("op")), c.get("values").filter(|v| matches!(v, J::Obj(_))));
+        if op == "field" && js(c.get("key")).to_lowercase() == "present" {
+            if let Some(J::Str(v)) = c.get("value") { met.push(v.clone()); }
+        } else if op == "row" && js(c.get("file")).ends_with("KNOWLEDGE.md")
+            && js(vals.and_then(|v| v.get("class"))).to_lowercase() != "gm-secret" {
+            if let Some(J::Obj(o)) = vals {
+                met.extend(o.iter().filter_map(|(_, v)| if let J::Str(t) = v { Some(t.clone()) } else { None }));
+            }
+        }
+    }
+    let met = met.join(" ").to_lowercase();
     for x in &npc_list {
         let (w, id) = (first(x), s(x.get("id")));
         if w.len() >= 3 && firsts[&w] == 1 && exact.contains(w.as_str()) && !player.contains(&w.to_lowercase()) && !present.contains(&id)
-            && x["known"].as_bool() != Some(true) && x["dead"].as_bool() != Some(true) {
+            && x["known"].as_bool() != Some(true) && x["dead"].as_bool() != Some(true)
+            && !met.contains(&id) && !met.contains(&s(x.get("name")).to_lowercase()) {
             find(&mut finds, "wrong-info", format!("narration names {id}, whom the hero never met"));
             says.push(fill(t("say_unknown"), &[("name", &s(x.get("name")))]));
         }

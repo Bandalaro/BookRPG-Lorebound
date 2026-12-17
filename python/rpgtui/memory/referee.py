@@ -190,6 +190,9 @@ def _harm(c: dict, tracks: dict) -> tuple[float, str]:
 def _is_cost(c: dict, tracks: dict) -> bool:
     if not isinstance(c, dict):
         return False
+    from ..world.needs import NEEDS   # live 12-16: hunger / fatigue ops are refused (code-owned), never a paid cost
+    if c.get("op") == "stat" and str(c.get("key", "")).strip().lower() in NEEDS:
+        return False
     if _harm(c, tracks)[0] > 0:
         return True
     if c.get("op") == "stat" and (_num(c.get("delta")) or 0) < 0:
@@ -381,10 +384,23 @@ def review(turn: dict, f: dict, level: str = "fair") -> dict:
     for x in npcs.values():
         w = (words(x["name"]) or [("", False)])[0][0]
         firsts[w] = firsts.get(w, 0) + 1
+    # paid run 12-16: the turn that introduces an NPC also records the meeting (STATE present, a KNOWLEDGE row); the
+    # save is read before that commit, so this turn's own changes count as known (no "still a stranger" correction)
+    met = []
+    for c in turn.get("changes") or []:
+        if not isinstance(c, dict):
+            continue
+        vals = c.get("values") if isinstance(c.get("values"), dict) else {}
+        if c.get("op") == "field" and str(c.get("key", "")).lower() == "present":
+            met.append(c.get("value"))
+        elif (c.get("op") == "row" and str(c.get("file", "")).endswith("KNOWLEDGE.md")
+              and str(vals.get("class", "")).lower() != "gm-secret"):
+            met += list(vals.values())
+    met = " ".join(v for v in met if isinstance(v, str)).lower()
     for x in npcs.values():
         w = (words(x["name"]) or [("", False)])[0][0]
         if (len(w) >= 3 and firsts[w] == 1 and w in exact and w.lower() not in player and x["id"] not in present
-                and not x["known"] and not x["dead"]):
+                and not x["known"] and not x["dead"] and x["id"] not in met and x["name"].lower() not in met):
             find("wrong-info", f"narration names {x['id']}, whom the hero never met")
             says.append(fill(T["say_unknown"], {"name": x["name"]}))
     names = {w.lower(): w for x in list(npcs.values()) + [{"name": f.get("hero", "")}] for w, _ in words(x["name"]) if len(w) >= 4}
@@ -666,6 +682,17 @@ def _cases() -> dict:
                   "intents": [{"npc": "npc:marcen", "says": "hello", "does": "waves"},
                               {"npc": "npc:ann-vey", "says": "The ledger lies buried in the cellar vault.", "does": ""}],
                   "agency": ["decided the hero's feelings"], "changes": []}},
+        # paid run 12-16: the turn that meets a stranger records it (present / a KNOWLEDGE row): no "stranger" correction
+        {"name": "stranger-met-this-turn", "level": "fair", "facts": base,
+         "turn": {"turn": 6, "scene": "Mira Sol waves at the gate. Rain.", "changes": [
+             {"op": "field", "file": "STATE.md", "key": "present", "value": "@protagonist,npc:mira-sol"}]}},
+        {"name": "stranger-known-this-turn", "level": "fair", "facts": base,
+         "turn": {"turn": 6, "scene": "Mira Sol waves at the gate. Rain.", "changes": [
+             {"op": "row", "file": "KNOWLEDGE.md", "values": {"owner": "@protagonist", "content": "Mira Sol keeps the gate."}}]}},
+        {"name": "stranger-secret-row", "level": "fair", "facts": base,
+         "turn": {"turn": 6, "scene": "Mira Sol waves at the gate. Rain.", "changes": [
+             {"op": "row", "file": "KNOWLEDGE.md", "values": {"owner": "@protagonist", "content": "Mira Sol keeps the gate.",
+                                                              "class": "gm-secret"}}]}},
     ]}
 
 
@@ -766,6 +793,8 @@ def _check(write: bool = False) -> None:
     assert skill_review([{"kind": "invoke", "skill": "x", "reason": "new words", "shape": ""}], [], log, 4) == \
         {"findings": [], "nudges": []}, "another day, a fresh reason: nothing"
     assert _shape_nums("res crow favour -1; roll perceive +2; party npc:a") == {"res crow favour": 1.0, "roll perceive": 2.0}
+    # live 12-16: a code-owned need is never the owed cost, nor counts as one paid (the needs guard refuses it)
+    assert "fatigue" not in R["cost_tracks"] and not _is_cost({"op": "stat", "key": "fatigue", "delta": 1}, {})
     print(f"referee: {n} vector cases + speed + fixture ok" + (" (written)" if write else ""))
 
 
