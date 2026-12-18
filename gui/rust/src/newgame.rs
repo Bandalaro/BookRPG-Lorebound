@@ -548,6 +548,7 @@ pub fn apply(ui: &Rc<Ui>, st: &Rc<State>, spec: &[(String, String)]) -> Vec<&'st
     for k in suggest::FIELDS { if let Some(v) = get(k) { ui.ng.tf(k).set_value(&v); } }
     if let Some(i) = get("cloak").and_then(|c| SWATCHES.iter().position(|s| s.0 == c)) { ui.ng.cloak.set_selection(i as u32); hero_changed(ui, st); }
     if let Some(r) = get("rating") { if let Some(i) = RATINGS.iter().position(|x| x.0 == r) { ui.ng.rating.set_selection(i as u32); } }
+    if let Some(v) = get("ironman") { ui.ng.iron.set_value(v == "1"); } // python newgame.apply_spec twin (was missing)
     if let Some(s) = get("step").and_then(|s| s.parse().ok()) { show_step(ui, st, Some(s)); }
     let rolls = get("roll").unwrap_or_default();
     suggest::FIELDS.iter().copied().filter(|f| rolls.split(',').any(|r| r == *f)).collect()

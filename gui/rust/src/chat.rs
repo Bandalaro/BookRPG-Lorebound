@@ -5,7 +5,8 @@
 //! Twin: gui/python/lorebound_gui/chat.py.
 //!
 //! A message = (who, runs) (who "you" | "gm"); its flat text (the script's story positions) is its runs' text, messages
-//! joined by a blank line.
+//! joined by a blank line. Select: drag with the left button (a selection = (message, byte) .. (message, byte) over the
+//! flat texts); ctrl+c / the right-click menu's Copy put it on the clipboard, ctrl+a / Select all takes everything.
 use crate::story::Run;
 use crate::Skin;
 use std::cell::{Cell, RefCell};
@@ -20,6 +21,9 @@ const STEP: i32 = 20; // scroll px
 const RADIUS: f64 = 5.0; // corner
 const WRITING: &str = "\u{2026}"; // an empty GM bubble: the GM is writing
 const SYM_FACE: &str = "Segoe UI Symbol"; // arrows, stars, warning / check marks, dingbats, emoji: Georgia has none
+const ID_COPY: i32 = 5032; // wxID_COPY
+const ID_SELECTALL: i32 = 5031; // wxID_SELECTALL
+type Spot = (usize, usize); // (message, byte offset in its flat text)
 
 /// Georgia lacks these too (the paid run's "Dark?water", "seventy?eight" were U+2011): plain twins, zero-width ones go.
 /// Twin: python chat.GLYPH.
@@ -109,6 +113,34 @@ pub fn wrap(runs: &[Run], maxw: i32, measure: &mut dyn FnMut(&str, bool, bool, b
     (lines, widest)
 }
 
+/// Each wrapped piece's start (byte) in the message's flat text (wrap keeps every char but the newlines and the spaces
+/// at a wrap point, so a forward find lands on it). Twin: python chat.offsets (chars).
+pub fn offsets(flat: &str, lines: &Lines) -> Vec<Vec<usize>> {
+    let mut cur = 0;
+    lines.iter().map(|l| l.iter().map(|p| {
+        let at = flat.get(cur..).and_then(|s| s.find(p.1.as_str())).map_or(cur, |i| cur + i);
+        cur = (at + p.1.len()).min(flat.len());
+        at
+    }).collect()).collect()
+}
+
+/// The flat-text offset at rx px into a wrapped line (before the char rx falls in); past the end -> the line's last
+/// char's end; an empty line -> `end` (where the previous line stopped). Twin: python chat.pick.
+pub fn pick(line: &[Piece], offs: &[usize], rx: i32, end: usize, measure: &mut dyn FnMut(&str, bool, bool, bool) -> i32) -> usize {
+    for (p, &o) in line.iter().zip(offs) {
+        if rx < p.0 + measure(&p.1, p.3, p.4, p.5) {
+            let mut j = 0;
+            for (bi, c) in p.1.char_indices() {
+                let nb = bi + c.len_utf8();
+                if p.0 + measure(&p.1[..nb], p.3, p.4, p.5) > rx { break; }
+                j = nb;
+            }
+            return o + j;
+        }
+    }
+    line.last().zip(offs.last()).map_or(end, |(p, &o)| o + p.1.len())
+}
+
 /// Bubble boxes for the window width cw: [(x, y, w, h)], the total height. wrapped(k, maxw) -> (line count, widest,
 /// line height) of message k. Twin: python chat.place.
 pub fn place(whos: &[&str], cw: i32, wrapped: &mut dyn FnMut(usize, i32) -> (usize, i32, i32)) -> (Vec<(i32, i32, i32, i32)>, i32) {
@@ -134,6 +166,8 @@ pub struct Chat {
     face: String,
     size: i32,
     colours: HashMap<String, Colour>,
+    sel: Cell<Option<(Spot, Spot)>>, // anchor, caret
+    drag: Cell<bool>,
 }
 
 impl Chat {
@@ -149,14 +183,26 @@ impl Chat {
         }
         let c = std::rc::Rc::new(Chat { win: win.clone(), msgs: RefCell::default(), memo: RefCell::default(), boxes: RefCell::default(),
             height: Cell::new(0), fonts: RefCell::default(), sizes: RefCell::default(), face: skin.get("story", "face"),
-            size: skin.0["story"]["size"].as_i64().unwrap_or(11) as i32, colours });
+            size: skin.0["story"]["size"].as_i64().unwrap_or(11) as i32, colours, sel: Cell::new(None), drag: Cell::new(false) });
         { let c = c.clone(); win.on_paint(move |_| c.paint()); }
+        { let c = c.clone(); win.on_mouse_left_down(move |e| if let WindowEventData::MouseButton(m) = &e { if let Some(p) = m.get_position() { c.on_down(p) } }); }
+        { let c = c.clone(); win.on_mouse_motion(move |e| if let WindowEventData::MouseMotion(m) = &e { if let Some(p) = m.get_position() { c.on_motion(p) } }); }
+        { let c = c.clone(); win.on_mouse_left_up(move |_| { c.drag.set(false); if c.win.has_capture() { c.win.release_mouse(); } }); }
+        { let c = c.clone(); win.on_mouse_right_up(move |_| c.on_menu()); }
+        { let c = c.clone(); win.on_key_down(move |e| if let WindowEventData::Keyboard(k) = &e {
+            match (k.control_down(), k.get_key_code().unwrap_or(0)) {
+                (true, 67) => c.copy(),       // ctrl+c
+                (true, 65) => c.select_all(), // ctrl+a
+                _ => e.skip(true),
+            }
+        }); }
+        { let c = c.clone(); win.on_menu_selected(move |e| match e.get_id() { ID_COPY => c.copy(), ID_SELECTALL => c.select_all(), _ => {} }); }
         { let c = c.clone(); win.on_size(move |e| { c.relayout(c.at_bottom()); e.skip(true); }); }
         c
     }
 
     // -------------------------------------------------------------- the messages (the story pane's API)
-    pub fn clear(&self) { self.msgs.borrow_mut().clear(); self.memo.borrow_mut().clear(); self.relayout(true); }
+    pub fn clear(&self) { self.msgs.borrow_mut().clear(); self.memo.borrow_mut().clear(); self.sel.set(None); self.relayout(true); }
 
     pub fn add(&self, who: &'static str, runs: Vec<Run>) -> usize {
         self.msgs.borrow_mut().push((who, plain(runs)));
@@ -180,6 +226,7 @@ impl Chat {
     pub fn remove(&self, k: usize) {
         self.msgs.borrow_mut().remove(k);
         self.memo.borrow_mut().clear();
+        self.sel.set(None);
         self.relayout(self.at_bottom());
     }
 
@@ -193,6 +240,82 @@ impl Chat {
     pub fn last_position(&self) -> i64 { self.text().chars().count() as i64 }
 
     pub fn get_range(&self, a: i64, b: i64) -> String { self.text().chars().skip(a.max(0) as usize).take((b - a).max(0) as usize).collect() }
+
+    // -------------------------------------------------------------- select + copy
+    fn flat(&self, k: usize) -> String { self.msgs.borrow()[k].1.iter().map(|r| r.0.as_str()).collect() }
+
+    /// The selection in order, or None when empty.
+    fn span(&self) -> Option<(Spot, Spot)> {
+        self.sel.get().filter(|(a, b)| a != b).map(|(a, b)| if a <= b { (a, b) } else { (b, a) })
+    }
+
+    fn selected(&self) -> String {
+        let Some(((k1, o1), (k2, o2))) = self.span() else { return String::new() };
+        (k1..=k2).map(|k| {
+            let f = self.flat(k);
+            let (lo, hi) = (if k == k1 { o1.min(f.len()) } else { 0 }, if k == k2 { o2.min(f.len()) } else { f.len() });
+            f.get(lo..hi.max(lo)).unwrap_or("").to_string()
+        }).collect::<Vec<_>>().join("\n\n")
+    }
+
+    /// (message, flat-text offset) under a client point.
+    fn hit(&self, p: Point) -> Spot {
+        let boxes = self.boxes.borrow();
+        if boxes.is_empty() { return (0, 0); }
+        let (x, y) = (p.x, p.y + self.win.get_view_start().1 * STEP);
+        let k = boxes.iter().rposition(|b| b.1 <= y).unwrap_or(0);
+        let (bx, by, _, _) = boxes[k];
+        drop(boxes);
+        let dc = ClientDC::new(&self.win);
+        let lh = self.line_h(&dc);
+        let flat = self.flat(k);
+        if flat.trim().is_empty() { return (k, 0); }
+        let memo = self.memo.borrow();
+        let Some((_, lines, _)) = memo.get(&k) else { return (k, 0) };
+        let offs = offsets(&flat, lines);
+        let n = (((y - by - PAD) / lh).max(0) as usize).min(lines.len().saturating_sub(1));
+        let end = (0..n).rev().find_map(|j| lines[j].last().zip(offs[j].last()).map(|(p, &o)| o + p.1.len())).unwrap_or(0);
+        (k, pick(&lines[n], &offs[n], x - bx - PAD, end, &mut |t, b, i, _u| self.measure(&dc, t, b, i)))
+    }
+
+    fn on_down(&self, p: Point) {
+        crate::script::focus(&self.win);
+        let at = self.hit(p);
+        self.sel.set(Some((at, at)));
+        self.drag.set(true);
+        if !self.win.has_capture() { self.win.capture_mouse(); }
+        self.win.refresh(false, None);
+    }
+
+    fn on_motion(&self, p: Point) {
+        if let (true, Some((a, _))) = (self.drag.get(), self.sel.get()) {
+            self.sel.set(Some((a, self.hit(p))));
+            self.win.refresh(false, None);
+        }
+    }
+
+    fn on_menu(&self) {
+        let mut m = Menu::builder().append_item(ID_COPY, "Copy\tCtrl+C", "").append_item(ID_SELECTALL, "Select all\tCtrl+A", "").build();
+        m.enable_item(ID_COPY, self.span().is_some());
+        self.win.popup_menu(&mut m, None);
+    }
+
+    fn copy(&self) {
+        let t = self.selected();
+        let c = Clipboard::get();
+        if !t.is_empty() && c.open() {
+            c.set_text(&t);
+            c.close();
+        }
+    }
+
+    fn select_all(&self) {
+        let n = self.msgs.borrow().len();
+        if n > 0 {
+            self.sel.set(Some(((0, 0), (n - 1, self.flat(n - 1).len()))));
+            self.win.refresh(false, None);
+        }
+    }
 
     // -------------------------------------------------------------- layout + paint
     fn font(&self, b: bool, i: bool, u: bool, s: bool) -> Font {
@@ -262,6 +385,7 @@ impl Chat {
         dc.clear();
         let (oy, ch) = (self.win.get_view_start().1 * STEP, self.win.get_client_size().height);
         let (boxes, memo, msgs) = (self.boxes.borrow(), self.memo.borrow(), self.msgs.borrow());
+        let (sp, hl) = (self.span(), SystemSettings::get_colour(SystemColour::Highlight));
         for (k, &(x, y, w, h)) in boxes.iter().enumerate() {
             if y + h < oy || y > oy + ch { continue; }
             let (Some(who), Some((_, lines, _))) = (msgs.get(k).map(|m| m.0), memo.get(&k)) else { continue };
@@ -269,6 +393,22 @@ impl Chat {
             dc.set_brush(self.colour(&format!("{who}_bg")), BrushStyle::Solid);
             dc.draw_rounded_rectangle(x, y - oy, w, h, RADIUS);
             let lh = self.line_h(&dc);
+            if let Some(((k1, o1), (k2, o2))) = sp.filter(|s| s.0 .0 <= k && k <= s.1 .0) { // highlight under the text
+                let flat: String = msgs[k].1.iter().map(|r| r.0.as_str()).collect();
+                let (lo, hi) = (if k == k1 { o1 } else { 0 }, if k == k2 { o2 } else { usize::MAX });
+                dc.set_pen(hl, 1, PenStyle::Transparent);
+                dc.set_brush(hl, BrushStyle::Solid);
+                for (n, (line, offs)) in lines.iter().zip(offsets(&flat, lines)).enumerate() {
+                    for ((px, text, _, b, i, _), o) in line.iter().zip(offs) {
+                        let cut = |v: usize| { let mut c = v.saturating_sub(o).min(text.len()); while !text.is_char_boundary(c) { c -= 1; } c };
+                        let (a, z) = (cut(lo), cut(hi));
+                        if a < z {
+                            let x0 = px + self.measure(&dc, &text[..a], *b, *i);
+                            dc.draw_rectangle(x + PAD + x0, y - oy + PAD + n as i32 * lh, px + self.measure(&dc, &text[..z], *b, *i) - x0, lh);
+                        }
+                    }
+                }
+            }
             for (n, line) in lines.iter().enumerate() {
                 for (px, text, key, b, i, u) in line {
                     dc.set_text_foreground(self.colour(key));
@@ -304,5 +444,12 @@ mod tests {
         assert_eq!(plain(vec![r("Dark\u{2011}water, seventy\u{2011}eight\u{202f}km\u{200b}", "text")]), vec![r("Dark-water, seventy-eight km", "text")]);
         let seg: Vec<(bool, String)> = [(false, "ok "), (true, "\u{26a0}"), (false, " "), (true, "\u{2192}"), (false, " x")].iter().map(|(s, p)| (*s, p.to_string())).collect();
         assert_eq!(segments("ok \u{26a0} \u{2192} x"), seg);
+        // select: python chat.demo's offsets / pick numbers
+        let (lines, _) = wrap(&[r("Hello there ", "text"), r("\"Who goes?\"", "dialogue"), r(" a voice calls.\n\n", "text")], 100, &mut m);
+        let offs = offsets("Hello there \"Who goes?\" a voice calls.\n\n", &lines);
+        assert_eq!(offs, vec![vec![0, 6], vec![12, 17, 23, 24], vec![26, 32]]);
+        let picks: Vec<usize> = [0, 6, 7, 36, 999].iter().map(|&rx| pick(&lines[1], &offs[1], rx, 0, &mut m)).collect();
+        assert_eq!(picks, [12, 12, 13, 17, 26]);
+        assert_eq!(pick(&[], &[], 5, 26, &mut m), 26);
     }
 }

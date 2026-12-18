@@ -5,7 +5,8 @@ their padding and alignment), so both GUIs draw the same bubbles from the same n
 (text keys, page bg) + "chat" (bubble fill / border). Twin: gui/rust/src/chat.rs.
 
 A message = [who, runs] (who "you" | "gm"); its flat text (the script's story positions) is its runs' text, messages
-joined by a blank line."""
+joined by a blank line. Select: drag with the left button (a selection = (message, char) .. (message, char) over the
+flat texts); ctrl+c / the right-click menu's Copy put it on the clipboard, ctrl+a / Select all takes everything."""
 import re
 
 import wx
@@ -78,6 +79,33 @@ def wrap(runs, maxw: int, measure) -> tuple[list, int]:
     return lines, widest
 
 
+def offsets(flat: str, lines) -> list[list[int]]:
+    """Each wrapped piece's start in the message's flat text (wrap keeps every char but the newlines and the spaces at
+    a wrap point, so a forward find lands on it). Twin: rust chat::offsets."""
+    out, cur = [], 0
+    for line in lines:
+        row = []
+        for piece in line:
+            at = flat.find(piece[1], cur)
+            at = cur if at < 0 else at
+            row.append(at)
+            cur = at + len(piece[1])
+        out.append(row)
+    return out
+
+
+def pick(line, offs: list[int], rx: int, end: int, measure) -> int:
+    """The flat-text offset at rx px into a wrapped line (before the char rx falls in); past the end -> the line's
+    last char's end; an empty line -> `end` (where the previous line stopped). Twin: rust chat::pick."""
+    for (px, text, _k, b, i, u), o in zip(line, offs):
+        if rx < px + measure(text, b, i, u):
+            j = 0
+            while j < len(text) and px + measure(text[:j + 1], b, i, u) <= rx:
+                j += 1
+            return o + j
+    return offs[-1] + len(line[-1][1]) if line else end
+
+
 def place(msgs, cw: int, wrapped) -> tuple[list, int]:
     """Bubble boxes for the window width cw: [(x, y, w, h)], the total height. wrapped(k, maxw) -> (lines, widest) of
     message k (an empty one shows WRITING). lh = the line height. Twin: rust chat::place."""
@@ -101,12 +129,21 @@ class Chat(wx.ScrolledWindow):
         self.SetBackgroundColour(colour(skin["story"]["bg"]))
         self.SetScrollRate(0, STEP)
         self.dc = None   # the DC text is measured on: the window's own (its DPI), set by relayout / paint
+        self.sel, self.drag = None, False   # ((k, off), (k, off)): anchor, caret
         self.Bind(wx.EVT_PAINT, self.paint)
+        self.Bind(wx.EVT_LEFT_DOWN, self.on_down)
+        self.Bind(wx.EVT_MOTION, self.on_motion)
+        self.Bind(wx.EVT_LEFT_UP, self.on_up)
+        self.Bind(wx.EVT_MOUSE_CAPTURE_LOST, lambda e: setattr(self, "drag", False))
+        self.Bind(wx.EVT_RIGHT_UP, self.on_menu)
+        self.Bind(wx.EVT_KEY_DOWN, self.on_key)
+        self.Bind(wx.EVT_MENU, lambda e: self.copy(), id=wx.ID_COPY)
+        self.Bind(wx.EVT_MENU, lambda e: self.select_all(), id=wx.ID_SELECTALL)
         self.Bind(wx.EVT_SIZE, lambda e: (self.relayout(self.at_bottom()), e.Skip()))
 
     # -------------------------------------------------------------- the messages (the story pane's API)
     def clear(self) -> None:
-        self.msgs, self.memo = [], {}
+        self.msgs, self.memo, self.sel = [], {}, None
         self.relayout(True)
 
     def add(self, who: str, runs) -> int:
@@ -127,7 +164,7 @@ class Chat(wx.ScrolledWindow):
 
     def remove(self, k: int) -> None:
         del self.msgs[k]
-        self.memo = {}
+        self.memo, self.sel = {}, None
         self.relayout(self.at_bottom())
 
     def empty(self, k: int) -> bool:
@@ -141,6 +178,87 @@ class Chat(wx.ScrolledWindow):
 
     def GetRange(self, a: int, b: int) -> str:
         return self.text()[a:b]
+
+    # -------------------------------------------------------------- select + copy
+    def flat(self, k: int) -> str:
+        return "".join(r[0] for r in self.msgs[k][1])
+
+    def span(self):
+        """The selection in order, or None when empty."""
+        if self.sel is None or self.sel[0] == self.sel[1]:
+            return None
+        return tuple(sorted(self.sel))
+
+    def selected(self) -> str:
+        sp = self.span()
+        if sp is None:
+            return ""
+        (k1, o1), (k2, o2) = sp
+        return "\n\n".join(self.flat(k)[o1 if k == k1 else 0:o2 if k == k2 else None] for k in range(k1, k2 + 1))
+
+    def hit(self, pos) -> tuple[int, int]:
+        """(message, flat-text offset) under a client point."""
+        if not self.boxes:
+            return 0, 0
+        x, y = pos[0], pos[1] + self.GetViewStart()[1] * STEP
+        k = max([n for n, b in enumerate(self.boxes) if b[1] <= y] or [0])
+        bx, by, _bw, _bh = self.boxes[k]
+        self.dc = wx.ClientDC(self)
+        try:
+            lines, _w, lh = self.wrapped(k, self.memo[k][0])
+            flat = self.flat(k)
+            if not flat.strip():
+                return k, 0
+            offs = offsets(flat, lines)
+            n = min(max(0, (y - by - PAD) // lh), len(lines) - 1)
+            end = next((o[-1] + len(ln[-1][1]) for ln, o in zip(lines[n - 1::-1], offs[n - 1::-1]) if ln), 0) if n else 0
+            return k, pick(lines[n], offs[n], x - bx - PAD, end, self.measure)
+        finally:
+            self.dc = None
+
+    def on_down(self, e) -> None:
+        self.SetFocus()
+        at = self.hit(e.GetPosition())
+        self.sel, self.drag = (at, at), True
+        if not self.HasCapture():
+            self.CaptureMouse()
+        self.Refresh(False)
+
+    def on_motion(self, e) -> None:
+        if self.drag and e.LeftIsDown():
+            self.sel = (self.sel[0], self.hit(e.GetPosition()))
+            self.Refresh(False)
+
+    def on_up(self, _e) -> None:
+        self.drag = False
+        if self.HasCapture():
+            self.ReleaseMouse()
+
+    def on_key(self, e) -> None:
+        if e.ControlDown() and e.GetKeyCode() == ord("C"):
+            self.copy()
+        elif e.ControlDown() and e.GetKeyCode() == ord("A"):
+            self.select_all()
+        else:
+            e.Skip()
+
+    def on_menu(self, _e) -> None:
+        m = wx.Menu()
+        m.Append(wx.ID_COPY, "Copy\tCtrl+C").Enable(self.span() is not None)
+        m.Append(wx.ID_SELECTALL, "Select all\tCtrl+A")
+        self.PopupMenu(m)
+        m.Destroy()
+
+    def copy(self) -> None:
+        t = self.selected()
+        if t and wx.TheClipboard.Open():
+            wx.TheClipboard.SetData(wx.TextDataObject(t))
+            wx.TheClipboard.Close()
+
+    def select_all(self) -> None:
+        if self.msgs:
+            self.sel = ((0, 0), (len(self.msgs) - 1, len(self.flat(len(self.msgs) - 1))))
+            self.Refresh(False)
 
     # -------------------------------------------------------------- layout + paint
     def font(self, b: bool, i: bool, u: bool, s: bool = False) -> wx.Font:
@@ -196,6 +314,7 @@ class Chat(wx.ScrolledWindow):
         dc.SetBackground(wx.Brush(self.colour(st["bg"])))
         dc.Clear()
         oy, (_cw, ch) = self.GetViewStart()[1] * STEP, self.GetClientSize()
+        sp = self.span()
         for k, (x, y, w, h) in enumerate(self.boxes):
             if y + h < oy or y > oy + ch:
                 continue
@@ -204,6 +323,18 @@ class Chat(wx.ScrolledWindow):
             dc.SetBrush(wx.Brush(self.colour(c[who + "_bg"])))
             dc.DrawRoundedRectangle(x, y - oy, w, h, RADIUS)
             lines, _w, lh = self.wrapped(k, self.memo[k][0])
+            hl = sp is not None and sp[0][0] <= k <= sp[1][0]
+            if hl:   # the selected chars of this bubble: highlight boxes under the text
+                lo, hi = sp[0][1] if k == sp[0][0] else 0, sp[1][1] if k == sp[1][0] else 1 << 30
+                dc.SetPen(wx.TRANSPARENT_PEN)
+                dc.SetBrush(wx.Brush(wx.SystemSettings.GetColour(wx.SYS_COLOUR_HIGHLIGHT)))
+                for n, (line, offs) in enumerate(zip(lines, offsets(self.flat(k), lines))):
+                    for (px, text, _key, b, i, u), o in zip(line, offs):
+                        a, z = min(max(lo - o, 0), len(text)), min(max(hi - o, 0), len(text))
+                        if a < z:
+                            x0 = px + self.measure(text[:a], b, i, u)
+                            dc.DrawRectangle(x + PAD + x0, y - oy + PAD + n * lh,
+                                             px + self.measure(text[:z], b, i, u) - x0, lh)
             for n, line in enumerate(lines):
                 for px, text, key, b, i, u in line:
                     dc.SetTextForeground(self.colour(st[key]))
@@ -229,6 +360,13 @@ def demo() -> None:
     assert boxes == [(400 - SIDE - (260 // 2 + 20), GAP, 150, 38), (SIDE, GAP + 38 + GAP, 174, 56)] and h == 124, (boxes, h)
     assert plain([("Dark‑water, seventy‑eight km​", "text", 0, 0, 0)]) == [("Dark-water, seventy-eight km", "text", 0, 0, 0)]
     assert segments("ok ⚠ → x") == [(False, "ok "), (True, "⚠"), (False, " "), (True, "→"), (False, " x")]
+    flat = 'Hello there "Who goes?" a voice calls.\n\n'
+    lines, _w = wrap([("Hello there ", "text", False, False, False), ('"Who goes?"', "dialogue", False, False, False),
+                      (" a voice calls.\n\n", "text", False, False, False)], 100, m)
+    offs = offsets(flat, lines)
+    assert offs == [[0, 6], [12, 17, 23, 24], [26, 32]], offs
+    assert [pick(lines[1], offs[1], rx, 0, m) for rx in (0, 6, 7, 36, 999)] == [12, 12, 13, 17, 26]
+    assert pick([], [], 5, 26, m) == 26
     print("chat ok")
 
 

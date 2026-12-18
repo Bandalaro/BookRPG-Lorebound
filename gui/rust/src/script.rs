@@ -293,7 +293,7 @@ impl Runner {
                 err = self.settle(self.limit, START);
             }
             if crate::SENDS.load(SeqCst) > sends {
-                let story = gm_story();
+                let story = move_story(true);
                 (flag(idle(err, t), &story) + &bar(), story)
             } else { // a code command: its reply as the story pane shows it
                 let shown = ui(move |u, _| u.story.get_range(pos, u.story.last_position()));
@@ -318,11 +318,15 @@ fn write(out: &Path, name: &str, row: &Value) {
 fn idle(err: String, t: Instant) -> String { if err.is_empty() { format!("idle after {:.0}s", t.elapsed().as_secs_f64()) } else { err } }
 
 /// The GM text of the last turn as the TUI kept it (its current message, {{fx}} markers dropped).
-fn gm_story() -> String {
-    ui(|_, st| {
-        let b = st.gm_buf.borrow();
-        let cur = b.get(st.gm_mark.get()..).unwrap_or("").trim();
-        fx::parse_markers(if cur.is_empty() { b.trim() } else { cur }).0
+fn gm_story() -> String { move_story(false) }
+
+/// move = every GM turn of the move (ds-gui-1218 T5: the forge turn + the chained forced sleep, each its own bubble).
+/// Twin: python Runner.gm_story.
+fn move_story(all: bool) -> String {
+    ui(move |_, st| {
+        let mut msgs = if all { st.gm_prev.borrow().clone().unwrap_or_default() } else { vec![] };
+        msgs.push(crate::gm_msg(st));
+        msgs.iter().filter(|m| !m.is_empty()).map(|m| fx::parse_markers(m).0).collect::<Vec<_>>().join("\n\n")
     })
 }
 

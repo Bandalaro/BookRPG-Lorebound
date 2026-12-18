@@ -74,6 +74,27 @@ def park(f) -> None:
                                                                                   # (+NOMOVE when VISIBLE)
 
 
+def cbt_hook():
+    """Paid round 12-16 bug 19 (22 foreground frames): wx's own C++ focus moves (a disabled control passing the focus
+    on, a page hidden under it) bypass the wx.Window.SetFocus patch. WH_CBT on this (the UI) thread: no SetFocus ever
+    runs, and off the desktop the window is never activated. Returns the callback (kept alive by the caller).
+    Twin: gui/rust/src/script.rs `cbt`."""
+    import ctypes
+    from ctypes import wintypes as W
+    u = ctypes.windll.user32
+    proc_t = ctypes.WINFUNCTYPE(W.LPARAM, ctypes.c_int, W.WPARAM, W.LPARAM)
+    u.CallNextHookEx.restype, u.CallNextHookEx.argtypes = W.LPARAM, (W.HANDLE, ctypes.c_int, W.WPARAM, W.LPARAM)
+    u.SetWindowsHookExW.restype, u.SetWindowsHookExW.argtypes = W.HANDLE, (ctypes.c_int, proc_t, W.HINSTANCE, W.DWORD)
+
+    def cbt(code, w, l):
+        if code == 9 or (code == 5 and not VISIBLE):   # HCBT_SETFOCUS, HCBT_ACTIVATE: prevented
+            return 1
+        return u.CallNextHookEx(None, code, w, l)
+    fn = proc_t(cbt)
+    u.SetWindowsHookExW(5, fn, None, ctypes.windll.kernel32.GetCurrentThreadId())   # WH_CBT
+    return fn
+
+
 def parse(path) -> list[tuple[str, str]]:
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
@@ -103,6 +124,8 @@ class Runner:
         # mode drops every focus move (wx.Panel wraps its own SetFocus). Twin: gui/rust/src/script.rs.
         for k in (wx.Window, wx.Panel):
             k.SetFocus = lambda _w: None
+        if sys.platform == "win32":
+            self.cbt = cbt_hook()
         f = win.frame
         f.SetClientSize(SIZE)
         f.Centre()
@@ -210,10 +233,12 @@ class Runner:
                 return f"TIMEOUT after {limit:.0f}s ({why or 'story still changing'})"
             yield
 
-    def gm_story(self) -> str:
-        """The GM text of the last turn as the TUI kept it (its current message, {{fx}} markers dropped)."""
+    def gm_story(self, move: bool = False) -> str:
+        """The GM text of the last turn as the TUI kept it (its current message, {{fx}} markers dropped); move = every
+        GM turn of the move (ds-gui-1218 T5: the forge turn + the chained forced sleep, each its own bubble)."""
         w = self.win
-        return fx.parse_markers(w.gm_buf[w.gm_mark:].strip() or w.gm_buf.strip())[0]
+        msgs = ((w.gm_prev or []) if move else []) + [w.gm_msg()]
+        return "\n\n".join(fx.parse_markers(m)[0] for m in msgs if m)
 
     @staticmethod
     def flag(res: str, story: str) -> str:
@@ -295,7 +320,7 @@ class Runner:
                 w.submit()            # what Enter in the move bar does
                 err = yield from self.settle(self.limit)
             if self.sends > sends:
-                story, res = self.gm_story(), err or f"idle after {time.monotonic() - t:.0f}s"
+                story, res = self.gm_story(True), err or f"idle after {time.monotonic() - t:.0f}s"
             else:                     # a code command: its reply as the story pane shows it
                 story = w.story.GetRange(pos, w.story.GetLastPosition()).strip()
                 story = story[len(text):].strip() if story.startswith(text) else story   # the player's bubble

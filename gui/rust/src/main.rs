@@ -85,6 +85,7 @@ extern "C" {
     fn lb_wants_chars(win: *mut std::ffi::c_void) -> i32;
     fn lb_show_na(frame: *mut std::ffi::c_void) -> i32;
     pub(crate) fn lb_frame_icons(frame: *mut std::ffi::c_void) -> i32;
+    fn lb_fit_screen(frame: *mut std::ffi::c_void) -> i32;
 }
 pub(crate) fn raw(w: &impl WxWidget) -> *mut std::ffi::c_void { w.handle_ptr() as *mut std::ffi::c_void }
 pub(crate) fn cs(s: &str) -> CString { CString::new(s).unwrap() }
@@ -268,6 +269,9 @@ pub struct State {
     gm_buf: RefCell<String>,
     gm_mark: Cell<usize>,
     gm_start: Cell<i64>,
+    /// This move's earlier GM messages (ds-gui-1218: a needs collapse chained /sleep + a forced-sleep turn on the
+    /// forge move; script mode logs the step's whole story). None = the move has not begun a turn yet. Twin: python.
+    gm_prev: RefCell<Option<Vec<String>>>,
     pub frames: RefCell<(Vec<Rows>, usize, usize)>,
     pub tick: Cell<u64>,
     pending_move: RefCell<Option<String>>,
@@ -309,6 +313,10 @@ fn arg(args: &[String], k: &str) -> Option<String> {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.iter().any(|a| a == "--hwcheck") {
+        // the installer's "Your PC" page (installer/RPGDungeon.iss RunHwCheck), same contract as rpg-tui --hwcheck
+        return lorebound_core::core::hw::hwcheck(args.iter().any(|a| a == "--json"));
+    }
     if std::env::var_os("RPGTUI_ART").is_none() {
         if let Some(p) = find_up("assets/lpc/index.json") {
             std::env::set_var("RPGTUI_ART", p.parent().unwrap()); // the repo's LPC art (rust art_dir() looks next to the exe)
@@ -415,7 +423,7 @@ fn build(args: Vec<String>) {
     let (tx, rx) = channel::<Msg>();
     let st = Rc::new(State {
         cfg: RefCell::new(cfg), fake, engine: Arc::new(Mutex::new(None)), tx: Tx(tx, Arc::default()), busy: Cell::new(false), still: args.iter().any(|a| a == "--still"),
-        game_dir: RefCell::new(None), saves: RefCell::new(vec![]), gm_buf: RefCell::default(), gm_mark: Cell::new(0), gm_start: Cell::new(-1),
+        game_dir: RefCell::new(None), saves: RefCell::new(vec![]), gm_buf: RefCell::default(), gm_mark: Cell::new(0), gm_start: Cell::new(-1), gm_prev: RefCell::default(),
         frames: RefCell::new((vec![], 0, 0)), tick: Cell::new(0), pending_move: RefCell::new(arg(&args, "--move")),
         ng: RefCell::default(), ng_begin: Cell::new(false), title_world: RefCell::new(title_world), title_img: RefCell::default(),
         title_t: Cell::new(0), title_sel: Cell::new(0), title_z: Cell::new(1), scene: RefCell::new(None), scene_seq: Cell::new(0),
@@ -552,7 +560,7 @@ fn build(args: Vec<String>) {
     if scripted { script::start(&ui, &st, &args); }
     let (open, ng) = (arg(&args, "--open"), args.iter().position(|a| a == "--ng").map(|_| arg(&args, "--ng").unwrap_or_default()));
     if open.is_some() { set_view(&ui, "play") } else if ng.is_some() { show_new(&ui, &st) } else { show_title(&ui, &st) }
-    if !scripted { frame.show(true); frame.centre(); } // a script run placed its window (script::start: off-screen)
+    if !scripted { frame.show(true); unsafe { lb_fit_screen(raw(&frame)) }; } // fits the work area, then centred // a script run placed its window (script::start: off-screen)
     if prefs()["fullscreen"].as_bool() == Some(true) { fullscreen(&ui, true, false); }
     if let Some(slug) = open {
         open_slug(&ui, &st, &slug);
@@ -830,7 +838,15 @@ fn submit(ui: &Rc<Ui>, st: &Rc<State>) {
     st.busy.set(true);
     *st.typed.borrow_mut() = Some(text.clone()); // phase6-robustness.md: a failed turn puts this move back in the bar
     ui.story.add("you", vec![(text.clone(), "you", false, false, false)]);
+    *st.gm_prev.borrow_mut() = None;
     commands::route(ui, st, &text);
+}
+
+/// The GM turn's current message (the text since its last mark, else the whole turn). Twin: python gm_msg.
+fn gm_msg(st: &State) -> String {
+    let b = st.gm_buf.borrow();
+    let cur = b.get(st.gm_mark.get()..).unwrap_or("").trim();
+    (if cur.is_empty() { b.trim() } else { cur }).to_string()
 }
 
 /// A GM turn for `text` on a worker (the TUI's run_turn): busy, the bar off until its Done. Twin: python run_turn.
@@ -856,7 +872,7 @@ fn new_engine(cfg: Config) -> Result<Engine, String> {
 
 /// One turn. `dir` None = a new game: it plays in the campaign this session wrote (never "the newest save").
 fn turn_worker(eng: &Mutex<Option<Engine>>, fake: Option<&fake::FakeGm>, tx: &Tx, dir: Option<PathBuf>, text: &str, new: bool, tok: u64) {
-    if let Some(f) = fake { if new { f.arm_new() } else { f.arm(text) } }
+    if let Some(f) = fake { if new { f.arm_new(text) } else { f.arm(text) } }
     let t = |m: Msg| Msg::T(tok, Box::new(m));
     let _ = tx.send(t(Msg::Begin));
     let mut guard = eng.lock().unwrap_or_else(|p| p.into_inner());
@@ -922,6 +938,10 @@ fn on_poll(ui: &Rc<Ui>, st: &Rc<State>, rx: &Receiver<Msg>) {
                 show_view(ui, st, view);
             }
             Msg::Begin => {
+                let msg = gm_msg(st);
+                let mut prev = st.gm_prev.borrow_mut();
+                *prev = Some(prev.take().map_or(vec![], |mut v| { v.push(msg); v }));
+                drop(prev);
                 st.gm_buf.borrow_mut().clear();
                 st.gm_mark.set(0);
                 st.gm_start.set(ui.story.add("gm", vec![]) as i64); // the bubble it streams into
@@ -1127,7 +1147,9 @@ fn tick_ffx(ui: &Ui, st: &State, now: Instant) {
         p.move_window(at.x, at.y);
         ui.story.win.refresh(false, None);
     }
-    if !p.is_shown() { p.show(true); p.raise(); }
+    // no raise: the story's only child, and MSW BringWindowToTop on a child activates the frame (bug 19: the window
+    // took the foreground on every feedback FX). Twin: app.py
+    if !p.is_shown() { p.show(true); }
 }
 
 fn render_gm(ui: &Ui, st: &State) {

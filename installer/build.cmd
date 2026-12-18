@@ -1,6 +1,7 @@
 @echo off
-REM Builds BookRPG-Setup-1.0.2.exe: packs the skill + prompt + asset blobs, renders the wizard
-REM images from assets\installer\crest.png, then compiles RPGDungeon.iss with Inno Setup's ISCC.
+REM Builds BookRPG-Setup-2.0.0.exe: packs the skill + prompt blobs, builds both desktop GUI editions (Python:
+REM Nuitka standalone; Rust: gui\rust\build.ps1), renders the wizard images, then compiles RPGDungeon.iss with ISCC.
+REM set BOOKRPG_SKIP_APPS=1 to package already-built apps (steps 1-3 skipped: one clean build, no rebuild loops).
 setlocal
 set "HERE=%~dp0"
 set "ROOT=%HERE%.."
@@ -8,28 +9,23 @@ set "ROOT=%HERE%.."
 REM --- temp + Nuitka's cache: set BOOKRPG_BUILD_TMP to a drive with room (Nuitka's build is large) ---
 if not defined BOOKRPG_BUILD_TMP set "BOOKRPG_BUILD_TMP=%TEMP%\bookrpg-build"
 if not exist "%BOOKRPG_BUILD_TMP%\nuitka-cache" mkdir "%BOOKRPG_BUILD_TMP%\nuitka-cache"
-set "TMP=%BOOKRPG_BUILD_TMP%"
-set "TEMP=%BOOKRPG_BUILD_TMP%"
-set "NUITKA_CACHE_DIR=%BOOKRPG_BUILD_TMP%\nuitka-cache"
 
-REM --- pick a Python (PATH, else the known local install) ---
-set "PY="
-for %%I in (python.exe) do set "PY=%%~$PATH:I"
-if not defined PY set "PY=%LocalAppData%\Programs\Python\Python312\python.exe"
+REM --- pick a Python 3.12 (the python.org install make_standalone.py builds its venv from; else PATH) ---
+set "PY=%LocalAppData%\Programs\Python\Python312\python.exe"
+if not exist "%PY%" for %%I in (python.exe) do set "PY=%%~$PATH:I"
 
+if defined BOOKRPG_SKIP_APPS goto :package
 echo [1/5] packing skill + prompt blobs...
 pushd "%ROOT%\python" & "%PY%" make_skillpack.py || (popd & exit /b 1)
 "%PY%" make_promptpack.py || (popd & exit /b 1)
-echo [2/5] packing asset blob...
-"%PY%" make_assetpack.py || (popd & exit /b 1)
-echo [3/5] compiling the Python app with Nuitka (build venv python\.buildenv, several minutes)...
-if not exist ".buildenv\Scripts\python.exe" (
-  echo ERROR: build venv missing. Create it once:
-  echo   py -3.12 -m venv .buildenv ^&^& .buildenv\Scripts\python -m pip install nuitka ordered-set zstandard
-  popd & exit /b 1
-)
-".buildenv\Scripts\python.exe" make_compiled.py || (popd & exit /b 1)
 popd
+echo [2/5] Python edition: Nuitka standalone (gui\python\.buildenv, 25-75 min)...
+"%PY%" "%ROOT%\gui\python\make_standalone.py" || exit /b 1
+echo [3/5] Rust edition: gui\rust release exe (GNU toolchain, winlibs)...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\gui\rust\build.ps1" -Tag build-release || exit /b 1
+if not exist "%ROOT%\gui\rust\target-gnu\release\lorebound-gui.exe" (echo ERROR: Rust GUI exe missing & exit /b 1)
+
+:package
 echo [4/5] rendering the wizard images (the app icon is assets\icons\app-icon.ico, never regenerated)...
 "%PY%" "%HERE%gen_logo.py" || exit /b 1
 
@@ -51,5 +47,5 @@ REM LPC art credits -> CREDITS-ART.txt + the wizard's licence page (LICENSE-WIZA
 "%PY%" "%HERE%make_art_credits.py" || exit /b 1
 "%ISCC%" "%HERE%RPGDungeon.iss" || exit /b 1
 echo.
-echo Done. Installer at: %HERE%output\BookRPG-Setup-1.0.2.exe
+echo Done. Installer at: %HERE%output\BookRPG-Setup-2.0.0.exe
 endlocal

@@ -2930,6 +2930,8 @@ class RPGEngine:
         scene_text = str(ctx.pop("scene", "") or "")   # the story shown this turn (B4b: narrated gear is checked)
         cmd_rolls, CMD_ROLLS[:] = list(CMD_ROLLS), []   # the command's rolls belong to its own narrated (code) turn only
         roll_lines = [l for l in (pipeline.dice_line(o) for o in cmd_rolls) if code and l not in scene_text]
+        if roll_lines:   # paid GUI 12-18: name the code roll ("Rest roll:") so a chained night roll is not read as the move's
+            roll_lines.insert(0, user_text.lstrip()[1:].split("]")[0].capitalize() + " roll:")
         # paid GUI round 1: a /forage find whose narrating (code) turn gave no item itself -> code adds the plain item
         finds, CMD_FINDS[:] = [f for f in CMD_FINDS if code and not any(_gives(c) for c in changes)], []
         kind = "none" if code or plan.get("mode", "PLAY") not in ("PLAY", "DIALOGUE") \

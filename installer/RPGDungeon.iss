@@ -1,13 +1,14 @@
 ; BookRPG - Windows installer.
-; Components (any mix, at least one): the Rust app, the Python app, the skill (wired into each
-; host app found: Claude Code, Codex, OpenCode, Antigravity CLI). Python: detects 3.12 on PATH and
-; pip-installs deps. Ships only the obfuscated blobs (no raw skill/assets); hides game data.
-; Low-end mode (2026-11-27): a "Your PC" page from `rpg-tui.exe --hwcheck` preselects the app, an
+; Components (any mix, at least one): the desktop app in its Rust edition (gui\rust: one exe) and/or its
+; Python edition (gui\python: Nuitka standalone folder, its own Python inside, nothing needed on the PC),
+; the skill (wired into each host app found: Claude Code, Codex, OpenCode, Antigravity CLI).
+; Ships only the sealed blobs (no raw skill/prompts); hides game data.
+; Low-end mode (2026-11-27): a "Your PC" page from `lorebound-gui.exe --hwcheck` preselects the app, an
 ; optional Ollama install (downloaded, run as the logged-in user), a dated "Before you play" page.
-; Build:  installer\build.cmd   (runs blob + logo build, then ISCC on this file)
+; Build:  installer\build.cmd   (blobs, both GUI editions, logo, skill binary, then ISCC on this file)
 
 #define AppName "BookRPG"
-#define AppVer  "1.0.2"
+#define AppVer  "2.0.0"
 ; Older builds had no AppId, so Inno used their AppName. Keep it so upgrades + uninstall still match.
 #define OldAppId "RPG Dungeon game"
 
@@ -43,8 +44,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 Name: "custom"; Description: "Choose what to install"; Flags: iscustom
 
 [Components]
-Name: "rust";   Description: "BookRPG app (Rust) - standalone .exe, zero dependencies"; Types: custom
-Name: "python"; Description: "BookRPG app (Python) - needs Python 3.12 (64-bit) on PATH"
+Name: "rust";   Description: "BookRPG desktop app (Rust edition) - one .exe, zero dependencies"; Types: custom
+Name: "python"; Description: "BookRPG desktop app (Python edition) - standalone, no Python needed"
 Name: "skill";  Description: "BookRPG skill - play inside an AI terminal app (Claude Code, Codex, OpenCode, Antigravity CLI)"
 
 [Tasks]
@@ -61,6 +62,10 @@ Name: "ollama"; Description: "Install Ollama (free local AI engine; ~1-2 GB down
 [InstallDelete]
 ; Builds before 2026-11-27 installed the LPC art to {app}\art\lpc (now {app}\assets\lpc): drop the old tree on upgrade.
 Type: filesandordirs; Name: "{app}\art"
+; 2.0.0: the terminal apps (rust\rpg-tui.exe + assets.blob, python\ compiled module + launch.cmd) are replaced by the
+; desktop GUI. Clear both app folders first: a stale python\rpgtui\.install_salt would make the new blobs skip binding.
+Type: filesandordirs; Name: "{app}\rust"
+Type: filesandordirs; Name: "{app}\python"
 
 [Files]
 ; --- shared ---
@@ -72,36 +77,31 @@ Source: "..\THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "CREDITS-ART.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "BEFORE-YOU-PLAY.txt"; DestDir: "{app}"; Flags: ignoreversion
 ; The hardware probe for the "Your PC" page: same exe as the Rust app (Inno stores it once), extracted to {tmp}.
-Source: "..\rust\dist\rpg-tui.exe"; Flags: dontcopy
+Source: "..\gui\rust\target-gnu\release\lorebound-gui.exe"; Flags: dontcopy
 ; --- LPC character art: both apps read {app}\assets\lpc at run time. Ships UNENCRYPTED and
 ; unmodified (licence terms: no DRM, never in assets.blob). PNGs are already compressed -> stored.
 Source: "..\assets\lpc\*"; DestDir: "{app}\assets\lpc"; Excludes: ".env,*.env"; Flags: recursesubdirs ignoreversion nocompression; Components: rust or python
-; --- Python version: the Nuitka-COMPILED package (rpgtui.cp312-win_amd64.pyd) + its data
-; folder (blobs, scenes, backgrounds, data). No .py source ships. Built by
-; python/make_compiled.py (installer\build.cmd step 3). Needs Python 3.12 x64 at run time.
-Source: "..\python\build\compiled\*"; DestDir: "{app}\python"; \
-  Excludes: "*.py,*.pyc,__pycache__,.env,*.env,*_vectors.json,*_parity.txt,parity_fixture.txt,position_cases.txt,redteam.json,recall_questions.json,art_standard.json,pixelate_fixtures"; Flags: recursesubdirs ignoreversion; Components: python
-Source: "..\python\requirements.txt"; DestDir: "{app}\python"; Flags: ignoreversion; Components: python
-Source: "..\python\.env.example"; DestDir: "{app}\python"; Flags: ignoreversion; Components: python
-Source: "launch-python.cmd"; DestDir: "{app}\python"; DestName: "launch.cmd"; Flags: ignoreversion; Components: python
-; --- Rust version: prebuilt standalone exe + the sealed fx pack (hidden post-install) ---
-; The exe decrypts assets.blob from next to itself: the same blob as the Python app,
-; ship-key sealed (Rust is never machine-bound). No loose PNGs ship. Rules, title
-; scenes and backgrounds are embedded in the exe.
-Source: "..\rust\dist\rpg-tui.exe"; DestDir: "{app}\rust"; Flags: ignoreversion; Components: rust
-Source: "..\python\rpgtui\assets.blob"; DestDir: "{app}\rust"; Flags: ignoreversion; Components: rust
+; --- Python edition: the Nuitka STANDALONE desktop app (gui\python\make_standalone.py, build.cmd step 2):
+; lorebound.exe + its own Python 3.12 runtime, wx, our code compiled to C, the sealed blobs (machine-bound after
+; copy), app-icon.ico. No .py source, no test data (the build script asserts it). Finds {app}\assets\lpc above it.
+Source: "..\gui\python\build\lorebound.dist\*"; DestDir: "{app}\python"; \
+  Excludes: "*.py,*.pyc,__pycache__,.env,*.env"; Flags: recursesubdirs ignoreversion; Components: python
+; --- Rust edition: one standalone exe (gui\rust build.ps1, build.cmd step 3). Rules, prompts, scenes, the sprite
+; engine and the app icon are embedded; it finds {app}\assets\lpc above it. Never machine-bound.
+Source: "..\gui\rust\target-gnu\release\lorebound-gui.exe"; DestDir: "{app}\rust"; Flags: ignoreversion; Components: rust
 ; --- Skill: the sealed Node SEA (GM rules + MCP server). `lorebound install` copies itself to
 ; %LOCALAPPDATA%\lorebound\ (per user) and registers THAT path with Claude Code / Codex.
 Source: "..\npm\dist\lorebound.exe"; DestDir: "{app}\skill"; Flags: ignoreversion; Components: skill
 
 [Icons]
 ; Both apps installed: Rust keeps the plain name, Python gets a suffix.
-Name: "{group}\BookRPG"; Filename: "{app}\rust\rpg-tui.exe"; WorkingDir: "{app}\rust"; IconFilename: "{app}\rpg.ico"; Components: rust
-Name: "{autodesktop}\BookRPG"; Filename: "{app}\rust\rpg-tui.exe"; WorkingDir: "{app}\rust"; IconFilename: "{app}\rpg.ico"; Tasks: desktopicon; Components: rust
-Name: "{group}\BookRPG"; Filename: "{app}\python\launch.cmd"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Components: python and not rust
-Name: "{autodesktop}\BookRPG"; Filename: "{app}\python\launch.cmd"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Tasks: desktopicon; Components: python and not rust
-Name: "{group}\BookRPG (Python)"; Filename: "{app}\python\launch.cmd"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Components: python and rust
-Name: "{autodesktop}\BookRPG (Python)"; Filename: "{app}\python\launch.cmd"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Tasks: desktopicon; Components: python and rust
+; The desktop GUI exes (both carry the app icon as their own resource; rpg.ico is the same file).
+Name: "{group}\BookRPG"; Filename: "{app}\rust\lorebound-gui.exe"; WorkingDir: "{app}\rust"; IconFilename: "{app}\rpg.ico"; Components: rust
+Name: "{autodesktop}\BookRPG"; Filename: "{app}\rust\lorebound-gui.exe"; WorkingDir: "{app}\rust"; IconFilename: "{app}\rpg.ico"; Tasks: desktopicon; Components: rust
+Name: "{group}\BookRPG"; Filename: "{app}\python\lorebound.exe"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Components: python and not rust
+Name: "{autodesktop}\BookRPG"; Filename: "{app}\python\lorebound.exe"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Tasks: desktopicon; Components: python and not rust
+Name: "{group}\BookRPG (Python)"; Filename: "{app}\python\lorebound.exe"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Components: python and rust
+Name: "{autodesktop}\BookRPG (Python)"; Filename: "{app}\python\lorebound.exe"; WorkingDir: "{app}\python"; IconFilename: "{app}\rpg.ico"; Tasks: desktopicon; Components: python and rust
 Name: "{group}\Uninstall BookRPG"; Filename: "{uninstallexe}"
 
 [Run]
@@ -112,6 +112,10 @@ Name: "{group}\Uninstall BookRPG"; Filename: "{uninstallexe}"
 Filename: "{app}\skill\lorebound.exe"; Parameters: "install {code:HostFlags}"; StatusMsg: "Adding the BookRPG skill to your AI apps..."; \
   Flags: runhidden waituntilterminated runasoriginaluser; Tasks: host_claude or host_codex or host_opencode or host_antigravity; \
   BeforeInstall: BackupHostConfigs
+
+[UninstallDelete]
+; written after copy by `lorebound.exe --bind-install` (hidden + system), so not in the uninstall log
+Type: files; Name: "{app}\python\rpgtui\.install_salt"
 
 [UninstallRun]
 Filename: "{app}\skill\lorebound.exe"; Parameters: "uninstall --claude"; Flags: runhidden waituntilterminated; RunOnceId: "LoreboundSkillClaude"; Tasks: host_claude
@@ -124,9 +128,7 @@ const
   OLLAMA_URL = 'https://ollama.com/download/OllamaSetup.exe';
 
 var
-  PyPath: String;        { resolved Python 3.12 x64 launcher/exe, '' if none }
-  PyArgs: String;        { '-3.12 ' when PyPath is the py.exe launcher, else '' }
-  HwLines: TArrayOfString; { `rpg-tui.exe --hwcheck` key=value lines; empty when detection failed }
+  HwLines: TArrayOfString; { `lorebound-gui.exe --hwcheck` key=value lines; empty when detection failed }
   HwOk: Boolean;
   Preselected, TasksPreselected: Boolean; { preselect from the hw check once (going Back keeps the player's picks) }
   UserHome, UserLocal: String; { the LOGGED-IN user's %USERPROFILE% / %LOCALAPPDATA% (setup itself runs elevated) }
@@ -194,7 +196,7 @@ begin
   DeleteFile(F);
 end;
 
-{ ---- hardware check: key=value lines from the bundled rpg-tui.exe (contract: rust/src/core/hw.rs) ---- }
+{ ---- hardware check: key=value lines from the bundled lorebound-gui.exe (contract: rust/src/core/hw.rs) ---- }
 function Hw(const Key: String): String;
 var
   I, P: Integer;
@@ -216,11 +218,11 @@ var
 begin
   HwOk := False;
   try
-    ExtractTemporaryFile('rpg-tui.exe');
+    ExtractTemporaryFile('lorebound-gui.exe');
   except
     Exit;
   end;
-  Exe := ExpandConstant('{tmp}\rpg-tui.exe');
+  Exe := ExpandConstant('{tmp}\lorebound-gui.exe');
   OutFile := ExpandConstant('{tmp}\hwcheck.txt');
   { ponytail: no timeout - a hung probe stalls the wizard start; add a watchdog if hw.rs ever blocks. }
   if Exec(ExpandConstant('{cmd}'), '/C ""' + Exe + '" --hwcheck > "' + OutFile + '" 2>nul"', ExpandConstant('{tmp}'),
@@ -365,21 +367,8 @@ begin
   DeleteFile(Setup);
 end;
 
-{ True if Exe (+ Args) is Python 3.12 64-bit: the compiled game only loads there. }
-function IsPy312(const Exe, Args: String): Boolean;
-var
-  Code: Integer;
-begin
-  Result := (Exe <> '') and
-    Exec(Exe, Args + '-c "import sys;sys.exit(sys.version_info[:2]!=(3,12) or sys.maxsize<2**33)"',
-         '', SW_HIDE, ewWaitUntilTerminated, Code) and (Code = 0);
-end;
-
-{ After the components page: require at least one component, then detect Python 3.12
-  (py launcher first) when the Python app is picked; warn if missing. }
+{ After the components page: require at least one component. }
 function NextButtonClick(CurPageID: Integer): Boolean;
-var
-  Py: String;
 begin
   Result := True;
   { Ready -> fetch OllamaSetup.exe (progress page). A failed download skips Ollama, never the install. }
@@ -408,57 +397,28 @@ begin
     Result := False;
     Exit;
   end;
-  if (CurPageID = wpSelectComponents) and IsPython then begin
-    PyPath := ''; PyArgs := '';
-    Py := FindOnPath('py.exe');
-    if IsPy312(Py, '-3.12 ') then begin PyPath := Py; PyArgs := '-3.12 '; end
-    else begin
-      Py := FindOnPath('python.exe');
-      if IsPy312(Py, '') then PyPath := Py;
-    end;
-    if PyPath = '' then
-      Result := MsgBox(
-        'Python 3.12 (64-bit) was not found.'#13#10#13#10 +
-        'The game files will still be installed, but packages cannot be '  +
-        'installed and the game will not launch until you install '        +
-        'Python 3.12 from python.org (tick "Add Python to PATH").'#13#10#13#10 +
-        'Continue anyway?', mbConfirmation, MB_YESNO) = IDYES;
-  end;
 end;
 
-{ pip-install deps, then hide the game data folders. }
+{ Machine-bind the Python edition's blobs, then hide the game data. }
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
-  AppDir, Req: String;
+  AppDir: String;
 begin
   if CurStep <> ssPostInstall then Exit;
   AppDir := ExpandConstant('{app}');
 
-  if IsPython and (PyPath <> '') then begin
-    Req := AppDir + '\python\requirements.txt';
-    WizardForm.StatusLabel.Caption := 'Installing Python packages (this can take a minute)...';
-    Exec(PyPath, PyArgs + '-m pip install --upgrade pip', '', SW_HIDE, ewWaitUntilTerminated, Code);
-    if not Exec(PyPath, PyArgs + '-m pip install -r "' + Req + '"', '', SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then
-      MsgBox('Package installation reported a problem (code ' + IntToStr(Code) + ').'#13#10 +
-             'You can retry later with:  ' + PyPath + ' ' + PyArgs + '-m pip install -r "' + Req + '"',
-             mbError, MB_OK);
-  end;
-
   { Machine-bind the encrypted blobs to THIS install: rewrap ship-key -> per-machine key
-    and write .install_salt. A copied blob won't open on another machine (securepack.py). }
-  if IsPython and (PyPath <> '') then begin
+    and write .install_salt. A copied blob won't open on another machine (securepack.py).
+    The standalone exe does it itself: `lorebound.exe --bind-install` (no window, exits). }
+  if IsPython then begin
     WizardForm.StatusLabel.Caption := 'Securing game data for this machine...';
-    Exec(PyPath, PyArgs + '-c "from rpgtui.pack.securepack import bind_install; bind_install()"',
-         AppDir + '\python', SW_HIDE, ewWaitUntilTerminated, Code);
+    Exec(AppDir + '\python\lorebound.exe', '--bind-install', AppDir + '\python', SW_HIDE, ewWaitUntilTerminated, Code);
   end;
 
   { "inaccessible": hide + system-flag the blobs + the install salt. (Encrypted + hidden.) }
   if IsPython then
     Exec(ExpandConstant('{cmd}'), '/c attrib +h +s "' + AppDir + '\python\rpgtui\*.blob" & attrib +h +s "' + AppDir + '\python\rpgtui\.install_salt"',
-         '', SW_HIDE, ewWaitUntilTerminated, Code);
-  if IsRust then
-    Exec(ExpandConstant('{cmd}'), '/c attrib +h +s "' + AppDir + '\rust\assets.blob"',
          '', SW_HIDE, ewWaitUntilTerminated, Code);
 
   if OllamaReady and WizardIsTaskSelected('ollama') then InstallOllama;

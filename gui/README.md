@@ -70,7 +70,7 @@ same `~/.rpgtui/config.json` and keys as the TUI.
   `ui/launcher.png` 1:1 (836x471: the key art with the book swapped for `assets/icons/logo.png`, sampled 1/2 nearest by
   `python gui/tools/make_launcher.py` from `tools/launcher_src.png`) over a status strip in `ui/font5x7.json`.
   CHECKING FOR UPDATES -> STARTING -> the main window.
-- **Update check**: `VERSION` (1.0.2, one constant per app, = `installer/RPGDungeon.iss` AppVer) vs the `tag_name` of
+- **Update check**: `VERSION` (2.0.0, one constant per app, = `installer/RPGDungeon.iss` AppVer) vs the `tag_name` of
   `GET api.github.com/repos/Bandalaro/BookRPG-Lorebound/releases/latest` (4 s timeout, User-Agent `Lorebound-launcher`,
   nothing else sent). Newer (semver): "VERSION X IS OUT. UPDATE NOW?" [UPDATE] [LATER] (mouse, left/right, enter, esc).
   Update downloads the release's setup `.exe` (only from that repo's releases/download URL) to `%TEMP%` with the bar and

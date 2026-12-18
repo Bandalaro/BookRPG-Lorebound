@@ -198,6 +198,9 @@ class MainWindow:
             fake.configure(self.cfg, self.fake.url)
         self.engine, self.game_dir, self.slug = None, None, ""
         self.gm_buf, self.gm_mark, self.gm_start = "", 0, -1
+        # this move's earlier GM messages (ds-gui-1218: a needs collapse chained /sleep + a forced-sleep turn on the
+        # forge move; script mode logs the step's whole story). None = the move has not begun a turn yet
+        self.gm_prev: list[str] | None = None
         # a turn's token (esc drops a cancelled turn's events) + the move a failed / cancelled turn puts back in the bar
         self.tok, self.typed, self.turn_text = 0, None, None
         self.ffx, self.ffx_cur, self.ffx_t0, self.ffx_seed, self.ffx_k, self.ffx_bmp = [], None, 0.0, 0, -1, None
@@ -321,7 +324,15 @@ class MainWindow:
             self.show_title()
         if not args.script:   # script mode placed it already (script.Runner: off the desktop unless LOREBOUND_VISIBLE)
             f.Show()
-            f.Centre()
+            # owner 12-18: at 150% scaling the XRC 1280x820 frame was taller than the screen, so Centre put the title
+            # bar off the top (no move/close/min/max): fit the work area first. Twin: rust skin.cpp lb_fit_screen.
+            i = wx.Display.GetFromWindow(f)
+            a = wx.Display(0 if i == wx.NOT_FOUND else i).GetClientArea()
+            w, h = f.GetSize()
+            f.SetSize(min(w, a.width), min(h, a.height))
+            f.CentreOnScreen()
+            x, y = f.GetPosition()
+            f.Move(max(x, a.x), max(y, a.y))
         if prefs().get("fullscreen"):
             self.fullscreen(True, save=False)
         if args.open:
@@ -587,7 +598,12 @@ class MainWindow:
         self.input.Disable()
         self.busy, self.typed = True, text   # phase6-robustness.md: a failed turn puts this move back in the bar
         self.story.add("you", [(text, "you", False, False, False)])
+        self.gm_prev = None
         commands.route(self, text)   # the TUI's move bar: commands / views / code, else a turn; ends in one "done"
+
+    def gm_msg(self) -> str:
+        """The GM turn's current message (the text since its last mark, else the whole turn)."""
+        return self.gm_buf[self.gm_mark:].strip() or self.gm_buf.strip()
 
     def run_turn(self, text: str) -> None:
         """rpgtui app._run_turn: a GM turn for `text` on a worker (busy, the bar off until its "done"); its events
@@ -599,7 +615,7 @@ class MainWindow:
 
     def _turn_worker(self, text: str, new: bool = False, tok: int = 0) -> None:
         if self.fake:
-            self.fake.arm_new() if new else self.fake.arm(text)
+            self.fake.arm_new(text) if new else self.fake.arm(text)
         self.q.put(("begin", None, tok))
         for kind, payload in self.engine.send(text):
             self.q.put((kind, payload, tok))
@@ -662,6 +678,7 @@ class MainWindow:
                     self.story.add("gm", story.render(recap))
                 self.show_view(view)
             elif kind == "begin":
+                self.gm_prev = [] if self.gm_prev is None else self.gm_prev + [self.gm_msg()]
                 self.gm_buf, self.gm_mark, self.gm_start = "", 0, self.story.add("gm", [])   # the bubble it streams into
                 self.status(WRITING)
             elif kind == "delta":
@@ -821,9 +838,8 @@ class MainWindow:
         if tuple(p.GetPosition()) != at:   # the story's scroll drags its children: back, and repaint what it smeared
             p.Move(*at)
             self.story.Refresh(False)
-        if not p.IsShown():
-            p.Show()
-            p.Raise()
+        if not p.IsShown():   # no Raise: the story's only child, and MSW BringWindowToTop on a child activates the
+            p.Show()          # frame (bug 19: the window took the foreground on every feedback FX). Twin: main.rs
 
     def paint_ffx(self, _e) -> None:
         dc = wx.AutoBufferedPaintDC(self.ffx_pane)

@@ -19,6 +19,24 @@ fn switch(said: &str) -> Option<&str> {
     (!name.is_empty() && name.chars().all(|c| c.is_alphanumeric() || c == '_')).then_some(name)
 }
 
+/// A pack start's brief (core screens brief_text, PACK_BUILT): the slug code already claimed (python PACK).
+fn pack_slug(brief: &str) -> Option<&str> {
+    brief.lines().find_map(|l| l.strip_prefix("Game folder: games/")?.split_once("/ (already created and claimed").map(|(s, _)| s))
+        .filter(|s| !s.is_empty() && !s.contains(char::is_whitespace))
+}
+
+const HERO_ROWS: [&str; 9] = ["character_id", "hero_age", "resources", "equipped", "dp", "tracks", "conditions", "last_event", "open_decision"];
+
+/// A pack start: "new_game"'s prose + only the hero, as PACK_BUILT asks (CHARACTER.md + STATE.md's hero rows, in the
+/// claimed folder); its other world files would be refused, so no campaign would open. Twin: fake.py pack_reply.
+fn pack_reply(ng: &str, slug: &str) -> String {
+    let (prose, save) = ng.split_once("@@SAVE").unwrap_or((ng, ""));
+    let (c, s) = (save.find("@@FILE the-ember-road/CHARACTER.md").unwrap_or(0), save.find("@@FILE the-ember-road/STATE.md").unwrap_or(save.len()));
+    let rows: Vec<&str> = save[s..].lines().filter(|l| l.split('|').nth(1).is_some_and(|f| HERO_ROWS.contains(&f.trim()))).collect();
+    format!("{prose}@@SAVE\n{}@@ROW {slug}/STATE.md\n| field | value |\n|---|---|\n{}\n@@END\n",
+            save[c..s].replace("the-ember-road/", &format!("{slug}/")), rows.join("\n"))
+}
+
 pub struct FakeGm {
     script: Value,
     armed: Mutex<VecDeque<(String, &'static str)>>, // (reply, "" | "fail" | "slow")
@@ -63,8 +81,13 @@ impl FakeGm {
         self.armed.lock().unwrap().push_back((text, mode));
     }
 
-    /// A new game's opening turn: the reply that writes the campaign (an app-mode @@SAVE block).
-    pub fn arm_new(&self) { self.armed.lock().unwrap().push_back((self.script["new_game"].as_str().unwrap_or("").to_string(), "")); }
+    /// A new game's opening turn: the reply that writes the campaign (an app-mode @@SAVE block); a pack start's brief
+    /// gets the hero only (`pack_reply`).
+    pub fn arm_new(&self, brief: &str) {
+        let ng = self.script["new_game"].as_str().unwrap_or("");
+        let text = pack_slug(brief).map_or_else(|| ng.to_string(), |s| pack_reply(ng, s));
+        self.armed.lock().unwrap().push_back((text, ""));
+    }
 
     /// A New Game dice roll for `field` (fake_gm.json "dice").
     pub fn arm_dice(&self, field: &str) { self.armed.lock().unwrap().push_back((self.script["dice"][field].as_str().unwrap_or("").to_string(), "")); }
@@ -121,4 +144,19 @@ Connection: close
 pub fn configure(cfg: &mut lorebound_core::core::config::Config, url: &str) {
     (cfg.provider, cfg.base_url, cfg.model, cfg.openai_api_key) = ("openai".into(), url.into(), "fake-gm".into(), "fake".into());
     (cfg.turn_mode, cfg.guard_classifier) = ("tools".into(), String::new());
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn pack_start_writes_only_the_hero() {
+        let s: serde_json::Value = serde_json::from_str(crate::FAKE_GM).unwrap();
+        let b = "x\nGame folder: games/pk-w/ (already created and claimed; its files are below)\ny";
+        assert_eq!(super::pack_slug(b), Some("pk-w"));
+        assert_eq!(super::pack_slug("Game folder: games/pk-w/ (already created; read its PACK.md first)"), None);
+        let r = super::pack_reply(s["new_game"].as_str().unwrap(), "pk-w");
+        assert_eq!(r.matches("@@FILE").count(), 1);
+        assert!(r.contains("@@FILE pk-w/CHARACTER.md") && r.contains("@@ROW pk-w/STATE.md\n") && !r.contains("the-ember-road/"));
+        assert!(r.contains("| character_id | lian-mei |") && !r.contains("| campaign_id |") && r.ends_with("@@END\n"));
+    }
 }

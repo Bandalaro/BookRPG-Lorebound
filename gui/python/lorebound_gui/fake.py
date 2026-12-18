@@ -16,6 +16,21 @@ from . import ui_bytes
 SCRIPT = json.loads(ui_bytes("fake_gm.json"))
 SWITCH = re.compile(r"\[fake:(\w+)\]")
 SLOW = 0.3
+# a pack start's brief (rpgtui screens.brief_text, PACK_BUILT): code already claimed the pack's folder
+PACK = re.compile(r"^Game folder: games/([^/\s]+)/ \(already created and claimed", re.M)
+HERO_ROWS = ("character_id", "hero_age", "resources", "equipped", "dp", "tracks", "conditions", "last_event",
+             "open_decision")
+
+
+def pack_reply(slug: str) -> str:
+    """A pack start: "new_game"'s prose + only the hero, as PACK_BUILT asks (CHARACTER.md + STATE.md's hero rows, in
+    the claimed folder); its other world files would be refused, so no campaign would open. Twin: fake.rs."""
+    prose, save = SCRIPT["new_game"].split("@@SAVE", 1)
+    sheet = save[save.index("@@FILE the-ember-road/CHARACTER.md"):save.index("@@FILE the-ember-road/STATE.md")]
+    state = save[save.index("@@FILE the-ember-road/STATE.md"):]
+    rows = [ln for ln in state.splitlines() if ln.split("|")[1:2] and ln.split("|")[1].strip() in HERO_ROWS]
+    return (prose + "@@SAVE\n" + sheet.replace("the-ember-road/", slug + "/") + f"@@ROW {slug}/STATE.md\n"
+            + "| field | value |\n|---|---|\n" + "\n".join(rows) + "\n@@END\n")
 
 
 def chunk(content: str | None, finish: str | None = None) -> str:
@@ -46,9 +61,11 @@ class FakeGM:
             text = SCRIPT["switches"].get(m[1], text)
         self.armed.append((text, mode))
 
-    def arm_new(self) -> None:
-        """A new game's opening turn: the reply that writes the campaign (an app-mode @@SAVE block)."""
-        self.armed.append((SCRIPT["new_game"], ""))
+    def arm_new(self, brief: str = "") -> None:
+        """A new game's opening turn: the reply that writes the campaign (an app-mode @@SAVE block); a pack start's
+        brief gets the hero only (pack_reply)."""
+        m = PACK.search(brief)
+        self.armed.append((pack_reply(m[1]) if m else SCRIPT["new_game"], ""))
 
     def arm_dice(self, field: str) -> None:
         self.armed.append((SCRIPT["dice"].get(field, ""), ""))

@@ -4778,7 +4778,14 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
     let scene_text = ctx["scene"].as_str().unwrap_or("").to_string(); // B4b: the story shown this turn
     // the command's rolls belong to its own narrated (code) turn only
     let cmd_rolls = std::mem::take(&mut *lk(&CMD_ROLLS));
-    let roll_lines: Vec<String> = cmd_rolls.iter().map(crate::core::pipeline::dice_line).filter(|l| code && !scene_text.contains(l.as_str())).collect();
+    let mut roll_lines: Vec<String> = cmd_rolls.iter().map(crate::core::pipeline::dice_line).filter(|l| code && !scene_text.contains(l.as_str())).collect();
+    if !roll_lines.is_empty() {
+        // paid GUI 12-18: name the code roll ("Rest roll:") so a chained night roll is not read as the move's (python)
+        let tag = user.trim_start().get(1..).unwrap_or("").split(']').next().unwrap_or("");
+        let mut c = tag.chars();
+        let name = c.next().map(|f| f.to_uppercase().chain(c.flat_map(|x| x.to_lowercase())).collect::<String>()).unwrap_or_default();
+        roll_lines.insert(0, format!("{name} roll:"));
+    }
     // paid GUI round 1: a /forage find whose narrating (code) turn gave no item itself -> code adds the plain item
     let finds: Vec<Value> = std::mem::take(&mut *lk(&CMD_FINDS)).into_iter().filter(|_| code && !changes.iter().any(gives)).collect();
     let mode = plan["mode"].as_str().unwrap_or("PLAY");

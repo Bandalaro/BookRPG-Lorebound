@@ -7,9 +7,9 @@
 A fresh run folder (build_test_world.py prepare: its own home + games + a COPY of the owner's config, never the real
 ~/.rpgtui), the GUI in script mode (lorebound_gui/script.py; the Rust twin takes the same args; its window off the
 desktop unless --visible), the window captured by PrintWindow at 60 Hz (covered or off-screen is fine; never the
-desktop; ffmpeg's gfxcapture stops delivering frames for an off-screen window, so it is not used), changed frames
-piped to one ffmpeg that stamps them with the wall clock -> shots/<run>/demo.mp4 at a constant 60 fps (the fps
-filter repeats a frame until the next change, so video time = wall time), a PNG per `shot` step, then summary.md. Exit 1 on a crash, a
+desktop; ffmpeg's gfxcapture stops delivering frames for an off-screen window, so it is not used), one raw frame per
+1/60 s tick piped to one ffmpeg -> shots/<run>/demo.mp4 at a constant 60 fps (a tick the capture missed repeats the
+last frame, so video time = wall time), a PNG per `shot` step, then summary.md. Exit 1 on a crash, a
 stall or a timed-out step. No key value is ever printed or logged, and the run's copied config has its keys blanked
 when the run ends (scrub).
 """
@@ -33,7 +33,6 @@ GUI = {"py": ([str(ROOT / "gui/python/.venv/Scripts/python.exe"), "-m", "lorebou
 FFMPEG = r"C:\Users\User\scoop\shims\ffmpeg.exe"
 FPS = 60                # capture ticks a second = the video's constant frame rate
 TICK = 1 / FPS
-KEEPALIVE = 1.0         # an unchanged frame is still sent this often (the video never ends early on a still window)
 EVENTS_EVERY = 0.25     # events.jsonl is read this often, not every tick
 GRACE = 300             # a stall = no step logged for turn timeout + this many s -> the GUI is killed
 DEAD = "http://127.0.0.1:9"   # --base-url runs: any cloud call goes to a dead local port
@@ -254,12 +253,12 @@ def paste(dst: bytearray, dw: int, dh: int, src: bytes, sw: int, sh: int, dx: in
 
 
 class Recorder:
-    """The GUI's main window (+ its dialogs pasted where they stand) every PERIOD s -> ffmpeg -> demo.mp4. The first
+    """The GUI's main window (+ its dialogs pasted where they stand) every TICK s -> ffmpeg -> demo.mp4. The first
     frame fixes the video size; a later frame of another size is cut / padded to it (top left)."""
 
     def __init__(self, pid: int, out: Path):
         self.pid, self.out, self.pids, self.ff, self.size, self.last = pid, out, {pid}, None, None, None
-        self.frames, self.focus, self.err = 0, [], ""
+        self.frames, self.focus, self.err, self.t0 = 0, [], "", None
 
     def capture(self) -> tuple | None:
         wins = windows(self.pids)
@@ -281,16 +280,25 @@ class Recorder:
         return w, h, img
 
     def step(self) -> None:
-        """One video frame: a fresh capture, else the last one again (the video keeps real time)."""
-        f = self.capture() or self.last
-        if f is None or self.err:
+        """The frames owed since the first one (one per TICK of wall time): a fresh capture, else the last one again,
+        written as often as ticks were missed, so the video keeps real time at a constant FPS."""
+        if self.err:
             return
+        now = time.monotonic()
+        owed = 1 if self.t0 is None else int((now - self.t0) / TICK) + 1 - self.frames
+        if owed <= 0:
+            return
+        f = self.capture() or self.last
+        if f is None:
+            return
+        if self.t0 is None:
+            self.t0 = now
         if self.ff is None:
             self.size = (f[0] - f[0] % 2, f[1] - f[1] % 2)
             self.ff = subprocess.Popen(
                 [FFMPEG if Path(FFMPEG).is_file() else "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                 "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", "%dx%d" % self.size, "-framerate", str(1 / PERIOD),
-                 "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+                 "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", "%dx%d" % self.size, "-framerate", str(FPS),
+                 "-i", "-", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-pix_fmt", "yuv420p",
                  "-movflags", "+faststart", str(self.out / "demo.mp4")],
                 stdin=subprocess.PIPE, stderr=(self.out / "ffmpeg.log").open("wb"), creationflags=NO_WINDOW)
         w, h = self.size
@@ -298,10 +306,15 @@ class Recorder:
         if img is not f[2]:
             paste(img, w, h, f[2], f[0], f[1], 0, 0)
         try:
-            self.ff.stdin.write(img)
-            self.frames, self.last = self.frames + 1, f
+            for _ in range(owed):
+                self.ff.stdin.write(img)
+            self.frames, self.last = self.frames + owed, f
         except OSError as e:
             self.err = f"ffmpeg stopped: {e} (see ffmpeg.log)"
+
+    def now(self) -> int:
+        """The video frame of this wall-clock moment (video time = wall time from the first frame)."""
+        return 0 if self.t0 is None else int((time.monotonic() - self.t0) / TICK)
 
     def png(self, path: Path) -> bool:
         from PIL import Image
@@ -330,7 +343,7 @@ def new_events(path: Path, seen: int) -> list[dict]:
 
 
 def mmss(frames: int) -> str:
-    s = int(frames * PERIOD)
+    s = int(frames * TICK)
     return f"{s // 60}:{s % 60:02d}"
 
 
@@ -380,12 +393,18 @@ def play(a, steps: Path, cmd: list, cwd: Path, run: Path, shots: Path) -> int:
     print(f"run {run.name}: {a.gui} GUI pid {proc.pid}, steps {steps.name}", flush=True)
     ctypes.windll.user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))   # physical px, as the GUI (Per-Monitor V2)
     rec, events, shot_n, last_ev, why = Recorder(proc.pid, shots), [], 0, time.monotonic(), ""
-    tick = time.monotonic()
+    next_look = 0.0
     try:
         while True:
+            rec.step()
+            if time.monotonic() < next_look:   # between looks at events.jsonl: sleep to the next frame tick
+                nxt = rec.t0 + rec.frames * TICK if rec.t0 is not None else time.monotonic() + TICK
+                time.sleep(max(0.0, min(nxt, next_look) - time.monotonic()))
+                continue
+            next_look = time.monotonic() + EVENTS_EVERY
             alive = proc.poll() is None
             for ev in new_events(shots / "events.jsonl", len(events)):
-                ev["video"], last_ev = mmss(rec.frames), time.monotonic()
+                ev["video"], last_ev = mmss(rec.now()), time.monotonic()   # wall time: frames may lag a slow encode
                 events.append(ev)
                 print(f"{ev['video']:>6} {ev['i']:>3} {ev['op']} {ev['arg'][:60]} -> {ev['res'][:90]}", flush=True)
                 if ev["op"] == "shot":
@@ -399,9 +418,6 @@ def play(a, steps: Path, cmd: list, cwd: Path, run: Path, shots: Path) -> int:
                 why = f"STALL: no step finished for {a.turn_timeout + GRACE:.0f}s: the GUI was killed"
                 kill(proc)
                 break
-            rec.step()
-            tick += PERIOD
-            time.sleep(max(0.0, tick - time.monotonic()))
     except KeyboardInterrupt:
         why = "interrupted (ctrl+c): the GUI was killed"
         kill(proc)
@@ -423,7 +439,7 @@ def summary(shots: Path, run: Path, steps: Path, a, events: list, rec: Recorder,
     out = [f"# GUI test round ({a.gui}) — {run.name}", "",
            f"steps: {steps.name} · {len(events)} played · {secs / 60:.1f} min · GUI exit code {code}",
            f"run folder: {run}",
-           f"video: demo.mp4 · {rec.frames} frames = {mmss(rec.frames)} (one frame per {PERIOD} s, real time)"
+           f"video: demo.mp4 · {rec.frames} frames = {mmss(rec.frames)} ({FPS} fps constant, real time)"
            + (f" · {rec.err}" if rec.err else ""), "",
            "| # | video | step | result | secs |", "|---|---|---|---|---|"]
     out += [f"| {e['i']} | {e['video']} | {e['op']} {e['arg'][:70]} | "

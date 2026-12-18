@@ -5,6 +5,7 @@
 #include <wx/aui/framemanager.h>
 #include <wx/aui/dockart.h>
 #include <wx/propgrid/propgrid.h>
+#include <wx/display.h>
 #include <cstring>
 
 static wxColour rgb(unsigned v) { return wxColour((v >> 16) & 255, (v >> 8) & 255, v & 255); }
@@ -184,5 +185,20 @@ extern "C" int lb_frame_icons(void* frame) {
     wxIconBundle icons(wxT("#1"), nullptr);
     if (icons.IsEmpty()) return 0;
     w->SetIcons(icons);
+    return 1;
+}
+
+// The main window fits its screen's work area (owner 12-18: at 150% scaling the XRC 1280x820 frame was taller than
+// the screen, so Centre put the title bar off the top: no move / close / min / max). Then centred. Twin: python app.py.
+extern "C" int lb_fit_screen(void* frame) {
+    wxTopLevelWindow* w = wxDynamicCast(reinterpret_cast<wxWindow*>(frame), wxTopLevelWindow);
+    if (!w) return 0;
+    int i = wxDisplay::GetFromWindow(w);
+    wxRect a = wxDisplay(i == wxNOT_FOUND ? 0 : (unsigned)i).GetClientArea();
+    wxSize s = w->GetSize();
+    w->SetSize(wxMin(s.x, a.width), wxMin(s.y, a.height));
+    w->CentreOnScreen();
+    wxRect r = w->GetRect();
+    w->Move(wxMax(r.x, a.x), wxMax(r.y, a.y));
     return 1;
 }
