@@ -167,7 +167,7 @@ LICENSE_LINKS = """Licence texts:
   GPL 3.0        https://www.gnu.org/licenses/gpl-3.0.html
 """
 
-LICENSE_ART = f"""LPC art (assets/lpc/) — NOT covered by Lorebound's MIT licence
+LICENSE_ART = f"""LPC art (assets/lpc/) — NOT covered by BookRPG's own licence
 
 Lorebound uses art from the Liberated Pixel Cup (LPC) community.
 Characters (spritesheets/): the Universal LPC Spritesheet Character Generator collection

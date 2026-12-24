@@ -73,6 +73,7 @@ Type: filesandordirs; Name: "{app}\python"
 ; and the recursive folders exclude .env files as well.
 Source: "..\assets\icons\app-icon.ico"; DestDir: "{app}"; DestName: "rpg.ico"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\LICENSE-RULES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "CREDITS-ART.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "BEFORE-YOU-PLAY.txt"; DestDir: "{app}"; Flags: ignoreversion

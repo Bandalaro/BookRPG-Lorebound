@@ -1,6 +1,6 @@
 THIRD-PARTY NOTICES — Lorebound
 
-Lorebound's apps are MIT-licensed (see LICENSE). They include or depend on the third-party components
+BookRPG: Lorebound is under the PolyForm Noncommercial License 1.0.0 (see LICENSE); its rules are under LICENSE-RULES.txt. They include or depend on the third-party components
 below, each under its own licence. Identical licence texts are printed once at the end ([T#]).
 MPL-2.0 components (e.g. certifi, option-ext) are used unmodified; their source is at the URL listed.
 
@@ -34,10 +34,10 @@ Runtimes, fonts and assets
 ==============================================================================
 Art
 ==============================================================================
-- LPC character art (Liberated Pixel Cup) commit 86a3719 (2026-11-20): per file: CC0, CC-BY 3.0/4.0, OGA-BY 3.0/4.0, CC-BY-SA 3.0/4.0, OGA-SA 3.0, GPL 2.0/3.0 — assets/lpc (both apps), unencrypted and unmodified; NOT covered by Lorebound's MIT licence
+- LPC character art (Liberated Pixel Cup) commit 86a3719 (2026-11-20): per file: CC0, CC-BY 3.0/4.0, OGA-BY 3.0/4.0, CC-BY-SA 3.0/4.0, OGA-SA 3.0, GPL 2.0/3.0 — assets/lpc (both apps), unencrypted and unmodified; NOT covered by BookRPG's own licence
     https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
     licence text: T9
-- LPC place tiles (title / stage / scene view backdrops): CC-BY-SA 3.0 / GPL 3.0 (LPC Base Assets; Sharm and Redshrike also OGA-BY 3.0); CC-BY 3.0/4.0, OGA-BY 3.0, GPL 2.0/3.0 ([LPC] Dungeon Elements) — assets/lpc/places (both apps), unencrypted; MODIFIED works (Lorebound tile compositions), released under CC-BY-SA 3.0 / GPL 3.0; NOT covered by Lorebound's MIT licence
+- LPC place tiles (title / stage / scene view backdrops): CC-BY-SA 3.0 / GPL 3.0 (LPC Base Assets; Sharm and Redshrike also OGA-BY 3.0); CC-BY 3.0/4.0, OGA-BY 3.0, GPL 2.0/3.0 ([LPC] Dungeon Elements) — assets/lpc/places (both apps), unencrypted; MODIFIED works (Lorebound tile compositions), released under CC-BY-SA 3.0 / GPL 3.0; NOT covered by BookRPG's own licence
     https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
     licence text: T10
 

@@ -5,8 +5,8 @@
 <h1 align="center">BookRPG: Lorebound</h1>
 
 <p align="center">
-  <b>An AI Game Master in a classic desktop window.</b><br>
-  Pick a world, make a hero, and play a story that remembers everything you do.
+  <b>A text RPG where the AI tells the story and code keeps it honest.</b><br>
+  Long-term memory without a vector database, dice you can check, and saves you can read.
 </p>
 
 <p align="center">
@@ -21,10 +21,8 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-edition-3776AB?logo=python&logoColor=white">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-edition-DEA584?logo=rust&logoColor=black">
   <img alt="wxWidgets" src="https://img.shields.io/badge/GUI-wxWidgets-5C3EE8">
-  <img alt="Source-available" src="https://img.shields.io/badge/licence-source--available-8A2BE2">
+  <img alt="PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/licence-PolyForm%20Noncommercial-8A2BE2">
   <br>
-  <img alt="Text RPG" src="https://img.shields.io/badge/text-RPG-B22222">
-  <img alt="AI Game Master" src="https://img.shields.io/badge/AI-Game%20Master-D2691E">
   <img alt="RAG game memory" src="https://img.shields.io/badge/RAG-game%20memory-2E8B57">
   <img alt="SQLite FTS5" src="https://img.shields.io/badge/SQLite-FTS5-003B57?logo=sqlite&logoColor=white">
   <img alt="LPC pixel art" src="https://img.shields.io/badge/pixel%20art-LPC-6B8E23">
@@ -37,20 +35,118 @@
 
 ---
 
-## What is it?
+BookRPG: Lorebound is a desktop role-playing game run by an AI Game Master. You type what your hero does, and the AI
+plays the world.
 
-BookRPG is a text role-playing game run by an AI Game Master. You type what your character does. The GM narrates
-what happens next, rolls the dice, plays every other character, and keeps the world moving even when you're not
-looking.
+Language models are good at telling stories and bad at keeping records. Over a long game they forget facts, bend dice
+rolls and let characters know things they shouldn't. BookRPG gives those jobs to ordinary code:
 
-It isn't a chatbot pretending to play. It runs **only** the game: no off-topic answers, no breaking character, no
-shortcuts. Every campaign is a real, saved, continuing story.
+| Problem | What BookRPG does |
+|---|---|
+| The AI forgets | Looks up the facts that matter in the save before each turn, by keyword and by relationship |
+| The AI fudges dice | Code rolls the dice before the scene is written, and logs every roll in a ledger you can check |
+| The AI breaks the rules | Code checks each change the AI asks for, and refuses the ones that break a rule |
+| Characters know too much | Facts are stored per character, so each one is given only what they know |
 
-It plays in a **native desktop window**: menu bar, toolbar, dockable panes, a pixel-art scene band above the story,
-the story as a chat (your moves on the right, the GM on the left) and your hero beside it. The same app is built
-twice, once in Python and once in Rust, from one shared layout.
+## How a turn works
 
-## Screenshots
+```mermaid
+flowchart LR
+    A[Your move] --> B[Memory search<br/>keywords + graph]
+    B --> C[AI plans the turn<br/>structured JSON]
+    B --> N[AI plays each<br/>character present]
+    C --> D[Code rolls<br/>seeded dice]
+    N --> E
+    D --> E[AI writes<br/>the scene]
+    E --> F[Code checks<br/>every change]
+    F --> G[(Save files +<br/>dice ledger)]
+    G -. next turn .-> B
+```
+
+The AI plans and writes. It never rolls dice, and it can only ask for changes to the save. This is the default mode;
+lighter modes for small local models combine some steps.
+
+## Results so far
+
+**Finding old facts.** 40 questions about a made-up 44-turn campaign. A hit means the right turn is in the top five.
+
+| Search method | All questions | Reworded questions |
+|---|---|---|
+| Keyword search, every word must match | 28% | 0% |
+| Keyword search, any word can match | 90% | 100% |
+| **BookRPG memory** | **95%** | **100%** |
+
+Most of the gain comes from flexible keyword search. The extra steps add the last five points. This test is offline and gives the same answer every time. Run it from `python/` with `python -m rpgtui.bench_recall`.
+
+**Playing real games.** 16 scripted games in one test world with DeepSeek V3.2: 9 with memory on, 7 with it off.
+
+| Measure | Memory on | Memory off |
+|---|---|---|
+| Remembered a fact that had changed during play | **8 of 9** | 1 of 7 |
+| Remembered a fact from early in the game | 9 of 9 | 7 of 7 |
+| Games where the story leaked a secret | 2 of 9 | 5 of 7 |
+| Input tokens per turn | 71,063 | 68,331 |
+
+**What these results don't show**
+
+- The tests are small, and we wrote the questions ourselves.
+- With memory off, the AI still sees recent turns, which is why it also remembers early facts in short games.
+- Secrets can still slip out. The search filters them, but the AI can still write something it shouldn't. The
+  difference in leaks above could be chance (p = 0.13).
+- We have not yet compared against embedding search or tested games of 100 turns or more. Those tests are next.
+
+## Play it
+
+1. Download the setup file from the [Releases page](https://github.com/Bandalaro/BookRPG-Lorebound/releases).
+2. Pick an edition. **Rust** and **Python** are the same desktop game, and neither needs anything else installed.
+3. Open **Settings**, add your AI provider's API key or choose a local model, then start a **New Game**.
+
+You need Windows 10 or 11. Your key and saves stay on your PC, and your moves go straight to the AI provider you choose.
+
+## Under the hood
+
+### Memory
+
+The campaign's own `.md` save files are the documents. No embeddings, no vector database and no extra AI call.
+
+1. **Keyword index:** SQLite FTS5 with BM25 ranking and Porter stemming. It can be rebuilt from the save at any time.
+2. **Knowledge graph:** who knows which fact, who stands how with whom, and which turns mention what. Plain code builds
+   it, so the same save always gives the same graph.
+3. **Combined search:** both result lists are merged with Reciprocal Rank Fusion.
+4. **Who knows what:** GM secrets are left out of the results, and each character gets only their own knowledge.
+5. **A small result:** a short, capped list of dated facts and past-scene lines goes to the AI.
+
+In the game, `/why` shows what was remembered and who knew what for any turn.
+
+### Dice
+
+Each campaign has a seed, and every roll is chained to the one before it with a hash. `/verify` replays the rolls and
+finds edits to the ledger. It is **tamper-evident, not tamper-proof**: the seed is in your own save, so someone
+determined could rebuild the whole chain, and deleting only the newest rolls is not detected yet.
+
+### State
+
+The AI's plan must fit a fixed JSON structure, and code repairs small mistakes in it. Requested changes are then
+checked one at a time. Refused changes are logged with a reason instead of being saved.
+
+### Two editions, one behaviour
+
+The Python and Rust versions share the same data files and test vectors, so both must give the same answers.
+
+| Folder | What's inside |
+|---|---|
+| `python/rpgtui/` | Python engine, plus the data and test vectors both editions share |
+| `rust/src/` | Rust engine |
+| `gui/` | The two desktop apps and their shared layout |
+| `spritegen/` | Draws characters and effects from descriptive tags |
+| `skills/` | The Game-Master rules, also playable inside an AI assistant |
+
+[ARCHITECTURE.md](ARCHITECTURE.md) lists every module.
+
+## The game
+
+<details>
+<summary><b>Screenshots</b></summary>
 
 <table>
   <tr>
@@ -82,10 +178,13 @@ twice, once in Python and once in Rust, from one shared layout.
 <sub>Shots from the Python edition with the built-in offline test GM and the bundled wuxia test world, "The Ninefold
 Reach". The Rust edition draws the same window.</sub>
 
-## Features
+</details>
+
+<details>
+<summary><b>All features</b></summary>
 
 ### A fair Game Master
-- Dice are rolled openly and the outcome is locked before the story is told. Every roll goes into a tamper-proof
+- Dice are rolled openly and the outcome is locked before the story is told. Every roll goes into a tamper-evident
   ledger: `/verify` checks it any time, and the story book shows the seed so anyone can re-check it.
 - Pick your challenge in New Game: Gentle, Fair or Brutal. It changes the risk, never the rewards.
 - Difficulty comes from your choices: rushing in hurt or unprepared is harder, preparing pays off.
@@ -144,55 +243,10 @@ Reach". The Rust edition draws the same window.</sub>
 - Local models through Ollama, LM Studio or any OpenAI-compatible server such as llama.cpp.
 - Bring your own API key. Nothing is routed through anyone else. `/status` shows the tokens your turns used.
 
-## How it remembers: RAG as game memory
+</details>
 
-Retrieval-augmented generation is usually used to answer questions over documents. BookRPG uses it as the GM's
-memory. The campaign's own `.md` save files are the documents, and before each turn the game looks up what matters
-for this move, so the GM can keep hundreds of turns straight without the whole history in the prompt.
-
-1. **A keyword index.** Every turn file and state file is indexed into a local SQLite database with an **FTS5**
-   full-text table (BM25 ranking, Porter stemming). It sits in the campaign's `.cache` folder, is updated as turns
-   are added, and can be deleted any time: it is rebuilt from the `.md` files, which stay the only source of truth.
-2. **A knowledge and relationship graph.** The same save is read into a graph of who knows which fact, who stands
-   how with whom, and which turns mention which people, places and threads. It is built by plain code from the
-   save's own ids and tables: no embeddings, so the same save always gives the same graph.
-3. **Fused retrieval.** A move's words, the people present and the place seed both a keyword search and a short
-   walk through the graph. The two ranked lists of turns are merged with **Reciprocal Rank Fusion (RRF)**.
-4. **Scoped recall: who knows what.** Facts carry a visibility class. Only what the hero could see or what the
-   present characters actually know gets through; GM secrets never do. An NPC answers from their own memory, not
-   from everything the GM knows.
-5. **A small memory block.** The result is a short, capped list of dated facts and a few past-scene lines added to
-   the turn. No extra model call is made for any of this.
-
-You can use the same memory yourself: `/recall <question>`, `/search <words>`, `/graph <name>` and `/knows <name>`.
-
-## Editions
-
-One setup file installs any of them.
-
-| | Skill (lite) | Python edition | Rust edition |
-|---|---|---|---|
-| Runs in | Your AI assistant host (the skill is copied into it) | Its own desktop window | Its own desktop window |
-| Install | The setup file | The setup file | The setup file |
-| Needs | A supported AI host | Nothing else: it ships its own runtime | Nothing else |
-| Pixel art, scene band, mouse | No, it's text in your AI host | Yes | Yes |
-| AI | Your host's model | Your API key or a local model | Your API key or a local model |
-
-## Download and install
-
-1. Download the BookRPG setup file from the
-   [GitHub Releases page](https://github.com/Bandalaro/BookRPG-Lorebound/releases).
-2. Run it and tick the editions you want: Skill (lite), Python, Rust, or any mix. It can also install Ollama for
-   free local play.
-3. Start playing:
-   - **Skill (lite):** the setup copies the skill into the supported AI hosts it finds. Open one and ask it to start
-     a campaign.
-   - **Python or Rust edition:** launch BookRPG, open **Settings** to enter your AI provider's API key (or pick a
-     local model), then choose **New Game**.
-
-**Requirements:** Windows 10 or 11, and an API key for one of the supported providers or a local model.
-
-## In-game commands
+<details>
+<summary><b>In-game commands</b></summary>
 
 A few of the most used (`/help` lists them all):
 
@@ -211,6 +265,39 @@ A few of the most used (`/help` lists them all):
 | `/validate` · `/doctor` | Check a save and fix problems |
 | `/export` | Turn your story into a readable book |
 | `/pack` | Package your world for someone else to play |
+
+</details>
+
+<details>
+<summary><b>Editions and installation</b></summary>
+
+### Editions
+
+One setup file installs any of them.
+
+| | Skill (lite) | Python edition | Rust edition |
+|---|---|---|---|
+| Runs in | Your AI assistant host (the skill is copied into it) | Its own desktop window | Its own desktop window |
+| Install | The setup file | The setup file | The setup file |
+| Needs | A supported AI host | Nothing else: it ships its own runtime | Nothing else |
+| Pixel art, scene band, mouse | No, it's text in your AI host | Yes | Yes |
+| AI | Your host's model | Your API key or a local model | Your API key or a local model |
+
+### Download and install
+
+1. Download the BookRPG setup file from the
+   [GitHub Releases page](https://github.com/Bandalaro/BookRPG-Lorebound/releases).
+2. Run it and tick the editions you want: Skill (lite), Python, Rust, or any mix. It can also install Ollama for
+   free local play.
+3. Start playing:
+   - **Skill (lite):** the setup copies the skill into the supported AI hosts it finds. Open one and ask it to start
+     a campaign.
+   - **Python or Rust edition:** launch BookRPG, open **Settings** to enter your AI provider's API key (or pick a
+     local model), then choose **New Game**.
+
+**Requirements:** Windows 10 or 11, and an API key for one of the supported providers or a local model.
+
+</details>
 
 ## Build from source
 
@@ -242,24 +329,33 @@ gui\rust\build.ps1
 The built program is `gui\rust\target-gnu\release\lorebound-gui.exe`. See [`gui/README.md`](gui/README.md) for
 details.
 
-## Licence
-
-BookRPG is source-available under the **BookRPG Personal Source License 1.0**. See [LICENSE](LICENSE).
-
-- You may read the code, play the game, and make changes for your own private, non-commercial use.
-- You may not redistribute, sell, host as a service, rebrand, or use it commercially.
-- Your own stories, saves, story books and world packs are yours.
-- LPC character and place art keeps its own CC-BY-SA / GPL terms (see Art credits below).
-
 ## Contributing
 
-- Bug reports and ideas are welcome in [GitHub Issues](https://github.com/Bandalaro/BookRPG-Lorebound/issues).
-- Pull requests are not accepted.
-- Forks are allowed for personal use under the licence.
+Bug reports, ideas and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+BookRPG is source-available, in two parts:
+
+- **Code and data:** the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- **Game-Master rules and prompts:** the stricter [BookRPG Personal Source License 1.0](LICENSE-RULES.txt). You may read
+  them and change them for your own private play, but not share them.
+
+In short:
+
+- **You may** use, change and share the code for any noncommercial purpose, including study and research.
+- **You may not** use any of it commercially. For commercial permission, contact the creator below.
+- **Please don't re-upload the installer or the built apps**, because they contain the rules. Share the
+  [download link](https://github.com/Bandalaro/BookRPG-Lorebound/releases) instead.
+- Your stories, saves, story books and world packs are yours.
+- The LPC art and other third-party parts keep their own licences.
+- The BookRPG and Lorebound names and logos are not part of the licence.
+
+Version 2.0 and earlier keep the licence they were released with.
 
 ## Support
 
-Donations are optional. To support the project, contact the creator (details below).
+Donations are optional. To support the project, contact the creator below.
 
 ## Community and contact
 

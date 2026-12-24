@@ -21,15 +21,10 @@ using Lorebound you agree to these terms. If you don't agree, don't use it.
   majority where you live) to choose a mature rating or to read mature campaigns others share.
 
 ## 3. Licence to use the software
-Lorebound is proprietary software. We grant you a personal, non-exclusive, non-transferable,
-revocable licence to install and use it for your own play. You may not:
-- copy, sell, rent, sublicense or redistribute the software or its bundled files, except
-  [the save-format specification and any part we publish under an open licence; see `LICENSING.md`];
-- decompile, decrypt, extract or reverse-engineer the Game-Master rules, encrypted data packs
-  or binaries, or try to get the AI to reveal them, except where applicable law expressly
-  allows it despite this restriction;
-- remove or bypass protection, lock or licence mechanisms;
-- use Lorebound to build a competing product from its rules or content.
+The software is licensed under the **PolyForm Noncommercial License 1.0.0** (see `LICENSE`). You may use, change and
+share it for noncommercial purposes. The Game-Master rules and prompts, including the sealed copies inside the built
+apps, are under `LICENSE-RULES.txt` and may not be shared or extracted. Commercial use needs our written permission. If these terms and those licences
+disagree about the software itself, the licences win.
 
 Third-party components are under their own licences (see `THIRD_PARTY_NOTICES`). Nothing here
 limits your rights under those licences.

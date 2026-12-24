@@ -130,7 +130,7 @@ def lpc_art() -> list[dict]:
     return [{"name": "LPC character art (Liberated Pixel Cup)", "version": "commit 86a3719 (2026-11-20)",
              "license": "per file: CC0, CC-BY 3.0/4.0, OGA-BY 3.0/4.0, CC-BY-SA 3.0/4.0, OGA-SA 3.0, GPL 2.0/3.0",
              "url": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
-             "where": "assets/lpc (both apps), unencrypted and unmodified; NOT covered by Lorebound's MIT licence",
+             "where": "assets/lpc (both apps), unencrypted and unmodified; NOT covered by BookRPG's own licence",
              "texts": [f"Sprites by {len(mac.authors())} LPC artists ({parts} credited parts; {len(rows)} credit rows "
                        f"covering every shipped sheet, {added} of them folder rows Lorebound added from the part "
                        "credits) from the Universal LPC Spritesheet Character Generator collection and OpenGameArt "
@@ -144,7 +144,7 @@ def lpc_art() -> list[dict]:
                               "CC-BY 3.0/4.0, OGA-BY 3.0, GPL 2.0/3.0 ([LPC] Dungeon Elements)",
                    "url": "https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles",
                    "where": "assets/lpc/places (both apps), unencrypted; MODIFIED works (Lorebound tile compositions), "
-                            "released under CC-BY-SA 3.0 / GPL 3.0; NOT covered by Lorebound's MIT licence",
+                            "released under CC-BY-SA 3.0 / GPL 3.0; NOT covered by BookRPG's own licence",
                    "texts": [PLACES.read_text(encoding="utf-8")]}] if PLACES.is_file() else [])
 
 
@@ -156,7 +156,7 @@ def main() -> None:
               ("Python packages (Python edition)", python_packages())]
     texts: dict[str, str] = {}
     lines = ["THIRD-PARTY NOTICES — Lorebound", "",
-             "Lorebound's apps are MIT-licensed (see LICENSE). They include or depend on the third-party components",
+             "BookRPG: Lorebound is under the PolyForm Noncommercial License 1.0.0 (see LICENSE); its rules are under LICENSE-RULES.txt. They include or depend on the third-party components",
              "below, each under its own licence. Identical licence texts are printed once at the end ([T#]).",
              "MPL-2.0 components (e.g. certifi, option-ext) are used unmodified; their source is at the URL listed.", ""]
     for title, items in groups:
