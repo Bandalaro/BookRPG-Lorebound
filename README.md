@@ -73,10 +73,12 @@ lighter modes for small local models combine some steps.
 | Search method | All questions | Reworded questions |
 |---|---|---|
 | Keyword search, every word must match | 28% | 0% |
-| Keyword search, any word can match | 90% | 100% |
+| Keyword search, any word can match | 92% | 100% |
 | **BookRPG memory** | **95%** | **100%** |
 
-Most of the gain comes from flexible keyword search. The extra steps add the last five points. This test is offline and gives the same answer every time. Run it from `python/` with `python -m rpgtui.bench_recall`.
+Most of the gain comes from flexible keyword search. The extra steps add the last few points. This test is offline and gives the same answer every time. Run it from `python/` with `python -m rpgtui.bench_recall`.
+
+**Longer games are a known weak spot.** The test above uses a 44-turn story. When we grew it to 250 turns, BookRPG memory found the right old turn in its first five results 83% of the time, against 84% for simple keyword search. See [`benchmarks/`](benchmarks/README.md).
 
 **Playing real games.** 16 scripted games in one test world with DeepSeek V3.2: 9 with memory on, 7 with it off.
 
@@ -112,7 +114,7 @@ The campaign's own `.md` save files are the documents. No embeddings, no vector 
 1. **Keyword index:** SQLite FTS5 with BM25 ranking and Porter stemming. It can be rebuilt from the save at any time.
 2. **Knowledge graph:** who knows which fact, who stands how with whom, and which turns mention what. Plain code builds
    it, so the same save always gives the same graph.
-3. **Combined search:** both result lists are merged with Reciprocal Rank Fusion.
+3. **Combined search:** turns that match your words come first, then turns that involve the same people and places.
 4. **Who knows what:** GM secrets are left out of the results, and each character gets only their own knowledge.
 5. **A small result:** a short, capped list of dated facts and past-scene lines goes to the AI.
 

@@ -878,7 +878,7 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
            known_limit: int = 30, max_reached: int = 60, expand=(),
            terms: set[str] | None = None, floor: bool = False, seeds_only: bool = False, common: int = 0,
            rare: bool = False, hero: bool = False, best_first: bool = False) -> dict:
-    """Fused retrieval: FTS keyword seed -> graph expand -> RRF rerank of turns, plus the
+    """Fused retrieval: FTS keyword seed -> graph expand -> turns, word hits first, plus the
     class-filtered who-knows subgraph for the in-scope cast. gm-secret never survives the
     filter (default-deny). READ-ONLY, never routed to the model (CODE-01).
     expand (recall-upgrades.md): up to EXPAND_MAX extra terms / entity ids (the Director's `recall`, or
@@ -952,7 +952,9 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
             rels.append({"from": a, "to": b, "attrs": json.loads(at) if at else {}, "turn": t})
 
     fts_turns = [h["turn"] for h in hits if h["turn"]][:limit]
-    fused = _rrf([fts_turns, graph_turns])
+    # word turns first, then the people route: an equal mix let recent turns naming the same cast push the old answer out
+    # in long games (benchmarks/README.md test 4). Twin: ftsindex.rs words_first
+    fused = list(dict.fromkeys([*fts_turns, *graph_turns]))
     if best_first:   # part B: the graph route is the best-first walk (seeds + the top fused turns' entities + hero)
         hit_seeds = {e for t in fused[:BF_HITS] for e in G.ms.get(f"turn:{t:04d}", ())
                      if graph.node_kind(e) in _ENTITY_KINDS}
@@ -992,7 +994,6 @@ def recall(game_dir: str | Path, query: str, limit: int = 8, hops: int = 1,
         known_total += len(wr)
         known = ([k.row() for _, k in wr] + known)[:known_limit]
 
-    # RRF fuse the FTS turn order and the graph turn order (above)
     snippet = {h["turn"]: h["snippet"] for h in hits if h["turn"]}
     turns = [{"turn": t, "snippet": snippet.get(t, "")} for t in fused]
 

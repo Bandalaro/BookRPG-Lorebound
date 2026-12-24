@@ -72,6 +72,14 @@ pub fn block_x(game_dir: &Path, player_text: &str, present: &[String], position:
     parts.join("\n")
 }
 
+/// Only what `holder` may know: its own facts and the player-visible ones. Twin: python facts(holder=).
+pub(crate) fn facts_for(game_dir: &Path, name: &str, holder: &str, limit: usize) -> Vec<String> {
+    fact_rows_s(game_dir, name, &[name.to_string()], "", 200, &[], false).iter()
+        .filter(|k| k.holder == holder || k.class.as_deref().is_some_and(|c| c.eq_ignore_ascii_case("player-visible")))
+        .take(limit).map(fact_line).collect()
+}
+
+#[allow(dead_code)]
 pub(crate) fn facts(game_dir: &Path, player_text: &str, present: &[String], position: &str, limit: usize) -> Vec<String> {
     facts_x(game_dir, player_text, present, position, limit, &[])
 }

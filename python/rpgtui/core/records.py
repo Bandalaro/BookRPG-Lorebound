@@ -245,6 +245,59 @@ def _path(rel: str) -> str:
     return "/".join(parts)
 
 
+APP_DIRS = ("ledger/", "turns/")                               # the dice ledger + the turn files: written by code only
+APP_KEYS = {"STATE.md": ("last_turn", "save_revision", "rng_cursor"), "CAMPAIGN.md": ("rng_seed",)}
+NUM_MAX = 1e12
+
+
+def _usable(v: float | None, what: str) -> float | None:
+    """A finite number of a sane size (NaN / infinity would poison the save). Twin: records::usable."""
+    if v is not None and not abs(v) < NUM_MAX:
+        raise Reject(f"{what}: not a usable number")
+    return v
+
+
+def app_owned(rel: str, old: str, new: str) -> str:
+    """Why a change request may not turn `old` into `new` ("" = it may), whatever op it used: the turn files, the dice
+    ledger, the app's own STATE / CAMPAIGN fields, money below zero. Twin: records::app_owned."""
+    low = rel.lower()
+    if low.startswith(APP_DIRS):
+        return f"{rel} is written by the app"
+    name = next((k for k in APP_KEYS if k.lower() == low), "")
+    if not name:
+        return ""
+    if rel != name:
+        return f"{rel}: the file is {name}"
+    a, b = _fields(old), _fields(new)
+    for k in APP_KEYS[name]:
+        if a.get(k, "") and a.get(k, "") != b.get(k, ""):
+            return f"{k} is the app's"
+    if name == "STATE.md":
+        from ..world import needs
+        (key, had), (key2, has) = needs._coins(a), needs._coins(b)
+        if key and had is not None and (key2 != key or has is None):
+            return f"{key}: the purse must stay a number"
+        if key2 and has is not None and has < 0 and has < (had or 0):
+            return f"not enough {key2}: {had or 0} carried"
+        for field in ("tracks", "resources"):   # a whole-line rewrite: each meter it changes stays a number in 0..max
+            kept = [p.strip() for p in a.get(field, "").split(",")]
+            for part in (p.strip() for p in b.get(field, "").split(",")):
+                v = part.partition("=")[2].strip()
+                m = re.match(r"(-?\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)", v)
+                if part not in kept and (v.lower().lstrip("+-").split("/")[0].strip() in ("nan", "inf", "infinity")
+                                         or m and not 0 <= float(m.group(1)) <= float(m.group(2))):
+                    return f"{part}: not a usable value"
+    return ""
+
+
+def _fields(text: str) -> dict:
+    from .engine_native import fields_text
+    m: dict[str, str] = {}
+    for k, v in fields_text(text):   # first wins, both shapes (table row or `key: value`), as state_map reads them
+        m.setdefault(k, v)
+    return m
+
+
 def _write(root, rel: str, text: str) -> None:
     """LF bytes as given (no Windows newline translation; same bytes as the Rust app and as game.db holds)."""
     p = root / rel
@@ -275,6 +328,8 @@ def _stat(root, c: dict, turn: str) -> tuple[str, str]:
         grow = max(0.0, float(c.get("grow") or 0))
     except (TypeError, ValueError):
         raise Reject(f"stat {key}: grow must be a number") from None
+    for x in (delta, setv, grow):
+        _usable(x, f"stat {key}")
     state = _read(root, "STATE.md")
     from .engine_native import state_map
     st = state_map(root)
@@ -315,6 +370,14 @@ def _stat(root, c: dict, turn: str) -> tuple[str, str]:
     if c.get("new"):
         field = "tracks" if c.get("max") is not None else "resources"
         v = setv if setv is not None else delta
+        if field == "tracks":
+            try:
+                mx = _usable(float(c["max"]), f"stat {key}")
+            except (TypeError, ValueError):
+                raise Reject(f"stat {key}: max must be a number") from None
+            if mx <= 0:
+                raise Reject(f"stat {key}: max must be above 0")
+            v = max(min(v, mx), 0.0)
         cell = f"{key}={_fmt(v)}" + (f"/{_fmt(float(c['max']))}" if field == "tracks" else "")
         cur = st.get(field, "")
         return (tools.patch_row(state, field, (cur + ", " if cur.strip() else "") + cell),
@@ -559,6 +622,7 @@ def _item(root, c: dict, turn: str) -> tuple[str, str, str]:
             d = float(c["qty"])
         except (TypeError, ValueError):
             raise Reject(f"item {name}: qty must be a number") from None
+        _usable(d, f"item {name}")
         old = _num(row.get("qty", "1")) or 1.0
         new = old + d
         if new < 0:
@@ -721,6 +785,9 @@ def apply(campaign, changes: list, ctx: dict | None = None, turn_file: bool = Tr
                 else:
                     rel, text, what = _item(root, c, turn)
                 if rel:
+                    why = app_owned(rel, _read(root, rel), text)
+                    if why:
+                        raise Reject(f"{op}: {why}")
                     _write(root, rel, text)
                 applied.append(c)
                 deltas.append(f"{what} | {_clean(c.get('why', '')) or op}")

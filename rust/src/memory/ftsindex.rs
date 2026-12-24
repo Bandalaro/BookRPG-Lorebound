@@ -723,16 +723,11 @@ pub(crate) fn turn_bodies(game_dir: &Path, turns: &[i64]) -> rusqlite::Result<Ha
     rows.collect()
 }
 
-fn rrf(lists: &[Vec<i64>], k: f64) -> Vec<i64> {
-    let mut score: HashMap<i64, f64> = HashMap::new();
-    for rl in lists {
-        for (i, t) in rl.iter().enumerate() {
-            *score.entry(*t).or_insert(0.0) += 1.0 / (k + i as f64);
-        }
-    }
-    let mut v: Vec<(i64, f64)> = score.into_iter().collect();
-    v.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap().then(b.0.cmp(&a.0)));
-    v.into_iter().map(|(t, _)| t).collect()
+/// Word turns first, then the people route, each turn once: an equal mix let recent turns naming the same cast push the
+/// old answer out in long games (benchmarks/README.md test 4). Twin: python recall's `fused`.
+fn words_first(words: &[i64], people: &[i64]) -> Vec<i64> {
+    let mut seen = std::collections::HashSet::new();
+    words.iter().chain(people).copied().filter(|t| seen.insert(*t)).collect()
 }
 
 /// recall-upgrades.md: expansion terms / ids taken (Director `recall` or code), FTS terms in one OR query.
@@ -777,7 +772,7 @@ pub(crate) fn expand_terms(game_dir: &Path, present: &[String]) -> Vec<String> {
     out
 }
 
-/// Fused retrieval: FTS keyword seed -> graph expand -> RRF rerank of turns, plus the
+/// Fused retrieval: FTS keyword seed -> graph expand -> turns, word hits first, plus the
 /// class-filtered who-knows subgraph. gm-secret never survives the filter. READ-ONLY.
 #[allow(clippy::too_many_arguments)]
 pub fn recall(game_dir: &Path, query: &str, limit: i64, hops: i64, allowed: &[&str],
@@ -986,7 +981,7 @@ pub fn recall_r(game_dir: &Path, query: &str, limit: i64, hops: i64, allowed: &[
     }
 
     let fts_turns: Vec<i64> = hits.iter().filter_map(|h| h.turn).take(limit.max(0) as usize).collect();
-    let fused = rrf(&[fts_turns, graph_turns], 60.0);
+    let fused = words_first(&fts_turns, &graph_turns);
     if rules.best_first {
         let hit_seeds: std::collections::BTreeSet<String> = fused.iter().take(BF_HITS)
             .flat_map(|t| g.ms.get(&format!("turn:{t:04}")).into_iter().flatten())
@@ -1606,6 +1601,25 @@ mod tests {
 
     /// tests/live/research/fts/ship_check.py's Rust side: gather + recall per scripted move on every save of
     /// LB_SHIP_IN (moves.json), written to LB_SHIP_OUT; then gather timings. Run by hand (ignored).
+    /// A long game: the old turn holding the words outranks 60 newer turns that only name the same person.
+    #[test]
+    fn words_before_people() {
+        assert_eq!(words_first(&[3, 1], &[9, 3]), [3, 1, 9]);
+        let d = std::env::temp_dir().join(format!("rpg-words-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("TURNS")).unwrap();
+        std::fs::write(d.join("NPCS.md"), "# NPCS\n\n## npc:mara-quell [T0001]\n| field | value |\n|---|---|\n| identity | Mara Quell; captain |\n").unwrap();
+        std::fs::write(d.join("TURNS/T0001.md"), "# T0001\n\nThe captain hid a cracked compass under the pier.\n").unwrap();
+        for t in 2..=61 {
+            std::fs::write(d.join(format!("TURNS/T{t:04}.md")), format!("# T{t:04}\n\nMara Quell mended a net.\n")).unwrap();
+        }
+        ensure_index(&d).unwrap();
+        let rc = recall_r(&d, "Mara Quell cracked compass pier", 8, 1, DEFAULT_ALLOWED, None, 30, 60, &[], &Rules::default()).unwrap();
+        assert_eq!(rc.turns[0].turn, 1, "{:?}", rc.turns.iter().map(|t| t.turn).take(5).collect::<Vec<_>>());
+        assert!(rc.turns.len() > 8, "the people route still fills the rest");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     #[ignore]
     fn ship_dump() {

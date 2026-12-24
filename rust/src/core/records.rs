@@ -679,6 +679,57 @@ fn path(rel: Option<&J>) -> Result<String, Rej> {
     Ok(parts.join("/"))
 }
 
+/// A finite number of a sane size (NaN / infinity would poison the save). Twin: python records._usable.
+fn usable(v: Option<f64>, what: &str) -> Result<(), Rej> {
+    if v.is_some_and(|x| !(x.abs() < 1e12)) { Err(format!("{what}: not a usable number")) } else { Ok(()) }
+}
+
+/// Why a change request may not turn `old` into `new` (None = it may), whatever op it used: the turn files, the dice
+/// ledger, the app's own STATE / CAMPAIGN fields, money below zero. Twin: python records.app_owned.
+fn app_owned(rel: &str, old: &str, new: &str) -> Option<String> {
+    let low = rel.to_lowercase();
+    if low.starts_with("ledger/") || low.starts_with("turns/") {
+        return Some(format!("{rel} is written by the app"));
+    }
+    let (name, keys): (&str, &[&str]) = match low.as_str() {
+        "state.md" => ("STATE.md", &["last_turn", "save_revision", "rng_cursor"]),
+        "campaign.md" => ("CAMPAIGN.md", &["rng_seed"]),
+        _ => return None,
+    };
+    if rel != name {
+        return Some(format!("{rel}: the file is {name}"));
+    }
+    let (a, b) = (state_map_text(old), state_map_text(new));
+    for k in keys {
+        let was = sget(&a, k).unwrap_or("");
+        if !was.is_empty() && was != sget(&b, k).unwrap_or("") {
+            return Some(format!("{k} is the app's"));
+        }
+    }
+    if name == "STATE.md" {
+        let ((key, had), (key2, has)) = (crate::world::needs::coins(&a), crate::world::needs::coins(&b));
+        if !key.is_empty() && had.is_some() && (key2 != key || has.is_none()) {
+            return Some(format!("{key}: the purse must stay a number"));
+        }
+        if !key2.is_empty() && has.is_some_and(|h| h < 0 && h < had.unwrap_or(0)) {
+            return Some(format!("not enough {key2}: {} carried", had.unwrap_or(0)));
+        }
+        for field in ["tracks", "resources"] { // a whole-line rewrite: each meter it changes stays a number in 0..max
+            let kept: Vec<&str> = sget(&a, field).unwrap_or("").split(',').map(str::trim).collect();
+            for part in sget(&b, field).unwrap_or("").split(',').map(str::trim).filter(|p| !kept.contains(p)) {
+                let v = part.split_once('=').map_or("", |(_, v)| v.trim());
+                let word = v.to_lowercase();
+                let word = word.trim_start_matches(['+', '-']).split('/').next().unwrap_or("").trim();
+                let out = max_of(v).zip(num_prefix(v).and_then(|n| n.parse::<f64>().ok())).is_some_and(|(m, x)| x < 0.0 || x > m);
+                if ["nan", "inf", "infinity"].contains(&word) || out {
+                    return Some(format!("{part}: not a usable value"));
+                }
+            }
+        }
+    }
+    None
+}
+
 fn stem(rel: &str) -> &str {
     &rel[..rel.len() - 3]
 }
@@ -711,6 +762,9 @@ fn stat(f: &Files, c: &J) -> Result<(String, String), Rej> {
         Some(v) => v.float().ok_or_else(|| format!("stat {key}: grow must be a number"))?.max(0.0),
         None => 0.0,
     };
+    for x in [delta, setv, Some(grow)] {
+        usable(x, &format!("stat {key}"))?;
+    }
     let state = f.read("STATE.md");
     let st = state_map_text(&state);
     let new_val = |old: f64, mx: Option<f64>| {
@@ -755,7 +809,15 @@ fn stat(f: &Files, c: &J) -> Result<(String, String), Rej> {
     if is_new {
         let mxv = c.get("max").filter(|m| **m != J::Null);
         let field = if mxv.is_some() { "tracks" } else { "resources" };
-        let v = setv.or(delta).unwrap_or(0.0);
+        let mut v = setv.or(delta).unwrap_or(0.0);
+        if let Some(m) = mxv {
+            let mx = m.float().ok_or_else(|| format!("stat {key}: max must be a number"))?;
+            usable(Some(mx), &format!("stat {key}"))?;
+            if mx <= 0.0 {
+                return Err(format!("stat {key}: max must be above 0"));
+            }
+            v = v.min(mx).max(0.0);
+        }
         let mut cell = format!("{key}={}", fmt(v));
         if let Some(m) = mxv {
             cell += &format!("/{}", fmt(m.float().ok_or_else(|| format!("stat {key}: max must be a number"))?));
@@ -1131,6 +1193,7 @@ fn item(f: &Files, c: &J) -> Result<(String, String, String), Rej> {
     let mut what: Vec<String> = Vec::new();
     if let Some(q) = c.get("qty") {
         let d = q.float().ok_or_else(|| format!("item {name}: qty must be a number"))?;
+        usable(Some(d), &format!("item {name}"))?;
         let old = num(Some(&rget(&row, "qty").unwrap_or_else(|| "1".into()))).filter(|o| *o != 0.0).unwrap_or(1.0);
         let new = old + d;
         if new < 0.0 {
@@ -1278,6 +1341,10 @@ pub fn plan_turn(root: &Path, changes: &[J], ctx: &Value, turn_file: bool) -> (B
             Some("party") => crate::social::party::apply_op(root, &c.to_value(), n as i64).map(|t| (String::new(), String::new(), format!("PARTY | {t}"))),
             Some(_) => item(&f, c),
         };
+        let r = r.and_then(|(rel, text, what)| match (!rel.is_empty()).then(|| app_owned(&rel, &f.read(&rel), &text)).flatten() {
+            Some(why) => Err(format!("{}: {why}", op.unwrap_or(""))),
+            None => Ok((rel, text, what)),
+        });
         match r {
             Ok((rel, text, what)) => {
                 if !rel.is_empty() {

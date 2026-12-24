@@ -142,6 +142,12 @@ def verify(root, seed: int | None = None) -> tuple[bool, int, str]:
             pos = cursor + len(dice)
         prev = h
     tail = "every roll matches the seed" if seed is not None else "seed not checked"
+    # the newest rolls: STATE rng_cursor = where the last draw ended, so a ledger that stops earlier lost its tail
+    from ..core.engine_native import state_map
+    c = str(state_map(root).get("rng_cursor") or "")
+    at = int(c) if c.isascii() and c.isdigit() and len(c) <= 7 else 0
+    if seed is not None and rows and pos < at:
+        return False, len(rows), f"the newest rolls are missing: the ledger ends at draw {pos}, the save is at {at}"
     return True, -1, f"{len(rows)} rolls verified: chain intact, {tail}"
 
 

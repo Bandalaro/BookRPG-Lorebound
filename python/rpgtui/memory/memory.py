@@ -97,10 +97,14 @@ def fact_rows(game_dir: str | Path, player_text: str, present: list[str], positi
 
 
 def facts(game_dir: str | Path, player_text: str, present: list[str], position: str, limit: int = MEM_MAX,
-          expand=None) -> list[str]:
+          expand=None, holder: str = "") -> list[str]:
     """Block lines of fact_rows without the MEMORY fact rules: what the save records about a name (crew's stand-in
-    card for an NPC with no card; that NPC's own rows rarely repeat its name, so the floor would drop them)."""
-    return [_line(f) for f in fact_rows(game_dir, player_text, present, position, limit, expand, sharp=False)]
+    card for an NPC with no card; that NPC's own rows rarely repeat its name, so the floor would drop them).
+    holder: only what that character may know, its own facts and the player-visible ones (never what others know)."""
+    rows = fact_rows(game_dir, player_text, present, position, 200 if holder else limit, expand, sharp=False)
+    if holder:
+        rows = [f for f in rows if f["holder"] == holder or (f["class"] or "").lower() == "player-visible"][:limit]
+    return [_line(f) for f in rows]
 
 
 # --- past-scene snippets (recall-upgrades.md "MEMORY block") -------------------------------------------------------

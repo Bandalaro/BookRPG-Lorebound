@@ -1,0 +1,50 @@
+{
+ "dice": {
+  "turns": 100,
+  "same_seed_identical": true,
+  "other_seed_differs": true,
+  "clean_verifies": true,
+  "characters_changed": 13300,
+  "one_char": {
+   "same_roll": 141,
+   "caught": 13159
+  },
+  "delete_middle_row": [
+   99,
+   99
+  ],
+  "swap_two_rows": [
+   99,
+   99
+  ],
+  "delete_newest_rows": [
+   99,
+   99
+  ],
+  "missed_examples": [],
+  "pass": true,
+  "seconds": 40.4
+ },
+ "secrets": {
+  "seed": 20261224,
+  "rounds": 25,
+  "own_checks": 125,
+  "own_found": 125,
+  "npc_with_card_checks": 400,
+  "secret_about_someone_checks": 100,
+  "gm_secret_to_npc_checks": 100,
+  "npc_without_card_checks": 100,
+  "gm_secret_in_search_checks": 300,
+  "examples": {},
+  "pass": true,
+  "seconds": 31.2
+ },
+ "state": {
+  "seed": 20261224,
+  "batches": 1216,
+  "requests": 3035,
+  "refused": 2683,
+  "pass": true,
+  "seconds": 19.1
+ }
+}

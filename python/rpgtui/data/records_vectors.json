@@ -925,6 +925,216 @@
     ],
     "rejected": []
    }
+  },
+  {
+   "name": "app-owned and unusable",
+   "files": {
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0002 |\n| save_revision | 7 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5 |\n| dp | 4 |\n| resources | coins=12 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n",
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
+    "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n",
+    "TURNS/0001.md": "# T0001\n",
+    "TURNS/0002.md": "# T0002\n",
+    "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| rng_seed | 7 |\n"
+   },
+   "ctx": {
+    "player_input": "x"
+   },
+   "changes": [
+    {
+     "op": "stat",
+     "key": "coins",
+     "set": -5
+    },
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": "nan"
+    },
+    {
+     "op": "stat",
+     "key": "dp",
+     "set": "inf"
+    },
+    {
+     "op": "field",
+     "file": "STATE.md",
+     "key": "resources",
+     "value": "coins=-50"
+    },
+    {
+     "op": "row",
+     "file": "STATE.md",
+     "match": {
+      "field": "rng_cursor"
+     },
+     "values": {
+      "value": "0"
+     }
+    },
+    {
+     "op": "append",
+     "file": "state.md",
+     "text": "rng_cursor: 0"
+    },
+    {
+     "op": "section",
+     "file": "STATE.md",
+     "heading": "## x",
+     "text": "coins"
+    },
+    {
+     "op": "field",
+     "file": "CAMPAIGN.md",
+     "key": "rng_seed",
+     "value": "1"
+    },
+    {
+     "op": "append",
+     "file": "LEDGER/DICE.md",
+     "text": "| 9 |"
+    },
+    {
+     "op": "append",
+     "file": "TURNS/0001.md",
+     "text": "x"
+    },
+    {
+     "op": "item",
+     "name": "Rope",
+     "qty": "nan"
+    },
+    {
+     "op": "stat",
+     "key": "focus",
+     "set": 9,
+     "new": true,
+     "max": 3
+    },
+    {
+     "op": "stat",
+     "key": "grit",
+     "set": 1,
+     "new": true,
+     "max": -1
+    },
+    {
+     "op": "field",
+     "file": "STATE.md",
+     "key": "tracks",
+     "value": "health=99/8, mana=3/5"
+    },
+    {
+     "op": "field",
+     "file": "STATE.md",
+     "key": "tracks",
+     "value": "health=nan, mana=3/5"
+    },
+    {
+     "op": "stat",
+     "key": "coins",
+     "delta": -2
+    }
+   ],
+   "expect_files": {
+    ".genesis/CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| rng_seed | 7 |\n",
+    ".genesis/CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
+    ".genesis/KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    ".genesis/NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n",
+    ".genesis/RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    ".genesis/STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0002 |\n| save_revision | 7 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5 |\n| dp | 4 |\n| resources | coins=12 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n",
+    ".genesis/THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
+    "CAMPAIGN.md": "# CAMPAIGN\n| field | value |\n|---|---|\n| rng_seed | 7 |\n",
+    "CHARACTER.md": "# CHARACTER — Ana\n## Equipment\n| item | qty | kind | slot | note |\n|---|---|---|---|---|\n| Rope | 2 | tool | pack | |\n| Sword | 1 | weapon | pack | old |\n",
+    "KNOWLEDGE.md": "# KNOWLEDGE\n\nRows are owned facts.\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n| @protagonist | known | The mill is old. | seen | player-visible | T0001 |\n",
+    "NPCS.md": "# NPCS\n## npc:bo [T0001]\n| voice | dry |\n| type | ISTP (code T0003; missing) |\n",
+    "RELATIONSHIPS.md": "# RELATIONSHIPS\n\n## Directed social edges\n| source | target | trust | affection | turn |\n|---|---|---|---|---|\n| @protagonist | npc:bo | 0.5 | 0.2 | T0001 |\n\n## Notes\n| source | target | note |\n|---|---|---|\n",
+    "STATE.md": "# STATE\n| field | value |\n|---|---|\n| character_id | ana |\n| last_turn | T0003 |\n| save_revision | 8 |\n| world_date | 3 Frost, 09:30 |\n| tracks | health=6/8, mana=3/5, focus=3/3 |\n| dp | 4 |\n| resources | coins=10 |\n| position | location=loc:mill |\n| rng_cursor | 5 |\n## x\ncoins\n",
+    "THREADS.md": "# THREADS\n\n| id | status | opened | owed | last_touched |\n|---|---|---|---|---|\n| thread:mill | open | T0001 | find the miller | T0001 |\n",
+    "TURNS/0001.md": "# T0001\n",
+    "TURNS/0002.md": "# T0002\n",
+    "TURNS/0003.md": "# T0003\n\n## Envelope\n| field | value |\n|---|---|\n| world_date_before | \"3 Frost, 09:30\" |\n| mode | PLAY |\n| player_input | \"x\" |\n\n## Committed deltas\n| target | change | reason |\n|---|---|---|\n| STATE ## x | written | section |\n| STATE.tracks.focus | added focus=3/3 | stat |\n| STATE.resources.coins | 12 -> 10 | stat |\n| NPCS npc:bo.type | ISTP | code: cast diversity |\n\n## Rejected requests\n| request | why |\n|---|---|\n| {\"key\": \"coins\", \"op\": \"stat\", \"set\": -5} | stat: not enough coins: 12 carried |\n| {\"delta\": \"nan\", \"key\": \"coins\", \"op\": \"stat\"} | stat coins: not a usable number |\n| {\"key\": \"dp\", \"op\": \"stat\", \"set\": \"inf\"} | stat dp: not a usable number |\n| {\"file\": \"STATE.md\", \"key\": \"resources\", \"op\": \"field\", \"value\": \"coins=-50\"} | field: not enough coins: 12 carried |\n| {\"file\": \"STATE.md\", \"match\": {\"field\": \"rng_cursor\"}, \"op\": \"row\", \"values\": {\"value\": \"0\"}} | row: rng_cursor is the app's |\n| {\"file\": \"state.md\", \"op\": \"append\", \"text\": \"rng_cursor: 0\"} | append: state.md: the file is STATE.md |\n| {\"file\": \"CAMPAIGN.md\", \"key\": \"rng_seed\", \"op\": \"field\", \"value\": \"1\"} | field: rng_seed is the app's |\n| {\"file\": \"LEDGER/DICE.md\", \"op\": \"append\", \"text\": \"/ 9 /\"} | append: LEDGER/DICE.md is written by the app |\n| {\"file\": \"TURNS/0001.md\", \"op\": \"append\", \"text\": \"x\"} | append: TURNS/0001.md is written by the app |\n| {\"name\": \"Rope\", \"op\": \"item\", \"qty\": \"nan\"} | item Rope: not a usable number |\n| {\"key\": \"grit\", \"max\": -1, \"new\": true, \"op\": \"stat\", \"set\": 1} | stat grit: max must be above 0 |\n| {\"file\": \"STATE.md\", \"key\": \"tracks\", \"op\": \"field\", \"value\": \"health=99/8, mana=3/5\"} | field: health=99/8: not a usable value |\n| {\"file\": \"STATE.md\", \"key\": \"tracks\", \"op\": \"field\", \"value\": \"health=nan, mana=3/5\"} | field: health=nan: not a usable value |\n"
+   },
+   "expect_report": {
+    "turn": 3,
+    "path": "TURNS/0003.md",
+    "applied": [
+     {
+      "op": "section",
+      "file": "STATE.md",
+      "heading": "## x",
+      "text": "coins"
+     },
+     {
+      "op": "stat",
+      "key": "focus",
+      "set": 9,
+      "new": true,
+      "max": 3
+     },
+     {
+      "op": "stat",
+      "key": "coins",
+      "delta": -2
+     }
+    ],
+    "rejected": [
+     [
+      "{\"key\": \"coins\", \"op\": \"stat\", \"set\": -5}",
+      "stat: not enough coins: 12 carried"
+     ],
+     [
+      "{\"delta\": \"nan\", \"key\": \"coins\", \"op\": \"stat\"}",
+      "stat coins: not a usable number"
+     ],
+     [
+      "{\"key\": \"dp\", \"op\": \"stat\", \"set\": \"inf\"}",
+      "stat dp: not a usable number"
+     ],
+     [
+      "{\"file\": \"STATE.md\", \"key\": \"resources\", \"op\": \"field\", \"value\": \"coins=-50\"}",
+      "field: not enough coins: 12 carried"
+     ],
+     [
+      "{\"file\": \"STATE.md\", \"match\": {\"field\": \"rng_cursor\"}, \"op\": \"row\", \"values\": {\"value\": \"0\"}}",
+      "row: rng_cursor is the app's"
+     ],
+     [
+      "{\"file\": \"state.md\", \"op\": \"append\", \"text\": \"rng_cursor: 0\"}",
+      "append: state.md: the file is STATE.md"
+     ],
+     [
+      "{\"file\": \"CAMPAIGN.md\", \"key\": \"rng_seed\", \"op\": \"field\", \"value\": \"1\"}",
+      "field: rng_seed is the app's"
+     ],
+     [
+      "{\"file\": \"LEDGER/DICE.md\", \"op\": \"append\", \"text\": \"| 9 |\"}",
+      "append: LEDGER/DICE.md is written by the app"
+     ],
+     [
+      "{\"file\": \"TURNS/0001.md\", \"op\": \"append\", \"text\": \"x\"}",
+      "append: TURNS/0001.md is written by the app"
+     ],
+     [
+      "{\"name\": \"Rope\", \"op\": \"item\", \"qty\": \"nan\"}",
+      "item Rope: not a usable number"
+     ],
+     [
+      "{\"key\": \"grit\", \"max\": -1, \"new\": true, \"op\": \"stat\", \"set\": 1}",
+      "stat grit: max must be above 0"
+     ],
+     [
+      "{\"file\": \"STATE.md\", \"key\": \"tracks\", \"op\": \"field\", \"value\": \"health=99/8, mana=3/5\"}",
+      "field: health=99/8: not a usable value"
+     ],
+     [
+      "{\"file\": \"STATE.md\", \"key\": \"tracks\", \"op\": \"field\", \"value\": \"health=nan, mana=3/5\"}",
+      "field: health=nan: not a usable value"
+     ]
+    ]
+   }
   }
  ]
 }

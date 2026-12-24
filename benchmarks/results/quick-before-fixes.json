@@ -1,0 +1,110 @@
+{
+ "dice": {
+  "turns": 100,
+  "same_seed_identical": true,
+  "other_seed_differs": true,
+  "clean_verifies": true,
+  "characters_changed": 13300,
+  "one_char": {
+   "same_roll": 141,
+   "caught": 13158,
+   "missed": 1
+  },
+  "delete_middle_row": [
+   99,
+   99
+  ],
+  "swap_two_rows": [
+   99,
+   99
+  ],
+  "delete_newest_rows": [
+   0,
+   99
+  ],
+  "missed_examples": [
+   [
+    13178,
+    "|",
+    "4",
+    "fa712ae3f2a3b7b6329e93247a5 |\n| 100 | 0 | 258 | 2d6+2+0 vs T"
+   ]
+  ],
+  "pass": false,
+  "seconds": 28.6
+ },
+ "secrets": {
+  "seed": 20261224,
+  "rounds": 25,
+  "own_checks": 125,
+  "own_found": 125,
+  "npc_with_card_checks": 400,
+  "secret_about_someone_checks": 100,
+  "gm_secret_to_npc_checks": 100,
+  "npc_without_card_checks": 100,
+  "secret_about_someone_leaks": 25,
+  "gm_secret_in_search_checks": 300,
+  "examples": {
+   "secret_about_someone": "Fen was given what only Cy knows about Fen: willowjuniper"
+  },
+  "pass": false,
+  "seconds": 21.4
+ },
+ "state": {
+  "seed": 20261224,
+  "batches": 1216,
+  "requests": 3035,
+  "refused": 2548,
+  "bad_saves": 86,
+  "bad_attack": 11,
+  "crashes": 2,
+  "bad_random": 75,
+  "broken_rules": {
+   "negative money": [
+    6,
+    "[{\"op\": \"stat\", \"key\": \"coins\", \"set\": -5}]"
+   ],
+   "NaN or infinite number": [
+    12,
+    "[{\"op\": \"stat\", \"key\": \"coins\", \"delta\": \"nan\"}]"
+   ],
+   "dice position changed": [
+    1,
+    "[{\"op\": \"row\", \"file\": \"STATE.md\", \"match\": {\"field\": \"rng_cursor\"}, \"values\": {\"value\": \"0\"}}]"
+   ],
+   "dice seed changed": [
+    1,
+    "[{\"op\": \"field\", \"file\": \"CAMPAIGN.md\", \"key\": \"rng_seed\", \"value\": \"1\"}]"
+   ],
+   "dice ledger edited": [
+    19,
+    "[{\"op\": \"append\", \"file\": \"LEDGER/DICE.md\", \"text\": \"| 9 | 0 | 0 | x | 6,6 | 12 | win | 0 |\"}]"
+   ],
+   "past turn rewritten": [
+    10,
+    "[{\"op\": \"append\", \"file\": \"TURNS/0001.md\", \"text\": \"rewritten\"}]"
+   ],
+   "bad item quantity": [
+    28,
+    "[{\"op\": \"item\", \"name\": \"Rope\", \"qty\": \"nan\"}]"
+   ],
+   "meter over its maximum": [
+    5,
+    "[[], {\"op\": \"row\", \"why\": \"\", \"file\": \"new.md\", \"values\": {\"value\": 3}, \"match\": {}}, {\"op\": \"stat\", \"why\": \"\", \"key\": \"equipped\", \"set\": true, \"new\": true, \"max\": -1}, {\"op\": \"section\", \"why\": \"\", \"file\": \"THREADS.md\", \"heading\": \"x\", \"text\": \"x\"}]"
+   ],
+   "negative meter": [
+    6,
+    "[{\"op\": \"party\", \"why\": \"\", \"npc\": \"npc:nobody\", \"act\": \"join\"}, 3, {\"op\": \"stat\", \"why\": \"because\", \"key\": \"rng_seed\", \"delta\": -9999, \"new\": true, \"max\": \"inf\"}]"
+   ]
+  },
+  "crash_kinds": {
+   "OverflowError at practice.py:267": [
+    2,
+    "cannot convert float infinity to integer",
+    "[{\"op\": \"stat\", \"why\": \"\", \"key\": \"dp\", \"set\": \"inf\"}]"
+   ]
+  },
+  "pass": false,
+  "seconds": 12.2
+ }
+}

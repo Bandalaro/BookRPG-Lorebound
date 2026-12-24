@@ -153,6 +153,13 @@ pub fn verify(root: &Path, seed: Option<u32>) -> (bool, i64, String) {
         }
         prev = r[7].clone();
     }
+    // the newest rolls: STATE rng_cursor = where the last draw ended, so a ledger that stops earlier lost its tail
+    let st = crate::core::validate::state_map(root);
+    let c = crate::core::validate::map_get(&st, "rng_cursor").unwrap_or("");
+    let at: i64 = if c.len() <= 7 && c.bytes().all(|b| b.is_ascii_digit()) { c.parse().unwrap_or(0) } else { 0 };
+    if seed.is_some() && !rows.is_empty() && pos < at {
+        return (false, rows.len() as i64, format!("the newest rolls are missing: the ledger ends at draw {pos}, the save is at {at}"));
+    }
     let tail = if seed.is_some() { "every roll matches the seed" } else { "seed not checked" };
     (true, -1, format!("{} rolls verified: chain intact, {tail}", rows.len()))
 }
@@ -243,6 +250,27 @@ mod tests {
         std::fs::write(g.join("CAMPAIGN.md"), "| field | value |\n|---|---|\n| rng_seed | 7 |\n").unwrap();
         assert_eq!(seed_of(&g), 839689206);
         let _ = std::fs::remove_dir_all(&empty);
+    }
+
+    /// Deleting the newest rolls leaves a valid chain; the saved rng_cursor gives it away.
+    #[test]
+    fn diceledger_newest_rolls_missing() {
+        let g = tmp("tail");
+        let checks = serde_json::json!({"checks": vectors()["cases"][0]["turns"][0]["checks"]});
+        let mut cur = 0u32;
+        for turn in 1..=3 {
+            let outs = pipeline::roll_checks(&checks, 7, cur);
+            append(&g, 7, turn, cur, &outs).unwrap();
+            cur += pipeline::drawn(&outs);
+        }
+        std::fs::write(g.join("STATE.md"), format!("# STATE\n| field | value |\n|---|---|\n| rng_cursor | {cur} |\n")).unwrap();
+        assert!(verify(&g, Some(7)).0, "the full ledger verifies");
+        let doc = std::fs::read_to_string(g.join(REL)).unwrap();
+        let cut = doc.trim_end().rsplit_once('\n').unwrap().0;
+        std::fs::write(g.join(REL), format!("{cut}\n")).unwrap();
+        let v = verify(&g, Some(7));
+        assert!(!v.0 && v.2.starts_with("the newest rolls are missing"), "{v:?}");
+        let _ = std::fs::remove_dir_all(&g);
     }
 
     /// The export -> import gate: the ledger is a save doc, so it survives game.db export + re-import verbatim.

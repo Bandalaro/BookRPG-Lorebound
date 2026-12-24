@@ -155,7 +155,10 @@ def colon_fields(text: str | None) -> list[tuple[str, str]]:
 
 def state_fields(game_dir: Path, name: str = "STATE.md") -> list[tuple[str, str]]:
     """STATE (or any save file's) fields from BOTH shapes: colon lines (real saves) and a field/value table."""
-    text = read(game_dir / name) or ""
+    return fields_text(read(game_dir / name) or "")
+
+
+def fields_text(text: str) -> list[tuple[str, str]]:
     out = colon_fields(text)
     for d in parse_tables(text):
         k = pick(d, KEY)

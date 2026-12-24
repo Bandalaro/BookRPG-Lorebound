@@ -499,7 +499,7 @@ pub fn npc_inputs(root: &Path, nid: &str, nm: &str) -> NpcIn {
     let mut card = get(&cards(root), nid).unwrap_or("").to_string();
     if card.is_empty() && !nm.is_empty() {
         // no card: what the story records about them (class-filtered recall: never gm-secret)
-        let lines = crate::memory::memory::facts(root, nm, &[nm.to_string()], "", crate::memory::memory::MEM_MAX);
+        let lines = crate::memory::memory::facts_for(root, nm, nid, crate::memory::memory::MEM_MAX);
         card = if lines.is_empty() { format!("# {nm}\n(no card in the save yet)") } else {
             format!("# {nm}\n(no card in the save; what the story records about {nm}:)\n{}", lines.join("\n"))
         };
@@ -1551,6 +1551,23 @@ mod tests {
             json!(touch_threads(&d.join("touch"), sc[0].as_str().unwrap(), &ch).iter().map(J::to_value).collect::<Vec<_>>())
         }).collect();
         assert_eq!(json!(tt), e["touch_threads"]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// An NPC with no card gets its own and the player-visible facts, never what only someone else knows about it.
+    #[test]
+    fn no_card_npc_hears_no_secret() {
+        let d = std::env::temp_dir().join(format!("lb-nocard-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("KNOWLEDGE.md"), "# KNOWLEDGE\n\n| owner | status | content | source | class | turn |\n|---|---|---|---|---|---|\n\
+            | npc:bo | known | Fen forged the harbor deed. | seen | character-known | T0001 |\n\
+            | npc:fen | known | Fen owns a copper whistle. | seen | character-known | T0001 |\n\
+            | @protagonist | known | Fen sells candles. | seen | player-visible | T0001 |\n").unwrap();
+        let all = crate::memory::memory::facts(&d, "Fen", &["Fen".to_string()], "", 50).join("\n");
+        assert!(all.contains("forged"), "control: the unfiltered recall does find it: {all}");
+        let card = npc_inputs(&d, "npc:fen", "Fen").card;
+        assert!(card.contains("whistle") && card.contains("candles") && !card.contains("forged"), "{card}");
         let _ = std::fs::remove_dir_all(&d);
     }
 

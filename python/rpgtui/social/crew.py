@@ -206,7 +206,7 @@ def npc_inputs(root, nid: str, name: str = "") -> dict:
     if not card and name:
         # no card: what the story records about them (class-filtered recall: never gm-secret)
         from ..memory import memory
-        lines = memory.facts(root, name, [name], "")
+        lines = memory.facts(root, name, [name], "", holder=nid)
         card = (f"# {name}\n(no card in the save; what the story records about {name}:)\n" + "\n".join(lines)) if lines \
             else f"# {name}\n(no card in the save yet)"
     knows = _rows_with(root, "KNOWLEDGE.md", nid, ("owner", "holder", "who"))

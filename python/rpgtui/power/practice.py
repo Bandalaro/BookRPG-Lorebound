@@ -265,7 +265,7 @@ def _prior_dp(prior, dp: int) -> int:
         if isinstance(c, dict) and c.get("op") == "stat" and str(c.get("key", "")).strip().lower() == "dp":
             try:
                 dp = int(float(c["set"])) if "set" in c else dp + int(float(c.get("delta", 0)))
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):   # "inf": Records refuses it, never a crash here
                 continue
     return dp
 
