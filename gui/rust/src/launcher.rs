@@ -15,8 +15,8 @@ use wxdragon::event::WindowEventData;
 use wxdragon::keycode::*;
 use wxdragon::prelude::*;
 
-/// This build's release (installer/RPGDungeon.iss AppVer, tag v2.0.0). Twin: python launcher.VERSION.
-pub const VERSION: &str = "2.0.0";
+/// This build's release (installer/RPGDungeon.iss AppVer, tag v2.0.1). Twin: python launcher.VERSION.
+pub const VERSION: &str = "2.0.1";
 const API: &str = "https://api.github.com/repos/Bandalaro/BookRPG-Lorebound/releases/latest";
 const DL: &str = "https://github.com/Bandalaro/BookRPG-Lorebound/releases/download/"; // the only place a setup is fetched from
 const UA: &str = "Lorebound-launcher";
@@ -267,7 +267,7 @@ mod tests {
     #[test]
     fn versions_and_strip() {
         assert_eq!((semver("v1.10.0"), semver("1.2"), semver("v2.0.0-rc1")), (Some((1, 10, 0)), Some((1, 2, 0)), Some((2, 0, 0))));
-        assert!(newer("v2.0.1", VERSION) && newer("v2.1", VERSION) && !newer("v2.0.0", VERSION) && !newer("v1.0.2", VERSION) && !newer("v0.9.9", VERSION) && !newer("nightly", VERSION));
+        assert!(newer("v2.0.2", VERSION) && newer("v2.1", VERSION) && !newer("v2.0.1", VERSION) && !newer("v1.0.2", VERSION) && !newer("v0.9.9", VERSION) && !newer("nightly", VERSION));
         assert!(buttons(836).iter().map(|b| b.0).eq(["update", "later"]) && buttons(836)[1].3 == 820);
         let s = strip(836, &St::Download { got: 5, total: 10, rate: 1.0 }, 0);
         assert!(s.len() == STRIP && s.iter().all(|r| r.len() == 836) && s[40][17] == Some(BRASS_L) && s[40][818] == Some(WELL));

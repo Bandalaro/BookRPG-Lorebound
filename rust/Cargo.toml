@@ -1,6 +1,6 @@
 [package]
 name = "rpg-tui"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2021"
 description = "Dedicated terminal RPG player (Rust) — wraps the rpg-engine skill, BYOK"
 license-file = "../LICENSE"

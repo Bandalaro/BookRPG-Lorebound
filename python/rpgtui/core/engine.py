@@ -2079,8 +2079,10 @@ class RPGEngine:
         facts, due = self._code_prep(camp)
         prep = self._take_prep(camp, n_turn)   # referee.md: the last commit's nudges + correction (no idle wave here)
         # test 1c: an NPC the hero never met is named by role only in what the narrator reads (no cutaway leak)
-        mem = "\n\n".join(x for x in (mem, referee.mask_unmet(camp, crew.prep_text(prep, due), user_text + "\n" + last),
-                                      facts) if x)
+        notes = crew.prep_text(prep, due)
+        told = referee.mask_unmet(camp, crew.scope_text(camp, notes), user_text + "\n" + last)   # the narrator's
+        notes = referee.mask_unmet(camp, notes, user_text + "\n" + last)
+        mem = "\n\n".join(x for x in (mem, notes, facts) if x)
         try:
             # ---- PLAN
             t0 = time.monotonic()
@@ -2117,6 +2119,7 @@ class RPGEngine:
             if plan.get("recall") and files:
                 f2 = memory.for_turn(camp, user_text, switch_on(self.cfg.memory), True, self._b, plan["recall"])
                 nmem = mem.replace(files, f2[:-len(user_text)].rstrip() if f2.endswith(user_text) else files, 1)
+            nmem = nmem.replace(notes, told, 1) if notes else nmem
             # test 1c: the 1b briefs + checks here too (a recall question's facts; the scene checks + ONE repair)
             h0 = hud.read(camp)
             names = [n for _, n in crew.cast(camp, h0, user_text + "\n" + self._last_scene, user_text)]
@@ -2222,8 +2225,10 @@ class RPGEngine:
         self._fire["event"] += [e[0] for e in ev]
         self._due[:0] = ev
         # test 1c: an NPC the hero never met is named by role only in what the narrator reads (no cutaway leak)
-        prepared = "\n\n".join(x for x in (referee.mask_unmet(camp, crew.prep_text(prep, self._due),
-                                                              user_text + "\n" + last), facts) if x)
+        notes, seen = crew.prep_text(prep, self._due), user_text + "\n" + last
+        prepared = "\n\n".join(x for x in (referee.mask_unmet(camp, notes, seen), facts) if x)
+        told = "\n\n".join(x for x in (referee.mask_unmet(camp, crew.scope_text(camp, notes), seen),
+                                       crew.scope_text(camp, facts)) if x)   # the Scene Writer's
         if prepared:
             mem = (mem + "\n\n" + prepared).strip()
         try:
@@ -2333,7 +2338,7 @@ class RPGEngine:
                                         plan.get("recall"))   # recall-upgrades.md: the Director's recall terms
                 sfiles = sfull[:-len(user_text)].rstrip() if sfull != user_text and sfull.endswith(user_text) else ""
                 smem = "\n\n".join(x for x in ((pipeline.fill(P["last_scene"], {"scene": last}) if last else ""), sfiles,
-                                                crew.scope_text(camp, prepared), sit, self._menu(camp, plan, size in ("medium", "full"))) if x)
+                                                told, sit, self._menu(camp, plan, size in ("medium", "full"))) if x)
                 splan, slen = plan, crew.length_note(self.cfg)
                 if self._lp:   # expressive pack: the plan's fields (code-defaulted) + what the scene must deliver
                     fields, ex["notes"] = expressive.fill(lowend.first_object(ex["text"])[0],
@@ -2342,7 +2347,7 @@ class RPGEngine:
                     slen = "\n\n".join(x for x in (slen, expressive.scene_text(ex["inputs"])) if x)
                 # full-3: the Director read GM_SECRET; the Scene Writer gets its plan without a hidden fact (scope_plan)
                 msgs = crew.scene_messages(self._role_rules("scene"), user_text, crew.scope_plan(camp, splan),
-                                           crew.scope_plan(camp, intents), crew.scope_plan(camp, outs),   # 12-25: a roll's stakes named the culprit
+                                           crew.scope_intents(camp, intents), crew.scope_plan(camp, outs),   # 12-25: a roll's stakes named the culprit
                                           
                                            smem, crew.tables(camp), slen,
                                            crew.focus_text(camp, user_text))   # test 1b: a recall question's facts

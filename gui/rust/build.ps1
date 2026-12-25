@@ -9,3 +9,5 @@ $code = $LASTEXITCODE
 Copy-Item D:\TUI_Based\python\rpgtui\assets.blob D:\TUI_Based\gui\rust\target-gnu\release\assets.blob -Force -ErrorAction SilentlyContinue
 "exit=$code secs=$([math]::Round($sw.Elapsed.TotalSeconds,1))" | Out-File -Encoding utf8 "$Tag.time"
 Get-Content "$Tag.time"
+
+exit $code

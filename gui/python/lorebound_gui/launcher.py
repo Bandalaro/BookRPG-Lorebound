@@ -16,7 +16,7 @@ import wx
 
 from . import set_icon, title, ui_bytes
 
-VERSION = "2.0.0"   # this build's release (installer/RPGDungeon.iss AppVer, tag v2.0.0); twin: rust launcher::VERSION
+VERSION = "2.0.1"   # this build's release (installer/RPGDungeon.iss AppVer, tag v2.0.1); twin: rust launcher::VERSION
 API = "https://api.github.com/repos/Bandalaro/BookRPG-Lorebound/releases/latest"
 DL = "https://github.com/Bandalaro/BookRPG-Lorebound/releases/download/"   # the only place a setup is fetched from
 UA = "Lorebound-launcher"
@@ -216,7 +216,7 @@ class Launcher:
 
 if __name__ == "__main__":   # self-check (no window): python -m lorebound_gui.launcher
     assert semver("v1.10.0") == (1, 10, 0) and semver("1.2") == (1, 2, 0) and semver("v2.0.0-rc1") == (2, 0, 0)
-    assert newer("v2.0.1") and newer("v2.1") and not newer("v2.0.0") and not newer("v1.0.2") and not newer("v0.9.9") and not newer("nightly")
+    assert newer("v2.0.2") and newer("v2.1") and not newer("v2.0.1") and not newer("v1.0.2") and not newer("v0.9.9") and not newer("nightly")
     assert [b[0] for b in buttons(836)] == ["update", "later"] and buttons(836)[-1][3] == 820
     s = strip(836, {"kind": "download", "got": 5, "total": 10, "rate": 1}, 0)
     assert len(s) == STRIP and all(len(r) == 836 for r in s) and s[40][17] == BRASS_L and s[40][818] == WELL

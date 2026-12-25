@@ -1017,11 +1017,31 @@ pub fn scope_plan(root: &Path, v: &Value) -> Value {
     walk(&read(root, "GM_SECRET.md"), &crate::core::records::hidden_facts(root), v)
 }
 
-/// Prepared notes as the storyteller reads them: a line that gives away or hints at a hidden fact goes. Twin: python scope_text.
+/// Prepared notes as the storyteller reads them (before referee::mask_unmet): a line that gives away or hints at a
+/// hidden fact goes, here one of its names + one hidden word is enough; so does every off-screen move of a person a
+/// hidden fact is about. Learned in play, the fact has no hidden words left and the lines come back. Twin: python scope_text.
 pub fn scope_text(root: &Path, text: &str) -> String {
-    use crate::core::records::{hidden_facts, secret_hint, secret_leak_text};
+    use crate::core::records::{flat, hidden_facts, secret_hint_min, secret_leak_text};
     let (gm, f) = (read(root, "GM_SECRET.md"), hidden_facts(root));
-    text.split('\n').filter(|l| secret_leak_text(&gm, l).is_empty() && secret_hint(&f, l).is_empty()).collect::<Vec<_>>().join("\n")
+    let secret = |l: &str| {
+        let l = id_names(l);
+        let who = l.strip_prefix("OFF-SCREEN ").map(|r| flat(r.split(':').next().unwrap_or(""))).unwrap_or_default();
+        !who.trim().is_empty() && f.iter().any(|x| !x.3.is_empty() && flat(&x.0).starts_with(&who))
+            || !secret_leak_text(&gm, &l).is_empty() || !secret_hint_min(&f, &l, 1).is_empty()
+    };
+    text.split('\n').filter(|l| !secret(l)).collect::<Vec<_>>().join("\n")
+}
+
+/// "npc:leo-finch" -> "Leo Finch" in a line.
+fn id_names(line: &str) -> String {
+    let mut parts = line.split("npc:");
+    let mut out = parts.next().unwrap_or("").to_string();
+    for p in parts {
+        let end = p.find(|c: char| !(c.is_alphanumeric() || c == '-' || c == '_')).unwrap_or(p.len());
+        out += &p[..end].split('-').map(|w| w.chars().take(1).flat_map(char::to_uppercase).chain(w.chars().skip(1)).collect::<String>()).collect::<Vec<_>>().join(" ");
+        out += &p[end..];
+    }
+    out
 }
 
 /// A FILES text without its GM_SECRET.md part (the pipeline mode's narrator). Twin: python crew.no_secret_file.
@@ -1037,10 +1057,18 @@ pub fn no_secret_file(text: &str) -> String {
 pub fn scope_outs(root: &Path, outs: &[Value]) -> Vec<Value> {
     scope_plan(root, &Value::Array(outs.to_vec())).as_array().cloned().unwrap_or_default()
 }
+/// One of a person who is not in the scene (STATE `present`) is read as an OFF-SCREEN note (scope_text): the missing
+/// clerk's own agent wrote "freezes in the boathouse loft" (12-25). Twin: python crew.scope_intents.
 pub fn scope_intents(root: &Path, xs: &[Intent]) -> Vec<Intent> {
+    let here = crate::core::validate::state_map(root).iter().find(|(k, _)| *k == "present").map(|(_, v)| v.to_lowercase()).unwrap_or_default();
+    let ok = |it: &Intent| {
+        let id = ig(it, "npc").to_lowercase();
+        let said = it.iter().filter(|(k, _)| k.as_str() != "npc").map(|(_, v)| v.replace('\n', " ")).collect::<Vec<_>>().join(" ");
+        here.contains(&id) || !scope_text(root, &format!("OFF-SCREEN {id}: {said}")).is_empty()
+    };
     use crate::core::records::{hidden_facts, secret_hint, secret_leak_text};
     let (gm, f) = (read(root, "GM_SECRET.md"), hidden_facts(root));
-    xs.iter().map(|it| it.iter().map(|(k, v)| (k.clone(), if secret_leak_text(&gm, v).is_empty() && secret_hint(&f, v).is_empty() { v.clone() } else { String::new() })).collect()).collect()
+    xs.iter().filter(|it| ok(it)).map(|it| it.iter().map(|(k, v)| (k.clone(), if secret_leak_text(&gm, v).is_empty() && secret_hint(&f, v).is_empty() { v.clone() } else { String::new() })).collect()).collect()
 }
 
 /// medium crew: {"npcs":[...]} -> intents for the NPCs asked about (others dropped), in cast order.
@@ -1483,6 +1511,25 @@ mod tests {
     use super::*;
 
     const VECTORS: &str = include_str!("../../../python/rpgtui/data/crew_vectors.json");
+
+    /// 12-25 (new story): the off-screen notes showed the missing clerk's hiding place in seven scenes.
+    #[test]
+    fn offscreen_secret_person() {
+        let g = std::env::temp_dir().join(format!("lboff-{}", std::process::id()));
+        std::fs::create_dir_all(&g).unwrap();
+        std::fs::write(g.join("GM_SECRET.md"), "## Hidden facts\n| fact | turn |\n|---|---|\n| Leo Finch is hiding in a disused boathouse on the West Quay, injured but alive. | T0000 |\n").unwrap();
+        let t = "OFF-SCREEN npc:leo-finch: stifles a groan (now at a loft)\nOFF-SCREEN npc:pip: shivers (now at the alley)\nPREPARED PUSH: npc:leo-finch slips out of the boathouse\nPREPARED PUSH: npc:leo-finch is sorely missed";
+        let keep = "OFF-SCREEN npc:pip: shivers (now at the alley)\nPREPARED PUSH: npc:leo-finch is sorely missed";
+        assert_eq!(scope_text(&g, t), keep);
+        let it = |n: &str| -> Intent { [("npc", n), ("does", "waits")].into_iter().map(|(k, v)| (k.into(), v.to_string())).collect() };
+        std::fs::write(g.join("STATE.md"), "| field | value |\n|---|---|\n| present | @protagonist, npc:pip |\n").unwrap();
+        assert_eq!(scope_intents(&g, &[it("npc:leo-finch"), it("npc:pip"), it("npc:mabel-quill")]).len(), 2);
+        std::fs::write(g.join("STATE.md"), "| field | value |\n|---|---|\n| present | @protagonist, npc:leo-finch |\n").unwrap();
+        assert_eq!(scope_intents(&g, &[it("npc:leo-finch")]).len(), 1, "found: he is in the scene");
+        std::fs::write(g.join("KNOWLEDGE.md"), "| @protagonist | known | Leo Finch is hiding in a disused boathouse on the West Quay, injured but alive. | seen |\n").unwrap();
+        assert!(scope_text(&g, "OFF-SCREEN npc:leo-finch: stifles a groan (now at a loft)").starts_with("OFF-SCREEN"), "learned in play");
+        let _ = std::fs::remove_dir_all(&g);
+    }
 
     #[test]
     fn drop_copied_and_no_hides() {

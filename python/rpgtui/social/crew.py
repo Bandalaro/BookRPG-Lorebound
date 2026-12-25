@@ -684,9 +684,29 @@ def no_secret_file(text: str) -> str:
 
 
 def scope_text(root, text: str) -> str:
-    """Prepared notes as the storyteller reads them: a line that gives away or hints at a hidden fact goes."""
+    """Prepared notes as the storyteller reads them (before referee.mask_unmet): a line that gives away or hints at a
+    hidden fact goes, here one of its names + one hidden word is enough; so does every off-screen move of a person a
+    hidden fact is about (12-25: "OFF-SCREEN npc:leo-finch: ... (now at boathouse)" showed the missing clerk in seven
+    scenes). Learned in play, the fact has no hidden words left and the lines come back. Twin: rust crew::scope_text."""
     facts = records.hidden_facts(root)
-    return "\n".join(ln for ln in text.split("\n") if not (records.secret_leak(root, ln) or records.secret_hint(facts, ln)))
+
+    def secret(ln: str) -> bool:
+        ln = re.sub(r"\bnpc:([\w-]+)", lambda m: m[1].replace("-", " ").title(), ln)
+        who = records._flat(ln[len("OFF-SCREEN "):].split(":", 1)[0]) if ln.startswith("OFF-SCREEN ") else ""
+        return bool(who.strip() and any(f[3] and records._flat(f[0]).startswith(who) for f in facts)
+                    or records.secret_leak(root, ln) or records.secret_hint(facts, ln, 1))
+    return "\n".join(ln for ln in text.split("\n") if not secret(ln))
+
+
+def scope_intents(root, intents: list) -> list:
+    """The NPC intentions as the Scene Writer reads them: scope_plan, and one of a person who is not in the scene (STATE
+    `present`) is read as an OFF-SCREEN note (scope_text): the missing clerk's own agent wrote "freezes in the boathouse
+    loft" (12-25). Twin: rust crew::scope_intents."""
+    from ..core.engine_native import state_map
+    here = state_map(root).get("present", "").lower()
+    note = lambda it: f"OFF-SCREEN {it.get('npc', '')}: " + " ".join(str(it.get(k) or "") for k in NPC_KEYS if k != "npc")
+    ok = lambda it: str(it.get("npc", "")).lower() in here or scope_text(root, note(it).replace("\n", " "))
+    return scope_plan(root, [it for it in intents if ok(it)])
 
 
 def scope_plan(root, v, facts: list | None = None):

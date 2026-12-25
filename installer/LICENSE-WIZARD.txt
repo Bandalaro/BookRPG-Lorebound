@@ -89,8 +89,6 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 ========================================================================
 
-GAME-MASTER RULES LICENCE (LICENSE-RULES.txt)
-
 SCOPE
 
 This licence covers only the BookRPG Game-Master rules and prompts ("the Rules"):

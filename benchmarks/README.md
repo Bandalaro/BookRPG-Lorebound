@@ -18,7 +18,7 @@ says what each one does, and `results/` holds its raw output.
 ## Tests 1 to 3 (24 December 2026)
 
 Offline, with a fixed random seed (20261224) and no AI model. They run the Python engine's real code. The Rust engine has the same fixes, checked by its
-own test suite (371 passed, 0 failed, 7 skipped by default), but these three scripts have not been run against it. Together they take
+own test suite (372 passed, 0 failed, 7 skipped by default), but these three scripts have not been run against it. Together they take
 about 40 seconds on a laptop (Intel i7-11800H, 16 GB RAM).
 
 The first run found real bugs. We fixed them and ran the same tests again, so both runs are shown.
@@ -228,3 +228,30 @@ needs an exact phrase, such as "third stone". The same rule is used for both gam
 - The repeated correction was much more common with memory off and may have cost that game some answers.
 - The games were stopped twice and continued from their saves, at turns 59 and 95 with memory on, and 58 and 94 with it off.
 - Costs use the public price on the day ($0.62 per million tokens in, $1.85 out).
+
+## Extra: a new 32-move story, and a spoiler we fixed (25 December 2026)
+
+After the fixes from test 7, we played a different story on the same AI: a missing ledger, a clerk in hiding, and an innkeeper
+who knows more than he says. All 32 moves were saved, and the four memory questions were all answered correctly.
+
+It also found a new problem. The clerk's hiding place, which the player had not discovered, was named in **every scene from move
+26 to move 32**. The secret had reached the storyteller by two routes: notes about what people do off-screen, and the plans of
+people who were not in the scene.
+
+We closed both routes in the Python and Rust engines, went back to a save from before the leak, and played 8 of the moves again
+(20, 22, 23, 25, 27, 29, 31 and 32):
+
+| | Before the fix | After |
+|---|---|---|
+| Replayed moves that named the hiding place | 4 of 8 | **0 of 8** |
+| Turns saved | 8 of 8 | 8 of 8 |
+
+In the replay, the hiding place was never in the text sent to the storyteller. The planning step still sees it, because it has to
+know the truth to run the world.
+
+**Limits:**
+
+- This is one secret in one story, replayed once, on the Python engine. The Rust fix is tested without an AI.
+- The filter works on names and matching words, so a secret described in completely different words could still get through.
+- While a secret about someone is hidden, the storyteller also loses harmless off-screen moments about that person.
+- Saves made before these fixes keep whatever was already written in them.

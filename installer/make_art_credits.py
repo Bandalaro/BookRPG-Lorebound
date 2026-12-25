@@ -1,5 +1,5 @@
 """Build-time: write installer/CREDITS-ART.txt (LPC art credits) from assets/lpc/CREDITS.csv + the place tile packs,
-and installer/LICENSE-WIZARD.txt = root LICENSE + the credits (the setup's licence page).
+and installer/LICENSE-WIZARD.txt = root LICENSE + LICENSE-RULES.txt + the credits (the setup's licence page).
 UTF-8 with BOM: Inno Setup reads BOM-less .txt as ANSI. docs/legal/make_notices.py reuses authors()."""
 import csv
 import re
@@ -95,8 +95,9 @@ def main() -> None:
     credits = HEADER + f"\nCHARACTER ARTISTS ({len(names)}), as credited in CREDITS.csv:\n" + "".join(f"  {n}\n" for n in names)
     (HERE / "CREDITS-ART.txt").write_text(credits, encoding="utf-8-sig")
     lic = (HERE.parent / "LICENSE").read_text(encoding="utf-8-sig")  # root LICENSE = the setup licence page
+    rules = (HERE.parent / "LICENSE-RULES.txt").read_text(encoding="utf-8-sig")   # the sealed rules inside every app
     sep = "\n" + "=" * 72 + "\n\n"
-    (HERE / "LICENSE-WIZARD.txt").write_text(lic.rstrip() + "\n" + sep + credits, encoding="utf-8-sig")
+    (HERE / "LICENSE-WIZARD.txt").write_text(lic.rstrip() + "\n" + sep + rules.rstrip() + "\n" + sep + credits, encoding="utf-8-sig")
     print(f"CREDITS-ART.txt: {len(names)} artists")
 
 

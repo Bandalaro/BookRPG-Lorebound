@@ -168,7 +168,7 @@ pub fn secret_leak_text(gm: &str, text: &str) -> String {
 pub type Hidden = (String, Vec<String>, std::collections::BTreeSet<String>, std::collections::BTreeSet<String>, Vec<String>);
 
 /// " lowercase words joined by one space ", no possessive 's.
-fn flat(text: &str) -> String {
+pub(crate) fn flat(text: &str) -> String {
     let low = text.to_lowercase().replace('\u{2019}', "'");
     let ws: Vec<&str> = low.split(|c: char| !(c.is_alphanumeric() || c == '\'')).map(|w| w.strip_suffix("'s").unwrap_or(w))
         .flat_map(|w| w.split('\'')).filter(|w| !w.is_empty()).collect();
@@ -218,11 +218,14 @@ pub fn hidden_facts(root: &std::path::Path) -> Vec<Hidden> {
 
 /// The hidden fact a plan / NPC text hints at in other words ("" = none): one of its names + 2 of its hidden words, or 3
 /// hidden words. Stricter than secret_leak_text: only for what an AI hands the story's writer. Twin: python secret_hint.
-pub fn secret_hint(facts: &[Hidden], text: &str) -> String {
+pub fn secret_hint(facts: &[Hidden], text: &str) -> String { secret_hint_min(facts, text, 2) }
+
+/// secret_hint where one of the fact's names + `least` hidden words are enough. Twin: python secret_hint(..., least).
+pub fn secret_hint_min(facts: &[Hidden], text: &str, least: usize) -> String {
     let (have, words, fl) = (leak_names(text), gist(text), flat(text));
     facts.iter().find(|(_, names, _, hid, new)| {
         let n = words.intersection(hid).count();
-        new.iter().any(|x| fl.contains(&format!(" {x} "))) || n >= 3 || n == 2 && names.iter().any(|x| have.iter().any(|h| {
+        new.iter().any(|x| fl.contains(&format!(" {x} "))) || n >= 3 || n >= least && names.iter().any(|x| have.iter().any(|h| {
             let (a, b) = (format!(" {x} "), format!(" {h} "));
             a.contains(&b) || b.contains(&a)
         }))

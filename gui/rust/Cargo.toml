@@ -1,6 +1,6 @@
 [package]
 name = "lorebound-gui"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2021"
 publish = false
 description = "Lorebound native desktop GUI (wxWidgets via wxDragon); twin of gui/python (wxPython), shared XRC in gui/ui"

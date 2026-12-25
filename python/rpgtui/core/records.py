@@ -103,14 +103,14 @@ def _flat(text: str) -> str:
     return " " + " ".join(re.findall(r"[^\W_]+", re.sub(r"['’]s\b", "", (text or "").lower()))) + " "
 
 
-def secret_hint(facts: list[tuple], text: str) -> str:
+def secret_hint(facts: list[tuple], text: str, least: int = 2) -> str:
     """The hidden fact a plan / NPC text hints at in other words ('' = none): a name no public text has,
-    one of its names + 2 of its hidden words, or 3 hidden words. Stricter than secret_leak: only for what an AI hands the story's writer. Twin: rust secret_hint."""
+    one of its names + `least` (2) of its hidden words, or 3 hidden words. Stricter than secret_leak: only for what an AI hands the story's writer. Twin: rust secret_hint."""
     have, words = _leak_names(text), _gist(text)
     flat = _flat(text)
     for fact, names, _own, hid, new in facts:
         n = len(words & hid)
-        if any(f" {x} " in flat for x in new) or n >= 3 or n == 2 and any(f" {x} " in f" {h} " or f" {h} " in f" {x} " for x in names for h in have):
+        if any(f" {x} " in flat for x in new) or n >= 3 or n >= least and any(f" {x} " in f" {h} " or f" {h} " in f" {x} " for x in names for h in have):
             return fact
     return ""
 

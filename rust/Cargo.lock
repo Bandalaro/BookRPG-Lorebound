@@ -1337,7 +1337,7 @@ dependencies = [
 
 [[package]]
 name = "rpg-tui"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "crossterm",
  "dirs",

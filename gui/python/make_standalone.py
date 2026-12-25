@@ -78,7 +78,7 @@ subprocess.run([str(PY), "-m", "nuitka", "--mode=standalone", "--python-flag=-m"
                 "--windows-console-mode=disable", f"--windows-icon-from-ico={ICON}",
                 f"--include-data-files={ICON}=app-icon.ico",   # the window + taskbar icon (lorebound_gui.set_icon)
                 "--company-name=Lorebound", "--product-name=Lorebound", "--file-description=Lorebound",
-                "--file-version=2.0.0.0", "--product-version=2.0.0.0",
+                "--file-version=2.0.1.0", "--product-version=2.0.1.0",
                 *[f"--include-package={p}" for p in INCLUDE],
                 *[f"--include-package-data={p}" for p in WITH_DATA],
                 *[f"--include-module={m}" for m in SG_MODULES + ("wx.aui", "wx.propgrid", "wx.richtext", "wx.xrc")],

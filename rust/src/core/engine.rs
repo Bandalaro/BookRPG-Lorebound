@@ -1541,8 +1541,10 @@ impl Engine {
         let (facts, due) = self.code_prep(camp);
         let prep = self.take_prep(camp, turn_no); // referee.md: the last commit's nudges + correction
         // test 1c: an NPC the hero never met is named by role only in what the narrator reads (no cutaway leak)
-        let prepped = crate::memory::referee::mask_unmet(camp, &crate::social::crew::prep_text(&prep, &due), &format!("{user}\n{last}"));
-        let mem = [mem, prepped, facts.clone()].into_iter().filter(|x| !x.is_empty())
+        let (notes, seen) = (crate::social::crew::prep_text(&prep, &due), format!("{user}\n{last}"));
+        let prepped = crate::memory::referee::mask_unmet(camp, &notes, &seen);
+        let told = crate::memory::referee::mask_unmet(camp, &crate::social::crew::scope_text(camp, &notes), &seen); // the narrator's
+        let mem = [mem, prepped.clone(), facts.clone()].into_iter().filter(|x| !x.is_empty())
             .collect::<Vec<_>>().join("\n\n");
         // ---- PLAN
         let t0 = std::time::Instant::now();
@@ -1567,6 +1569,7 @@ impl Engine {
             let f2 = if f2 != user && f2.ends_with(user) { f2[..f2.len() - user.len()].trim_end().to_string() } else { files.clone() };
             mem.replacen(&files, &f2, 1)
         };
+        let mem = if prepped.is_empty() { mem } else { mem.replacen(&prepped, &told, 1) };
         // test 1c: the 1b briefs + checks here too (a recall question's facts; the scene checks + ONE repair)
         let focus = crate::social::crew::focus_text(camp, user).trim().to_string();
         let nmem = [focus.as_str(), mem.as_str(), sit.as_str()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
@@ -1705,7 +1708,10 @@ impl Engine {
         all_due.extend(self.due.iter().cloned());
         self.due = all_due.clone(); // fired now: an app-mode fallback still hands them to the GM
         // test 1c: an NPC the hero never met is named by role only in what the narrator reads (no cutaway leak)
-        let prepared = [crate::memory::referee::mask_unmet(camp, &cw::prep_text(&prep, &all_due), &format!("{user}\n{last}")), facts.clone()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
+        let (notes, seen) = (cw::prep_text(&prep, &all_due), format!("{user}\n{last}"));
+        let told = [crate::memory::referee::mask_unmet(camp, &cw::scope_text(camp, &notes), &seen), cw::scope_text(camp, &facts)] // the Scene Writer's
+            .into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
+        let prepared = [crate::memory::referee::mask_unmet(camp, &notes, &seen), facts.clone()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
         if !prepared.is_empty() {
             mem = format!("{mem}\n\n{prepared}").trim().to_string();
         }
@@ -1846,7 +1852,6 @@ impl Engine {
             let sfiles = if sfull != user && sfull.ends_with(user) { sfull[..sfull.len() - user.len()].trim_end() } else { "" };
             let lastf = if last.is_empty() { String::new() } else { pl::fill(&txt("last_scene"), &[("scene", &last)]) };
             let menu = self.menu_s(camp, Some(&plan), size == "medium" || size == "full"); // Phase 3: the request menu (in the scene's @@CHANGES list)
-            let told = cw::scope_text(camp, &prepared);
             let smem = [lastf.as_str(), sfiles, told.as_str(), sit.as_str(), menu.as_str()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
             let (mut splan, mut slen, mut ex_notes) = (plan.clone(), cw::length_note(&self.cfg.scene_length), Vec::new());
             if ex_on { // expressive pack: the plan's fields (code-defaulted) + what the scene must deliver

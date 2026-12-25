@@ -1,5 +1,5 @@
 @echo off
-REM Builds BookRPG-Setup-2.0.0.exe: packs the skill + prompt blobs, builds both desktop GUI editions (Python:
+REM Builds BookRPG-Setup-2.0.1.exe: packs the skill + prompt blobs, builds both desktop GUI editions (Python:
 REM Nuitka standalone; Rust: gui\rust\build.ps1), renders the wizard images, then compiles RPGDungeon.iss with ISCC.
 REM set BOOKRPG_SKIP_APPS=1 to package already-built apps (steps 1-3 skipped: one clean build, no rebuild loops).
 setlocal
@@ -45,7 +45,9 @@ if not defined ISCC (
 
 REM LPC art credits -> CREDITS-ART.txt + the wizard's licence page (LICENSE-WIZARD.txt)
 "%PY%" "%HERE%make_art_credits.py" || exit /b 1
+REM THIRD_PARTY_NOTICES.txt from what this build links
+"%PY%" "%ROOT%\docs\legal\make_notices.py" || exit /b 1
 "%ISCC%" "%HERE%RPGDungeon.iss" || exit /b 1
 echo.
-echo Done. Installer at: %HERE%output\BookRPG-Setup-2.0.0.exe
+echo Done. Installer at: %HERE%output\BookRPG-Setup-2.0.1.exe
 endlocal
