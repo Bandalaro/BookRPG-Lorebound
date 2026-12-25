@@ -665,21 +665,41 @@ def scope_secrets(root, it: dict | None) -> dict | None:
     """full-3: an NPC's words and deeds never carry a GM_SECRET hidden fact play has not revealed (records.secret_leak):
     that line is dropped, the rest of the intention stays. Twin: rust crew::scope_secrets."""
     if it:
+        facts = records.hidden_facts(root)
         for k in ("says", "does"):
-            if it.get(k) and records.secret_leak(root, it[k]):
+            if it.get(k) and (records.secret_leak(root, it[k]) or records.secret_hint(facts, it[k])):
                 it[k] = ""
     return it
 
 
-def scope_plan(root, v):
+def no_secret_file(text: str) -> str:
+    """A FILES text without its GM_SECRET.md part (the pipeline mode's narrator). Twin: rust crew::no_secret_file."""
+    out, skip = [], False
+    for ln in text.split("\n"):
+        if ln.startswith("----- "):
+            skip = "GM_SECRET.md" in ln
+        if not skip:
+            out.append(ln)
+    return "\n".join(out)
+
+
+def scope_text(root, text: str) -> str:
+    """Prepared notes as the storyteller reads them: a line that gives away or hints at a hidden fact goes."""
+    facts = records.hidden_facts(root)
+    return "\n".join(ln for ln in text.split("\n") if not (records.secret_leak(root, ln) or records.secret_hint(facts, ln)))
+
+
+def scope_plan(root, v, facts: list | None = None):
     """full-3 (engine-fixes-2026-12-15.md): the Director's plan as the Scene Writer / narrator reads it. The Director
     reads GM_SECRET, the call the player sees never does: a plan text that gives a hidden fact away (records.secret_leak)
-    is blanked, a list item dropped; the rest of the plan stays. Twin: rust crew::scope_plan."""
+    or hints at it (records.secret_hint) is blanked, a list item dropped; the rest of the plan stays. Twin: rust
+    crew::scope_plan."""
+    facts = records.hidden_facts(root) if facts is None else facts
     if isinstance(v, dict):
-        return {k: scope_plan(root, x) for k, x in v.items()}
+        return {k: scope_plan(root, x, facts) for k, x in v.items()}
     if isinstance(v, list):
-        return [x for x in (scope_plan(root, y) for y in v) if x != ""]
-    return "" if isinstance(v, str) and records.secret_leak(root, v) else v
+        return [x for x in (scope_plan(root, y, facts) for y in v) if x != ""]
+    return "" if isinstance(v, str) and (records.secret_leak(root, v) or records.secret_hint(facts, v)) else v
 
 
 def _intent(v, nid: str | None = None) -> dict | None:

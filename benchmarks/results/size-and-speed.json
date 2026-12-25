@@ -1,0 +1,39 @@
+{
+ "built": "2.0.0, 18 December 2026",
+ "setup_mb": 247.9,
+ "art_mb": 135.7,
+ "apps": {
+  "rust": {
+   "program_mb": 97.0,
+   "installed_mb": 232.7,
+   "first_start_s": 2.64,
+   "start_s_median": 0.59,
+   "start_s_all": [
+    2.64,
+    0.59,
+    1.22,
+    1.22,
+    0.46,
+    0.59
+   ],
+   "working_set_mib": 216,
+   "private_mib": 190
+  },
+  "python": {
+   "program_mb": 206.8,
+   "installed_mb": 342.5,
+   "first_start_s": 6.31,
+   "start_s_median": 1.99,
+   "start_s_all": [
+    6.31,
+    1.99,
+    1.53,
+    1.8,
+    2.63,
+    2.14
+   ],
+   "working_set_mib": 223,
+   "private_mib": 170
+  }
+ }
+}

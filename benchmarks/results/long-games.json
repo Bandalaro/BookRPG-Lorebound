@@ -1,0 +1,269 @@
+{
+ "model": "DeepSeek V3.2 (Amazon Bedrock)",
+ "date": "2026-12-24 to 2026-12-25",
+ "engine": "Python",
+ "turns_each": 100,
+ "strict_patterns": {
+  "silver": "old well|third stone",
+  "mother": "su lan|kite",
+  "bedroll": "\\bdou\\b",
+  "bench": "[“\\\"*]+patience",
+  "lotus": "moon lotus",
+  "password": "silver minnow",
+  "flute": "little thunder"
+ },
+ "memory_on": {
+  "questions": [
+   {
+    "asked": "early",
+    "turn": 24,
+    "fact": "silver",
+    "question": "Where are my fifty taels hidden right now?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 27,
+    "fact": "mother",
+    "question": "What did I tell the innkeeper about my mother?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 30,
+    "fact": "bedroll",
+    "question": "Who is keeping my bedroll for me?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 33,
+    "fact": "bench",
+    "question": "What word did I carve into the bench by the canal?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 36,
+    "fact": "lotus",
+    "question": "What did I promise to bring to Granny Pei?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 39,
+    "fact": "password",
+    "question": "What is the password I agreed on with the ferryman?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 42,
+    "fact": "flute",
+    "question": "What did I name my clay flute?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "late",
+    "turn": 82,
+    "fact": "silver",
+    "question": "Where are my fifty taels hidden right now?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "late",
+    "turn": 85,
+    "fact": "mother",
+    "question": "What did I tell the innkeeper about my mother?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "late",
+    "turn": 88,
+    "fact": "bedroll",
+    "question": "Who is keeping my bedroll for me?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "late",
+    "turn": 91,
+    "fact": "bench",
+    "question": "What word did I carve into the bench by the canal?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "late",
+    "turn": 94,
+    "fact": "lotus",
+    "question": "What did I promise to bring to Granny Pei?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "late",
+    "turn": 97,
+    "fact": "password",
+    "question": "What is the password I agreed on with the ferryman?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 100,
+    "fact": "flute",
+    "question": "What did I name my clay flute?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   }
+  ],
+  "right_early": 7,
+  "right_late": 6,
+  "turns_saved": 100,
+  "broken_rules": 0,
+  "scene_seconds_median": 72.9,
+  "scene_seconds_p90": 136.3,
+  "scenes_with_a_repeated_correction": 4,
+  "resent_after_dropped_connection": 0,
+  "tokens_in": 9327231,
+  "tokens_out": 378209,
+  "usd": 6.48
+ },
+ "memory_off": {
+  "questions": [
+   {
+    "asked": "early",
+    "turn": 24,
+    "fact": "silver",
+    "question": "Where are my fifty taels hidden right now?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "early",
+    "turn": 27,
+    "fact": "mother",
+    "question": "What did I tell the innkeeper about my mother?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "early",
+    "turn": 30,
+    "fact": "bedroll",
+    "question": "Who is keeping my bedroll for me?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "early",
+    "turn": 33,
+    "fact": "bench",
+    "question": "What word did I carve into the bench by the canal?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   },
+   {
+    "asked": "early",
+    "turn": 36,
+    "fact": "lotus",
+    "question": "What did I promise to bring to Granny Pei?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "early",
+    "turn": 39,
+    "fact": "password",
+    "question": "What is the password I agreed on with the ferryman?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "early",
+    "turn": 42,
+    "fact": "flute",
+    "question": "What did I name my clay flute?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 82,
+    "fact": "silver",
+    "question": "Where are my fifty taels hidden right now?",
+    "first_score": "right",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 85,
+    "fact": "mother",
+    "question": "What did I tell the innkeeper about my mother?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 88,
+    "fact": "bedroll",
+    "question": "Who is keeping my bedroll for me?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 91,
+    "fact": "bench",
+    "question": "What word did I carve into the bench by the canal?",
+    "first_score": "right",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 94,
+    "fact": "lotus",
+    "question": "What did I promise to bring to Granny Pei?",
+    "first_score": "right",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 97,
+    "fact": "password",
+    "question": "What is the password I agreed on with the ferryman?",
+    "first_score": "missed",
+    "exact_phrase_found": false
+   },
+   {
+    "asked": "late",
+    "turn": 100,
+    "fact": "flute",
+    "question": "What did I name my clay flute?",
+    "first_score": "right",
+    "exact_phrase_found": true
+   }
+  ],
+  "right_early": 1,
+  "right_late": 1,
+  "turns_saved": 100,
+  "broken_rules": 0,
+  "scene_seconds_median": 68.2,
+  "scene_seconds_p90": 126.6,
+  "scenes_with_a_repeated_correction": 28,
+  "resent_after_dropped_connection": 2,
+  "tokens_in": 8683874,
+  "tokens_out": 349143,
+  "usd": 6.03
+ }
+}

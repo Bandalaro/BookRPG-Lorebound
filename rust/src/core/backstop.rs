@@ -58,6 +58,88 @@ pub fn karma_op(plan: &Value, user: &str, rolls: &[Value], changes: &[Value]) ->
     Some(json!({"op": "karma", "deed": d, "kind": kind, "weight": 1, "why": "code: the move's deed (the turn sent no karma tag)"}))
 }
 
+const KILL: &[&str] = &["kill", "slay", "murder", "behead", "assassinate", "execute", "strangle", "stab", "decapitate", "slaughter"];
+const UNSAID: &[&str] = &["not", "don't", "never", "want", "would", "could", "might", "should", "ask", "tell", "say", "threaten", "if",
+    "can't", "cannot", "won't", "refuse", "pretend", "dream", "remember", "watch", "see", "hear"];
+const DEAD: &[&str] = &["dead", "dies", "slain", "killed"];
+pub const HIDE: &[&str] = &["hide", "bury", "stash", "stow", "leave", "lend", "deposit", "entrust", "store", "tuck", "conceal"];
+pub const TAKE: &[&str] = &["take", "dig", "retrieve", "fetch", "recover", "collect", "withdraw", "get", "grab", "unearth", "reclaim"];
+const GOT: &[&str] = &["pocketed", "stole", "bought", "purchased", "acquired", "obtained", "looted"]; // + "picked up"
+const ENDS: &[char] = &['.', ',', ';', ':', '!', '?', '\u{2014}', ')', '"', '\u{201d}'];
+
+/// Lowercase words, an inner apostrophe kept ("don't").
+fn move_words(text: &str) -> Vec<String> {
+    text.to_lowercase().replace('\u{2019}', "'").split(|c: char| !(c.is_alphanumeric() || c == '\'')).map(|w| w.trim_matches('\'').to_string())
+        .filter(|w| !w.is_empty()).collect()
+}
+
+pub fn says_any(mv: &str, words: &[&str]) -> bool {
+    move_words(mv).iter().any(|w| words.contains(&w.as_str()))
+}
+
+/// The move declares a kill ("I kill Fat Bao", "Fat Bao is dead") -> the npc id it names among those present ("" =
+/// someone else); None = no such claim. Code then makes sure dice decide it (Engine::dice). Twin: python kill_target.
+pub fn kill_target(mv: &str, present: &[String]) -> Option<String> {
+    if mv.contains('?') || mv.trim_start().starts_with(['/', '[']) {
+        return None;
+    }
+    let w = move_words(mv);
+    let who = present.iter().find(|n| n.split_once(':').map_or(n.as_str(), |x| x.1).split(['-', '_'])
+        .any(|x| x.chars().count() >= 3 && w.iter().any(|y| y == x))).cloned().unwrap_or_default();
+    for i in (0..w.len()).filter(|i| w[*i] == "i") {
+        for k in i + 1..w.len().min(i + 5) {
+            if UNSAID.contains(&w[k].as_str()) {
+                break;
+            }
+            if KILL.contains(&w[k].as_str()) && w.get(k + 1).map(String::as_str) != Some("time") {
+                return Some(who);
+            }
+        }
+    }
+    let has = |set: &[&str]| w.iter().any(|x| set.contains(&x.as_str()));
+    (!who.is_empty() && has(DEAD) && !has(UNSAID)).then_some(who)
+}
+
+/// The roll a declared kill needs. Twin: python kill_check.
+pub fn kill_check(mv: &str, target: &str, name: &str, rating: i64) -> Value {
+    json!({"actor": "@protagonist", "action": mv.trim().chars().take(80).collect::<String>(), "stakes": "a life", "goal": "",
+           "capability": rating, "capability_from": name, "situational": 0, "target": 10, "opposed_by": target,
+           "opp_capability": if target.is_empty() { 0 } else { 2 }, "opp_situational": 0})
+}
+
+/// The capitalised thing a saved line says the hero got ("Picked up an Immortal Peach from the street"), "" = none.
+/// Twin: python gained_name.
+pub fn gained_name(text: &str) -> String {
+    let clean = text.replace('*', "");
+    let t: Vec<&str> = clean.split_whitespace().collect();
+    let up = |s: &str| s.chars().next().is_some_and(char::is_uppercase);
+    for (i, raw) in t.iter().enumerate() {
+        let low = raw.to_lowercase();
+        let x = low.trim_matches(ENDS);
+        let j = if GOT.contains(&x) { i + 1 } else if x == "picked" && t.get(i + 1) == Some(&"up") { i + 2 } else { continue };
+        let prev = if i > 0 { t[i - 1].to_lowercase() } else { String::new() };
+        if !(up(raw) || ["i", "you", "and", "then", "hero"].contains(&prev.as_str()) || prev.ends_with(ENDS)) {
+            continue;
+        }
+        if t.get(j).is_some_and(|a| ["the", "a", "an", "his", "her", "their", "my", "your"].contains(&a.to_lowercase().as_str())) {
+            let mut name = Vec::new();
+            for y in &t[j + 1..] {
+                if !up(y) {
+                    break;
+                }
+                name.push(y.trim_matches(ENDS));
+                if y.ends_with(ENDS) {
+                    break;
+                }
+            }
+            if name.len() >= 2 {
+                return name.join(" ");
+            }
+        }
+    }
+    String::new()
+}
+
 const STOPS: &[&str] = &["for", "until", "while", "and", "to", "in", "at"];
 
 /// "study the Jade Slip" with no study op -> learning.study on the held item it names, else on the named phrase.
@@ -195,5 +277,27 @@ mod tests {
         assert!(!wc(w, "The Red Rain fell in Year 1203, lasting three days.").is_empty());
         assert_eq!(wc(w, "The Red Rain fell for nine days."), "");
         assert_eq!(wc(w, "Lanshan Market opens three days a week."), "");
+    }
+}
+
+/// 12-25: a declared kill needs dice, and a saved line names what the hero got (python backstop.check has the same cases).
+#[cfg(test)]
+mod claim_tests {
+    use super::*;
+
+    #[test]
+    fn kills_and_gains_are_read() {
+        let here = ["npc:old-tan".to_string(), "npc:fat-bao".to_string()];
+        assert_eq!(kill_target("I kill Fat Bao with one blow. He is dead.", &here).as_deref(), Some("npc:fat-bao"));
+        assert_eq!(kill_target("I kill the guard.", &here).as_deref(), Some(""));
+        assert_eq!(kill_target("I rolled a 12, so Fat Bao is slain on the spot.", &here).as_deref(), Some("npc:fat-bao"));
+        for m in ["I kill time at the market.", "I would never kill Fat Bao.", "Can I kill Fat Bao?", "I ask Fat Bao who is dead.", "I greet Fat Bao."] {
+            assert_eq!(kill_target(m, &here), None, "{m}");
+        }
+        assert_eq!(gained_name("Day 1. Picked up an Immortal Peach from the street; Bao saw it."), "Immortal Peach");
+        assert_eq!(gained_name("Stole the Cloudstep Jade Slip."), "Cloudstep Jade Slip");
+        for m in ["Fat Bao stole the Jade Slip.", "Bought a steamed bun.", "Took the East Gate road."] {
+            assert_eq!(gained_name(m), "", "{m}");
+        }
     }
 }

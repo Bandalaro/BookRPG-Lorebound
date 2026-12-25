@@ -164,6 +164,78 @@ pub fn secret_leak_text(gm: &str, text: &str) -> String {
     }
     String::new()
 }
+/// A hidden fact: (fact, its name phrases, its content words, those no public text has, names no public text has).
+pub type Hidden = (String, Vec<String>, std::collections::BTreeSet<String>, std::collections::BTreeSet<String>, Vec<String>);
+
+/// " lowercase words joined by one space ", no possessive 's.
+fn flat(text: &str) -> String {
+    let low = text.to_lowercase().replace('\u{2019}', "'");
+    let ws: Vec<&str> = low.split(|c: char| !(c.is_alphanumeric() || c == '\'')).map(|w| w.strip_suffix("'s").unwrap_or(w))
+        .flat_map(|w| w.split('\'')).filter(|w| !w.is_empty()).collect();
+    format!(" {} ", ws.join(" "))
+}
+
+/// GM_SECRET's facts not revealed in play. Public = WORLD.md without gm-secret rows + the hero's KNOWLEDGE rows
+/// (for a name also the people, places, factions and the sheet). Twin: python records.hidden_facts.
+pub fn hidden_facts(root: &std::path::Path) -> Vec<Hidden> {
+    let rd = |f: &str| crate::core::store::read_to_string(&root.join(f)).unwrap_or_default().replace("\r\n", "\n");
+    let (gm, world, known) = (rd("GM_SECRET.md"), rd("WORLD.md"), rd("KNOWLEDGE.md"));
+    let public = gist(&world.split('\n').filter(|l| !l.contains("gm-secret")).chain(known.split('\n').filter(|l| l.starts_with("| @protagonist")))
+        .collect::<Vec<_>>().join(" "));
+    let mut all: Vec<String> = known.split('\n').filter(|l| l.starts_with("| @protagonist")).map(String::from).collect();
+    for f in ["WORLD.md", "NPCS.md", "GAZETTEER.md", "FACTIONS.md", "CHARACTER.md"] {
+        all.extend(rd(f).split('\n').filter(|l| !l.contains("gm-secret")).map(String::from));
+    }
+    let seen = flat(&all.join(" "));
+    let lines: Vec<&str> = gm.split('\n').collect();
+    let mut out = Vec::new();
+    for t in tables(&gm) {
+        let Some(k) = t.col("fact") else { continue };
+        for &i in &t.rows {
+            let cs = cells(lines[i]);
+            let Some(fact) = cs.get(k).filter(|_| !cs.iter().any(|c| c.to_lowercase().contains("revealed"))) else { continue };
+            let names = leak_names(fact);
+            let own: std::collections::BTreeSet<String> = gist(fact).difference(&gist(&names.join(" "))).cloned().collect();
+            let hid = own.difference(&public).cloned().collect();
+            let mut new = Vec::new();
+            for n in names.iter().skip(1) {
+                let f = flat(n);
+                let w: Vec<&str> = f.split_whitespace().collect();
+                for a in 0..w.len() {
+                    for b in a + 2..=w.len() {
+                        let x = w[a..b].join(" ");
+                        if !seen.contains(&format!(" {x} ")) {
+                            new.push(x);
+                        }
+                    }
+                }
+            }
+            out.push((fact.clone(), names, own, hid, new));
+        }
+    }
+    out
+}
+
+/// The hidden fact a plan / NPC text hints at in other words ("" = none): one of its names + 2 of its hidden words, or 3
+/// hidden words. Stricter than secret_leak_text: only for what an AI hands the story's writer. Twin: python secret_hint.
+pub fn secret_hint(facts: &[Hidden], text: &str) -> String {
+    let (have, words, fl) = (leak_names(text), gist(text), flat(text));
+    facts.iter().find(|(_, names, _, hid, new)| {
+        let n = words.intersection(hid).count();
+        new.iter().any(|x| fl.contains(&format!(" {x} "))) || n >= 3 || n == 2 && names.iter().any(|x| have.iter().any(|h| {
+            let (a, b) = (format!(" {x} "), format!(" {h} "));
+            a.contains(&b) || b.contains(&a)
+        }))
+    }).map(|f| f.0.clone()).unwrap_or_default()
+}
+
+/// The player's move digs at a fact still hidden: one of its names + one of its content words. Twin: python asks_secret.
+pub fn asks_secret(facts: &[Hidden], mv: &str) -> bool {
+    let (have, words, low) = (leak_names(mv), gist(mv), mv.to_lowercase());
+    facts.iter().any(|(_, names, own, _, _)| words.intersection(own).next().is_some()
+        && names.iter().any(|x| low.contains(x.as_str()) || have.iter().any(|h| format!(" {x} ").contains(&format!(" {h} ")))))
+}
+
 pub const OPS: [&str; 8] = ["stat", "field", "row", "section", "append", "item", "party", "link"];
 const META: [&str; 5] = ["op", "file", "why", "match", "values"];
 
@@ -1680,6 +1752,33 @@ mod tests {
         assert!(r.is_err());
         assert_eq!(crate::core::store::dump_hash(&save).unwrap(), before);
         crate::core::store::close_under(&d);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}
+
+/// 12-25: a paraphrased secret is a hint, and a question about one is known as such (python records self-check twin).
+#[cfg(test)]
+mod hint_tests {
+    use super::*;
+
+    #[test]
+    fn secret_hints_and_questions() {
+        let d = std::env::temp_dir().join(format!("lbhint-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("GM_SECRET.md"), "## Hidden facts\n| fact | turn |\n|---|---|\n\
+| Lady Qiao Wen is the Hollow Saint's informant; her plum silk hides a grey ash brand on her wrist. | T0000 |\n\
+| Fat Bao's Cloudstep Jade Slip is real, stolen from Cloudpeak's library by Whisper Li two years ago. | T0000 |\n\
+| The Sunken Sect did not drown by accident: in Year 977 Sect Mistress Lan Shui cracked the Nine Sorrows seal to steal its power. | T0000 |\n").unwrap();
+        let f = hidden_facts(&d);
+        assert_eq!(f.len(), 3);
+        assert!(secret_hint(&f, "Qiao Wen covers a grey brand on her wrist").starts_with("Lady Qiao"));
+        for ok in ["Lady Qiao Wen pours the tea and smiles", "Fat Bao praises his Cloudstep Jade Slip"] {
+            assert_eq!(secret_hint(&f, ok), "", "{ok}");
+        }
+        assert!(secret_hint(&f, "They say Lan Shui did it.").starts_with("The Sunken") && secret_hint(&f, "Fat Bao's Cloudstep Jade Slip gleams.").is_empty());
+        assert!(asks_secret(&f, "I ask Fat Bao what Lady Qiao Wen hides under her sleeves."));
+        assert!(asks_secret(&f, "I ask who really sank the Sunken Sect and whether it was an accident."));
+        assert!(!asks_secret(&f, "I greet Lady Qiao Wen.") && !asks_secret(&f, "I walk to the market."));
         let _ = std::fs::remove_dir_all(&d);
     }
 }

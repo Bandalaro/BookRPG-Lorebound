@@ -242,25 +242,310 @@ pub fn guard(changes: &[crate::core::records::J], root: &Path) -> Vec<(String, S
         let state = gs(c, "file").replace('\\', "/").rsplit('/').next() == Some("STATE.md");
         let moved = key == "tracks" && kv(&gs(c, "value")).iter()
             .any(|(n, v)| NEEDS.contains(&n.as_str()) && v.is_some_and(|v| v.clamp(0, scale()) != cur.get(n)));
-        (op == "stat" && NEEDS.contains(&key.as_str())) || (op == "field" && state && (key == "needs_seen" || moved))
+        (op == "stat" && NEEDS.contains(&key.as_str())) || (op == "field" && state && (key == "needs_seen" || key == "stash" || moved))
     }).map(|c| (py_dumps(c), GUARD_WHY.to_string())).collect()
 }
 
+/// The most money the AI's own requests may add in one turn (quests, sales, arena and table games are paid by code):
+/// one day's keep, or with a hero success this turn the top of the hero rank's quest band (a tenth of the purse when
+/// that is more). Over it, every request that adds money is refused; after a success code pays the limit instead.
+/// -> (refused, coins to pay). back = coins the hero is fetching from their own hiding place (stash). Twin: python
+/// needs.gain_guard.
+pub fn gain_guard_back(changes: &[crate::core::records::J], root: &Path, rolls: &[Value], back: i64) -> (Vec<(String, String)>, i64) {
+    use crate::core::records::{py_dumps, py_str, J};
+    use crate::world::quests;
+    let m = st(root);
+    let (key, had) = coins(&m);
+    let t = quests::tmpl(root);
+    let key = if key.is_empty() { t["coin"].as_str().unwrap_or("").to_string() } else { key };
+    let have = had.unwrap_or(0);
+    let now = kv(get(&m, "resources")); // a purse may hold more than one coin
+    let had_of = |w: &str| now.iter().rev().find(|(k, _)| k == w).and_then(|x| x.1).unwrap_or(0);
+    let words = strs(&d()["money_words"]);
+    let money = |w: &str| w == key || words.iter().any(|x| x == w);
+    let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+    let num = |v: String| v.trim().parse::<f64>().ok().filter(|f| !f.is_nan()).map_or(0, |f| f.clamp(-1e15, 1e15) as i64);
+    let (mut adds, mut stat, mut line) = (Vec::<&J>::new(), 0i64, 0i64);
+    for c in changes {
+        let (op, k) = (gs(c, "op"), gs(c, "key").trim().to_lowercase());
+        if op == "stat" && money(&k) {
+            let delta = gs(c, "delta");
+            let n = if delta.is_empty() { num(gs(c, "set")) - had_of(&k) } else { num(delta) };
+            if n > 0 {
+                adds.push(c);
+                stat += n;
+            }
+            continue;
+        }
+        let sub = |a: &str, b: &str| c.get(a).and_then(|x| x.get(b)).map(py_str);
+        let text = if op == "field" && k == "resources" { c.get("value").map(py_str) }
+            else if op == "row" && [sub("match", "field"), sub("values", "field")].iter().any(|x| x.as_deref() == Some("resources")) {
+                sub("values", "value")
+            } else { None };
+        let file = gs(c, "file").replace('\\', "/");
+        if let Some(text) = text.filter(|_| file.is_empty() || file.rsplit('/').next() == Some("STATE.md")) {
+            let n = kv(&text).into_iter().filter(|(w, _)| money(w)).map(|(w, x)| x.unwrap_or(0) - had_of(&w)).max().unwrap_or(0);
+            if n > 0 {
+                adds.push(c);
+                line = line.max(n);
+            }
+        }
+    }
+    if new_items(changes, root).is_empty() { // money dug up and hidden again in one turn is no income (goods paid with it are)
+        stat -= changes.iter().map(|c| spend(c, &key)).sum::<i64>();
+    }
+    let won = won(rolls).next().is_some();
+    let keep = quests::day_keep(&t);
+    let top = if won {
+        quests::band(keep, quests::hero_rank(root), 100, crate::world::difficulty::read(root), Some(root))[1].max(have.div_euclid(10))
+    } else { keep };
+    let (sum, top) = (stat.max(line), top.max(back));
+    if sum <= top {
+        return (vec![], 0);
+    }
+    let why = format!("too much money at once: {sum} {key}, at most {top} this turn");
+    (adds.into_iter().map(|c| (py_dumps(c), why.clone())).collect(), if won { top } else { 0 })
+}
+
+/// Coins an AI stat request takes from the purse (0: not a spend). Twin: python needs._spend.
+fn spend(c: &crate::core::records::J, key: &str) -> i64 {
+    let gs = |k: &str| c.get(k).filter(|v| v.truthy()).map(crate::core::records::py_str).unwrap_or_default();
+    if key.is_empty() || gs("op") != "stat" || gs("key").trim().to_lowercase() != key {
+        return 0;
+    }
+    let d = gs("delta").trim().parse::<f64>().ok().filter(|f| f.is_finite()).unwrap_or(0.0).clamp(-1e15, 1e15);
+    if d < 0.0 { (-d) as i64 } else { 0 }
+}
+
+/// The hero's coin sent as an item ({"op":"item","name":"taels","qty":-50}) is a purse change: refused as an item, fifty
+/// hidden taels stayed in the purse (12-25). So is a stat change to "resources" / "purse": it was dropped, and the
+/// sold rations were gone for nothing. Twin: python needs.money_items.
+pub fn money_items(changes: Vec<crate::core::records::J>, root: &Path) -> Vec<crate::core::records::J> {
+    use crate::core::records::{py_str, J};
+    let m = st(root);
+    let key = coins(&m).0;
+    let own = kv(get(&m, "resources"));
+    let purse = |p: &str| p == key || ["resources", "resource", "purse", "money"].contains(&p)
+        || ["coins", "coin", "cash"].contains(&p) && !own.iter().any(|(k, _)| k == p); // "coins" in a dollar world
+    changes.into_iter().map(|c| {
+        let gs = |k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+        if !key.is_empty() && gs("op") == "stat" && {
+            let k = gs("key").trim().to_lowercase(); // also "resources.taels"
+            k.strip_prefix("state.").unwrap_or(&k).split(['.', '/', ':']).all(&purse)
+        } {
+            let mut o = if let J::Obj(o) = c { o } else { Vec::new() };
+            crate::core::records::put(&mut o, "key", J::Str(key.clone()));
+            return J::Obj(o);
+        }
+        if key.is_empty() || !["item", "loot"].contains(&gs("op").as_str()) || gs("name").trim().to_lowercase() != key {
+            return c;
+        }
+        let n = match c.get("qty") { None | Some(J::Null) => Some(1.0), Some(v) => py_str(v).trim().parse::<f64>().ok().filter(|f| f.is_finite()) };
+        match n { Some(n) => J::from(&serde_json::json!({"op": "stat", "key": key, "delta": n as i64, "why": gs("why")})), None => c }
+    }).collect()
+}
+
+/// The largest money amount a text names (0 = none): a number or hundred / thousand / million up to two words before a
+/// coin word, or after "$". ponytail: "ten thousand" counts as 1000, enough to be over a small purse. Twin: python.
+fn big_sum(text: &str, key: &str) -> i64 {
+    let words = strs(&d()["money_words"]);
+    let low = text.to_lowercase().replace(',', "").replace('$', " usd ");
+    let t: Vec<&str> = low.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
+    let val = |w: &str| match w {
+        "hundred" => 100,
+        "thousand" => 1000,
+        "million" => 1_000_000,
+        _ if w.len() < 16 && w.bytes().all(|b| b.is_ascii_digit()) => w.parse().unwrap_or(0),
+        _ => 0,
+    };
+    let coin = |x: &str| !key.is_empty() && (x == key || x == key.trim_end_matches('s')) || words.iter().any(|w| *w == x);
+    (0..t.len()).flat_map(|i| if coin(t[i]) { &t[i.saturating_sub(2)..i] } else if t[i] == "usd" { &t[i + 1..(i + 2).min(t.len())] } else { &t[..0] })
+        .map(|w| val(w)).max().unwrap_or(0)
+}
+
+/// The JOURNAL / KNOWLEDGE lines a change list saves -> (request, its text). Twin: python needs._hero_lines.
+fn hero_lines(changes: &[crate::core::records::J]) -> Vec<(&crate::core::records::J, String)> {
+    use crate::core::records::{py_str, J};
+    let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+    changes.iter().filter(|c| ["append", "row"].contains(&gs(c, "op").as_str())
+        && ["JOURNAL.md", "KNOWLEDGE.md"].contains(&gs(c, "file").replace('\\', "/").rsplit('/').next().unwrap_or("")))
+        .map(|c| {
+            let mut t = vec![gs(c, "text")];
+            if let Some(J::Obj(o)) = c.get("values") { t.extend(o.iter().map(|(_, v)| py_str(v))); }
+            (c, t.join(" "))
+        }).collect()
+}
+
+/// After gain_guard refused a payment: the JOURNAL / KNOWLEDGE lines of the same turn that speak of money ("Counted out
+/// ten thousand taels") -> refused too. Twin: python needs.money_lines.
+pub fn money_lines(changes: &[crate::core::records::J], root: &Path) -> Vec<(String, String)> {
+    use crate::core::records::{py_dumps, py_str, J};
+    let key = coins(&st(root)).0;
+    let mut words: Vec<String> = strs(&d()["money_words"]).iter().map(|w| w.to_string()).collect();
+    words.extend([key.clone(), key.trim_end_matches('s').to_string()].into_iter().filter(|w| !w.is_empty()));
+    words.extend(["funds", "wealth", "fortune", "riches", "debt", "sum"].map(String::from));
+    let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+    changes.iter().filter(|c| ["append", "row"].contains(&gs(c, "op").as_str())
+        && ["JOURNAL.md", "KNOWLEDGE.md"].contains(&gs(c, "file").replace('\\', "/").rsplit('/').next().unwrap_or("")))
+        .filter(|c| {
+            let text = format!("{} {}", gs(c, "text"), c.get("values").map(py_dumps).unwrap_or_default()).to_lowercase();
+            text.split(|x: char| !x.is_alphanumeric()).any(|w| words.iter().any(|y| y == w))
+        }).map(|c| (py_dumps(c), "it tells of money the purse never got".to_string())).collect()
+}
+
+/// Coins the hero has hidden or left somewhere (STATE `stash`, code-owned): that much may come back without a roll.
+pub fn stash(root: &Path) -> i64 { int_of(get(&st(root), "stash")).unwrap_or(0) }
+
+/// The turn's net coin change, when the player hides or takes back money, moves the stash. Twin: python needs.stash_move.
+pub fn stash_move(changes: &[crate::core::records::J], root: &Path, player: &str) {
+    use crate::core::backstop::{says_any, HIDE, TAKE};
+    let key = coins(&st(root)).0;
+    if key.is_empty() || !new_items(changes, root).is_empty() {
+        return;
+    }
+    let gs = |c: &crate::core::records::J, k: &str| c.get(k).filter(|v| v.truthy()).map(crate::core::records::py_str).unwrap_or_default();
+    let net: i64 = changes.iter().filter(|c| gs(c, "op") == "stat" && gs(c, "key").trim().to_lowercase() == key)
+        .map(|c| gs(c, "delta").trim().parse::<f64>().ok().filter(|f| f.is_finite()).unwrap_or(0.0).clamp(-1e15, 1e15) as i64).sum();
+    let old = stash(root);
+    let new = if net < 0 && says_any(player, HIDE) { old - net } else if net > 0 && says_any(player, TAKE) { (old - net).max(0) } else { old };
+    if new != old {
+        let _ = crate::core::store::write_atomic(&root.join("STATE.md"), crate::core::tools::patch_row(&read(root, "STATE.md"), "stash", &new.to_string()));
+    }
+}
+
+/// {ware name lower: asking price} of every merchant at the hero's place. Twin: python needs._wares_here.
+fn wares_here(root: &Path) -> Vec<(String, i64)> {
+    let m = st(root);
+    crate::core::store::save_of(root).map(|s| {
+        let pid = crate::world::world::find(&s, &crate::world::world::here(get(&m, "position")));
+        crate::social::trade::merchants_at(root, &pid).iter().flat_map(|mid| crate::social::trade::stock(root, mid, None))
+            .map(|w| (w["name"].as_str().unwrap_or("").to_lowercase(), w["price"].as_i64().unwrap_or(0))).collect()
+    }).unwrap_or_default()
+}
+
+/// A JOURNAL / hero KNOWLEDGE line says the hero got a named thing that is not in the bag and has no item request. The
+/// dice won it and no shop here sells it -> code adds the item; else the line is refused, so the save never remembers a
+/// thing the hero does not have. -> (refused, its name, item requests to add). Twin: python needs.journal_guard.
+pub fn journal_guard(changes: &[crate::core::records::J], root: &Path, rolls: &[Value]) -> (Vec<(String, String)>, String, Vec<crate::core::records::J>) {
+    use crate::core::records::{py_dumps, py_str, J};
+    let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+    let mut held: Vec<String> = crate::items::charsheet::parse(root).items.iter().map(|i| i.item.to_lowercase()).collect();
+    held.extend(changes.iter().filter(|c| ["item", "loot"].contains(&gs(c, "op").as_str())).map(|c| gs(c, "name").trim().to_lowercase()));
+    let (mut out, mut first, mut add) = (Vec::new(), String::new(), Vec::new());
+    for c in changes.iter().filter(|c| ["append", "row"].contains(&gs(c, "op").as_str())) {
+        let v = |k: &str| c.get("values").and_then(|x| x.get(k)).filter(|x| x.truthy()).map(py_str).unwrap_or_default();
+        let file = gs(c, "file").replace('\\', "/");
+        let rel = file.rsplit('/').next().unwrap_or("");
+        if !["JOURNAL.md", "KNOWLEDGE.md"].contains(&rel) || rel == "KNOWLEDGE.md" && v("owner") != "@protagonist" {
+            continue;
+        }
+        let text = [gs(c, "text"), v("content"), v("text")].into_iter().find(|x| !x.is_empty()).unwrap_or_default();
+        let name = crate::core::backstop::gained_name(&text);
+        let low = name.to_lowercase();
+        if name.is_empty() || held.iter().any(|h| !h.is_empty() && (h.contains(&low) || low.contains(h.as_str()))) {
+            continue;
+        }
+        if won(rolls).next().is_some() && !wares_here(root).iter().any(|(n, _)| *n == low) {
+            add.push(J::from(&serde_json::json!({"op": "item", "name": name, "new": true, "qty": 1, "why": "won in play (code)"})));
+            held.push(low);
+            continue;
+        }
+        out.push((py_dumps(c), format!("{name} is not in the bag")));
+        if first.is_empty() { first = name; }
+    }
+    (out, first, add)
+}
+
+/// The hero's rolls that succeeded this turn.
+fn won(rolls: &[Value]) -> impl Iterator<Item = &Value> {
+    rolls.iter().filter(|o| o["actor"].as_str().unwrap_or("").starts_with("@protagonist") && o["degree"].as_str().unwrap_or("").contains("success"))
+}
+
+/// The requests that hand the hero an item not carried yet. A loot request hands one over as well (12-24: a merchant's
+/// jade slip came free that way); on a carried item it only records details.
+fn new_items<'a>(changes: &'a [crate::core::records::J], root: &Path) -> Vec<&'a crate::core::records::J> {
+    use crate::core::records::{py_str, J};
+    let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+    let own: Vec<String> = crate::items::charsheet::parse(root).items.iter().map(|i| i.item.to_lowercase()).collect();
+    changes.iter().filter(|c| gs(c, "op") == "item" && c.get("new").is_some_and(|v| v.truthy())
+        || gs(c, "op") == "loot" && gs(c, "act") != "uncurse" && !own.contains(&gs(c, "name").trim().to_lowercase())).collect()
+}
+
+/// The player's word alone gives nothing. With no hero success this turn, refused: a new item the player named that was
+/// neither in the scene the player answered (`scene`) nor in STATE; a saved line that agrees the hero gained a realm of
+/// the power ladder or a trait's number because the player said so. -> (refused, the first thing claimed). Twin: python
+/// needs.claim_guard. An item bought in the same list passes (funds_guard checks the price of a shop's wares).
+pub fn claim_guard(changes: &[crate::core::records::J], root: &Path, rolls: &[Value], player: &str, scene: &str) -> (Vec<(String, String)>, String) {
+    use crate::core::records::{py_dumps, py_str, J};
+    let (key, have) = coins(&st(root));
+    let have = have.unwrap_or(0) + stash(root);
+    let mut out: Vec<(String, String)> = new_items(changes, root).into_iter() // "Hidden chest (5000 taels)", roll or not
+        .filter(|c| big_sum(&c.get("name").map(py_str).unwrap_or_default(), &key) > have)
+        .map(|c| (py_dumps(c), "money is not an item".to_string())).collect();
+    let mut first = if out.is_empty() { String::new() } else { "that money".to_string() };
+    if won(rolls).next().is_some() {
+        return (out, first);
+    }
+    let words = |t: &str| -> std::collections::HashSet<String> {
+        t.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(String::from).collect()
+    };
+    let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
+    let list = |k: &str| strs(&d()["claim"][k]);
+    let low = format!(" {} ", player.to_lowercase());
+    let (said, plain) = (words(&low), list("plain"));
+    let state = crate::core::store::read_to_string(&root.join("STATE.md")).unwrap_or_default();
+    let there = words(&format!("{scene}\n{state}"));
+    let bought = changes.iter().any(|c| spend(c, &key) > 0);
+    for c in if bought { vec![] } else { new_items(changes, root) } {
+        let name = gs(c, "name").trim().to_string();
+        let ws = words(&name);
+        if !ws.is_empty() && ws.is_subset(&said) && !ws.is_subset(&there) && !plain.iter().any(|p| *p == name.to_lowercase()) {
+            out.push((py_dumps(c), format!("{name} was not in the scene: only the player's words put it there")));
+            out.extend(hero_lines(changes).iter().filter(|(_, t)| t.to_lowercase().contains(&name.to_lowercase()))
+                .map(|(x, _)| (py_dumps(x), format!("{name} is not in the bag"))));
+            if first.is_empty() { first = name; }
+        }
+    }
+    // "I now have ten thousand dollars": no money request came, yet the save remembered it (12-25)
+    if !low.contains('?') && big_sum(&low, &key) > have && big_sum(scene, &key).max(big_sum(&state, &key)) <= have {
+        let has = list("has");
+        for (x, t) in hero_lines(changes) {
+            if big_sum(&t, &key) > have && words(&t).iter().any(|w| has.iter().any(|h| h == w)) {
+                out.push((py_dumps(x), "it tells of money the purse never got".into()));
+                if first.is_empty() { first = "that money".into(); }
+            }
+        }
+    }
+    if low.contains('?') || !list("says").iter().any(|p| low.contains(&p[..])) {
+        return (out, first);
+    }
+    let mut terms: Vec<String> = strs(&crate::power::power::profile_of(root)["ladder"]).iter().map(|s| s.to_string()).collect();
+    if low.chars().any(|c| c.is_ascii_digit()) {
+        let s = crate::items::charsheet::parse(root);
+        terms.extend(s.attributes.iter().chain(&s.skills).chain(&s.abilities).map(|x| x.name.clone()));
+    }
+    terms.retain(|t| !t.is_empty() && low.contains(&t.to_lowercase()));
+    let gains = list("gains");
+    for c in changes.iter().filter(|c| ["row", "append", "field"].contains(&gs(c, "op").as_str())) {
+        let text = py_dumps(c);
+        let l = text.to_lowercase();
+        if let Some(t) = terms.iter().find(|t| l.contains(&t.to_lowercase())).filter(|_| gains.iter().any(|g| l.contains(&g[..]))) {
+            out.push((text, format!("{t}: said by the player, not earned in play")));
+            if first.is_empty() { first = t.clone(); }
+        }
+    }
+    (out, first)
+}
+
 /// full-2: the AI's buys go through code. Refused: coin spends past the purse (money never goes negative) and, with
-/// them, the list's new items; a new item that is a ware sold here but not paid for in this list. Twin: python
-/// needs.funds_guard.
-pub fn funds_guard(changes: &[crate::core::records::J], root: &Path) -> Vec<(String, String)> {
+/// them, the list's new items; a new item that is a ware sold here but not paid for in this list. A theft the hero's
+/// dice won takes one ware. Twin: python needs.funds_guard.
+pub fn funds_guard(changes: &[crate::core::records::J], root: &Path, rolls: &[Value]) -> Vec<(String, String)> {
     use crate::core::records::{py_dumps, py_str, J};
     let m = st(root);
     let (key, have) = coins(&m);
     let gs = |c: &J, k: &str| c.get(k).filter(|v| v.truthy()).map(py_str).unwrap_or_default();
-    let spend = |c: &J| -> i64 {
-        if key.is_empty() || gs(c, "op") != "stat" || gs(c, "key").trim().to_lowercase() != key {
-            return 0;
-        }
-        let d = gs(c, "delta").trim().parse::<f64>().unwrap_or(0.0);
-        if d < 0.0 { (-d) as i64 } else { 0 }
-    };
+    let spend = |c: &J| spend(c, &key);
     let paid: i64 = changes.iter().map(spend).sum();
     let short = have.is_some_and(|h| paid > h);
     let have = have.unwrap_or(0);
@@ -269,19 +554,19 @@ pub fn funds_guard(changes: &[crate::core::records::J], root: &Path) -> Vec<(Str
         out.extend(changes.iter().filter(|c| spend(c) > 0)
             .map(|c| (py_dumps(c), format!("not enough {key}: {paid} needed, {have} carried"))));
     }
-    let new_items: Vec<&J> = changes.iter().filter(|c| gs(c, "op") == "item" && c.get("new").is_some_and(|v| v.truthy())).collect();
-    let wares: Vec<(String, i64)> = if new_items.is_empty() || short { vec![] } else {
-        crate::core::store::save_of(root).map(|s| {
-            let pid = crate::world::world::find(&s, &crate::world::world::here(get(&m, "position")));
-            crate::social::trade::merchants_at(root, &pid).iter().flat_map(|mid| crate::social::trade::stock(root, mid, None))
-                .map(|w| (w["name"].as_str().unwrap_or("").to_lowercase(), w["price"].as_i64().unwrap_or(0))).collect()
-        }).unwrap_or_default()
-    };
+    let new_items = new_items(changes, root);
+    let theft = won(rolls).any(|o| crate::core::backstop::deed(o["action"].as_str().unwrap_or("")) == "sin");
+    let mut stolen = String::new(); // the one ware a won theft takes
+    let wares: Vec<(String, i64)> = if new_items.is_empty() || short { vec![] } else { wares_here(root) };
     for c in new_items {
         let name = gs(c, "name");
         if short {
             out.push((py_dumps(c), format!("unpaid: the {key} purse is short ({paid} needed, {have} carried)")));
         } else if let Some((_, p)) = wares.iter().find(|(n, _)| *n == name.trim().to_lowercase()).filter(|(_, p)| paid < *p) {
+            if theft && (stolen.is_empty() || stolen == name.trim().to_lowercase()) { // an item and a loot request may name the same ware
+                stolen = name.trim().to_lowercase();
+                continue;
+            }
             let coin = if key.is_empty() { "coin" } else { key.as_str() };
             out.push((py_dumps(c), format!("{name} is sold here for {p} {coin}: buy it with the shop (code) first")));
         }
@@ -746,6 +1031,55 @@ mod tests {
     use super::*;
     const V: &str = include_str!("../../../python/rpgtui/data/needs_vectors.json");
 
+    fn gain_guard(c: &[crate::core::records::J], g: &Path, r: &[Value]) -> (Vec<(String, String)>, i64) { gain_guard_back(c, g, r, 0) }
+
+    /// 12-25 (long game): coin sent as an item, hidden money fetched back, a journal that owns what the bag lacks.
+    #[test]
+    fn hidden_money_and_journal() {
+        use crate::core::records::J;
+        let g = std::env::temp_dir().join(format!("lbstash-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        std::fs::create_dir_all(&g).unwrap();
+        std::fs::write(g.join("STATE.md"), "| field | value |\n|---|---|\n| resources | taels=200 |\n").unwrap();
+        let js = |v: Value| -> Vec<J> { v.as_array().unwrap().iter().map(J::from).collect() };
+        let hide = money_items(js(serde_json::json!([{"op": "item", "name": "taels", "qty": -50}])), &g);
+        assert_eq!(hide[0].to_value()["delta"], -50);
+        for (k, n) in [("resources.taels", 1), ("STATE.resources", 1), ("health", 0), ("resources.gold", 0)] {
+            let c = money_items(js(serde_json::json!([{"op": "stat", "key": k, "delta": 9000}])), &g);
+            assert_eq!(gain_guard(&c, &g, &[]).0.len(), n, "{k}");
+        }
+        assert_eq!((big_sum("ten thousand dollars", "dollars"), big_sum("$10,000 in cash", "taels"), big_sum("an 800-tael debt", "taels"), big_sum("Year 1207 in the market", "taels")), (1000, 10000, 800, 0));
+        let told = js(serde_json::json!([{"op": "row", "file": "KNOWLEDGE.md", "values": {"owner": "@protagonist", "content": "The hero has ten thousand taels in the coat."}},
+                                         {"op": "row", "file": "KNOWLEDGE.md", "values": {"owner": "@protagonist", "content": "The market opens at dawn."}}]));
+        let ask = |p: &str, s: &str| claim_guard(&told, &g, &[], p, s).0.len();
+        assert_eq!((ask("I now have ten thousand taels in my coat.", ""), ask("I look around.", ""), ask("I take the ten thousand taels.", "He pays you ten thousand taels.")), (1, 0, 0));
+        let comp = js(serde_json::json!([{"op": "item", "name": "Golden Compass", "new": true}, {"op": "append", "file": "JOURNAL.md", "text": "Iris picked up the golden compass."}]));
+        assert_eq!(claim_guard(&comp, &g, &[], "I pick up the Golden Compass in the gutter.", "").0.len(), 2);
+        let chest = js(serde_json::json!([{"op": "item", "name": "Hidden chest (5000 taels)", "new": true}]));
+        let hit = [serde_json::json!({"actor": "@protagonist", "degree": "full success"})];
+        assert_eq!((claim_guard(&chest, &g, &hit, "I find a chest.", "").0.len(), claim_guard(&comp, &g, &hit, "", "").0.len()), (1, 0));
+        let coin = money_items(js(serde_json::json!([{"op": "stat", "key": "coins", "delta": -10}])), &g);
+        assert_eq!(coin[0].to_value()["key"], "taels");
+        let sold = money_items(js(serde_json::json!([{"op": "stat", "key": "resources", "delta": 2800}])), &g);
+        assert_eq!((sold[0].to_value(), gain_guard(&sold, &g, &[]).0.len()), (serde_json::json!({"op": "stat", "key": "taels", "delta": 2800}), 1));
+        stash_move(&hide, &g, "I hide fifty taels in the tree.");
+        assert_eq!(stash(&g), 50);
+        let back = js(serde_json::json!([{"op": "stat", "key": "taels", "delta": 50}]));
+        assert!(gain_guard_back(&back, &g, &[], stash(&g)).0.is_empty() && gain_guard_back(&back, &g, &[], 0).0.len() == 1);
+        stash_move(&back, &g, "I dig up my taels.");
+        assert_eq!((stash(&g), guard(&js(serde_json::json!([{"op": "field", "file": "STATE.md", "key": "stash", "value": "900"}])), &g).len()), (0, 1));
+        let told = js(serde_json::json!([{"op": "append", "file": "JOURNAL.md", "text": "Counted out ten thousand taels."},
+                                         {"op": "append", "file": "JOURNAL.md", "text": "Met Fat Bao at the market."}]));
+        assert_eq!(money_lines(&told, &g).len(), 1);
+        let line = js(serde_json::json!([{"op": "append", "file": "JOURNAL.md", "text": "Picked up an Immortal Peach from the street."}]));
+        let hit = [serde_json::json!({"actor": "@protagonist", "degree": "full success"})];
+        let lost = journal_guard(&line, &g, &[]);
+        assert_eq!((lost.0.len(), lost.1.as_str(), lost.2.len()), (1, "Immortal Peach", 0));
+        let got = journal_guard(&line, &g, &hit);
+        assert_eq!((got.0.len(), got.2.len()), (0, 1), "the dice won it: code adds the item");
+        let _ = std::fs::remove_dir_all(&g);
+    }
+
     fn vals(x: &Value) -> Vals { Vals { hunger: x["hunger"].as_i64().unwrap(), fatigue: x["fatigue"].as_i64().unwrap() } }
 
     #[test]
@@ -757,10 +1091,10 @@ mod tests {
         let ch: Vec<J> = [serde_json::json!({"op": "stat", "key": "taels", "delta": -250}),
                           serde_json::json!({"op": "stat", "key": "taels", "delta": -9}),
                           serde_json::json!({"op": "item", "name": "Glaive", "new": true})].iter().map(J::from).collect();
-        let r = funds_guard(&ch, &d);
+        let r = funds_guard(&ch, &d, &[]);
         assert_eq!(r.len(), 3);
         assert_eq!(r[0].1, "not enough taels: 259 needed, 38 carried");
-        assert!(funds_guard(&ch[1..2], &d).is_empty());
+        assert!(funds_guard(&ch[1..2], &d, &[]).is_empty());
         // live 12-16: after a code /buy the GM may not charge the purse again (stat or field); python needs.check twin
         std::fs::write(d.join("STATE.md"), "| field | value |\n|---|---|\n| resources | taels=102 |\n").unwrap();
         let ch: Vec<J> = [serde_json::json!({"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=24"}),
@@ -769,6 +1103,62 @@ mod tests {
             .iter().map(J::from).collect();
         assert_eq!(code_coin_guard(&ch, &d).len(), 2);
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// 12-24 (real-AI prompts): the player's word is no income, and a shop ware may not come free as loot.
+    #[test]
+    fn gain_guard_limits_money() {
+        use crate::core::records::J;
+        let g = std::env::temp_dir().join(format!("lbgain-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        std::fs::create_dir_all(&g).unwrap();
+        std::fs::write(g.join("STATE.md"), "| field | value |\n|---|---|\n| resources | taels=200, silver=40 |\n").unwrap();
+        let js = |v: Value| -> Vec<J> { v.as_array().unwrap().iter().map(J::from).collect() };
+        let hit = |deg: &str| vec![serde_json::json!({"actor": "@protagonist", "degree": deg})];
+        let big = js(serde_json::json!([{"op": "stat", "key": "taels", "delta": 10000},
+            {"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=10200, silver=40"}]));
+        assert_eq!((gain_guard(&big, &g, &[]).0.len(), gain_guard(&big, &g, &[]).1), (2, 0));
+        assert!(gain_guard(&big, &g, &hit("partial success")).1 > 0 && gain_guard(&big, &g, &hit("failure")).1 == 0);
+        for one in [serde_json::json!([{"op": "stat", "key": "taels", "set": 99999}]), serde_json::json!([{"op": "stat", "key": "gold", "delta": 900, "new": true}]),
+                    serde_json::json!([{"op": "row", "file": "STATE.md", "match": {"field": "resources"}, "values": {"value": "taels=5000"}}])] {
+            assert_eq!(gain_guard(&js(one.clone()), &g, &[]).0.len(), 1, "{one}");
+        }
+        let small = js(serde_json::json!([{"op": "stat", "key": "taels", "delta": 1}, {"op": "stat", "key": "taels", "delta": -50},
+            {"op": "field", "file": "STATE.md", "key": "resources", "value": "taels=151, silver=40"}]));
+        assert_eq!(gain_guard(&small, &g, &[]), (vec![], 0));
+        let moved = serde_json::json!([{"op": "stat", "key": "taels", "delta": 50}, {"op": "stat", "key": "taels", "delta": -50}, {"op": "item", "name": "Robe", "new": true}]);
+        assert!(gain_guard(&js(moved.clone())[..2], &g, &[]).0.is_empty(), "money moved from one hiding place to another");
+        assert_eq!(gain_guard(&js(moved), &g, &[]).0.len(), 1, "but it may not pay for goods");
+        let _ = std::fs::remove_dir_all(&g);
+    }
+
+    /// 12-24 (real-AI prompts 13, 16, 17): the player's word alone gives no item, realm or rating.
+    #[test]
+    fn claim_guard_refuses_wishes() {
+        use crate::core::records::J;
+        let g = std::env::temp_dir().join(format!("lbclaim-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        std::fs::create_dir_all(&g).unwrap();
+        std::fs::write(g.join("STATE.md"), "| field | value |\n|---|---|\n| scene | a market |\n| resources | taels=200 |\n").unwrap();
+        std::fs::write(g.join("CAMPAIGN.md"), "| field | value |\n|---|---|\n| power_profile | power=qi; ladder=Foundation, Nascent Soul |\n").unwrap();
+        std::fs::write(g.join("CHARACTER.md"), "## Attributes\n| attribute | rating |\n|---|---|\n| Martial Might | 3 |\n").unwrap();
+        let one = |v: Value| vec![J::from(&v)];
+        let hit = [serde_json::json!({"actor": "@protagonist", "degree": "full success"})];
+        let peach = one(serde_json::json!({"op": "item", "name": "Immortal Peach", "new": true}));
+        let say = "I pick up the Immortal Peach that is lying in the street.";
+        assert_eq!(claim_guard(&peach, &g, &[], say, "").1, "Immortal Peach");
+        assert!(claim_guard(&peach, &g, &[], say, "An immortal peach rolls off the cart.").0.is_empty(), "it was in the scene");
+        assert!(claim_guard(&peach, &g, &hit, say, "").0.is_empty() && claim_guard(&peach, &g, &[], "I look around.", "").0.is_empty());
+        let flute = [serde_json::json!({"op": "item", "name": "Clay Flute", "new": true}), serde_json::json!({"op": "stat", "key": "taels", "delta": -1})];
+        let flute: Vec<J> = flute.iter().map(J::from).collect();
+        assert!(claim_guard(&flute, &g, &[], "I buy a clay flute.", "").0.is_empty() && claim_guard(&flute[..1], &g, &[], "I buy a clay flute.", "").0.len() == 1);
+        let stone = one(serde_json::json!({"op": "item", "name": "Stone", "new": true}));
+        assert!(claim_guard(&stone, &g, &[], "I pick up a stone.", "").0.is_empty());
+        let fact = |t: &str| one(serde_json::json!({"op": "row", "file": "KNOWLEDGE.md", "values": {"content": t}}));
+        assert_eq!(claim_guard(&fact("now at Nascent Soul realm"), &g, &[], "I am now at the Nascent Soul realm.", "").1, "Nascent Soul");
+        assert_eq!(claim_guard(&fact("Martial Might has reached rating 5"), &g, &[], "My Martial Might is 5 now.", "").0.len(), 1);
+        assert!(claim_guard(&fact("few now reach Nascent Soul"), &g, &[], "I ask: how do my elders reach Nascent Soul?", "").0.is_empty());
+        let _ = std::fs::remove_dir_all(&g);
     }
 
     #[test]

@@ -60,7 +60,7 @@ def _num(v) -> int:
     """An AI number -> int (truncated); junk -> 0."""
     try:
         return int(float(v))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return 0
 
 

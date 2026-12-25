@@ -992,9 +992,10 @@ pub fn parse_npc(t: &str, nid: &str) -> Option<Intent> {
 /// full-3: an NPC's words and deeds never carry a GM_SECRET hidden fact play has not revealed
 /// (records::secret_leak_text): that line is dropped, the rest of the intention stays. Twin: python crew.scope_secrets.
 pub fn scope_secrets(root: &Path, mut it: Intent) -> Intent {
-    let gm = read(root, "GM_SECRET.md");
+    use crate::core::records::{hidden_facts, secret_hint, secret_leak_text};
+    let (gm, facts) = (read(root, "GM_SECRET.md"), hidden_facts(root));
     for k in ["says", "does"] {
-        if it.get(k).is_some_and(|v| !v.is_empty() && !crate::core::records::secret_leak_text(&gm, v).is_empty()) {
+        if it.get(k).is_some_and(|v| !v.is_empty() && !(secret_leak_text(&gm, v).is_empty() && secret_hint(&facts, v).is_empty())) {
             it.insert(k.into(), String::new());
         }
     }
@@ -1003,17 +1004,43 @@ pub fn scope_secrets(root: &Path, mut it: Intent) -> Intent {
 
 /// full-3 (engine-fixes-2026-12-15.md): the Director's plan as the Scene Writer / narrator reads it. The Director reads
 /// GM_SECRET, the call the player sees never does: a plan text that gives a hidden fact away (records::secret_leak_text)
-/// is blanked, a list item dropped; the rest of the plan stays. Twin: python crew.scope_plan.
+/// or hints at it (records::secret_hint) is blanked, a list item dropped; the rest stays. Twin: python crew.scope_plan.
 pub fn scope_plan(root: &Path, v: &Value) -> Value {
-    fn walk(gm: &str, v: &Value) -> Value {
+    fn walk(gm: &str, f: &[crate::core::records::Hidden], v: &Value) -> Value {
         match v {
-            Value::Object(o) => Value::Object(o.iter().map(|(k, x)| (k.clone(), walk(gm, x))).collect()),
-            Value::Array(a) => Value::Array(a.iter().map(|x| walk(gm, x)).filter(|x| x.as_str() != Some("")).collect()),
-            Value::String(s) if !crate::core::records::secret_leak_text(gm, s).is_empty() => Value::String(String::new()),
+            Value::Object(o) => Value::Object(o.iter().map(|(k, x)| (k.clone(), walk(gm, f, x))).collect()),
+            Value::Array(a) => Value::Array(a.iter().map(|x| walk(gm, f, x)).filter(|x| x.as_str() != Some("")).collect()),
+            Value::String(s) if !crate::core::records::secret_leak_text(gm, s).is_empty() || !crate::core::records::secret_hint(f, s).is_empty() => Value::String(String::new()),
             x => x.clone(),
         }
     }
-    walk(&read(root, "GM_SECRET.md"), v)
+    walk(&read(root, "GM_SECRET.md"), &crate::core::records::hidden_facts(root), v)
+}
+
+/// Prepared notes as the storyteller reads them: a line that gives away or hints at a hidden fact goes. Twin: python scope_text.
+pub fn scope_text(root: &Path, text: &str) -> String {
+    use crate::core::records::{hidden_facts, secret_hint, secret_leak_text};
+    let (gm, f) = (read(root, "GM_SECRET.md"), hidden_facts(root));
+    text.split('\n').filter(|l| secret_leak_text(&gm, l).is_empty() && secret_hint(&f, l).is_empty()).collect::<Vec<_>>().join("\n")
+}
+
+/// A FILES text without its GM_SECRET.md part (the pipeline mode's narrator). Twin: python crew.no_secret_file.
+pub fn no_secret_file(text: &str) -> String {
+    let mut skip = false;
+    text.split('\n').filter(|l| {
+        if l.starts_with("----- ") { skip = l.contains("GM_SECRET.md"); }
+        !skip
+    }).collect::<Vec<_>>().join("\n")
+}
+
+/// scope_plan over the dice results (a roll's stakes named the culprit, 12-25) and the NPC intentions.
+pub fn scope_outs(root: &Path, outs: &[Value]) -> Vec<Value> {
+    scope_plan(root, &Value::Array(outs.to_vec())).as_array().cloned().unwrap_or_default()
+}
+pub fn scope_intents(root: &Path, xs: &[Intent]) -> Vec<Intent> {
+    use crate::core::records::{hidden_facts, secret_hint, secret_leak_text};
+    let (gm, f) = (read(root, "GM_SECRET.md"), hidden_facts(root));
+    xs.iter().map(|it| it.iter().map(|(k, v)| (k.clone(), if secret_leak_text(&gm, v).is_empty() && secret_hint(&f, v).is_empty() { v.clone() } else { String::new() })).collect()).collect()
 }
 
 /// medium crew: {"npcs":[...]} -> intents for the NPCs asked about (others dropped), in cast order.

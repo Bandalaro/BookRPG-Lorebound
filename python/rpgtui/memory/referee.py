@@ -377,7 +377,8 @@ def review(turn: dict, f: dict, level: str = "fair") -> dict:
             find("wrong-info", f"{x['id']} is dead but acted")
             says.append(fill(T["say_dead"], {"name": x["name"]}))
             nudges.append(fill(T["dead_nudge"], {"name": x["name"]}))
-    scene = str(turn.get("scene") or "")
+    shown = str(turn.get("scene") or "")
+    scene = uncorrected(shown)
     sw, player = words(scene), {w.lower() for w, _ in words(str(turn.get("player") or ""))}
     exact = {w for w, _ in sw}
     firsts: dict[str, int] = {}
@@ -438,7 +439,8 @@ def review(turn: dict, f: dict, level: str = "fair") -> dict:
     row = {"catches": ",".join(kinds) or "-", "effort": str(effort), "fix": records._clean("; ".join(fixes))[:160] or "-",
            "gain": _fmt(gain), "moved": "1" if moved else "0"}
     ops.append({"op": "row", "file": "REFEREE.md", "values": row, "why": "referee"})
-    return {"ops": ops, "rejected": rejected, "findings": finds, "nudges": nudges, "say": says[0] if says else "",
+    return {"ops": ops, "rejected": rejected, "findings": finds, "nudges": nudges, "say": next((x for x in says if x not in shown), ""),   # never the same correction twice running
+           
             "note": fill(T["note"], {"fixes": "; ".join(fixes)}) if fixes else "", "row": row}
 
 
@@ -541,6 +543,22 @@ def skill_audit(root, events: list, notes: list, day) -> dict:
 
 def check(root, turn: dict, level: str = "fair") -> dict:
     return review(turn, facts(root), level)
+
+
+def uncorrected(scene: str) -> str:
+    """The scene without the app's own correction lines: they name the thing they correct, so reading them back asked
+    for the same correction every turn (12-25: 26 of 58 scenes)."""
+    return "\n".join(ln for ln in (scene or "").split("\n") if T["say_head"] not in ln)
+
+
+def say_purse(have: int, coin: str) -> str:
+    """The in-story correction when the story paid the hero more than code allowed (needs.gain_guard)."""
+    return fill(T["say_purse"], {"have": str(have), "coin": coin})
+
+
+def say_claim(name: str) -> str:
+    """The in-story correction when the story agreed to a gain only the player's words made (needs.claim_guard)."""
+    return fill(T["say_claim"], {"name": name})
 
 
 def say_unowned(name: str) -> str:

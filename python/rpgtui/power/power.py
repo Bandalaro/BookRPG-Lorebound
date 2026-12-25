@@ -116,6 +116,15 @@ def profile_of(root) -> dict:
     return p
 
 
+def fight_stat(root) -> tuple[str, int]:
+    """(name, rating) of the attribute the hero fights with: the world's force word, else the best one. For a roll code
+    adds itself (backstop.kill_check). Twin: rust power::fight_stat."""
+    from ..items import charsheet
+    at, roles = charsheet.parse(root)["attributes"], profile_of(root).get("roles") or {}
+    a = next((x for x in at if roles.get(x["name"].lower()) == "force"), None) or max(at, key=lambda x: x["rating"], default=None)
+    return (a["name"], a["rating"]) if a else ("", 1)
+
+
 def _cell(p: dict) -> str:
     return "; ".join([f"tier={p['power']}"] + [f"{r}={p['pools'][r]}" for r in D["pool_roles"] if p["pools"].get(r)]
                      + ([f"ladder={', '.join(p['ladder'])}"] if p["ladder"] else []))

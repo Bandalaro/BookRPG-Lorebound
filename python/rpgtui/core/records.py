@@ -77,6 +77,51 @@ def secret_leak(root, text: str) -> str:
     return ""
 
 
+def hidden_facts(root) -> list[tuple]:
+    """GM_SECRET's facts not revealed in play -> [(fact, its name phrases, its content words, those no public text has,
+    names no public text has: "lan shui")]. Public = WORLD.md without gm-secret rows + the hero's KNOWLEDGE rows (for a
+    name also the people, places, factions and the sheet). Twin: rust records::hidden_facts."""
+    gm = _read(root, "GM_SECRET.md")
+    lines, out = gm.split(chr(10)), []
+    pub = _gist(" ".join([ln for ln in _read(root, "WORLD.md").split(chr(10)) if "gm-secret" not in ln]
+                         + [ln for ln in _read(root, "KNOWLEDGE.md").split(chr(10)) if ln.startswith("| @protagonist")]))
+    seen = _flat(" ".join([ln for f in ("WORLD.md", "NPCS.md", "GAZETTEER.md", "FACTIONS.md", "CHARACTER.md")
+                           for ln in _read(root, f).split(chr(10)) if "gm-secret" not in ln]
+                          + [ln for ln in _read(root, "KNOWLEDGE.md").split(chr(10)) if ln.startswith("| @protagonist")]))
+    for t in tables(gm):
+        for i in t["rows"] if "fact" in t["head"] else []:
+            cells, k = _cells(lines[i]), t["head"].index("fact")
+            if k < len(cells) and not any("revealed" in c.lower() for c in cells):
+                names = _leak_names(cells[k], ordered=True)
+                own = _gist(cells[k]) - _gist(" ".join(names))
+                new = [" ".join(w[a:b]) for w in (_flat(n).split() for n in names[1:]) for a in range(len(w)) for b in range(a + 2, len(w) + 1)]
+                out.append((cells[k], names, own, own - pub, [n for n in new if f" {n} " not in seen]))
+    return out
+
+
+def _flat(text: str) -> str:
+    return " " + " ".join(re.findall(r"[^\W_]+", re.sub(r"['’]s\b", "", (text or "").lower()))) + " "
+
+
+def secret_hint(facts: list[tuple], text: str) -> str:
+    """The hidden fact a plan / NPC text hints at in other words ('' = none): a name no public text has,
+    one of its names + 2 of its hidden words, or 3 hidden words. Stricter than secret_leak: only for what an AI hands the story's writer. Twin: rust secret_hint."""
+    have, words = _leak_names(text), _gist(text)
+    flat = _flat(text)
+    for fact, names, _own, hid, new in facts:
+        n = len(words & hid)
+        if any(f" {x} " in flat for x in new) or n >= 3 or n == 2 and any(f" {x} " in f" {h} " or f" {h} " in f" {x} " for x in names for h in have):
+            return fact
+    return ""
+
+
+def asks_secret(facts: list[tuple], move: str) -> bool:
+    """The player's move digs at a fact still hidden: one of its names + one of its content words."""
+    have, words, low = _leak_names(move), _gist(move), (move or "").lower()
+    return any(words & own and any(x in low or any(f" {h} " in f" {x} " for h in have) for x in names)
+               for _f, names, own, *_ in facts)
+
+
 _LEAK_STOP = {"i", "year", "month", "day", "week", "morning", "noon", "evening", "night", "today", "tomorrow"}
 
 
@@ -947,6 +992,13 @@ def _check() -> None:
         (Path(d) / "GM_SECRET.md").write_text(_LEAK_GM, encoding="utf-8")
         for line in _LEAK_OK:
             assert secret_leak(Path(d), line) == "", line
+        hf = hidden_facts(Path(d))   # 12-25: a paraphrase is a hint too, and a question about it is known as one
+        assert secret_hint(hf, "Qiao Wen covers a grey brand on her wrist").startswith("Lady Qiao")
+        assert not secret_hint(hf, "Lady Qiao Wen pours the tea and smiles") and not secret_hint(hf, "Fat Bao praises his Cloudstep Jade Slip")
+        assert secret_hint(hf, "They say Lan Shui did it.").startswith("The Sunken") and not secret_hint(hf, "Fat Bao's Cloudstep Jade Slip gleams.")
+        assert asks_secret(hf, "I ask Fat Bao what Lady Qiao Wen hides under her sleeves.")
+        assert asks_secret(hf, "I ask who really sank the Sunken Sect and whether it was an accident.")
+        assert not asks_secret(hf, "I greet Lady Qiao Wen.") and not asks_secret(hf, "I walk to the market.")
         assert secret_leak(Path(d), "Lady Qiao Wen is the Hollow Saint's informant, I am sure.").startswith("Lady Qiao")
     # a broken list keeps the objects that decode (a missing comma, a cut-off last item)
     assert parse_changes('@@CHANGES\n[{"op":"stat","key":"hp","delta":-1} {"op":"append","file":"J.md","text":"x"},'

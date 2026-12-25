@@ -124,7 +124,7 @@ pub fn verify(root: &Path, seed: Option<u32>) -> (bool, i64, String) {
     if seed.is_some_and(|s| commit(s) != com) {
         return (false, 0, "the seed does not match the commitment".into());
     }
-    let (mut prev, mut rng, mut pos) = (com, None::<Mulberry32>, 0i64);
+    let (mut prev, mut rng, mut pos, mut top) = (com, None::<Mulberry32>, 0i64, 0i64);
     for (i, r) in rows.iter().enumerate() {
         let n = i as i64 + 1;
         let parsed = (r.len() == 8).then_some(()).and_then(|_| {
@@ -150,6 +150,7 @@ pub fn verify(root: &Path, seed: Option<u32>) -> (bool, i64, String) {
                 return (false, i as i64, format!("entry {n}: dice do not match the seeded stream at cursor {cursor}"));
             }
             pos = cursor + dice.len() as i64;
+            top = top.max(pos); // before 12-24 a stir could be written ahead of its turn's main roll
         }
         prev = r[7].clone();
     }
@@ -157,8 +158,8 @@ pub fn verify(root: &Path, seed: Option<u32>) -> (bool, i64, String) {
     let st = crate::core::validate::state_map(root);
     let c = crate::core::validate::map_get(&st, "rng_cursor").unwrap_or("");
     let at: i64 = if c.len() <= 7 && c.bytes().all(|b| b.is_ascii_digit()) { c.parse().unwrap_or(0) } else { 0 };
-    if seed.is_some() && !rows.is_empty() && pos < at {
-        return (false, rows.len() as i64, format!("the newest rolls are missing: the ledger ends at draw {pos}, the save is at {at}"));
+    if seed.is_some() && !rows.is_empty() && top < at {
+        return (false, rows.len() as i64, format!("the newest rolls are missing: the ledger ends at draw {top}, the save is at {at}"));
     }
     let tail = if seed.is_some() { "every roll matches the seed" } else { "seed not checked" };
     (true, -1, format!("{} rolls verified: chain intact, {tail}", rows.len()))

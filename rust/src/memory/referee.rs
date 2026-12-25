@@ -661,7 +661,8 @@ pub fn review(turn: &Value, changes: &[J], f: &Value, lvl: &str) -> Review {
             nudges.push(fill(t("dead_nudge"), &[("name", &name)]));
         }
     }
-    let sw = words(&s(turn.get("scene")));
+    let shown = s(turn.get("scene"));
+    let sw = words(&uncorrected(&shown));
     let player: BTreeSet<String> = words(&s(turn.get("player"))).into_iter().map(|(w, _)| w.to_lowercase()).collect();
     let exact: BTreeSet<&str> = sw.iter().map(|(w, _)| w.as_str()).collect();
     let first = |x: &Value| words(&s(x.get("name"))).into_iter().next().map(|(w, _)| w).unwrap_or_default();
@@ -751,7 +752,7 @@ pub fn review(turn: &Value, changes: &[J], f: &Value, lvl: &str) -> Review {
                     ("gain", J::s(&records::fmt(gain))), ("moved", J::s(if moved { "1" } else { "0" }))]);
     ops.push(obj(&[("op", J::s("row")), ("file", J::s("REFEREE.md")), ("values", row.clone()), ("why", J::s("referee"))]));
     let note = if fixes.is_empty() { String::new() } else { fill(t("note"), &[("fixes", &fixes.join("; "))]) };
-    Review { ops, rejected, findings: finds, nudges, say: says.first().cloned().unwrap_or_default(), note, row }
+    Review { ops, rejected, findings: finds, nudges, say: says.into_iter().find(|x| !shown.contains(x.as_str())).unwrap_or_default() /* never the same correction twice running */, note, row }
 }
 
 // ---------------------------------------------------------------- app glue
@@ -885,6 +886,25 @@ pub fn skill_audit(root: &Path, events: &[Value], notes: &[Value], day: i64) -> 
                                       ("reason".into(), cl(e, "reason", 120)), ("shape".into(), cl(e, "shape", 120)),
                                       ("day".into(), J::Str(day.clone()))]))])).collect();
     J::Obj(vec![("findings".into(), J::from(&got["findings"])), ("nudges".into(), J::from(&got["nudges"])), ("ops".into(), J::Arr(ops))])
+}
+
+/// The scene without the app's own correction lines: they name the thing they correct, so reading them back asked for the
+/// same correction every turn (12-25: 26 of 58 scenes). Twin: python referee.uncorrected.
+pub fn uncorrected(scene: &str) -> String {
+    scene.split('\n').filter(|l| !l.contains(t("say_head"))).collect::<Vec<_>>().join("\n")
+}
+
+/// What the storyteller is told when the player digs at a fact still hidden (records::asks_secret).
+pub fn hidden_note() -> String { t("hidden_note").to_string() }
+
+/// The in-story correction when the story paid the hero more than code allowed (needs::gain_guard).
+pub fn say_purse(have: i64, coin: &str) -> String {
+    fill(t("say_purse"), &[("have", &have.to_string()), ("coin", coin)])
+}
+
+/// The in-story correction when the story agreed to a gain only the player's words made (needs::claim_guard).
+pub fn say_claim(name: &str) -> String {
+    fill(t("say_claim"), &[("name", name)])
 }
 
 /// B4b: the in-story correction when the story had the hero wear a ware not owned. Twin: python referee.say_unowned.

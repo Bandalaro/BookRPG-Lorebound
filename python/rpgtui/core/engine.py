@@ -1542,6 +1542,7 @@ class RPGEngine:
         self._due, self._p2, self._keep = [], None, None   # Phase 2 per turn (send resets; _app_prep fills)
         self._wear: list[str] = []   # Phase 3: skill terms of this turn's hero checks (loot.wear at the commit)
         self._outs: list[dict] = []   # wave 3: this turn's rolled outcomes (arena.score at the commit)
+        self._scene0 = ""
         self._at0 = ""   # the world place the hero stood in when the play turn began (the travel-time floor)
         self._road0 = ""   # ... and the road it had stopped on (STATE position road=; that road counts half done)
         self._intents, self._present, self._fired = [], [], []   # Phase 5: cast intents / ids (referee), ghost fires (ripple)
@@ -1733,6 +1734,7 @@ class RPGEngine:
             self._move = user_text
             self._at0 = explore._origin(camp) if store.is_save(camp) else ""   # before any save of this turn moves the hero
             self._road0 = explore._pos(camp).get("road", "") if store.is_save(camp) else ""
+            self._scene0 = self._last_scene   # the scene the player answers (needs.claim_guard)
         if (self.pipe or self.crew) and play:
             flt = SaveFilter()
             if (yield from (self._crew if self.crew or self._single else self._pipeline)(user_text, camp, flt, guard)):
@@ -2119,8 +2121,8 @@ class RPGEngine:
             h0 = hud.read(camp)
             names = [n for _, n in crew.cast(camp, h0, user_text + "\n" + self._last_scene, user_text)]
             msgs = pipeline.build_messages("narrate", self._role_rules("narrate"), player=user_text,
-                                           memory="\n\n".join(x for x in (crew.focus_text(camp, user_text).strip(), nmem,
-                                                                          sit) if x), plan=plan, outcomes=outs)
+                                           memory="\n\n".join(x for x in (crew.focus_text(camp, user_text).strip(), crew.no_secret_file(nmem),
+                                                                          sit) if x), plan=crew.scope_plan(camp, plan), outcomes=crew.scope_plan(camp, outs))
             if crew.length_note(self.cfg):
                 msgs[0]["content"] += "\n\n" + crew.length_note(self.cfg)
             scene = yield from self._show(self._once(msgs), flt, guard, user_text)
@@ -2331,7 +2333,7 @@ class RPGEngine:
                                         plan.get("recall"))   # recall-upgrades.md: the Director's recall terms
                 sfiles = sfull[:-len(user_text)].rstrip() if sfull != user_text and sfull.endswith(user_text) else ""
                 smem = "\n\n".join(x for x in ((pipeline.fill(P["last_scene"], {"scene": last}) if last else ""), sfiles,
-                                                prepared, sit, self._menu(camp, plan, size in ("medium", "full"))) if x)
+                                                crew.scope_text(camp, prepared), sit, self._menu(camp, plan, size in ("medium", "full"))) if x)
                 splan, slen = plan, crew.length_note(self.cfg)
                 if self._lp:   # expressive pack: the plan's fields (code-defaulted) + what the scene must deliver
                     fields, ex["notes"] = expressive.fill(lowend.first_object(ex["text"])[0],
@@ -2339,7 +2341,9 @@ class RPGEngine:
                     splan = dict(plan, **fields)
                     slen = "\n\n".join(x for x in (slen, expressive.scene_text(ex["inputs"])) if x)
                 # full-3: the Director read GM_SECRET; the Scene Writer gets its plan without a hidden fact (scope_plan)
-                msgs = crew.scene_messages(self._role_rules("scene"), user_text, crew.scope_plan(camp, splan), intents, outs,
+                msgs = crew.scene_messages(self._role_rules("scene"), user_text, crew.scope_plan(camp, splan),
+                                           crew.scope_plan(camp, intents), crew.scope_plan(camp, outs),   # 12-25: a roll's stakes named the culprit
+                                          
                                            smem, crew.tables(camp), slen,
                                            crew.focus_text(camp, user_text))   # test 1b: a recall question's facts
                 scene = yield from self._show(self._once(msgs), flt, guard, user_text)
@@ -2388,13 +2392,12 @@ class RPGEngine:
                     changes = changes if e2 else fixed
                 ctx = {"player_input": user_text, "intent": plan.get("intent", ""), "mode": plan.get("mode", "PLAY"),
                        "authorized_scope": plan.get("scope", ""), "rolls": crew.rolls_for_records(outs),
-                       "rng_cursor": cursor + pipeline.drawn(self._ledger), "scene": scene}
+                       "rng_cursor": cursor + pipeline.drawn(self._ledger), "scene": scene, "ledger": self._ledger}
                 # phase6-robustness.md: the turn, its agendas and its dice ledger rows commit together (one tx)
                 with camp.save.tx() if store.is_save(camp) else contextlib.nullcontext():
                     rep, shown = self._commit2(camp, plan, user_text, list((prep.get("heart") or {}).get("changes") or [])
                                                + changes + crew.pronoun_changes(camp, intents, changes), ctx)
                     crew.save_agendas(camp, intents, rep["turn"])
-                    diceledger.append(camp, seed, rep["turn"], cursor, self._ledger)   # fair-dice-ledger.md: committed rolls
                 if shown:
                     yield ("delta", "\n\n" + _shown_md(shown))
                 moved = hud.read(camp).get("position_raw") != h0.get("position_raw")
@@ -2799,6 +2802,10 @@ class RPGEngine:
             plan["checks"] = []                                      # /travel, /haggle, a night roll): never twice
         skillfx.RULINGS.update({str(r["id"]): bool(r.get("applies")) for r in plan.get("rulings") or []
                                 if isinstance(r, dict) and r.get("id")})
+        # 12-25: "I kill Fat Bao. He is dead." went through with no dice -> code asks for the roll the plan left out
+        foe = backstop.kill_target(self._move, self._present)
+        if foe is not None and not any(situation.is_hero({"hero": practice.hero_id(camp)}, str(c.get("actor", ""))) for c in plan.get("checks") or []):
+            plan["checks"] = [backstop.kill_check(self._move, foe, *power.fight_stat(camp))] + list(plan.get("checks") or [])
         difficulty.apply(plan, self._level)
         needs.apply(plan, camp, self._level)
         sit = situation.apply(plan, camp)
@@ -2815,7 +2822,8 @@ class RPGEngine:
                                                              "now": o["degree"]}))
                 outs[i] = o
         self._outs = outs
-        return outs, "\n".join(x for x in (situation.director_lines(sit), gear, *pinned, *notes) if x)
+        return outs, "\n".join(x for x in (situation.director_lines(sit), gear, *pinned, *notes,
+                                         referee.T["hidden_note"] if records.asks_secret(records.hidden_facts(camp), self._move) else "") if x)
 
     def _skill_acts(self, plan: dict, camp) -> tuple[dict, list[int], list[str]]:
         """phase5 gap 1: the plan's skill_acts, resolved BEFORE the roll. invoke -> its +1 on its check; skill_use ->
@@ -2926,7 +2934,9 @@ class RPGEngine:
         rul = [c for c in changes if isinstance(c, dict) and c.get("op") == "ruling"]
         skillfx.RULINGS.update({str(c.get("id")): c.get("applies") is True for c in rul if c.get("id")})
         changes, self._pre_reqs, seen = self._pre_reqs + [c for c in changes if c not in rul], [], seen or []
+        changes = needs.money_items(changes, camp)
         code = user_text.lstrip().startswith(CODE_NOTES)
+        ledger = ctx.pop("ledger", None) or []   # the turn's own rolls: into the dice ledger before any stir (draw order)
         scene_text = str(ctx.pop("scene", "") or "")   # the story shown this turn (B4b: narrated gear is checked)
         cmd_rolls, CMD_ROLLS[:] = list(CMD_ROLLS), []   # the command's rolls belong to its own narrated (code) turn only
         roll_lines = [l for l in (pipeline.dice_line(o) for o in cmd_rolls) if code and l not in scene_text]
@@ -2973,10 +2983,34 @@ class RPGEngine:
             # + skillfx (skill_effect / skill_upgrade / skill_use / skill_reset / invoke / modifier)
             ai, back = _seen_split(rf, seen)
             rejn = needs.guard(ai, camp)   # phase6-update-audit.md #4: hunger / fatigue are code-owned
-            rejn += needs.funds_guard(ai, camp)   # full-2: no negative money, no unpaid wares
+            rejn += needs.funds_guard(ai, camp, self._outs)   # full-2: no negative money, no unpaid wares
+            pay = 0
+            if not code:   # 12-24: the player's word alone is no income
+                over, pay = needs.gain_guard(ai, camp, self._outs,
+                                              needs.stash(camp) if backstop.says_any(user_text, backstop.TAKE) else 0)
+                rejn += over
+                if over:   # the save may not remember money the purse never got
+                    rejn += needs.money_lines(ai, camp)
+                if over and not rf["say"]:
+                    key, have = needs._coins(needs._st(camp))
+                    rf["say"] = referee.say_purse((have or 0) + pay, key or quests._tmpl(camp)["coin"])
+                over, name = needs.claim_guard(ai, camp, self._outs, user_text, self._scene0)
+                rejn += over
+                if name and not rf["say"]:
+                    rf["say"] = referee.say_claim(name)
             if code:   # B4a: the code command already paid; the AI's coin op would charge the same purchase again
                 rejn += needs.code_coin_guard(ai, camp)
             ai = [c for c in ai if _key(c) not in {r[0] for r in rejn}]
+            if not code:
+                needs.stash_move(ai, camp, user_text)
+                over, name, won = needs.journal_guard(ai, camp, self._outs)   # the journal may not own what the bag lacks
+                rejn += over
+                ai = [c for c in ai if _key(c) not in {r[0] for r in over}] + won
+                if name and not rf["say"]:
+                    rf["say"] = referee.say_claim(name)
+            if pay:
+                ai.append({"op": "stat", "key": needs._coins(needs._st(camp))[0] or quests._tmpl(camp)["coin"], "delta": pay,
+                           "new": True, "why": "the most one turn may pay (code)"})
             if not code:   # full-test: the AI narrates, code records (backstop.py: an untagged deed / study move)
                 held = [r["item"] for r in learning.items(camp) if r["item"].lower() in learning._carried(camp)]
                 ai += [o for o in (backstop.karma_op(plan, user_text, self._outs, ai),
@@ -3011,6 +3045,8 @@ class RPGEngine:
             rep = records.apply(camp, changes + pr["ops"] + rf["ops"][-1:],
                                 dict(ctx, world_date_after=f["world_date"], absolute_day=f["absolute_day"],
                                      rejected=rej + rejn + rej3 + rf["rejected"]), turn_file=turn_file)
+            if ledger:   # fair-dice-ledger.md: committed rolls
+                diceledger.append(camp, diceledger.seed_of(camp), rep["turn"], ctx["rng_cursor"] - pipeline.drawn(ledger), ledger)
             if stirs:   # the AI's stirs were seeded rolls: into the dice ledger, STATE rng_cursor after the last one
                 diceledger.append(camp, diceledger.seed_of(camp), rep["turn"], stirs[0][0], [o for _c, o, _e in stirs])
                 self._patch_rng(camp, stirs[-1][2])
@@ -3026,7 +3062,7 @@ class RPGEngine:
         rep["rejected"] = list(rep["rejected"]) + self._ghost_tick(camp)
         rep["rejected"] += self._ripple(camp, rep)
         if not rf["say"] and scene_text:   # B4b: the story has the hero wear a ware not owned -> corrected next turn
-            ware = backstop.unowned_worn(scene_text, trade.ware_names(camp),
+            ware = backstop.unowned_worn(referee.uncorrected(scene_text), trade.ware_names(camp),
                                          [it["item"] for it in charsheet.parse(camp)["items"]])
             if ware:
                 rf["say"] = referee.say_unowned(ware)

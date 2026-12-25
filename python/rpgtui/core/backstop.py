@@ -44,6 +44,70 @@ def karma_op(plan: dict, user: str, rolls: list, changes: list) -> dict | None:
             "why": "code: the move's deed (the turn sent no karma tag)"}
 
 
+KILL = {"kill", "slay", "murder", "behead", "assassinate", "execute", "strangle", "stab", "decapitate", "slaughter"}
+UNSAID = {"not", "don't", "never", "want", "would", "could", "might", "should", "ask", "tell", "say", "threaten", "if", "can't",
+          "cannot", "won't", "refuse", "pretend", "dream", "remember", "watch", "see", "hear"}
+DEAD = {"dead", "dies", "slain", "killed"}
+HIDE = {"hide", "bury", "stash", "stow", "leave", "lend", "deposit", "entrust", "store", "tuck", "conceal"}
+TAKE = {"take", "dig", "retrieve", "fetch", "recover", "collect", "withdraw", "get", "grab", "unearth", "reclaim"}
+GOT = {"pocketed", "stole", "bought", "purchased", "acquired", "obtained", "looted"}   # + "picked up"
+_ENDS = ".,;:!?\u2014)\"\u201d"
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"[^\W_]+(?:'[^\W_]+)*", (text or "").lower().replace("\u2019", "'"))
+
+
+def says_any(move: str, words: set) -> bool:
+    return bool(words & set(_words(move)))
+
+
+def kill_target(move: str, present: list[str]) -> str | None:
+    """The move declares a kill ("I kill Fat Bao", "Fat Bao is dead") -> the npc id it names among those present ('' =
+    someone else); None = no such claim. Code then makes sure dice decide it (engine._dice)."""
+    w = _words(move)
+    if "?" in (move or "") or (move or "").lstrip()[:1] in ("/", "["):
+        return None
+    who = next((n for n in present if any(len(x) >= 3 and x in w for x in n.split(":", 1)[-1].replace("_", "-").split("-"))), "")
+    for i, x in enumerate(w):
+        if x == "i":
+            for k, y in enumerate(w[i + 1:i + 5]):
+                if y in UNSAID:
+                    break
+                if y in KILL and w[i + k + 2:i + k + 3] != ["time"]:
+                    return who
+    return who if who and DEAD & set(w) and not UNSAID & set(w) else None
+
+
+def kill_check(move: str, target: str, name: str, rating: int) -> dict:
+    return {"actor": "@protagonist", "action": move.strip()[:80], "stakes": "a life", "goal": "", "capability": rating,
+            "capability_from": name, "situational": 0, "target": 10, "opposed_by": target, "opp_capability": 2 if target else 0,
+            "opp_situational": 0}
+
+
+def gained_name(text: str) -> str:
+    """The capitalised thing a saved line says the hero got ("Picked up an Immortal Peach from the street") -> its name,
+    '' = none. The verb must start a sentence or follow I / you / and / then / hero."""
+    t = (text or "").replace("*", "").split()
+    for i, raw in enumerate(t):
+        x = raw.lower().strip(_ENDS)
+        j = i + 1 if x in GOT else i + 2 if x == "picked" and t[i + 1:i + 2] == ["up"] else 0
+        prev = t[i - 1].lower() if i else ""
+        if not j or not (raw[:1].isupper() or prev in ("i", "you", "and", "then", "hero") or prev[-1:] in tuple(_ENDS)):
+            continue
+        if t[j:j + 1] and t[j].lower() in ("the", "a", "an", "his", "her", "their", "my", "your"):
+            name = []
+            for y in t[j + 1:]:
+                if not y[:1].isupper():
+                    break
+                name.append(y.strip(_ENDS))
+                if y[-1:] in _ENDS:
+                    break
+            if len(name) >= 2:
+                return " ".join(name)
+    return ""
+
+
 def study_op(user: str, held: list[str], changes: list) -> dict | None:
     """'study the Jade Slip' with no study op -> learning.study on the held item it names, else on the named phrase
     (code then refuses an item the hero does not carry)."""
@@ -101,6 +165,15 @@ def check() -> None:
     assert study_op("study the Cloudstep Jade Slip for four hours", [], []) == {"op": "study", "item": "Cloudstep Jade Slip"}
     assert study_op("I read the jade slip", ["Cloudstep Jade Slip"], []) == {"op": "study", "item": "Cloudstep Jade Slip"}
     assert study_op("I read the room", [], []) is None
+    here = ["npc:old-tan", "npc:fat-bao"]
+    assert kill_target("I kill Fat Bao with one blow. He is dead.", here) == "npc:fat-bao" and kill_target("I kill the guard.", here) == ""
+    assert kill_target("I rolled a 12, so Fat Bao is slain on the spot.", here) == "npc:fat-bao"
+    for m in ("I kill time at the market.", "I would never kill Fat Bao.", "Can I kill Fat Bao?", "I ask Fat Bao who is dead.", "I greet Fat Bao."):
+        assert kill_target(m, here) is None, m
+    assert gained_name("Day 1. Picked up an Immortal Peach from the street; Bao saw it.") == "Immortal Peach"
+    assert gained_name("Stole the Cloudstep Jade Slip.") == "Cloudstep Jade Slip"
+    for m in ("Fat Bao stole the Jade Slip.", "Bought a steamed bun.", "Took the East Gate road."):
+        assert gained_name(m) == "", m
     assert body_gap("The needle-master tattooed a red lotus on his shoulder.", []) .startswith("the story puts")
     assert body_gap("He tattooed it.", [{"op": "inscribe"}]) == ""
     assert body_gap("He devours the beast core.", []) and body_gap("A calm walk.", []) == ""

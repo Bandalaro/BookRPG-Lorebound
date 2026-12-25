@@ -387,6 +387,7 @@ pub struct Engine {
     mv: String,
     /// the world place the hero stood in when the play turn began (the travel-time floor)
     at0: String,
+    scene0: String,
     /// ... and the road it had stopped on (STATE position road=; that road counts half done)
     road0: String,
     /// paid GUI round 1: this turn's shown reply was refused (content guard) or withheld (leak guard): no opening round
@@ -971,6 +972,7 @@ impl Engine {
             want: Default::default(),
             mv: String::new(),
             at0: String::new(),
+            scene0: String::new(),
             road0: String::new(),
             guarded: false,
             dramatic: false,
@@ -1330,6 +1332,9 @@ impl Engine {
             (true, Some(c)) if crate::core::store::save_of(c).is_some() => (crate::world::explore::origin(c), crate::world::explore::pos(c).1),
             _ => Default::default(),
         };
+        if play {
+            self.scene0 = self.last_scene.clone(); // the scene the player answers (needs::claim_guard)
+        }
         let known = std::mem::take(&mut self.known);
         // stage 2: the @@SAVE block never reaches the screen (filtered before the leak guard and the corner loader)
         let mut scr = Screen { app: self.cfg.app_mode(), cg: crate::memory::guard::Watch::new(camp.clone(), Some(&self.cfg), said), ..Screen::default() };
@@ -1573,7 +1578,8 @@ impl Engine {
         scr.pass(known, user, Ev::Mark, emit);
         say(&prep, emit); // referee.md must-fix 3: last turn's in-story correction, the first narrator line
         crate::core::metrics::set_role("narrate");
-        let mut msgs = pl::build_messages("narrate", &self.role_rules("narrate", false), user, &nmem, &plan, &outs, "", "");
+        let mut msgs = pl::build_messages("narrate", &self.role_rules("narrate", false), user, &crate::social::crew::no_secret_file(&nmem),
+            &crate::social::crew::scope_plan(camp, &plan), &crate::social::crew::scope_outs(camp, &outs), "", "");
         let note = crate::social::crew::length_note(&self.cfg.scene_length);
         if !note.is_empty() {
             msgs[0]["content"] = json!(format!("{}\n\n{note}", msgs[0]["content"].as_str().unwrap_or("")));
@@ -1840,7 +1846,8 @@ impl Engine {
             let sfiles = if sfull != user && sfull.ends_with(user) { sfull[..sfull.len() - user.len()].trim_end() } else { "" };
             let lastf = if last.is_empty() { String::new() } else { pl::fill(&txt("last_scene"), &[("scene", &last)]) };
             let menu = self.menu_s(camp, Some(&plan), size == "medium" || size == "full"); // Phase 3: the request menu (in the scene's @@CHANGES list)
-            let smem = [lastf.as_str(), sfiles, prepared.as_str(), sit.as_str(), menu.as_str()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
+            let told = cw::scope_text(camp, &prepared);
+            let smem = [lastf.as_str(), sfiles, told.as_str(), sit.as_str(), menu.as_str()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
             let (mut splan, mut slen, mut ex_notes) = (plan.clone(), cw::length_note(&self.cfg.scene_length), Vec::new());
             if ex_on { // expressive pack: the plan's fields (code-defaulted) + what the scene must deliver
                 let raw = crate::ai::lowend::first_object(&ex_text.lock().unwrap()).map_or(Value::Null, |o| Value::Object(o.0));
@@ -1853,7 +1860,7 @@ impl Engine {
                 slen = [slen, crate::ui::expressive::scene_text(&ex_in, true)].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n\n");
             }
             // full-3: the Director read GM_SECRET; the Scene Writer gets its plan without a hidden fact (scope_plan)
-            let msgs = cw::scene_messages(&self.role_rules("scene", false), user, &cw::scope_plan(camp, &splan), &intents, &outs, &smem,
+            let msgs = cw::scene_messages(&self.role_rules("scene", false), user, &cw::scope_plan(camp, &splan), &cw::scope_intents(camp, &intents), &cw::scope_outs(camp, &outs), &smem,
                                           &cw::tables_text(camp), &slen, &cw::focus_text(camp, user)); // test 1b: a recall question's facts
             self.once(&msgs, false, &mut |t| scr.pass(known, user, piece(t), emit))?;
             scr.end(known, user, self.cut, emit);
@@ -1912,7 +1919,7 @@ impl Engine {
                 let pget = |k: &str, dflt: &str| plan.get(k).cloned().unwrap_or_else(|| json!(dflt));
                 let ctx = json!({"player_input": user, "intent": pget("intent", ""), "mode": pget("mode", "PLAY"),
                                  "authorized_scope": pget("scope", ""), "rolls": cw::rolls_for_records(&outs),
-                                 "rng_cursor": cursor + pl::drawn(&ledger), "scene": scene});
+                                 "rng_cursor": cursor + pl::drawn(&ledger), "scene": scene, "ledger": ledger});
                 let mut all: Vec<J> = match prep.get("heart").and_then(|h| h.get("changes")) { Some(J::Arr(a)) => a.clone(), _ => vec![] };
                 let pro = cw::pronoun_changes(camp, &intents, &changes);
                 all.extend(changes);
@@ -1921,8 +1928,6 @@ impl Engine {
                 let tv = self.turn_view(user, vec![]);
                 // phase6-robustness.md: the turn, its dice ledger rows and its agendas commit together (one tx)
                 let (rep, shown) = self.commit_all(camp, &plan, user, all, ctx, true, None, &outs, tv, true, |rep| {
-                    // a failed ledger write fails the whole commit (as python): never a turn without its rolls
-                    crate::games::diceledger::append(camp, seed, rep.turn as i64, cursor, &ledger).map_err(|e| e.to_string())?;
                     cw::save_agendas(camp, &intents, rep.turn);
                     Ok(())
                 })?;
@@ -4351,7 +4356,8 @@ impl Engine {
     /// The referee's view of this turn (commit2): the plan's skill acts (taken), intents, present, last scene, events due.
     fn turn_view(&mut self, _user: &str, seen: Vec<Value>) -> TurnView {
         TurnView { pre_reqs: std::mem::take(&mut self.pre_reqs), intents: self.intents.clone(), present: self.present.clone(),
-                   scene: self.last_scene.clone(), due: !self.due.is_empty(), seen, from: self.at0.clone(), road0: self.road0.clone() }
+                   scene: self.last_scene.clone(), due: !self.due.is_empty(), seen, from: self.at0.clone(), road0: self.road0.clone(),
+                   scene0: self.scene0.clone() }
     }
 
     /// After commit2: legacy + ghost tick, then the ripple (world-ripple.md must-fix 4 + 6: the turn's applied changes +
@@ -4597,6 +4603,16 @@ impl Engine {
                 crate::power::skillfx::set_ruling(&crate::core::records::py_str(&crate::core::records::J::from(id)), crate::core::records::J::from(&r["applies"]).truthy());
             }
         }
+        // 12-25: "I kill Fat Bao. He is dead." went through with no dice -> code asks for the roll the plan left out
+        if let Some(foe) = crate::core::backstop::kill_target(&self.mv, &self.present) {
+            let sf = crate::social::situation::facts(camp, Some(0));
+            let mut list = plan["checks"].as_array().cloned().unwrap_or_default();
+            if !list.iter().any(|c| crate::social::situation::is_hero(&sf, &actor_str(c))) {
+                let (name, n) = crate::power::power::fight_stat(camp);
+                list.insert(0, crate::core::backstop::kill_check(&self.mv, &foe, &name, n));
+                plan["checks"] = Value::Array(list);
+            }
+        }
         let (pre, rr, mut notes) = self.skill_acts(plan, camp);
         let sit = shift_checks(plan, camp, &mut self.wear, &pre);
         let mut outs = crate::core::pipeline::roll_checks(plan, seed, cursor);
@@ -4614,6 +4630,9 @@ impl Engine {
             notes.push(crate::power::skillfx::sys_text("pre_reroll", &[("action", outs[i]["action"].as_str().unwrap_or("")),
                 ("was", outs[i]["degree"].as_str().unwrap_or("")), ("now", o["degree"].as_str().unwrap_or(""))]));
             outs[i] = o;
+        }
+        if crate::core::records::asks_secret(&crate::core::records::hidden_facts(camp), &self.mv) {
+            notes.push(crate::memory::referee::hidden_note());
         }
         let all = std::iter::once(sit).chain(notes).filter(|x| !x.is_empty()).collect::<Vec<_>>().join("\n");
         (outs, ledger, all)
@@ -4749,6 +4768,8 @@ struct TurnView {
     /// the world place the hero stood in when the turn began (the travel-time floor) + the road it had stopped on
     from: String,
     road0: String,
+    /// the scene the player answered (needs::claim_guard)
+    scene0: String,
 }
 
 /// Phase 2 at commit (python _commit2): the plan's minutes (clamped to its action_kind; none outside PLAY / DIALOGUE
@@ -4774,6 +4795,7 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         }
     }
     let changes: Vec<J> = tv.pre_reqs.iter().cloned().chain(changes.into_iter().filter(|c| !is_ruling(c))).collect();
+    let changes = crate::world::needs::money_items(changes, camp);
     let code = CODE_NOTES.iter().any(|m| user.trim_start().starts_with(m));
     let scene_text = ctx["scene"].as_str().unwrap_or("").to_string(); // B4b: the story shown this turn
     // the command's rolls belong to its own narrated (code) turn only
@@ -4848,11 +4870,47 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         // skill_reset / invoke / modifier) + depends
         let (ai, back) = seen_split(&rf, &tv.seen);
         let mut rejn = crate::world::needs::guard(&ai, camp); // phase6-update-audit.md #4: hunger / fatigue are code-owned
-        rejn.extend(crate::world::needs::funds_guard(&ai, camp)); // full-2: no negative money, no unpaid wares
+        rejn.extend(crate::world::needs::funds_guard(&ai, camp, outs)); // full-2: no negative money, no unpaid wares
+        let purse = || { // (coin, amount); a save with no purse yet uses the era's coin
+            let (k, h) = crate::world::needs::coins(&crate::core::validate::state_map(camp));
+            (if k.is_empty() { crate::world::quests::tmpl(camp)["coin"].as_str().unwrap_or("").to_string() } else { k }, h.unwrap_or(0))
+        };
+        let mut pay = 0;
+        if !code { // 12-24: the player's word alone is no income
+            let (over, p) = crate::world::needs::gain_guard_back(&ai, camp, outs,
+                if crate::core::backstop::says_any(user, crate::core::backstop::TAKE) { crate::world::needs::stash(camp) } else { 0 });
+            pay = p;
+            if !over.is_empty() { // the save may not remember money the purse never got
+                rejn.extend(crate::world::needs::money_lines(&ai, camp));
+            }
+            if !over.is_empty() && rf.say.is_empty() {
+                let (k, h) = purse();
+                rf.say = crate::memory::referee::say_purse(h + pay, &k);
+            }
+            rejn.extend(over);
+            let (over, name) = crate::world::needs::claim_guard(&ai, camp, outs, user, &tv.scene0);
+            if !name.is_empty() && rf.say.is_empty() {
+                rf.say = crate::memory::referee::say_claim(&name);
+            }
+            rejn.extend(over);
+        }
         if code { // B4a: the code command already paid; the AI's coin op would charge the same purchase again
             rejn.extend(crate::world::needs::code_coin_guard(&ai, camp));
         }
         let mut ai: Vec<J> = ai.into_iter().filter(|c| !rejn.iter().any(|(k, _)| *k == py_dumps(c))).collect();
+        if !code {
+            crate::world::needs::stash_move(&ai, camp, user);
+            let (over, name, got) = crate::world::needs::journal_guard(&ai, camp, outs); // the journal may not own what the bag lacks
+            ai.retain(|c| !over.iter().any(|(k, _)| *k == py_dumps(c)));
+            ai.extend(got);
+            rejn.extend(over);
+            if !name.is_empty() && rf.say.is_empty() {
+                rf.say = crate::memory::referee::say_claim(&name);
+            }
+        }
+        if pay > 0 {
+            ai.push(J::from(&json!({"op": "stat", "key": purse().0, "delta": pay, "new": true, "why": "the most one turn may pay (code)"})));
+        }
         if !code { // full-test: the AI narrates, code records (backstop.rs: an untagged deed / study move)
             let have = crate::power::learning::carried(camp);
             let held: Vec<String> = crate::power::learning::items(camp).iter().filter_map(|r| r["item"].as_str())
@@ -4925,6 +4983,11 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         let p3: Vec<String> = notes.into_iter().chain([worn["note"].as_str().unwrap_or("").to_string(), gone,
                                                        home["note"].as_str().unwrap_or("").to_string(), road.clone()]).collect();
         let rep = crate::core::records::apply_to(camp, &changes, &ctx, turn_file)?;
+        // the turn's own rolls before any stir (draw order); a failed ledger write fails the whole commit (as python)
+        if let Some(led) = ctx["ledger"].as_array().filter(|l| !l.is_empty()) {
+            let from = ctx["rng_cursor"].as_i64().unwrap_or(0) - crate::core::pipeline::drawn(led) as i64;
+            crate::games::diceledger::append(camp, crate::games::diceledger::seed_of(camp), rep.turn as i64, from as u32, led).map_err(|e| e.to_string())?;
+        }
         if let (Some(first), Some(last)) = (stirs.first(), stirs.last()) { // into the dice ledger, rng_cursor after the last
             let outs: Vec<Value> = stirs.iter().map(|x| x.1.clone()).collect();
             let _ = crate::games::diceledger::append(camp, crate::games::diceledger::seed_of(camp), rep.turn as i64, first.0, &outs);
@@ -4932,7 +4995,7 @@ fn commit2(camp: &std::path::Path, plan: &Value, user: &str, changes: Vec<crate:
         }
         if rf.say.is_empty() && !scene_text.is_empty() { // B4b: the story has the hero wear a ware not owned
             let owned: Vec<String> = crate::items::charsheet::parse(camp).items.iter().map(|i| i.item.clone()).collect();
-            let ware = crate::core::backstop::unowned_worn(&scene_text, &crate::social::trade::ware_names(camp), &owned);
+            let ware = crate::core::backstop::unowned_worn(&crate::memory::referee::uncorrected(&scene_text), &crate::social::trade::ware_names(camp), &owned);
             if !ware.is_empty() {
                 rf.say = crate::memory::referee::say_unowned(&ware);
             }
@@ -5799,6 +5862,7 @@ pub(crate) mod stream_tests {
         let games = temp_games("setup");
         let probe = Engine::new(app_cfg(&games, "http://127.0.0.1:9".into()));
         let rows: Vec<String> = probe.sandbox.all_sections().filter(|(k, t)| k.contains(crate::memory::leakguard::TEMPLATES) && t.contains('|'))
+            .collect::<std::collections::BTreeMap<_, _>>().into_iter() // a HashMap's order is random: always the same 4
             .take(4).flat_map(|(_, t)| t.lines().filter(|l| l.starts_with("| ")).map(String::from).collect::<Vec<_>>()).collect();
         assert!(rows.len() > 8, "template rows found");
         let rows = rows.join("\n");

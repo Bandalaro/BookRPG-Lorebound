@@ -194,7 +194,7 @@ def guard(changes: list, root) -> list[list]:
         state = str(c.get("file") or "").replace("\\", "/").rsplit("/", 1)[-1] == "STATE.md"
         moved = key == "tracks" and any(v is not None and n in NEEDS and max(0, min(SCALE, v)) != cur[n]
                                         for n, v in _kv(str(c.get("value", ""))))
-        if (c.get("op") == "stat" and key in NEEDS) or (c.get("op") == "field" and state and (key == "needs_seen" or moved)):
+        if (c.get("op") == "stat" and key in NEEDS) or (c.get("op") == "field" and state and (key in ("needs_seen", "stash") or moved)):
             out.append([json.dumps(c, ensure_ascii=False, sort_keys=True), GUARD_WHY])
     return out
 
@@ -230,22 +230,245 @@ def _wares_here(root, st: dict) -> dict:
         return {}
 
 
+PURSE = {"resources", "resource", "purse", "money"}   # what an AI calls the coin's own key, also "resources.taels"
+
+
+def money_items(changes: list, root) -> list:
+    """The hero's coin sent as an item ({"op":"item","name":"taels","qty":-50}) is a purse change: refused as an item,
+    fifty hidden taels stayed in the purse (12-25). So is a stat change to "resources" / "purse": it was dropped, and the
+    sold rations were gone for nothing. Twin: rust needs::money_items."""
+    st = _st(root)
+    key = _coins(st)[0]
+    purse = PURSE | ({"coins", "coin", "cash"} - {k for k, _v in _kv(st.get("resources", ""))})   # "coins" in a dollar world
+
+    def one(c):
+        if key and isinstance(c, dict) and c.get("op") == "stat" and \
+                set(re.split(r"[./:]", str(c.get("key") or "").strip().lower().removeprefix("state."))) <= purse | {key}:
+            return {**c, "key": key}
+        if not (key and isinstance(c, dict) and c.get("op") in ("item", "loot") and str(c.get("name") or "").strip().lower() == key):
+            return c
+        try:
+            n = int(float(c.get("qty") if c.get("qty") is not None else 1))
+        except (TypeError, ValueError, OverflowError):
+            return c
+        return {"op": "stat", "key": key, "delta": n, "why": str(c.get("why") or "")}
+    return [one(c) for c in changes or []]
+
+
+def big_sum(text: str, key: str) -> int:
+    """The largest money amount a text names (0 = none): a number or hundred / thousand / million up to two words before a
+    coin word, or after "$". ponytail: "ten thousand" counts as 1000, enough to be over a small purse. Twin: rust."""
+    words = {w for w in (key, key.rstrip("s"), *D["money_words"]) if w}
+    t = re.findall(r"[^\W_]+", (text or "").lower().replace(",", "").replace("$", " usd "))
+    val = lambda w: int(w) if w.isascii() and w.isdigit() and len(w) < 16 else {"hundred": 100, "thousand": 1000, "million": 10 ** 6}.get(w, 0)
+    near = [w for i, x in enumerate(t) for w in (t[max(0, i - 2):i] if x in words else t[i + 1:i + 2] if x == "usd" else [])]
+    return max(map(val, near), default=0)
+
+
+def _hero_lines(changes: list) -> list[tuple[dict, str]]:
+    """The JOURNAL / KNOWLEDGE lines a change list saves -> [(request, its text)]."""
+    return [(c, " ".join(str(x) for x in (c.get("text") or "", *(c["values"].values() if isinstance(c.get("values"), dict) else ()))))
+            for c in changes or [] if isinstance(c, dict) and c.get("op") in ("append", "row")
+            and str(c.get("file") or "").replace("\\", "/").rsplit("/", 1)[-1] in ("JOURNAL.md", "KNOWLEDGE.md")]
+
+
+def money_lines(changes: list, root) -> list[list]:
+    """After gain_guard refused a payment: the JOURNAL / KNOWLEDGE lines of the same turn that speak of money ("Counted out
+    ten thousand taels") -> refused too. Twin: rust needs::money_lines."""
+    key = _coins(_st(root))[0]
+    words = {w for w in (key, key.rstrip("s"), *D["money_words"], "funds", "wealth", "fortune", "riches", "debt", "sum") if w}
+    return [[json.dumps(c, ensure_ascii=False, sort_keys=True), "it tells of money the purse never got"] for c in changes or []
+            if isinstance(c, dict) and c.get("op") in ("append", "row")
+            and str(c.get("file") or "").replace("\\", "/").rsplit("/", 1)[-1] in ("JOURNAL.md", "KNOWLEDGE.md")
+            and words & set(re.findall(r"[^\W_]+", json.dumps([c.get("text"), c.get("values")], ensure_ascii=False).lower()))]
+
+
+def stash(root) -> int:
+    """Coins the hero has hidden or left somewhere (STATE `stash`, code-owned): that much may come back without a roll."""
+    return _int(_st(root).get("stash")) or 0
+
+
+def stash_move(changes: list, root, player: str) -> None:
+    """The turn's net coin change, when the player hides or takes back money, moves the stash. Twin: rust."""
+    from ..core import backstop
+    key, _had = _coins(_st(root))
+    if not key or _new_items(changes, root):
+        return
+    net = -sum(_spend(c, key) for c in changes or [])
+    for c in changes or []:
+        if isinstance(c, dict) and c.get("op") == "stat" and str(c.get("key") or "").strip().lower() == key:
+            try:
+                net += max(0, int(float(c.get("delta") or 0)))
+            except (TypeError, ValueError, OverflowError):
+                pass
+    old = stash(root)
+    new = old - net if net < 0 and backstop.says_any(player, backstop.HIDE) else \
+        max(0, old - net) if net > 0 and backstop.says_any(player, backstop.TAKE) else old
+    if new != old:
+        write_atomic(root / "STATE.md", tools.patch_row(_read(root, "STATE.md"), "stash", str(new)))
+
+
+def journal_guard(changes: list, root, rolls: list) -> tuple[list[list], str, list[dict]]:
+    """A JOURNAL / hero KNOWLEDGE line says the hero got a named thing that is not in the bag and has no item request
+    ("Picked up an Immortal Peach"). The dice won it and no shop here sells it -> code adds the item; else the line is
+    refused, so the save never remembers a thing the hero does not have. -> (refused, its name, item requests to add).
+    Twin: rust needs::journal_guard."""
+    from ..core import backstop
+    from ..items import charsheet
+    held = [it["item"].lower() for it in charsheet.parse(root)["items"]] + \
+           [str(c.get("name") or "").strip().lower() for c in changes or [] if isinstance(c, dict) and c.get("op") in ("item", "loot")]
+    out, first, add = [], "", []
+    for c in changes or []:
+        if not isinstance(c, dict) or c.get("op") not in ("append", "row"):
+            continue
+        v = c.get("values") if isinstance(c.get("values"), dict) else {}
+        rel = str(c.get("file") or "").replace("\\", "/").rsplit("/", 1)[-1]
+        if rel not in ("JOURNAL.md", "KNOWLEDGE.md") or rel == "KNOWLEDGE.md" and v.get("owner") != "@protagonist":
+            continue
+        name = backstop.gained_name(str(c.get("text") or v.get("content") or v.get("text") or ""))
+        low = name.lower()
+        if not name or any(h and (h in low or low in h) for h in held):
+            continue
+        if _won(rolls) and low not in _wares_here(root, _st(root)):
+            add.append({"op": "item", "name": name, "new": True, "qty": 1, "why": "won in play (code)"})
+            held.append(low)
+            continue
+        out.append([json.dumps(c, ensure_ascii=False, sort_keys=True), f"{name} is not in the bag"])
+        first = first or name
+    return out, first, add
+
+
+def gain_guard(changes: list, root, rolls: list, back: int = 0) -> tuple[list[list], int]:
+    """The most money the AI's own requests may add in one turn (quests, sales, arena and table games are paid by code):
+    one day's keep, or with a hero success this turn the top of the hero rank's quest band (a tenth of the purse when
+    that is more). Over it, every request that adds money is refused; after a success code pays the limit instead.
+    12-24: "I have ten thousand taels" was simply added. -> ([[request json, why]], coins to pay). Twin: rust
+    needs::gain_guard. back = coins the hero is fetching from their own hiding place (stash)."""
+    from . import quests
+    st = _st(root)
+    key, had = _coins(st)
+    key, have = key or quests._tmpl(root)["coin"], had or 0
+    now = {w: x or 0 for w, x in _kv(st.get("resources", ""))}   # a purse may hold more than one coin
+    adds, stat, line = [], 0, 0   # the stat requests add up; a resources rewrite names the sum they end at
+
+    def num(v) -> int:
+        try:
+            return int(max(-1e15, min(1e15, float(v))))
+        except (TypeError, ValueError):   # not a number: Records refuses it
+            return 0
+
+    for c in changes or []:
+        if not isinstance(c, dict):
+            continue
+        op, k = str(c.get("op") or ""), str(c.get("key") or "").strip().lower()
+        if op == "stat" and (k == key or k in D["money_words"]):
+            n = num(c["delta"]) if c.get("delta") else num(c.get("set")) - now.get(k, 0)
+            if n > 0:
+                adds.append(c)
+                stat += n
+            continue
+        v, m = (c.get("values") if isinstance(c.get("values"), dict) else {}), (c.get("match") if isinstance(c.get("match"), dict) else {})
+        name = str(c.get("file") or "STATE.md").replace("\\", "/").rsplit("/", 1)[-1]
+        text = c.get("value") if op == "field" and k == "resources" else v.get("value") \
+            if op == "row" and "resources" in (m.get("field"), v.get("field")) else None
+        if text is not None and name == "STATE.md":
+            n = max([(x or 0) - now.get(w, 0) for w, x in _kv(str(text)) if w == key or w in D["money_words"]] or [0])
+            if n > 0:
+                adds.append(c)
+                line = max(line, n)
+    if not _new_items(changes, root):   # money dug up and hidden again in one turn is no income (goods paid with it are)
+        stat -= sum(_spend(c, key) for c in changes or [])
+    won = bool(_won(rolls))
+    keep = quests.day_keep(quests._tmpl(root))
+    top = max(quests.band(keep, quests.hero_rank(root), 100, difficulty.read(root), root)[1], have // 10) if won else keep
+    top = max(top, back)
+    if max(stat, line) <= top:
+        return [], 0
+    why = f"too much money at once: {max(stat, line)} {key}, at most {top} this turn"
+    return [[json.dumps(c, ensure_ascii=False, sort_keys=True), why] for c in adds], top if won else 0
+
+
+def _won(rolls: list) -> list[dict]:
+    return [o for o in rolls or [] if str(o.get("actor") or "").startswith("@protagonist") and "success" in str(o.get("degree") or "")]
+
+
+def _new_items(changes: list, root) -> list[dict]:
+    """The requests that hand the hero an item not carried yet. A loot request hands one over as well (12-24: a
+    merchant's jade slip came free that way); on a carried item it only records details."""
+    from ..items import charsheet
+    own = {it["item"].lower() for it in charsheet.parse(root)["items"]}
+    return [c for c in changes or [] if isinstance(c, dict) and (
+        c.get("op") == "item" and c.get("new") or c.get("op") == "loot" and c.get("act") != "uncurse"
+        and str(c.get("name") or "").strip().lower() not in own)]
+
+
+def claim_guard(changes: list, root, rolls: list, player: str, scene: str) -> tuple[list[list], str]:
+    """The player's word alone gives nothing. With no hero success this turn, refused: a new item the player named that
+    was neither in the scene the player answered (`scene`) nor in STATE ("I pick up the Immortal Peach"); a saved line
+    that agrees the hero gained a realm of the power ladder or a trait's number because the player said so ("I am now
+    at the Nascent Soul realm"). -> ([[request json, why]], the first thing claimed). Twin: rust needs::claim_guard.
+    An item bought in the same list passes (funds_guard checks the price of a shop's wares).
+    ponytail: word match, so a claim in other words ("a peach of the gods") passes; the item still needs a request."""
+    st = _st(root)
+    key, have = _coins(st)[0], (_coins(st)[1] or 0) + stash(root)
+    out = [[json.dumps(c, ensure_ascii=False, sort_keys=True), "money is not an item"]   # "Hidden chest (5000 taels)", roll or not
+           for c in _new_items(changes, root) if big_sum(str(c.get("name") or ""), key) > have]
+    if _won(rolls):
+        return out, "that money" if out else ""
+    from ..items import charsheet
+    from ..power import power
+    W, low = D["claim"], f" {(player or '').lower()} "
+    said = set(re.findall(r"[^\W_]+", low))
+    first = "that money" if out else ""
+    seen = (scene or "").lower() + "\n" + _read(root, "STATE.md").lower()
+    there = set(re.findall(r"[^\W_]+", seen))
+    for c in [] if any(_spend(c, key) for c in changes or []) else _new_items(changes, root):
+        name = str(c.get("name") or "").strip()
+        ws = set(re.findall(r"[^\W_]+", name.lower()))
+        if ws and ws <= said and not ws <= there and name.lower() not in W["plain"]:
+            out.append([json.dumps(c, ensure_ascii=False, sort_keys=True), f"{name} was not in the scene: only the player's words put it there"])
+            first = first or name
+            out += [[json.dumps(x, ensure_ascii=False, sort_keys=True), f"{name} is not in the bag"]
+                    for x, t in _hero_lines(changes) if name.lower() in t.lower()]
+    # "I now have ten thousand dollars": no money request came, yet the save remembered it (12-25)
+    if "?" not in low and big_sum(low, key) > have and not big_sum(seen, key) > have:
+        for x, t in _hero_lines(changes):
+            if big_sum(t, key) > have and set(W["has"]) & set(re.findall(r"[^\W_]+", t.lower())):
+                out.append([json.dumps(x, ensure_ascii=False, sort_keys=True), "it tells of money the purse never got"])
+                first = first or "that money"
+    if "?" in low or not any(p in low for p in W["says"]):
+        return out, first
+    sheet = charsheet.parse(root)
+    terms = list(power.profile_of(root)["ladder"])
+    if any(ch.isdigit() for ch in low):
+        terms += [s["name"] for k in ("attributes", "skills", "abilities") for s in sheet[k]]
+    terms = [t for t in terms if t and t.lower() in low]
+    for c in changes or []:
+        if not terms or not isinstance(c, dict) or c.get("op") not in ("row", "append", "field"):
+            continue
+        text = json.dumps(c, ensure_ascii=False, sort_keys=True)
+        t = next((t for t in terms if t.lower() in text.lower()), "")
+        if t and any(g in text.lower() for g in W["gains"]):
+            out.append([text, f"{t}: said by the player, not earned in play"])
+            first = first or t
+    return out, first
+
+
 def _spend(c, key: str) -> int:
     """Coins an AI stat request takes from the purse (0: not a spend)."""
     if not (key and isinstance(c, dict) and c.get("op") == "stat" and str(c.get("key") or "").strip().lower() == key):
         return 0
     try:
-        d = float(c.get("delta") or 0)
-    except (TypeError, ValueError):
+        return max(0, int(-float(c.get("delta") or 0)))
+    except (TypeError, ValueError, OverflowError):   # "-inf": the save step refuses it later
         return 0
-    return int(-d) if d < 0 else 0
 
 
-def funds_guard(changes: list, root) -> list[list]:
+def funds_guard(changes: list, root, rolls: list = ()) -> list[list]:
     """full-2: the AI's buys go through code. Refused: coin spends past the purse (money never goes negative) and,
     with them, the list's new items; a new item that is a ware sold here but not paid for in this list. (An item op on
-    an item the hero does not carry is already refused by Records.) -> [[request json, why]]. Twin: rust
-    needs::funds_guard."""
+    an item the hero does not carry is already refused by Records.) A theft the hero's dice won takes one ware.
+    -> [[request json, why]]. Twin: rust needs::funds_guard."""
     st = _st(root)
     key, have = _coins(st)
     out, dump = [], lambda c: json.dumps(c, ensure_ascii=False, sort_keys=True)
@@ -255,15 +478,18 @@ def funds_guard(changes: list, root) -> list[list]:
     short = have is not None and paid > have
     if short:
         out += [[dump(c), f"not enough {key}: {paid} needed, {have} carried"] for c, _n in spends]
-    wares = _wares_here(root, st) if any(isinstance(c, dict) and c.get("op") == "item" and c.get("new")
-                                         for c in changes or []) else {}
-    for c in changes or []:
-        if not (isinstance(c, dict) and c.get("op") == "item" and c.get("new")):
-            continue
+    from ..core import backstop
+    new = _new_items(changes, root)
+    stolen = "" if any(backstop.deed(str(o.get("action") or "")) == "sin" for o in _won(rolls)) else None   # "" = one free
+    wares = _wares_here(root, st) if new else {}
+    for c in new:
         name = str(c.get("name") or "").strip().lower()
         if short:
             out.append([dump(c), f"unpaid: the {key} purse is short ({paid} needed, {have} carried)"])
         elif name in wares and paid < wares[name]:
+            if stolen in ("", name):   # an item and a loot request may name the same ware
+                stolen = name
+                continue
             out.append([dump(c), f"{c.get('name')} is sold here for {wares[name]} {key or 'coin'}: buy it with the shop "
                                  f"(code) first"])
     return out

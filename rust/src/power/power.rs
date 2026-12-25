@@ -116,6 +116,15 @@ pub fn parse_roles(cell: &str) -> Value {
     Value::Object(got)
 }
 
+/// (name, rating) of the attribute the hero fights with: the world's force word, else the best one. For a roll code adds
+/// itself (backstop::kill_check). Twin: python power.fight_stat.
+pub fn fight_stat(root: &Path) -> (String, i64) {
+    let (at, p) = (crate::items::charsheet::parse(root).attributes, profile_of(root));
+    let best = at.iter().map(|x| x.rating).max();
+    at.iter().find(|x| p["roles"][x.name.to_lowercase().as_str()] == "force").or_else(|| at.iter().find(|x| Some(x.rating) == best))
+        .map_or((String::new(), 1), |x| (x.name.clone(), x.rating))
+}
+
 /// The campaign's profile: an exact genre_lens id wins, else lens + genre text (old saves: derived); then the
 /// campaign's stored override (`power_profile`) and role map (`role_map`, read by role_of) from CAMPAIGN.md.
 pub fn profile_of(root: &Path) -> Value {
