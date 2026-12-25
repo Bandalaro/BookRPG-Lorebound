@@ -1,0 +1,40 @@
+{
+ "built": "2.0.1, 25 December 2026",
+ "setup_mb": 248.4,
+ "art_mb": 135.7,
+ "apps": {
+  "rust": {
+   "program_mb": 97.2,
+   "installed_mb": 232.9,
+   "first_start_s": 0.93,
+   "start_s_median": 1.39,
+   "start_s_all": [
+    0.93,
+    1.15,
+    1.78,
+    2.92,
+    1.39,
+    0.63
+   ],
+   "working_set_mib": 130,
+   "private_mib": 119
+  },
+  "python": {
+   "program_mb": 207.2,
+   "installed_mb": 342.9,
+   "first_start_s": 6.38,
+   "start_s_median": 3.28,
+   "start_s_all": [
+    6.38,
+    3.28,
+    4.74,
+    3.51,
+    2.68,
+    2.82
+   ],
+   "working_set_mib": 215,
+   "private_mib": 162
+  }
+ },
+ "note": "Second of two runs; the laptop was at 66-91% CPU from other programs just after it. A first run, taken while a file scan was also running, gave medians of 0.84 s (Rust) and 3.09 s (Python)."
+}

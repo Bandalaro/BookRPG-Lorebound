@@ -136,6 +136,19 @@ six times on a laptop (Intel i7-11800H, 16 GB RAM).
 
 The setup file is 248 MB and holds both versions.
 
+**Version 2.0.1, measured on 25 December 2026:**
+
+| | Rust | Python |
+|---|---|---|
+| Program | 97 MB | 207 MB |
+| Start to a visible window, first start | 0.9 s | 6.4 s |
+| Start to a visible window, median of the next five | 1.4 s | 3.3 s |
+| Memory in use at the title screen | 130 MiB | 215 MiB |
+
+The sizes haven't changed, but both apps started more slowly than 2.0.0 did. Other programs were using 66 to 91% of the
+processor just after this test, so we can't say whether the new version is slower. It needs a fair test, with both versions
+side by side on a quiet PC. The Rust app had also been opened shortly before, so its first start isn't a cold one.
+
 **Limits:** memory was read at the title screen, not during a long game. The first start was not measured after a restart of
 the PC, which would be slower. A local AI model needs its own memory on top of this.
 

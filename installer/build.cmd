@@ -22,7 +22,7 @@ popd
 echo [2/5] Python edition: Nuitka standalone (gui\python\.buildenv, 25-75 min)...
 "%PY%" "%ROOT%\gui\python\make_standalone.py" || exit /b 1
 echo [3/5] Rust edition: gui\rust release exe (GNU toolchain, winlibs)...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\gui\rust\build.ps1" -Tag build-release || exit /b 1
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\gui\rust\build.ps1" -Tag build-release || exit /b 1
 if not exist "%ROOT%\gui\rust\target-gnu\release\lorebound-gui.exe" (echo ERROR: Rust GUI exe missing & exit /b 1)
 
 :package

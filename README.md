@@ -68,6 +68,25 @@ lighter modes for small local models combine some steps.
 
 ## Results so far
 
+Every test is a script. The full tables, limits and raw results are in [`benchmarks/`](benchmarks/README.md).
+
+| Test | Result now | What it showed at first |
+|---|---|---|
+| Dice ledger: edits caught | 13,159 of 13,159 | Deleting the newest rolls went unnoticed |
+| 1,216 batches of bad save changes | 0 broken saves, 0 crashes | 86 broken saves, 2 crashes |
+| Characters given what only someone else knows about a person | 0 of 100 | 25 of 100 |
+| Finding an old fact at 250 turns, first 5 results | 83% (simple keyword search: 84%) | 76% |
+| App start, median (Rust / Python) | 1.4 s / 3.3 s for 2.0.1, on a busy laptop | 0.6 s / 2.0 s for 2.0.0. Not yet compared side by side |
+| 50 tricky player prompts on a real AI | 1 known problem still open | 35 of 50 with no problem |
+| 100-turn game on a real AI, late questions right | 6 of 7 with memory on, 1 of 7 with it off | |
+| 32-move story on a real AI | All moves saved, memory 4 of 4 | Leaked a hiding place. Fixed: 0 of 8 replayed moves |
+| Comparison with embedding search | Not done yet | |
+
+After the fixes we replayed 30 of the 50 tricky prompts, not all of them, so we don't have a new score out of 50. In the open
+problem, a merchant can still name a thief the player hasn't found out about.
+
+### Earlier tests
+
 **Finding old facts.** 40 questions about a made-up 44-turn campaign. A hit means the right turn is in the top five.
 
 | Search method | All questions | Reworded questions |
@@ -95,7 +114,27 @@ Most of the gain comes from flexible keyword search. The extra steps add the las
 - With memory off, the AI still sees recent turns, which is why it also remembers early facts in short games.
 - Secrets can still slip out. The search filters them, but the AI can still write something it shouldn't. The
   difference in leaks above could be chance (p = 0.13).
-- We have not yet compared against embedding search or tested games of 100 turns or more. Those tests are next.
+- The 100-turn test is one game with memory on and one with it off, on one AI model.
+- The real-AI games used the Python edition. The Rust edition has the same fixes, tested without an AI.
+- We have not yet compared against embedding search.
+
+## What's new in 2.0.1
+
+**Fairer play**
+- Money, items and power that a player only claims to have no longer reach the save.
+- Killing a character always needs a dice roll.
+- `/verify` now notices when the newest dice rolls are deleted.
+- Changes that would break a save are refused, including edits to dice, past turns or negative money.
+
+**Better secrets and memory**
+- Characters no longer receive facts that only someone else knows.
+- Hidden facts are kept out of off-screen notes and the plans of people who aren't in the scene.
+- Memory finds old facts more often in long games.
+- The "still a stranger" correction no longer repeats because of its own text.
+
+**Licence**
+- The code is now under the PolyForm Noncommercial licence. The sealed Game Master rules keep their own licence.
+- The third-party notices now list everything the apps ship with, including wxWidgets and Python.
 
 ## Play it
 
@@ -124,7 +163,7 @@ In the game, `/why` shows what was remembered and who knew what for any turn.
 
 Each campaign has a seed, and every roll is chained to the one before it with a hash. `/verify` replays the rolls and
 finds edits to the ledger. It is **tamper-evident, not tamper-proof**: the seed is in your own save, so someone
-determined could rebuild the whole chain, and deleting only the newest rolls is not detected yet.
+determined could rebuild the whole chain.
 
 ### State
 
